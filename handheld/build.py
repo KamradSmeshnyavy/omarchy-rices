@@ -61,6 +61,18 @@ PALETTES = {
 }
 # свои четыре цвета: ~/.config/omarchy/handheld-custom.json (пишет omarchy-handheld-colors), сборка — в ~/.config/…
 CUSTOM_CFG = os.path.expanduser("~/.config/omarchy/handheld-custom.json")
+# как сводить обои в четыре тона: pixel — размер пикселя, grid — сетка LCD (0 — нет), dither — сила дизеринга,
+# map — tones (по яркости, как экран консоли) | nearest (ближайший из четырёх цветов); панель настроек → «ОБОИ»
+WALLS_CFG = os.path.expanduser("~/.config/omarchy/handheld-walls.json")
+WALLS_DEFAULT = {"pixel": 4, "grid": 0.12, "dither": 0.19, "map": "tones"}
+
+
+def walls_cfg():
+    try:
+        d = json.load(open(WALLS_CFG))
+    except (OSError, ValueError):
+        d = {}
+    return {**WALLS_DEFAULT, **{k: d[k] for k in WALLS_DEFAULT if k in d}}
 
 # обои пользователя (первое — 0-original) — сводятся в четыре тона с сеткой LCD
 WALLS = [("island", "tropic_island_day.jpg"), ("space", "space.png"), ("pacman", "pacman-ghosts.png"),
@@ -117,7 +129,7 @@ def kit_lum(h):
 
 
 # ── сцена генератора: холмы, солнце, облака, дерево и герой (320×200 → 2880×1800) ──
-def scene(t, dst):
+def scene(t, dst, grid=0.0):
     from PIL import ImageDraw
     c = t["c"]
     sky, hill, ground, ink = (c[3], c[1], c[0], c[0]) if not t["invert"] else (c[0], c[1], c[2], c[3])
@@ -148,23 +160,26 @@ def scene(t, dst):
                 d.point((275 + x, 112 + y), fill=ink)
     cols = {"k": ink, "s": light, "W": sky, "w": sky, "e": light, "h": light, "b": hill, "r": hill}
     kit.draw(img, "hero", 196, 144, cols)
-    kit.save_scene(img, dst)
+    kit.save_scene(img, dst, grid=grid, dark=c[0])
 
 
 def walls(v, t, out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    scene(t, os.path.join(out_dir, "1-scene.png"))
     tones = list(t["c"])
+    wc = walls_cfg()
+    # сцена генератора: своя крупная сетка пикселей, из настроек — только сетка LCD
+    scene(t, os.path.join(out_dir, "1-scene.png"), grid=float(wc["grid"]))
     for i, (stem, rel) in enumerate(WALLS):
         src = os.path.join(kit.WALLS, rel)
         if not os.path.isfile(src):
             continue
         dst = os.path.join(out_dir, ("0-original" if i == 0 else f"0r-{stem}") + ".png")
         stamp = os.path.join(out_dir, "." + os.path.basename(dst) + ".src")   # скрытая метка: из чего и в каких тонах
-        key = json.dumps([rel, tones])
+        key = json.dumps([rel, tones, wc])
         if os.path.exists(dst) and os.path.exists(stamp) and open(stamp).read() == key:
             continue
-        kit.quantize(src, dst, tones, pixel=4, tones=True, grid=0.12)
+        kit.quantize(src, dst, tones, pixel=int(wc["pixel"]), dither=float(wc["dither"]), tones=wc["map"] != "nearest",
+                     grid=float(wc["grid"]))
         open(stamp, "w").write(key)
 
 

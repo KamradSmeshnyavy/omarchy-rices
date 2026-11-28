@@ -9,6 +9,10 @@
   omarchy-handheld-colors set C0 C1 C2 C3 [--invert] [--apply]   сохранить, собрать; --apply — сразу включить тему
   omarchy-handheld-colors from <вариант> [--apply]                взять тоны готового варианта за основу
   omarchy-handheld-colors apply                    собрать из сохранённых и включить
+  omarchy-handheld-colors walls [--pixel N] [--grid K] [--dither K] [--map tones|nearest] [--reset]
+                                                   как сводить обои (~/.config/omarchy/handheld-walls.json); пересобрать
+                                                   обои текущей темы handheld-* и показать их; --reset — по умолчанию
+  omarchy-handheld-colors walls-get                текущие настройки обоев (JSON)
 """
 import importlib.util
 import json
@@ -69,8 +73,78 @@ def build(d):
     hb.make("custom", OUT, NAME, t)
 
 
+def reload_wallpaper():
+    """Те же обои перерисованы (путь прежний) — плагин обоев показывает их заново мимо кэша; без плагина — bg set."""
+    r = subprocess.run(["omarchy-shell", "background", "reload"], capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        cur = os.path.realpath(os.path.expanduser("~/.local/state/omarchy/current/background"))
+        if os.path.isfile(cur):
+            subprocess.run(["omarchy", "theme", "bg", "set", cur], check=False)
+
+
 def apply():
     subprocess.run(["omarchy", "theme", "set", NAME], check=False)
+    # тема та же (handheld-custom) — путь обоев тот же, новые цвета иначе не видны до перезапуска оболочки
+    reload_wallpaper()
+
+
+def current_theme():
+    try:
+        return open(os.path.expanduser("~/.local/state/omarchy/current/theme.name")).read().strip()
+    except OSError:
+        return ""
+
+
+def walls(args):
+    """Сохранить настройки обоев и пересобрать обои текущей темы handheld-*."""
+    d = dict(hb.WALLS_DEFAULT) if "--reset" in args else hb.walls_cfg()
+    args = [a for a in args if a != "--reset"]
+    it = iter(args)
+    for x in it:
+        key = x.lstrip("-")
+        if key in d:
+            v = next(it, None)
+            if v is None:
+                die(f"{x}: нет значения")
+            d[key] = v if key == "map" else (int(v) if key == "pixel" else float(v))
+    d["pixel"] = max(1, min(16, int(d["pixel"])))
+    d["grid"] = max(0.0, min(0.6, float(d["grid"])))
+    d["dither"] = max(0.0, min(0.8, float(d["dither"])))
+    if d["map"] not in ("tones", "nearest"):
+        die("map: tones или nearest")
+    os.makedirs(os.path.dirname(hb.WALLS_CFG), exist_ok=True)
+    with open(hb.WALLS_CFG, "w") as f:
+        json.dump(d, f, indent=1)
+        f.write("\n")
+    name = current_theme()
+    if not name.startswith("handheld-"):
+        print("настройки сохранены; текущая тема не Handheld — обои пересоберутся при её сборке")
+        return
+    v = name[len("handheld-"):]
+    out = os.path.realpath(os.path.expanduser(f"~/.config/omarchy/themes/{name}"))
+    if v == "custom":
+        c = load()
+        t = {"name": "Свои цвета", "author": "", "c": sorted(c["colors"], key=hb.kit_lum), "invert": bool(c.get("invert"))}
+    elif v in hb.PALETTES:
+        t = hb.variant(v)
+    else:
+        die(f"не знаю вариант {v}")
+    src_bg = os.path.join(out, "backgrounds")
+    hb.walls(v, t, src_bg)
+    # Omarchy держит копию текущей темы (~/.local/state/omarchy/current/theme) — обои берутся оттуда: перенести туда
+    # пересобранные файлы, иначе на столе останутся прежние
+    state_bg = os.path.expanduser("~/.local/state/omarchy/current/theme/backgrounds")
+    if os.path.isdir(state_bg) and os.path.realpath(state_bg) != os.path.realpath(src_bg):
+        import shutil
+        for fn in os.listdir(src_bg):
+            p = os.path.join(src_bg, fn)
+            if os.path.isfile(p):
+                shutil.copyfile(p, os.path.join(state_bg, fn))
+    # текущие обои из этой темы — показать перерисованные (путь тот же)
+    cur = os.path.realpath(os.path.expanduser("~/.local/state/omarchy/current/background"))
+    if cur.startswith(src_bg) or cur.startswith(os.path.realpath(state_bg)):
+        reload_wallpaper()
+    print(out)
 
 
 def main():
@@ -81,6 +155,12 @@ def main():
         print(json.dumps(load(), ensure_ascii=False))
         return
     cmd = a[0]
+    if cmd == "walls-get":
+        print(json.dumps(hb.walls_cfg()))
+        return
+    if cmd == "walls":
+        walls(sys.argv[2:])
+        return
     if cmd == "list":
         cur = load()
         out = [{"id": k, "name": n, "author": au, "colors": c, "invert": inv} for k, (n, au, c, inv) in hb.PALETTES.items()]

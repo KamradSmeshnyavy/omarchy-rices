@@ -173,10 +173,19 @@ def dither_v(img, top, bottom, y0, y1):
             px[x, y] = b if t > BAYER[y % 4][x % 4] else a
 
 
-def save_scene(img, dst):
+def save_scene(img, dst, grid=0.0, dark=None):
+    """Сцену — в 2880×1800 без сглаживания; grid > 0 — сетка LCD (край каждой клетки темнее, к цвету dark)."""
     from PIL import Image
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    img.resize((LOW_W * SCALE, LOW_H * SCALE), Image.NEAREST).save(dst, optimize=True)
+    big = img.resize((LOW_W * SCALE, LOW_H * SCALE), Image.NEAREST)
+    if grid > 0 and dark:
+        import numpy as np
+        a = np.asarray(big, dtype=float)
+        k = np.array(hex2rgb(dark), dtype=float)
+        a[SCALE - 1::SCALE, :, :] = a[SCALE - 1::SCALE, :, :] * (1 - grid) + k * grid
+        a[:, SCALE - 1::SCALE, :] = a[:, SCALE - 1::SCALE, :] * (1 - grid) + k * grid
+        big = Image.fromarray(a.astype("uint8"))
+    big.save(dst, optimize=True)
 
 
 # ── Обои пользователя: из ~/Wallpapers (в git их нет — чужой арт без лицензии) ──
