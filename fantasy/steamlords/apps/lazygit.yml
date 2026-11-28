@@ -1,0 +1,17 @@
+# Fantasy Steam Lords — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#775c4f", bold]
+    inactiveBorderColor: ["#45425b"]
+    searchingActiveBorderColor: ["#a19f7c", bold]
+    optionsTextColor: ["#778399"]
+    selectedLineBgColor: ["#2f213b"]
+    inactiveViewSelectedLineBgColor: ["#25192d"]
+    cherryPickedCommitFgColor: ["#7c94a1"]
+    cherryPickedCommitBgColor: ["#2f213b"]
+    markedBaseCommitFgColor: ["#778399"]
+    markedBaseCommitBgColor: ["#2f213b"]
+    unstagedChangesColor: ["#8e786d"]
+    defaultFgColor: ["#c0d1cc"]
+  authorColors:
+    "*": "#a0b9ba"

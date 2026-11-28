@@ -1,0 +1,17 @@
+# Fantasy CGA 16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ff5555", bold]
+    inactiveBorderColor: ["#222288"]
+    searchingActiveBorderColor: ["#ffff55", bold]
+    optionsTextColor: ["#5f5fff"]
+    selectedLineBgColor: ["#0000aa"]
+    inactiveViewSelectedLineBgColor: ["#000066"]
+    cherryPickedCommitFgColor: ["#ff55ff"]
+    cherryPickedCommitBgColor: ["#0000aa"]
+    markedBaseCommitFgColor: ["#5f5fff"]
+    markedBaseCommitBgColor: ["#0000aa"]
+    unstagedChangesColor: ["#ff5555"]
+    defaultFgColor: ["#ffffff"]
+  authorColors:
+    "*": "#55ffff"

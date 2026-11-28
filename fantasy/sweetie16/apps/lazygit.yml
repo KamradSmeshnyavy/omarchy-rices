@@ -1,0 +1,17 @@
+# Fantasy Sweetie 16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#b64a5d", bold]
+    inactiveBorderColor: ["#546790"]
+    searchingActiveBorderColor: ["#ffcd75", bold]
+    optionsTextColor: ["#6681d5"]
+    selectedLineBgColor: ["#29366f"]
+    inactiveViewSelectedLineBgColor: ["#232c54"]
+    cherryPickedCommitFgColor: ["#ef7d57"]
+    cherryPickedCommitBgColor: ["#29366f"]
+    markedBaseCommitFgColor: ["#6681d5"]
+    markedBaseCommitBgColor: ["#29366f"]
+    unstagedChangesColor: ["#c67281"]
+    defaultFgColor: ["#f4f4f4"]
+  authorColors:
+    "*": "#73eff7"

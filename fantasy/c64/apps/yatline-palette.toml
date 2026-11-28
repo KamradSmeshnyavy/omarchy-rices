@@ -1,0 +1,12 @@
+# Fantasy Commodore 64 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#9f4e44"
+magenta = "#a661a9"
+red = "#aa635a"
+yellow = "#c9d487"
+green = "#5cab5e"
+cyan = "#6abfc6"
+blue = "#766db1"
+foreground = "#ffffff"
+background = "#000000"
+dark_background = "#30295d"
+lighter_background = "#50459b"

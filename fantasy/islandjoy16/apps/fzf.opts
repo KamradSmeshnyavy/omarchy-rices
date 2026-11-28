@@ -1,0 +1,5 @@
+# Fantasy Island Joy 16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#393457,bg+:#6a3771,fg:#a7a891,fg+:#ffffff
+--color=hl:#d55486,hl+:#d55486,info:#9b9c82,prompt:#d55486
+--color=pointer:#d55486,marker:#65b86a,spinner:#1fb2c5,header:#f7e476
+--color=border:#7e5f78,label:#ffffff,query:#ffffff,selected-bg:#276a87

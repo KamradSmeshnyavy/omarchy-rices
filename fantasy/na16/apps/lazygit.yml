@@ -1,0 +1,17 @@
+# Fantasy Na16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#a94852", bold]
+    inactiveBorderColor: ["#5d4d67"]
+    searchingActiveBorderColor: ["#c0c741", bold]
+    optionsTextColor: ["#408ca3"]
+    selectedLineBgColor: ["#3e2137"]
+    inactiveViewSelectedLineBgColor: ["#32192c"]
+    cherryPickedCommitFgColor: ["#d26471"]
+    cherryPickedCommitBgColor: ["#3e2137"]
+    markedBaseCommitFgColor: ["#408ca3"]
+    markedBaseCommitBgColor: ["#3e2137"]
+    unstagedChangesColor: ["#b8676f"]
+    defaultFgColor: ["#f5edba"]
+  authorColors:
+    "*": "#7ec4c1"

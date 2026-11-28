@@ -1,0 +1,44 @@
+# Fantasy CGA 16 — alacritty
+[colors.primary]
+background = "#000000"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#000000"
+cursor = "#ff5555"
+
+[colors.vi_mode_cursor]
+text = "#000000"
+cursor = "#5f5fff"
+
+[colors.search.matches]
+foreground = "#000000"
+background = "#ffff55"
+
+[colors.search.focused_match]
+foreground = "#000000"
+background = "#ff5555"
+
+[colors.selection]
+text = "#ffffff"
+background = "#262673"
+
+[colors.normal]
+black = "#222288"
+red = "#ff5555"
+green = "#55ff55"
+yellow = "#ffff55"
+blue = "#5f5fff"
+magenta = "#ff55ff"
+cyan = "#55ffff"
+white = "#7a7a7a"
+
+[colors.bright]
+black = "#5f5f5f"
+red = "#ff55ff"
+green = "#77ff77"
+yellow = "#ffff77"
+blue = "#7777ff"
+magenta = "#ff55ff"
+cyan = "#77ffff"
+white = "#ffffff"

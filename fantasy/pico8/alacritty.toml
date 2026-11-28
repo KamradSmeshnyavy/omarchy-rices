@@ -1,0 +1,44 @@
+# Fantasy PICO-8 — alacritty
+[colors.primary]
+background = "#000000"
+foreground = "#fff1e8"
+
+[colors.cursor]
+text = "#000000"
+cursor = "#ff004d"
+
+[colors.vi_mode_cursor]
+text = "#000000"
+cursor = "#29adff"
+
+[colors.search.matches]
+foreground = "#000000"
+background = "#ffec27"
+
+[colors.search.focused_match]
+foreground = "#000000"
+background = "#ff004d"
+
+[colors.selection]
+text = "#fff1e8"
+background = "#124e73"
+
+[colors.normal]
+black = "#373d51"
+red = "#ff004d"
+green = "#00e436"
+yellow = "#ffec27"
+blue = "#29adff"
+magenta = "#ff77a8"
+cyan = "#c2c3c7"
+white = "#7a736d"
+
+[colors.bright]
+black = "#69615a"
+red = "#ff77a8"
+green = "#33e95e"
+yellow = "#fff052"
+blue = "#54bdff"
+magenta = "#ff77a8"
+cyan = "#cecfd2"
+white = "#fff1e8"

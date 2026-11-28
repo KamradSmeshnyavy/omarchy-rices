@@ -1,0 +1,5 @@
+# Fantasy Endesga 16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#3f2832,bg+:#193d3f,fg:#8d9dae,fg+:#ffffff
+--color=hl:#e53b44,hl+:#e53b44,info:#6d8197,prompt:#e53b44
+--color=pointer:#e53b44,marker:#63c64d,spinner:#3b9fdb,header:#ffe762
+--color=border:#2f4e59,label:#ffffff,query:#ffffff,selected-bg:#24517a

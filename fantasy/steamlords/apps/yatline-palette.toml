@@ -1,0 +1,12 @@
+# Fantasy Steam Lords — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#775c4f"
+magenta = "#7c94a1"
+red = "#8e786d"
+yellow = "#a19f7c"
+green = "#648768"
+cyan = "#a0b9ba"
+blue = "#778399"
+foreground = "#c0d1cc"
+background = "#170e19"
+dark_background = "#25192d"
+lighter_background = "#2f213b"

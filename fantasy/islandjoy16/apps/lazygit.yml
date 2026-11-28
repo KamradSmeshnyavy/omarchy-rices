@@ -1,0 +1,17 @@
+# Fantasy Island Joy 16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#d55486", bold]
+    inactiveBorderColor: ["#7e5f78"]
+    searchingActiveBorderColor: ["#f7e476", bold]
+    optionsTextColor: ["#1fb2c5"]
+    selectedLineBgColor: ["#6a3771"]
+    inactiveViewSelectedLineBgColor: ["#563667"]
+    cherryPickedCommitFgColor: ["#dd8b9e"]
+    cherryPickedCommitBgColor: ["#6a3771"]
+    markedBaseCommitFgColor: ["#1fb2c5"]
+    markedBaseCommitBgColor: ["#6a3771"]
+    unstagedChangesColor: ["#e28aab"]
+    defaultFgColor: ["#ffffff"]
+  authorColors:
+    "*": "#6df7c1"

@@ -1,0 +1,5 @@
+# Fantasy Steam Lords — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#170e19,bg+:#2f213b,fg:#778399,fg+:#c0d1cc
+--color=hl:#775c4f,hl+:#775c4f,info:#65738c,prompt:#775c4f
+--color=pointer:#775c4f,marker:#648768,spinner:#778399,header:#a19f7c
+--color=border:#45425b,label:#c0d1cc,query:#c0d1cc,selected-bg:#3a3b4d

@@ -1,0 +1,44 @@
+# Fantasy DB16 — alacritty
+[colors.primary]
+background = "#140c1c"
+foreground = "#deeed6"
+
+[colors.cursor]
+text = "#140c1c"
+cursor = "#d04648"
+
+[colors.vi_mode_cursor]
+text = "#140c1c"
+cursor = "#597dce"
+
+[colors.search.matches]
+foreground = "#140c1c"
+background = "#dad45e"
+
+[colors.search.focused_match]
+foreground = "#140c1c"
+background = "#d04648"
+
+[colors.selection]
+text = "#deeed6"
+background = "#333f6c"
+
+[colors.normal]
+black = "#584346"
+red = "#d35153"
+green = "#6daa2c"
+yellow = "#dad45e"
+blue = "#597dce"
+magenta = "#8595a1"
+cyan = "#6dc2ca"
+white = "#858273"
+
+[colors.bright]
+black = "#757161"
+red = "#d2aa99"
+green = "#8abb56"
+yellow = "#e1dd7e"
+blue = "#7a97d8"
+magenta = "#d2aa99"
+cyan = "#8aced5"
+white = "#deeed6"

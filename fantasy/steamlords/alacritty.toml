@@ -1,0 +1,44 @@
+# Fantasy Steam Lords — alacritty
+[colors.primary]
+background = "#170e19"
+foreground = "#c0d1cc"
+
+[colors.cursor]
+text = "#c0d1cc"
+cursor = "#775c4f"
+
+[colors.vi_mode_cursor]
+text = "#170e19"
+cursor = "#778399"
+
+[colors.search.matches]
+foreground = "#170e19"
+background = "#a19f7c"
+
+[colors.search.focused_match]
+foreground = "#c0d1cc"
+background = "#775c4f"
+
+[colors.selection]
+text = "#c0d1cc"
+background = "#3a3b4d"
+
+[colors.normal]
+black = "#45425b"
+red = "#8e786d"
+green = "#648768"
+yellow = "#a19f7c"
+blue = "#778399"
+magenta = "#7c94a1"
+cyan = "#a0b9ba"
+white = "#778399"
+
+[colors.bright]
+black = "#65738c"
+red = "#a0b9ba"
+green = "#729276"
+yellow = "#b4b296"
+blue = "#848fa3"
+magenta = "#a0b9ba"
+cyan = "#b3c7c8"
+white = "#c0d1cc"

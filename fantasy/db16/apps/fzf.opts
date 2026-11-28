@@ -1,0 +1,5 @@
+# Fantasy DB16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#140c1c,bg+:#442434,fg:#858273,fg+:#deeed6
+--color=hl:#d04648,hl+:#d04648,info:#757161,prompt:#d04648
+--color=pointer:#d04648,marker:#6daa2c,spinner:#597dce,header:#dad45e
+--color=border:#584346,label:#deeed6,query:#deeed6,selected-bg:#333f6c

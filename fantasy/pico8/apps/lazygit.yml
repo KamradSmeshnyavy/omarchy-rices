@@ -1,0 +1,17 @@
+# Fantasy PICO-8 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ff004d", bold]
+    inactiveBorderColor: ["#373d51"]
+    searchingActiveBorderColor: ["#ffec27", bold]
+    optionsTextColor: ["#29adff"]
+    selectedLineBgColor: ["#1d2b53"]
+    inactiveViewSelectedLineBgColor: ["#111a32"]
+    cherryPickedCommitFgColor: ["#ff77a8"]
+    cherryPickedCommitBgColor: ["#1d2b53"]
+    markedBaseCommitFgColor: ["#29adff"]
+    markedBaseCommitBgColor: ["#1d2b53"]
+    unstagedChangesColor: ["#ff004d"]
+    defaultFgColor: ["#fff1e8"]
+  authorColors:
+    "*": "#c2c3c7"

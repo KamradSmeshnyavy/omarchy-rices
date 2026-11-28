@@ -1,0 +1,44 @@
+# Fantasy Arne 16 — alacritty
+[colors.primary]
+background = "#000000"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#be2633"
+
+[colors.vi_mode_cursor]
+text = "#000000"
+cursor = "#31a2f2"
+
+[colors.search.matches]
+foreground = "#000000"
+background = "#f7e26b"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#be2633"
+
+[colors.selection]
+text = "#ffffff"
+background = "#16496d"
+
+[colors.normal]
+black = "#4f565d"
+red = "#c94b56"
+green = "#44891a"
+yellow = "#f7e26b"
+blue = "#31a2f2"
+magenta = "#e06f8b"
+cyan = "#b2dcef"
+white = "#9d9d9d"
+
+[colors.bright]
+black = "#9d9d9d"
+red = "#e06f8b"
+green = "#69a148"
+yellow = "#f9e889"
+blue = "#5ab5f5"
+magenta = "#e06f8b"
+cyan = "#c1e3f2"
+white = "#ffffff"

@@ -1,0 +1,44 @@
+# Fantasy Bubblegum 16 — alacritty
+[colors.primary]
+background = "#16171a"
+foreground = "#fafdff"
+
+[colors.cursor]
+text = "#fafdff"
+cursor = "#d62411"
+
+[colors.vi_mode_cursor]
+text = "#16171a"
+cursor = "#2b8faa"
+
+[colors.search.matches]
+foreground = "#16171a"
+background = "#ffd100"
+
+[colors.search.focused_match]
+foreground = "#fafdff"
+background = "#d62411"
+
+[colors.selection]
+text = "#fafdff"
+background = "#0c4353"
+
+[colors.normal]
+black = "#524693"
+red = "#de5445"
+green = "#10d275"
+yellow = "#ffd100"
+blue = "#2b8faa"
+magenta = "#ff80a4"
+cyan = "#68aed4"
+white = "#68aed4"
+
+[colors.bright]
+black = "#68aed4"
+red = "#ff80a4"
+green = "#40db91"
+yellow = "#ffda33"
+blue = "#3393ad"
+magenta = "#ff80a4"
+cyan = "#86bedd"
+white = "#fafdff"

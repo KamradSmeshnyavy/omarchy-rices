@@ -1,0 +1,12 @@
+# Fantasy Arne 16 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#be2633"
+magenta = "#e06f8b"
+red = "#c94b56"
+yellow = "#f7e26b"
+green = "#44891a"
+cyan = "#b2dcef"
+blue = "#31a2f2"
+foreground = "#ffffff"
+background = "#000000"
+dark_background = "#10171e"
+lighter_background = "#1b2632"

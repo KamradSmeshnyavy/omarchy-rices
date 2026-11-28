@@ -1,0 +1,39 @@
+# Fantasy Commodore 64 — omarchy-rices/fantasy (свой пиксельный райс; палитра Commodore 64 — Pepto, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#9f4e44"
+cursor = "#9f4e44"
+selection = "#241f46"
+selection_foreground = "#ffffff"
+selection_background = "#241f46"
+muted = "#898989"
+
+background = "#000000"
+dark_background = "#30295d"
+darker_background = "#000000"
+lighter_background = "#50459b"
+
+foreground = "#ffffff"
+dark_foreground = "#898989"
+light_foreground = "#898989"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#9f4e44"
+hyprland_inactive_border = "#676094"
+
+red = "#aa635a"
+yellow = "#c9d487"
+orange = "#cb7e75"
+green = "#5cab5e"
+cyan = "#6abfc6"
+blue = "#766db1"
+magenta = "#a661a9"
+brown = "#704540"
+
+bright_red = "#cb7e75"
+bright_yellow = "#d4dd9f"
+bright_green = "#7dbc7e"
+bright_cyan = "#88ccd1"
+bright_blue = "#7b73b4"
+bright_magenta = "#cb7e75"

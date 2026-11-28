@@ -1,0 +1,12 @@
+# Fantasy Endesga 16 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#e53b44"
+magenta = "#c4886d"
+red = "#eb6f76"
+yellow = "#ffe762"
+green = "#63c64d"
+cyan = "#2ce8f4"
+blue = "#3b9fdb"
+foreground = "#ffffff"
+background = "#3f2832"
+dark_background = "#28353a"
+lighter_background = "#193d3f"

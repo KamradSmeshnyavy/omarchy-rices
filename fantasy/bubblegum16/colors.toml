@@ -1,0 +1,39 @@
+# Fantasy Bubblegum 16 — omarchy-rices/fantasy (свой пиксельный райс; палитра Bubblegum 16 — PineappleOnPizza, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#d62411"
+cursor = "#d62411"
+selection = "#0c4353"
+selection_foreground = "#fafdff"
+selection_background = "#0c4353"
+muted = "#68aed4"
+
+background = "#16171a"
+dark_background = "#310948"
+darker_background = "#16171a"
+lighter_background = "#430067"
+
+foreground = "#fafdff"
+dark_foreground = "#68aed4"
+light_foreground = "#68aed4"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#d62411"
+hyprland_inactive_border = "#524693"
+
+red = "#de5445"
+yellow = "#ffd100"
+orange = "#ff8426"
+green = "#10d275"
+cyan = "#68aed4"
+blue = "#2b8faa"
+magenta = "#ff80a4"
+brown = "#965321"
+
+bright_red = "#ff80a4"
+bright_yellow = "#ffda33"
+bright_green = "#40db91"
+bright_cyan = "#86bedd"
+bright_blue = "#3393ad"
+bright_magenta = "#ff80a4"

@@ -1,0 +1,69 @@
+// Fantasy Bubblegum 16: omarchy-themes/rices/fantasy/build.py
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.local/state/omarchy/current/theme/apps/fantasy-logo.txt",
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "38;2;255;128;164",
+      "title": "38;2;250;253;255",
+      "output": "38;2;250;253;255",
+      "separator": "38;2;104;174;212"
+    },
+    "key": {
+      "width": 8
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;214;36;17m▌\u001b[38;2;250;253;255m FANTASY \u001b[38;2;104;174;212mBUBBLEGUM 16"
+    },
+    {
+      "type": "title",
+      "key": "USER",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "os",
+      "key": "SYSTEM",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "wm",
+      "key": "CART",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "SHELL",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "uptime",
+      "key": "UPTIME"
+    },
+    {
+      "type": "memory",
+      "key": "RAM",
+      "format": "{used} / {total}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;22;23;26m   \u001b[48;2;127;6;34m   \u001b[48;2;214;36;17m   \u001b[48;2;255;132;38m   \u001b[48;2;255;209;0m   \u001b[48;2;250;253;255m   \u001b[48;2;255;128;164m   \u001b[48;2;255;38;116m   \u001b[0m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;148;33;106m   \u001b[48;2;67;0;103m   \u001b[48;2;35;73;117m   \u001b[48;2;104;174;212m   \u001b[48;2;191;255;60m   \u001b[48;2;16;210;117m   \u001b[48;2;0;120;153m   \u001b[48;2;0;40;89m   \u001b[0m"
+    }
+  ]
+}

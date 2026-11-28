@@ -1,0 +1,17 @@
+# Fantasy Commodore 64 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#9f4e44", bold]
+    inactiveBorderColor: ["#676094"]
+    searchingActiveBorderColor: ["#c9d487", bold]
+    optionsTextColor: ["#766db1"]
+    selectedLineBgColor: ["#50459b"]
+    inactiveViewSelectedLineBgColor: ["#30295d"]
+    cherryPickedCommitFgColor: ["#a661a9"]
+    cherryPickedCommitBgColor: ["#50459b"]
+    markedBaseCommitFgColor: ["#766db1"]
+    markedBaseCommitBgColor: ["#50459b"]
+    unstagedChangesColor: ["#aa635a"]
+    defaultFgColor: ["#ffffff"]
+  authorColors:
+    "*": "#6abfc6"

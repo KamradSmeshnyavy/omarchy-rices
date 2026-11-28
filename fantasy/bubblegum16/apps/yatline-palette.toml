@@ -1,0 +1,12 @@
+# Fantasy Bubblegum 16 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#d62411"
+magenta = "#ff80a4"
+red = "#de5445"
+yellow = "#ffd100"
+green = "#10d275"
+cyan = "#68aed4"
+blue = "#2b8faa"
+foreground = "#fafdff"
+background = "#16171a"
+dark_background = "#310948"
+lighter_background = "#430067"

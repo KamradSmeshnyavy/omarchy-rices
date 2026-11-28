@@ -1,0 +1,39 @@
+# Fantasy Na16 — omarchy-rices/fantasy (свой пиксельный райс; палитра Na16 — Nauris, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#a94852"
+cursor = "#a94852"
+selection = "#284456"
+selection_foreground = "#f5edba"
+selection_background = "#284456"
+muted = "#8c8fae"
+
+background = "#1f0e1c"
+dark_background = "#32192c"
+darker_background = "#1f0e1c"
+lighter_background = "#3e2137"
+
+foreground = "#f5edba"
+dark_foreground = "#8c8fae"
+light_foreground = "#8c8fae"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#a94852"
+hyprland_inactive_border = "#5d4d67"
+
+red = "#b8676f"
+yellow = "#c0c741"
+orange = "#e4943a"
+green = "#768c4b"
+cyan = "#7ec4c1"
+blue = "#408ca3"
+magenta = "#d26471"
+brown = "#8b582c"
+
+bright_red = "#d79b7d"
+bright_yellow = "#cdd267"
+bright_green = "#83975d"
+bright_cyan = "#98d0cd"
+bright_blue = "#5d9db1"
+bright_magenta = "#d79b7d"

@@ -1,0 +1,44 @@
+# Fantasy Na16 — alacritty
+[colors.primary]
+background = "#1f0e1c"
+foreground = "#f5edba"
+
+[colors.cursor]
+text = "#f5edba"
+cursor = "#a94852"
+
+[colors.vi_mode_cursor]
+text = "#1f0e1c"
+cursor = "#408ca3"
+
+[colors.search.matches]
+foreground = "#1f0e1c"
+background = "#c0c741"
+
+[colors.search.focused_match]
+foreground = "#f5edba"
+background = "#a94852"
+
+[colors.selection]
+text = "#f5edba"
+background = "#284456"
+
+[colors.normal]
+black = "#5d4d67"
+red = "#b8676f"
+green = "#768c4b"
+yellow = "#c0c741"
+blue = "#408ca3"
+magenta = "#d26471"
+cyan = "#7ec4c1"
+white = "#8c8fae"
+
+[colors.bright]
+black = "#8c8fae"
+red = "#d79b7d"
+green = "#83975d"
+yellow = "#cdd267"
+blue = "#5d9db1"
+magenta = "#d79b7d"
+cyan = "#98d0cd"
+white = "#f5edba"

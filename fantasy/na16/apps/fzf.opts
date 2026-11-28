@@ -1,0 +1,5 @@
+# Fantasy Na16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1f0e1c,bg+:#3e2137,fg:#8c8fae,fg+:#f5edba
+--color=hl:#a94852,hl+:#a94852,info:#8c8fae,prompt:#a94852
+--color=pointer:#a94852,marker:#768c4b,spinner:#408ca3,header:#c0c741
+--color=border:#5d4d67,label:#f5edba,query:#f5edba,selected-bg:#284456

@@ -1,0 +1,44 @@
+# Fantasy Island Joy 16 — alacritty
+[colors.primary]
+background = "#393457"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#d55486"
+
+[colors.vi_mode_cursor]
+text = "#393457"
+cursor = "#1fb2c5"
+
+[colors.search.matches]
+foreground = "#393457"
+background = "#f7e476"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#d55486"
+
+[colors.selection]
+text = "#ffffff"
+background = "#276a87"
+
+[colors.normal]
+black = "#7e5f78"
+red = "#e28aab"
+green = "#65b86a"
+yellow = "#f7e476"
+blue = "#1fb2c5"
+magenta = "#dd8b9e"
+cyan = "#6df7c1"
+white = "#a7a891"
+
+[colors.bright]
+black = "#9b9c82"
+red = "#f48cb6"
+green = "#7cc281"
+yellow = "#f9e991"
+blue = "#41bdcd"
+magenta = "#f48cb6"
+cyan = "#8af9cd"
+white = "#ffffff"

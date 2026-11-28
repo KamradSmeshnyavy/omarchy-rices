@@ -1,0 +1,5 @@
+# Fantasy CGA 16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#000000,bg+:#0000aa,fg:#7a7a7a,fg+:#ffffff
+--color=hl:#ff5555,hl+:#ff5555,info:#5f5f5f,prompt:#ff5555
+--color=pointer:#ff5555,marker:#55ff55,spinner:#5f5fff,header:#ffff55
+--color=border:#222288,label:#ffffff,query:#ffffff,selected-bg:#262673

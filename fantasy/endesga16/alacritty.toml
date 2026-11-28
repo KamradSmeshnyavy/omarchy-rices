@@ -1,0 +1,44 @@
+# Fantasy Endesga 16 — alacritty
+[colors.primary]
+background = "#3f2832"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#e53b44"
+
+[colors.vi_mode_cursor]
+text = "#3f2832"
+cursor = "#3b9fdb"
+
+[colors.search.matches]
+foreground = "#3f2832"
+background = "#ffe762"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#e53b44"
+
+[colors.selection]
+text = "#ffffff"
+background = "#24517a"
+
+[colors.normal]
+black = "#2f4e59"
+red = "#eb6f76"
+green = "#63c64d"
+yellow = "#ffe762"
+blue = "#3b9fdb"
+magenta = "#c4886d"
+cyan = "#2ce8f4"
+white = "#8d9dae"
+
+[colors.bright]
+black = "#6d8197"
+red = "#e4a672"
+green = "#82d171"
+yellow = "#ffec81"
+blue = "#42a3dc"
+magenta = "#e4a672"
+cyan = "#56edf6"
+white = "#ffffff"

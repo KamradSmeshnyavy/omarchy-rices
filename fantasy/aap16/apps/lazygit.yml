@@ -1,0 +1,17 @@
+# Fantasy AAP-16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#9f3f1f", bold]
+    inactiveBorderColor: ["#413644"]
+    searchingActiveBorderColor: ["#ffdd55", bold]
+    optionsTextColor: ["#3388dd"]
+    selectedLineBgColor: ["#332222"]
+    inactiveViewSelectedLineBgColor: ["#211718"]
+    cherryPickedCommitFgColor: ["#cc8855"]
+    cherryPickedCommitBgColor: ["#332222"]
+    markedBaseCommitFgColor: ["#3388dd"]
+    markedBaseCommitBgColor: ["#332222"]
+    unstagedChangesColor: ["#b46a50"]
+    defaultFgColor: ["#ffffff"]
+  authorColors:
+    "*": "#44eebb"

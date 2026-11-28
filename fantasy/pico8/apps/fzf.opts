@@ -1,0 +1,5 @@
+# Fantasy PICO-8 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#000000,bg+:#1d2b53,fg:#7a736d,fg+:#fff1e8
+--color=hl:#ff004d,hl+:#ff004d,info:#69615a,prompt:#ff004d
+--color=pointer:#ff004d,marker:#00e436,spinner:#29adff,header:#ffec27
+--color=border:#373d51,label:#fff1e8,query:#fff1e8,selected-bg:#124e73

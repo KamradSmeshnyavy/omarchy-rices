@@ -1,0 +1,12 @@
+# Fantasy Sweetie 16 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#b64a5d"
+magenta = "#ef7d57"
+red = "#c67281"
+yellow = "#ffcd75"
+green = "#38b764"
+cyan = "#73eff7"
+blue = "#6681d5"
+foreground = "#f4f4f4"
+background = "#1a1c2c"
+dark_background = "#232c54"
+lighter_background = "#29366f"

@@ -1,0 +1,5 @@
+# Fantasy Sweetie 16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1a1c2c,bg+:#29366f,fg:#94b0c2,fg+:#f4f4f4
+--color=hl:#b64a5d,hl+:#b64a5d,info:#94b0c2,prompt:#b64a5d
+--color=pointer:#b64a5d,marker:#38b764,spinner:#6681d5,header:#ffcd75
+--color=border:#546790,label:#f4f4f4,query:#f4f4f4,selected-bg:#293973

@@ -1,0 +1,69 @@
+// Fantasy Island Joy 16: omarchy-themes/rices/fantasy/build.py
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.local/state/omarchy/current/theme/apps/fantasy-logo.txt",
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "38;2;244;140;182",
+      "title": "38;2;255;255;255",
+      "output": "38;2;255;255;255",
+      "separator": "38;2;155;156;130"
+    },
+    "key": {
+      "width": 8
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;201;36;100m▌\u001b[38;2;255;255;255m FANTASY \u001b[38;2;155;156;130mISLAND JOY 16"
+    },
+    {
+      "type": "title",
+      "key": "USER",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "os",
+      "key": "SYSTEM",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "wm",
+      "key": "CART",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "SHELL",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "uptime",
+      "key": "UPTIME"
+    },
+    {
+      "type": "memory",
+      "key": "RAM",
+      "format": "{used} / {total}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;255;255;255m   \u001b[48;2;109;247;193m   \u001b[48;2;17;173;193m   \u001b[48;2;96;108;129m   \u001b[48;2;57;52;87m   \u001b[48;2;30;136;117m   \u001b[48;2;91;179;97m   \u001b[48;2;161;229;90m   \u001b[0m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;247;228;118m   \u001b[48;2;249;146;82m   \u001b[48;2;203;77;104m   \u001b[48;2;106;55;113m   \u001b[48;2;201;36;100m   \u001b[48;2;244;140;182m   \u001b[48;2;247;182;158m   \u001b[48;2;155;156;130m   \u001b[0m"
+    }
+  ]
+}

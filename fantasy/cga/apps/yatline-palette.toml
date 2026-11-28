@@ -1,0 +1,12 @@
+# Fantasy CGA 16 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ff5555"
+magenta = "#ff55ff"
+red = "#ff5555"
+yellow = "#ffff55"
+green = "#55ff55"
+cyan = "#55ffff"
+blue = "#5f5fff"
+foreground = "#ffffff"
+background = "#000000"
+dark_background = "#000066"
+lighter_background = "#0000aa"

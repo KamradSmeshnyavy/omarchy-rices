@@ -1,0 +1,39 @@
+# Fantasy DB16 — omarchy-rices/fantasy (свой пиксельный райс; палитра DB16 — DawnBringer, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#d04648"
+cursor = "#d04648"
+selection = "#333f6c"
+selection_foreground = "#deeed6"
+selection_background = "#333f6c"
+muted = "#757161"
+
+background = "#140c1c"
+dark_background = "#311a2a"
+darker_background = "#140c1c"
+lighter_background = "#442434"
+
+foreground = "#deeed6"
+dark_foreground = "#757161"
+light_foreground = "#858273"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#d04648"
+hyprland_inactive_border = "#584346"
+
+red = "#d35153"
+yellow = "#dad45e"
+orange = "#d27d2c"
+green = "#6daa2c"
+cyan = "#6dc2ca"
+blue = "#597dce"
+magenta = "#8595a1"
+brown = "#7c4a25"
+
+bright_red = "#d2aa99"
+bright_yellow = "#e1dd7e"
+bright_green = "#8abb56"
+bright_cyan = "#8aced5"
+bright_blue = "#7a97d8"
+bright_magenta = "#d2aa99"

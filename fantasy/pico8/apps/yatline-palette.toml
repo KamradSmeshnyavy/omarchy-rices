@@ -1,0 +1,12 @@
+# Fantasy PICO-8 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ff004d"
+magenta = "#ff77a8"
+red = "#ff004d"
+yellow = "#ffec27"
+green = "#00e436"
+cyan = "#c2c3c7"
+blue = "#29adff"
+foreground = "#fff1e8"
+background = "#000000"
+dark_background = "#111a32"
+lighter_background = "#1d2b53"

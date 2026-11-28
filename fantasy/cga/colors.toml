@@ -1,0 +1,39 @@
+# Fantasy CGA 16 — omarchy-rices/fantasy (свой пиксельный райс; палитра CGA 16 — IBM PC, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ff5555"
+cursor = "#ff5555"
+selection = "#262673"
+selection_foreground = "#ffffff"
+selection_background = "#262673"
+muted = "#5f5f5f"
+
+background = "#000000"
+dark_background = "#000066"
+darker_background = "#000000"
+lighter_background = "#0000aa"
+
+foreground = "#ffffff"
+dark_foreground = "#5f5f5f"
+light_foreground = "#7a7a7a"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ff5555"
+hyprland_inactive_border = "#222288"
+
+red = "#ff5555"
+yellow = "#ffff55"
+orange = "#b4691d"
+green = "#55ff55"
+cyan = "#55ffff"
+blue = "#5f5fff"
+magenta = "#ff55ff"
+brown = "#633a10"
+
+bright_red = "#ff55ff"
+bright_yellow = "#ffff77"
+bright_green = "#77ff77"
+bright_cyan = "#77ffff"
+bright_blue = "#7777ff"
+bright_magenta = "#ff55ff"

@@ -1,0 +1,44 @@
+# Fantasy AAP-16 — alacritty
+[colors.primary]
+background = "#070708"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#9f3f1f"
+
+[colors.vi_mode_cursor]
+text = "#070708"
+cursor = "#3388dd"
+
+[colors.search.matches]
+foreground = "#070708"
+background = "#ffdd55"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#9f3f1f"
+
+[colors.selection]
+text = "#ffffff"
+background = "#1b4168"
+
+[colors.normal]
+black = "#413644"
+red = "#b46a50"
+green = "#55aa44"
+yellow = "#ffdd55"
+blue = "#3388dd"
+magenta = "#cc8855"
+cyan = "#44eebb"
+white = "#7a7a95"
+
+[colors.bright]
+black = "#5f5f7f"
+red = "#cc8855"
+green = "#77bb69"
+yellow = "#ffe477"
+blue = "#5ca0e4"
+magenta = "#cc8855"
+cyan = "#69f1c9"
+white = "#ffffff"

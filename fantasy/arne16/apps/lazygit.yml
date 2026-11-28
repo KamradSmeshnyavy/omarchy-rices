@@ -1,0 +1,17 @@
+# Fantasy Arne 16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#be2633", bold]
+    inactiveBorderColor: ["#4f565d"]
+    searchingActiveBorderColor: ["#f7e26b", bold]
+    optionsTextColor: ["#31a2f2"]
+    selectedLineBgColor: ["#1b2632"]
+    inactiveViewSelectedLineBgColor: ["#10171e"]
+    cherryPickedCommitFgColor: ["#e06f8b"]
+    cherryPickedCommitBgColor: ["#1b2632"]
+    markedBaseCommitFgColor: ["#31a2f2"]
+    markedBaseCommitBgColor: ["#1b2632"]
+    unstagedChangesColor: ["#c94b56"]
+    defaultFgColor: ["#ffffff"]
+  authorColors:
+    "*": "#b2dcef"

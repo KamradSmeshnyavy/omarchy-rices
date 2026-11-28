@@ -1,0 +1,44 @@
+# Fantasy Sweetie 16 — alacritty
+[colors.primary]
+background = "#1a1c2c"
+foreground = "#f4f4f4"
+
+[colors.cursor]
+text = "#f4f4f4"
+cursor = "#b64a5d"
+
+[colors.vi_mode_cursor]
+text = "#1a1c2c"
+cursor = "#6681d5"
+
+[colors.search.matches]
+foreground = "#1a1c2c"
+background = "#ffcd75"
+
+[colors.search.focused_match]
+foreground = "#f4f4f4"
+background = "#b64a5d"
+
+[colors.selection]
+text = "#f4f4f4"
+background = "#293973"
+
+[colors.normal]
+black = "#546790"
+red = "#c67281"
+green = "#38b764"
+yellow = "#ffcd75"
+blue = "#6681d5"
+magenta = "#ef7d57"
+cyan = "#73eff7"
+white = "#94b0c2"
+
+[colors.bright]
+black = "#94b0c2"
+red = "#ef7d57"
+green = "#60c583"
+yellow = "#ffd791"
+blue = "#6b85d7"
+magenta = "#ef7d57"
+cyan = "#8ff2f9"
+white = "#f4f4f4"

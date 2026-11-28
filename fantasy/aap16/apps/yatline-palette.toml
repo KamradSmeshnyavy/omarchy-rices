@@ -1,0 +1,12 @@
+# Fantasy AAP-16 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#9f3f1f"
+magenta = "#cc8855"
+red = "#b46a50"
+yellow = "#ffdd55"
+green = "#55aa44"
+cyan = "#44eebb"
+blue = "#3388dd"
+foreground = "#ffffff"
+background = "#070708"
+dark_background = "#211718"
+lighter_background = "#332222"

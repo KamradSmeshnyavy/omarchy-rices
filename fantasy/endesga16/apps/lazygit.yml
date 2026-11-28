@@ -1,0 +1,17 @@
+# Fantasy Endesga 16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#e53b44", bold]
+    inactiveBorderColor: ["#2f4e59"]
+    searchingActiveBorderColor: ["#ffe762", bold]
+    optionsTextColor: ["#3b9fdb"]
+    selectedLineBgColor: ["#193d3f"]
+    inactiveViewSelectedLineBgColor: ["#28353a"]
+    cherryPickedCommitFgColor: ["#c4886d"]
+    cherryPickedCommitBgColor: ["#193d3f"]
+    markedBaseCommitFgColor: ["#3b9fdb"]
+    markedBaseCommitBgColor: ["#193d3f"]
+    unstagedChangesColor: ["#eb6f76"]
+    defaultFgColor: ["#ffffff"]
+  authorColors:
+    "*": "#2ce8f4"

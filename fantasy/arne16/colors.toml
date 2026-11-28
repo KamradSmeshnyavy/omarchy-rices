@@ -1,0 +1,39 @@
+# Fantasy Arne 16 — omarchy-rices/fantasy (свой пиксельный райс; палитра Arne 16 — Arne Niklas Jansson, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#be2633"
+cursor = "#be2633"
+selection = "#16496d"
+selection_foreground = "#ffffff"
+selection_background = "#16496d"
+muted = "#9d9d9d"
+
+background = "#000000"
+dark_background = "#10171e"
+darker_background = "#000000"
+lighter_background = "#1b2632"
+
+foreground = "#ffffff"
+dark_foreground = "#9d9d9d"
+light_foreground = "#9d9d9d"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#be2633"
+hyprland_inactive_border = "#4f565d"
+
+red = "#c94b56"
+yellow = "#f7e26b"
+orange = "#eb8931"
+green = "#44891a"
+cyan = "#b2dcef"
+blue = "#31a2f2"
+magenta = "#e06f8b"
+brown = "#814b1b"
+
+bright_red = "#e06f8b"
+bright_yellow = "#f9e889"
+bright_green = "#69a148"
+bright_cyan = "#c1e3f2"
+bright_blue = "#5ab5f5"
+bright_magenta = "#e06f8b"

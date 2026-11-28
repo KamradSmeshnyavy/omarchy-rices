@@ -1,0 +1,5 @@
+# Fantasy Bubblegum 16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#16171a,bg+:#430067,fg:#68aed4,fg+:#fafdff
+--color=hl:#d62411,hl+:#d62411,info:#68aed4,prompt:#d62411
+--color=pointer:#d62411,marker:#10d275,spinner:#2b8faa,header:#ffd100
+--color=border:#524693,label:#fafdff,query:#fafdff,selected-bg:#0c4353

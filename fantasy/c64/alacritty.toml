@@ -1,0 +1,44 @@
+# Fantasy Commodore 64 — alacritty
+[colors.primary]
+background = "#000000"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#9f4e44"
+
+[colors.vi_mode_cursor]
+text = "#000000"
+cursor = "#766db1"
+
+[colors.search.matches]
+foreground = "#000000"
+background = "#c9d487"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#9f4e44"
+
+[colors.selection]
+text = "#ffffff"
+background = "#241f46"
+
+[colors.normal]
+black = "#676094"
+red = "#aa635a"
+green = "#5cab5e"
+yellow = "#c9d487"
+blue = "#766db1"
+magenta = "#a661a9"
+cyan = "#6abfc6"
+white = "#898989"
+
+[colors.bright]
+black = "#898989"
+red = "#cb7e75"
+green = "#7dbc7e"
+yellow = "#d4dd9f"
+blue = "#7b73b4"
+magenta = "#cb7e75"
+cyan = "#88ccd1"
+white = "#ffffff"

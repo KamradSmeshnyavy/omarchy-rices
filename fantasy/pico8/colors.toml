@@ -1,0 +1,39 @@
+# Fantasy PICO-8 — omarchy-rices/fantasy (свой пиксельный райс; палитра PICO-8 — Lexaloffle, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ff004d"
+cursor = "#ff004d"
+selection = "#124e73"
+selection_foreground = "#fff1e8"
+selection_background = "#124e73"
+muted = "#69615a"
+
+background = "#000000"
+dark_background = "#111a32"
+darker_background = "#000000"
+lighter_background = "#1d2b53"
+
+foreground = "#fff1e8"
+dark_foreground = "#69615a"
+light_foreground = "#7a736d"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ff004d"
+hyprland_inactive_border = "#373d51"
+
+red = "#ff004d"
+yellow = "#ffec27"
+orange = "#ffa300"
+green = "#00e436"
+cyan = "#c2c3c7"
+blue = "#29adff"
+magenta = "#ff77a8"
+brown = "#8c5a00"
+
+bright_red = "#ff77a8"
+bright_yellow = "#fff052"
+bright_green = "#33e95e"
+bright_cyan = "#cecfd2"
+bright_blue = "#54bdff"
+bright_magenta = "#ff77a8"

@@ -1,0 +1,39 @@
+# Fantasy Steam Lords — omarchy-rices/fantasy (свой пиксельный райс; палитра Steam Lords — Slynyrd, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#775c4f"
+cursor = "#775c4f"
+selection = "#3a3b4d"
+selection_foreground = "#c0d1cc"
+selection_background = "#3a3b4d"
+muted = "#65738c"
+
+background = "#170e19"
+dark_background = "#25192d"
+darker_background = "#170e19"
+lighter_background = "#2f213b"
+
+foreground = "#c0d1cc"
+dark_foreground = "#65738c"
+light_foreground = "#778399"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#775c4f"
+hyprland_inactive_border = "#45425b"
+
+red = "#8e786d"
+yellow = "#a19f7c"
+orange = "#878464"
+green = "#648768"
+cyan = "#a0b9ba"
+blue = "#778399"
+magenta = "#7c94a1"
+brown = "#554f42"
+
+bright_red = "#a0b9ba"
+bright_yellow = "#b4b296"
+bright_green = "#729276"
+bright_cyan = "#b3c7c8"
+bright_blue = "#848fa3"
+bright_magenta = "#a0b9ba"

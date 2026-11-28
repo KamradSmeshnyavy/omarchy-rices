@@ -1,0 +1,5 @@
+# Fantasy AAP-16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#070708,bg+:#332222,fg:#7a7a95,fg+:#ffffff
+--color=hl:#9f3f1f,hl+:#9f3f1f,info:#5f5f7f,prompt:#9f3f1f
+--color=pointer:#9f3f1f,marker:#55aa44,spinner:#3388dd,header:#ffdd55
+--color=border:#413644,label:#ffffff,query:#ffffff,selected-bg:#1b4168

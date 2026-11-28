@@ -1,0 +1,69 @@
+// Fantasy Sweetie 16: omarchy-themes/rices/fantasy/build.py
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.local/state/omarchy/current/theme/apps/fantasy-logo.txt",
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "38;2;239;125;87",
+      "title": "38;2;244;244;244",
+      "output": "38;2;244;244;244",
+      "separator": "38;2;148;176;194"
+    },
+    "key": {
+      "width": 8
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;177;62;83m▌\u001b[38;2;244;244;244m FANTASY \u001b[38;2;148;176;194mSWEETIE 16"
+    },
+    {
+      "type": "title",
+      "key": "USER",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "os",
+      "key": "SYSTEM",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "wm",
+      "key": "CART",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "SHELL",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "uptime",
+      "key": "UPTIME"
+    },
+    {
+      "type": "memory",
+      "key": "RAM",
+      "format": "{used} / {total}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;26;28;44m   \u001b[48;2;93;39;93m   \u001b[48;2;177;62;83m   \u001b[48;2;239;125;87m   \u001b[48;2;255;205;117m   \u001b[48;2;167;240;112m   \u001b[48;2;56;183;100m   \u001b[48;2;37;113;121m   \u001b[0m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;41;54;111m   \u001b[48;2;59;93;201m   \u001b[48;2;65;166;246m   \u001b[48;2;115;239;247m   \u001b[48;2;244;244;244m   \u001b[48;2;148;176;194m   \u001b[48;2;86;108;134m   \u001b[48;2;51;60;87m   \u001b[0m"
+    }
+  ]
+}

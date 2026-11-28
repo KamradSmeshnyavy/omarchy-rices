@@ -15,5 +15,6 @@ surfingkeys.js
 crt/*/source/
 # Метки обоев Handheld (из какой картинки и в каких тонах сведены) — рядом с непопадающими в git 0r-*
 */*/backgrounds/.*.src
-# Сцены Handheld рисуются с сеткой LCD из ~/.config/omarchy/handheld-walls.json (у каждого своя) — собирает build.py
+# Сцены Handheld и Fantasy рисуются с сеткой из ~/.config/omarchy/{handheld,fantasy}-walls.json (у каждого своя) — собирает build.py
 handheld/*/backgrounds/1-scene.png
+fantasy/*/backgrounds/1-scene.png

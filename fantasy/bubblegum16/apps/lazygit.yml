@@ -1,0 +1,17 @@
+# Fantasy Bubblegum 16 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#d62411", bold]
+    inactiveBorderColor: ["#524693"]
+    searchingActiveBorderColor: ["#ffd100", bold]
+    optionsTextColor: ["#2b8faa"]
+    selectedLineBgColor: ["#430067"]
+    inactiveViewSelectedLineBgColor: ["#310948"]
+    cherryPickedCommitFgColor: ["#ff80a4"]
+    cherryPickedCommitBgColor: ["#430067"]
+    markedBaseCommitFgColor: ["#2b8faa"]
+    markedBaseCommitBgColor: ["#430067"]
+    unstagedChangesColor: ["#de5445"]
+    defaultFgColor: ["#fafdff"]
+  authorColors:
+    "*": "#68aed4"

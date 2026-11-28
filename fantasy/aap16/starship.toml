@@ -1,0 +1,34 @@
+# Приглашение терминала райса Fantasy: строка как в редакторе кода фэнтези-консоли — номер картриджа-каталога,
+# «>» приглашения, «ERROR» при ошибке. Цвета — 16 цветов палитры темы.
+format = """[■](bold red)[ $directory](bold blue)$git_branch$git_status$cmd_duration$status
+$character"""
+add_newline = true
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold blue"
+read_only = " [RO]"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "green"
+
+[git_status]
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+style = "yellow"
+
+[cmd_duration]
+format = "[CPU $duration]($style) "
+style = "bright-black"
+
+[status]
+disabled = false
+format = "[ERROR $status]($style) "
+style = "bold red"
+
+[character]
+success_symbol = "[>](bold fg:white)"
+error_symbol = "[>](bold red)"
+vimcmd_symbol = "[<](bold magenta)"

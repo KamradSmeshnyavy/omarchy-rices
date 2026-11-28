@@ -1,0 +1,5 @@
+# Fantasy Arne 16 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#000000,bg+:#1b2632,fg:#9d9d9d,fg+:#ffffff
+--color=hl:#be2633,hl+:#be2633,info:#9d9d9d,prompt:#be2633
+--color=pointer:#be2633,marker:#44891a,spinner:#31a2f2,header:#f7e26b
+--color=border:#4f565d,label:#ffffff,query:#ffffff,selected-bg:#16496d

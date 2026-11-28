@@ -1,0 +1,12 @@
+# Fantasy Island Joy 16 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#d55486"
+magenta = "#dd8b9e"
+red = "#e28aab"
+yellow = "#f7e476"
+green = "#65b86a"
+cyan = "#6df7c1"
+blue = "#1fb2c5"
+foreground = "#ffffff"
+background = "#393457"
+dark_background = "#563667"
+lighter_background = "#6a3771"

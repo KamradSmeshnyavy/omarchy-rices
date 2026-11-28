@@ -1,0 +1,39 @@
+# Fantasy AAP-16 — omarchy-rices/fantasy (свой пиксельный райс; палитра AAP-16 — Adigun A. Polack, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#9f3f1f"
+cursor = "#9f3f1f"
+selection = "#1b4168"
+selection_foreground = "#ffffff"
+selection_background = "#1b4168"
+muted = "#5f5f7f"
+
+background = "#070708"
+dark_background = "#211718"
+darker_background = "#070708"
+lighter_background = "#332222"
+
+foreground = "#ffffff"
+dark_foreground = "#5f5f7f"
+light_foreground = "#7a7a95"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#9f3f1f"
+hyprland_inactive_border = "#413644"
+
+red = "#b46a50"
+yellow = "#ffdd55"
+orange = "#dd7711"
+green = "#55aa44"
+cyan = "#44eebb"
+blue = "#3388dd"
+magenta = "#cc8855"
+brown = "#7d450d"
+
+bright_red = "#cc8855"
+bright_yellow = "#ffe477"
+bright_green = "#77bb69"
+bright_cyan = "#69f1c9"
+bright_blue = "#5ca0e4"
+bright_magenta = "#cc8855"
