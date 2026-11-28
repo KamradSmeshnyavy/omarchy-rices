@@ -21,6 +21,20 @@ Colours and looks ported from (palettes and forms re-made here; their own files 
   Rumda        — github.com/hexonide/rumda (look only)
   Cozytile     — github.com/Darkkal44/Cozytile (look only)
 
+Own rices (no upstream): Quest, Cozy Room, Handheld, Fantasy (pixel/kit.py, sprites, scenes and the shell parts are
+own work). Their four-tone (handheld/build.py) and sixteen-colour (fantasy/build.py) palettes come from Lospec
+(lospec.com/palette-list); the author of each is named in PALETTES and in the theme's colors.toml:
+  Handheld — Kirokaze Gameboy (Kirokaze); Ice Cream GB, Mist GB, Rustic GB, Coldfire GB, Nymph GB, Wish GB (Kerrie
+             Lake); Hollow (Poltergasm); AYY4 (Polyducks); SpaceHaze, Nostalgia (WildLeoKnight); BLK AQU4
+             (BurakoIRL); Gold GB, Pumpkin GB (Isa); Red is Dead (Devine Devine); Moonlight GB (Tofu); Velvet
+             Cherry GB (Klafooty); Lava-GB (Aero); Nintendo Gameboy (bgb), Links Awakening (SGB), Andrade Gameboy,
+             Grapefruit, DMG-NSO (Lospec, no author named).
+  Fantasy  — Sweetie 16 (GrafxKid), PICO-8 (Lexaloffle), Endesga 16 (ENDESGA), DB16 (DawnBringer), Arne 16 (Arne
+             Niklas Jansson), Na16 (Nauris), Steam Lords (Slynyrd), AAP-16 (Adigun A. Polack), Bubblegum 16
+             (PineappleOnPizza), Island Joy 16 (Kerrie Lake), Commodore 64 (Pepto), CGA 16 (IBM PC).
+Their wallpapers besides the generated scene (1-scene.png) are pictures from the user's ~/Wallpapers, filtered at build
+time (0-original / 0r-*); they are not in git and stay under their authors' terms.
+
 Vitreus wallpapers: Vitreus ships none, its demos use paintings by Ismail Inceoglu from Wallhaven; vitreus/build.py
 downloads them by id into vitreus/walls/ at build time, they are not in git and stay under the artist's terms.
 

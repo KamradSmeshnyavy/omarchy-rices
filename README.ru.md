@@ -2,7 +2,7 @@
 
 [🇬🇧 English](README.md)
 
-Темы Omarchy двенадцати райсов и **динамическая тема из обоев** для каждого из них. Вкладка Customizer **«Райсы»**
+Темы Omarchy шестнадцати райсов и **динамическая тема из обоев** для каждого из них. Вкладка Customizer **«Райсы»**
 применяет варианты райсов, вкладка **Dynamic** настраивает динамическую тему.
 
 | Райс | Варианты | По мотивам |
@@ -20,6 +20,10 @@
 | **Retro CRT** | Phosphor, Amber, Cyan, Paper, Car, Arcade, Wallpaper, Windows, Zen | [elifouts/Dotfiles](https://github.com/elifouts/Dotfiles) (GPL-3.0) |
 | **Modern** | Default, Sun, Gruvbox, Neon, Zen | [elifouts/Dotfiles](https://github.com/elifouts/Dotfiles) (GPL-3.0) |
 | **DOT-MATRIX** | DOT-MATRIX | свой |
+| **Quest** ([пиксельный](quest/README.ru.md)) | Classic, Dusk, Forest, Dungeon, Parchment | свой |
+| **Cozy Room** ([пиксельный](room/README.ru.md)) | Evening, Rain, Sakura | свой |
+| **Handheld** ([пиксельный](handheld/README.ru.md)) | 27 палитр в четыре тона (4 свои, 23 с Lospec) + свои четыре цвета | свой (палитры: авторы Lospec) |
+| **Fantasy** ([пиксельный](fantasy/README.ru.md)) | 12 палитр Lospec на 16 цветов + свои 16 цветов | свой (палитры: авторы Lospec) |
 
 Палитры и формы сделаны здесь заново, каждую тему генерирует `build.py` её райса поверх `nothing/build.py`.
 Оригинальных обоев райсов в репозитории **нет**: `install.sh` скачивает их из исходных репо, и они остаются на условиях
@@ -36,7 +40,8 @@ git clone https://github.com/KamradSmeshnyavy/omarchy-rices ~/.local/share/omarc
 bash ~/.local/share/omarchy-rices/install.sh      # --no-build — только ссылки; --list — имена тем
 ```
 
-Скрипт собирает темы, кладёт ссылки `~/.config/omarchy/themes/<райс>-<вариант>` и `~/.local/bin/omarchy-rice-dynamic`.
+Скрипт собирает темы, кладёт ссылки `~/.config/omarchy/themes/<райс>-<вариант>` и `~/.local/bin/omarchy-rice-dynamic`
+(а для своих цветов пиксельных райсов — `omarchy-handheld-colors` и `omarchy-fantasy-colors`).
 Существующие пути, которые не являются ссылками, он не трогает. Чтобы тема перекрашивалась при смене обоев, нужен
 плагин обоев [omarchy-wallpaper-fx](https://github.com/KamradSmeshnyavy/omarchy-wallpaper-fx); без него тему
 пересобирают вручную.
@@ -87,6 +92,7 @@ omarchy-rice-dynamic list [РАЙС]                      # райсы и нас
 `<райс>/build.py` содержит палитры и генерирует `<райс>/<вариант>/`. `nothing/` — общий генератор (терминалы, nvim,
 helix, btop, VS Code, TUI-приложения) и палитры Glyph, в `nothing/efter/` — шаблоны из catppuccin-mocha-efter.
 `originals.py` скачивает оригинальные обои райсов. В `scripts/` — `omarchy-rice-dynamic`, `wallpaper_colors.py` и
-Iris.
+Iris. `pixel/kit.py` — общий набор четырёх пиксельных райсов: спрайты строковыми картами, логотип fastfetch
+полублоками, сцены генератора 320×200 и фильтр, который сводит ваши обои к палитре темы с дизерингом Байера.
 
 GPL-3.0 — [LICENSE](LICENSE), сторонние части — [NOTICE](NOTICE).
