@@ -1,0 +1,17 @@
+# Handheld Gold GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#4d222c", bold]
+    inactiveBorderColor: ["#75443c"]
+    searchingActiveBorderColor: ["#210b1b", bold]
+    optionsTextColor: ["#301321"]
+    selectedLineBgColor: ["#9d654c"]
+    inactiveViewSelectedLineBgColor: ["#b6884e"]
+    cherryPickedCommitFgColor: ["#210b1b"]
+    cherryPickedCommitBgColor: ["#9d654c"]
+    markedBaseCommitFgColor: ["#301321"]
+    markedBaseCommitBgColor: ["#9d654c"]
+    unstagedChangesColor: ["#210b1b"]
+    defaultFgColor: ["#210b1b"]
+  authorColors:
+    "*": "#371624"

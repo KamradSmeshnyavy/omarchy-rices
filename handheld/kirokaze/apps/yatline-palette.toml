@@ -1,0 +1,12 @@
+# Handheld Kirokaze Gameboy — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#46878f"
+magenta = "#332c50"
+red = "#332c50"
+yellow = "#332c50"
+green = "#3a7076"
+cyan = "#3c5a70"
+blue = "#3a4c66"
+foreground = "#332c50"
+background = "#e2f3e4"
+dark_background = "#bbeb94"
+lighter_background = "#94e344"

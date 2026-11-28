@@ -1,0 +1,44 @@
+# Handheld Links Awakening (SGB) — alacritty
+[colors.primary]
+background = "#ffffb5"
+foreground = "#5a3921"
+
+[colors.cursor]
+text = "#ffffb5"
+cursor = "#6b8c42"
+
+[colors.vi_mode_cursor]
+text = "#ffffb5"
+cursor = "#60562d"
+
+[colors.search.matches]
+foreground = "#ffffb5"
+background = "#5a3921"
+
+[colors.search.focused_match]
+foreground = "#ffffb5"
+background = "#6b8c42"
+
+[colors.selection]
+text = "#5a3921"
+background = "#c4d187"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#5a3921"
+green = "#5f7c3a"
+yellow = "#5f7c3a"
+blue = "#60562d"
+magenta = "#5a3921"
+cyan = "#626232"
+white = "#73a95e"
+
+[colors.bright]
+black = "#6b8c42"
+red = "#4a2f1b"
+green = "#4e6630"
+yellow = "#4e6630"
+blue = "#4f4725"
+magenta = "#4a2f1b"
+cyan = "#505029"
+white = "#bdbdb8"

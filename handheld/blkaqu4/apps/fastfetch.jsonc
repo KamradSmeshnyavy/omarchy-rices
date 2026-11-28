@@ -1,0 +1,69 @@
+// Handheld BLK AQU4: omarchy-themes/rices/handheld/build.py
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.local/state/omarchy/current/theme/apps/handheld-logo.txt",
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "38;2;0;95;140",
+      "title": "38;2;0;43;89",
+      "output": "38;2;0;43;89",
+      "separator": "38;2;0;95;140"
+    },
+    "key": {
+      "width": 9
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;0;43;89mPRESS START"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;0;95;140m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+    },
+    {
+      "type": "title",
+      "key": "PLAYER 1",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "os",
+      "key": "SYSTEM",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "wm",
+      "key": "CARTRIDGE",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "SHELL",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "uptime",
+      "key": "PLAYTIME"
+    },
+    {
+      "type": "memory",
+      "key": "RAM",
+      "format": "{used} / {total}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;0;43;89m    \u001b[48;2;0;95;140m    \u001b[48;2;0;185;190m    \u001b[48;2;159;244;229m    \u001b[0m"
+    }
+  ]
+}

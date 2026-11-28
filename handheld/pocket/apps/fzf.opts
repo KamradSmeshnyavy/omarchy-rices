@@ -1,0 +1,5 @@
+# Handheld Серый — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#c5cba8,bg+:#8b9474,fg:#4e5340,fg+:#222420
+--color=hl:#4e5340,hl+:#4e5340,info:#4e5340,prompt:#4e5340
+--color=pointer:#4e5340,marker:#4e5340,spinner:#31342b,header:#222420
+--color=border:#6c745a,label:#222420,query:#222420,selected-bg:#959b7e

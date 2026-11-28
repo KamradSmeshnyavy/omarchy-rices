@@ -1,0 +1,17 @@
+# Handheld Velvet Cherry GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#8a658a", bold]
+    inactiveBorderColor: ["#54305d"]
+    searchingActiveBorderColor: ["#9d7dab", bold]
+    optionsTextColor: ["#9e80a6"]
+    selectedLineBgColor: ["#412752"]
+    inactiveViewSelectedLineBgColor: ["#371e3f"]
+    cherryPickedCommitFgColor: ["#9d7dab"]
+    cherryPickedCommitBgColor: ["#412752"]
+    markedBaseCommitFgColor: ["#9e80a6"]
+    markedBaseCommitBgColor: ["#412752"]
+    unstagedChangesColor: ["#9d7dab"]
+    defaultFgColor: ["#9d7dab"]
+  authorColors:
+    "*": "#9e80a4"

@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "wish",
+ "title": "Handheld Wish GB",
+ "author": "Kerrie Lake",
+ "c0": "#622e4c",
+ "c1": "#7550e8",
+ "c2": "#608fcf",
+ "c3": "#8be5ff",
+ "invert": false,
+ "bg": "#8be5ff",
+ "ink": "#622e4c",
+ "mid": "#7550e8",
+ "soft": "#608fcf",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

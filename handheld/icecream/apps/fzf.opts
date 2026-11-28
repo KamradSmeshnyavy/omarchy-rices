@@ -1,0 +1,5 @@
+# Handheld Ice Cream GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fff6d3,bg+:#f9a875,fg:#ad4f51,fg+:#7c3f58
+--color=hl:#dd6568,hl+:#dd6568,info:#dd6568,prompt:#dd6568
+--color=pointer:#dd6568,marker:#ad4f51,spinner:#a34e60,header:#7c3f58
+--color=border:#f28a72,label:#7c3f58,query:#7c3f58,selected-bg:#f7beab

@@ -1,0 +1,17 @@
+# Handheld Nintendo Gameboy (bgb) — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#346856", bold]
+    inactiveBorderColor: ["#5e9463"]
+    searchingActiveBorderColor: ["#081820", bold]
+    optionsTextColor: ["#173433"]
+    selectedLineBgColor: ["#88c070"]
+    inactiveViewSelectedLineBgColor: ["#b4dca0"]
+    cherryPickedCommitFgColor: ["#081820"]
+    cherryPickedCommitBgColor: ["#88c070"]
+    markedBaseCommitFgColor: ["#173433"]
+    markedBaseCommitBgColor: ["#88c070"]
+    unstagedChangesColor: ["#081820"]
+    defaultFgColor: ["#081820"]
+  authorColors:
+    "*": "#1e403b"

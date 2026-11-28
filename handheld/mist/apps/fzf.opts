@@ -1,0 +1,5 @@
+# Handheld Mist GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#c4f0c2,bg+:#5ab9a8,fg:#1e606e,fg+:#2d1b00
+--color=hl:#1e606e,hl+:#1e606e,info:#1e606e,prompt:#1e606e
+--color=pointer:#1e606e,marker:#1e606e,spinner:#283326,header:#2d1b00
+--color=border:#3c8c8b,label:#2d1b00,query:#2d1b00,selected-bg:#82b6a0

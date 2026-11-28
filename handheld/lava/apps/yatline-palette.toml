@@ -1,0 +1,12 @@
+# Handheld Lava-GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#4a2480"
+magenta = "#051f39"
+red = "#051f39"
+yellow = "#051f39"
+green = "#4a2480"
+cyan = "#28225c"
+blue = "#1d2152"
+foreground = "#051f39"
+background = "#ff8e80"
+dark_background = "#e2648e"
+lighter_background = "#c53a9d"

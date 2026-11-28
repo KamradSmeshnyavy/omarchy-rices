@@ -1,0 +1,39 @@
+# Handheld Gold GB — omarchy-rices/handheld (свой пиксельный райс; палитра Gold GB — Isa, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#4d222c"
+cursor = "#4d222c"
+selection = "#9b7442"
+selection_foreground = "#210b1b"
+selection_background = "#9b7442"
+muted = "#4d222c"
+
+background = "#cfab51"
+dark_background = "#b6884e"
+darker_background = "#b6884e"
+lighter_background = "#9d654c"
+
+foreground = "#210b1b"
+dark_foreground = "#4d222c"
+light_foreground = "#4d222c"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#4d222c"
+hyprland_inactive_border = "#75443c"
+
+red = "#210b1b"
+yellow = "#4d222c"
+orange = "#401b27"
+green = "#4d222c"
+cyan = "#371624"
+blue = "#301321"
+magenta = "#210b1b"
+brown = "#805c3a"
+
+bright_red = "#1b0916"
+bright_yellow = "#3f1c24"
+bright_green = "#3f1c24"
+bright_cyan = "#2d121e"
+bright_blue = "#27101b"
+bright_magenta = "#1b0916"

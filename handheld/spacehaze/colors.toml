@@ -1,0 +1,39 @@
+# Handheld SpaceHaze — omarchy-rices/handheld (свой пиксельный райс; палитра SpaceHaze — WildLeoKnight, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#6b1fb1"
+cursor = "#6b1fb1"
+selection = "#c095bc"
+selection_foreground = "#0b0630"
+selection_background = "#c095bc"
+muted = "#6b1fb1"
+
+background = "#f8e3c4"
+dark_background = "#e28cac"
+darker_background = "#e28cac"
+lighter_background = "#cc3495"
+
+foreground = "#0b0630"
+dark_foreground = "#6b1fb1"
+light_foreground = "#6b1fb1"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#6b1fb1"
+hyprland_inactive_border = "#9c2aa3"
+
+red = "#0b0630"
+yellow = "#6b1fb1"
+orange = "#4e188a"
+green = "#6b1fb1"
+cyan = "#3b1270"
+blue = "#2d0f5d"
+magenta = "#0b0630"
+brown = "#9a73a4"
+
+bright_red = "#090527"
+bright_yellow = "#581991"
+bright_green = "#581991"
+bright_cyan = "#300f5c"
+bright_blue = "#250c4c"
+bright_magenta = "#090527"

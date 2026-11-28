@@ -1,0 +1,17 @@
+# Handheld Andrade Gameboy — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#5e6745", bold]
+    inactiveBorderColor: ["#869067"]
+    searchingActiveBorderColor: ["#202020", bold]
+    optionsTextColor: ["#36392d"]
+    selectedLineBgColor: ["#aeba89"]
+    inactiveViewSelectedLineBgColor: ["#c8d4a4"]
+    cherryPickedCommitFgColor: ["#202020"]
+    cherryPickedCommitBgColor: ["#aeba89"]
+    markedBaseCommitFgColor: ["#36392d"]
+    markedBaseCommitBgColor: ["#aeba89"]
+    unstagedChangesColor: ["#202020"]
+    defaultFgColor: ["#202020"]
+  authorColors:
+    "*": "#3f4432"

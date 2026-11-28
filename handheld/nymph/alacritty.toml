@@ -1,0 +1,44 @@
+# Handheld Nymph GB — alacritty
+[colors.primary]
+background = "#a1ef8c"
+foreground = "#2c2137"
+
+[colors.cursor]
+text = "#a1ef8c"
+cursor = "#446176"
+
+[colors.vi_mode_cursor]
+text = "#a1ef8c"
+cursor = "#34374d"
+
+[colors.search.matches]
+foreground = "#a1ef8c"
+background = "#2c2137"
+
+[colors.search.focused_match]
+foreground = "#a1ef8c"
+background = "#446176"
+
+[colors.selection]
+text = "#2c2137"
+background = "#7cb683"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#2c2137"
+green = "#446176"
+yellow = "#446176"
+blue = "#34374d"
+magenta = "#2c2137"
+cyan = "#384156"
+white = "#428686"
+
+[colors.bright]
+black = "#446176"
+red = "#241b2d"
+green = "#385061"
+yellow = "#385061"
+blue = "#2b2d3f"
+magenta = "#241b2d"
+cyan = "#2e3547"
+white = "#bdbdb8"

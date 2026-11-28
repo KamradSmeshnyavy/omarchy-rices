@@ -1,0 +1,44 @@
+# Handheld Красный — alacritty
+[colors.primary]
+background = "#0c0000"
+foreground = "#ff3030"
+
+[colors.cursor]
+text = "#0c0000"
+cursor = "#b02b2b"
+
+[colors.vi_mode_cursor]
+text = "#0c0000"
+cursor = "#e23939"
+
+[colors.search.matches]
+foreground = "#0c0000"
+background = "#ff3030"
+
+[colors.search.focused_match]
+foreground = "#0c0000"
+background = "#b02b2b"
+
+[colors.selection]
+text = "#ff3030"
+background = "#470000"
+
+[colors.normal]
+black = "#750000"
+red = "#ff3030"
+green = "#c15a5a"
+yellow = "#c15a5a"
+blue = "#e23939"
+magenta = "#ff3030"
+cyan = "#d83f3f"
+white = "#c15a5a"
+
+[colors.bright]
+black = "#b02b2b"
+red = "#ff5e5e"
+green = "#cf7e7e"
+yellow = "#cf7e7e"
+blue = "#e86565"
+magenta = "#ff5e5e"
+cyan = "#e16969"
+white = "#ffffff"

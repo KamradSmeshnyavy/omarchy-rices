@@ -1,0 +1,5 @@
+# Handheld Links Awakening (SGB) — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#ffffb5,bg+:#7bc67b,fg:#5f7c3a,fg+:#5a3921
+--color=hl:#6b8c42,hl+:#6b8c42,info:#6b8c42,prompt:#6b8c42
+--color=pointer:#6b8c42,marker:#5f7c3a,spinner:#60562d,header:#5a3921
+--color=border:#73a95e,label:#5a3921,query:#5a3921,selected-bg:#c4d187

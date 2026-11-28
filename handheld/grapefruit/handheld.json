@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "grapefruit",
+ "title": "Handheld Grapefruit",
+ "author": "",
+ "c0": "#65296c",
+ "c1": "#b76591",
+ "c2": "#f4b26b",
+ "c3": "#fff5dd",
+ "invert": false,
+ "bg": "#fff5dd",
+ "ink": "#65296c",
+ "mid": "#b76591",
+ "soft": "#f4b26b",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

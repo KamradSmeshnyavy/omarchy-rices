@@ -1,0 +1,12 @@
+# Handheld Nintendo Gameboy (bgb) — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#346856"
+magenta = "#081820"
+red = "#081820"
+yellow = "#081820"
+green = "#346856"
+cyan = "#1e403b"
+blue = "#173433"
+foreground = "#081820"
+background = "#e0f8d0"
+dark_background = "#b4dca0"
+lighter_background = "#88c070"

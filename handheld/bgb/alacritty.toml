@@ -1,0 +1,44 @@
+# Handheld Nintendo Gameboy (bgb) — alacritty
+[colors.primary]
+background = "#e0f8d0"
+foreground = "#081820"
+
+[colors.cursor]
+text = "#e0f8d0"
+cursor = "#346856"
+
+[colors.vi_mode_cursor]
+text = "#e0f8d0"
+cursor = "#173433"
+
+[colors.search.matches]
+foreground = "#e0f8d0"
+background = "#081820"
+
+[colors.search.focused_match]
+foreground = "#e0f8d0"
+background = "#346856"
+
+[colors.selection]
+text = "#081820"
+background = "#9bbe9f"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#081820"
+green = "#346856"
+yellow = "#346856"
+blue = "#173433"
+magenta = "#081820"
+cyan = "#1e403b"
+white = "#5e9463"
+
+[colors.bright]
+black = "#346856"
+red = "#07141a"
+green = "#2b5547"
+yellow = "#2b5547"
+blue = "#132b2a"
+magenta = "#07141a"
+cyan = "#193430"
+white = "#bdbdb8"

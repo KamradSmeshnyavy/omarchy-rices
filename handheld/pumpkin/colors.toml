@@ -1,0 +1,39 @@
+# Handheld Pumpkin GB — omarchy-rices/handheld (свой пиксельный райс; палитра Pumpkin GB — Isa, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#19692c"
+cursor = "#19692c"
+selection = "#9ead5d"
+selection_foreground = "#142b23"
+selection_background = "#9ead5d"
+muted = "#19692c"
+
+background = "#f7db7e"
+dark_background = "#eca44a"
+darker_background = "#eca44a"
+lighter_background = "#e06e16"
+
+foreground = "#142b23"
+dark_foreground = "#19692c"
+light_foreground = "#19692c"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#19692c"
+hyprland_inactive_border = "#7c6c21"
+
+red = "#142b23"
+yellow = "#19692c"
+orange = "#185629"
+green = "#19692c"
+cyan = "#164a28"
+blue = "#164126"
+magenta = "#142b23"
+brown = "#7c924f"
+
+bright_red = "#10231d"
+bright_yellow = "#145624"
+bright_green = "#145624"
+bright_cyan = "#123d21"
+bright_blue = "#12351f"
+bright_magenta = "#10231d"

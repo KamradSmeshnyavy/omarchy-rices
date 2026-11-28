@@ -1,0 +1,39 @@
+# Handheld Mist GB — omarchy-rices/handheld (свой пиксельный райс; палитра Mist GB — Kerrie Lake, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#1e606e"
+cursor = "#1e606e"
+selection = "#82b6a0"
+selection_foreground = "#2d1b00"
+selection_background = "#82b6a0"
+muted = "#1e606e"
+
+background = "#c4f0c2"
+dark_background = "#8fd4b5"
+darker_background = "#8fd4b5"
+lighter_background = "#5ab9a8"
+
+foreground = "#2d1b00"
+dark_foreground = "#1e606e"
+light_foreground = "#1e606e"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#1e606e"
+hyprland_inactive_border = "#3c8c8b"
+
+red = "#2d1b00"
+yellow = "#1e606e"
+orange = "#224b4d"
+green = "#1e606e"
+cyan = "#263e37"
+blue = "#283326"
+magenta = "#2d1b00"
+brown = "#6b9582"
+
+bright_red = "#251600"
+bright_yellow = "#194f5a"
+bright_green = "#194f5a"
+bright_cyan = "#1f332d"
+bright_blue = "#212a1f"
+bright_magenta = "#251600"

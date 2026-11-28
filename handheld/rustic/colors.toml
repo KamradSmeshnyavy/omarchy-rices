@@ -1,0 +1,39 @@
+# Handheld Rustic GB — omarchy-rices/handheld (свой пиксельный райс; палитра Rustic GB — Kerrie Lake, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#764462"
+cursor = "#764462"
+selection = "#bd8788"
+selection_foreground = "#2c2137"
+selection_background = "#bd8788"
+muted = "#764462"
+
+background = "#edb4a1"
+dark_background = "#cb8e84"
+darker_background = "#cb8e84"
+lighter_background = "#a96868"
+
+foreground = "#2c2137"
+dark_foreground = "#764462"
+light_foreground = "#6f405c"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#764462"
+hyprland_inactive_border = "#905665"
+
+red = "#2c2137"
+yellow = "#6f405c"
+orange = "#603a55"
+green = "#6f405c"
+cyan = "#51324c"
+blue = "#462d46"
+magenta = "#2c2137"
+brown = "#9f7177"
+
+bright_red = "#241b2d"
+bright_yellow = "#5b344b"
+bright_green = "#5b344b"
+bright_cyan = "#42293e"
+bright_blue = "#392539"
+bright_magenta = "#241b2d"

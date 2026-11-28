@@ -68,9 +68,22 @@ ROOM = {
     "note": ["wwwwww", "wkkkkw", "wwwwww", "wkkkww", "wwwwww", "wkkkkw", "wwwwww"],
 }
 
+# Карманная консоль (райс handheld): роли k — тон 0 (контур), w — корпус, g — экран, r — кнопки.
+HANDHELD = {
+    "console": [".kkkkkkkkkk.", "kwwwwwwwwwwk", "kwkkkkkkkkwk", "kwkggggggkwk", "kwkgkggggkwk", "kwkggggkgkwk",
+                "kwkggggggkwk", "kwkkkkkkkkwk", "kwwwwwwwwwwk", "kwkwwwwwwrwk", "kkkkwwwwrwwk", "kwkwwwwwwwwk",
+                "kwwwwwwwwwwk", "kwwwwkwkwwwk", "kwwwwwwwwwwk", ".kkkkkkkkkk."],
+    "cart": [".kkkkkkkk.", "kwwwwwwwwk", "kwggggggwk", "kwggggggwk", "kwggggggwk", "kwwwwwwwwk", "kwwwwwwwwk",
+             "kwkwkwkwwk", "kkkkkkkkkk"],
+    "heart": [".rr.rr.", "rwrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."],
+}
+
 
 def rows_of(name):
-    return SPRITES[name] if name in SPRITES else ROOM[name]
+    for sheet in (SPRITES, ROOM, HANDHELD):
+        if name in sheet:
+            return sheet[name]
+    raise KeyError(name)
 
 
 def size(name):
@@ -189,7 +202,7 @@ def place_local(out_dir, items):
     return placed
 
 
-def quantize(src, dst, palette, pixel=3, dither=0.19, tones=False):
+def quantize(src, dst, palette, pixel=3, dither=0.19, tones=False, grid=0.0):
     """Картинка под палитру темы: уменьшение в pixel раз, дизеринг Байера, ближайший цвет палитры, увеличение.
     tones=True — по яркости в цвета палитры по порядку (тёмный → светлый), как экран карманной консоли."""
     import numpy as np
@@ -209,5 +222,10 @@ def quantize(src, dst, palette, pixel=3, dither=0.19, tones=False):
     else:
         a = a + B[..., None] * dither * 255
         idx = ((a[:, :, None, :] - P[None, None]) ** 2).sum(-1).argmin(-1)
-    out = Image.fromarray(P[idx].astype("uint8"))
-    out.resize((w * pixel, h * pixel), Image.NEAREST).save(dst, optimize=True)
+    big = np.repeat(np.repeat(P[idx], pixel, axis=0), pixel, axis=1)
+    if grid > 0 and pixel >= 3:
+        # сетка LCD: последняя строка и столбец каждой клетки — чуть темнее (к самому тёмному тону палитры)
+        dark = P[0]
+        big[pixel - 1::pixel, :, :] = big[pixel - 1::pixel, :, :] * (1 - grid) + dark * grid
+        big[:, pixel - 1::pixel, :] = big[:, pixel - 1::pixel, :] * (1 - grid) + dark * grid
+    Image.fromarray(big.astype("uint8")).save(dst, optimize=True)

@@ -1,0 +1,12 @@
+# Handheld SpaceHaze — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#6b1fb1"
+magenta = "#0b0630"
+red = "#0b0630"
+yellow = "#0b0630"
+green = "#6b1fb1"
+cyan = "#3b1270"
+blue = "#2d0f5d"
+foreground = "#0b0630"
+background = "#f8e3c4"
+dark_background = "#e28cac"
+lighter_background = "#cc3495"

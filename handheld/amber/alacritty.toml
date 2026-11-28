@@ -1,0 +1,44 @@
+# Handheld Янтарь — alacritty
+[colors.primary]
+background = "#110900"
+foreground = "#ffc34d"
+
+[colors.cursor]
+text = "#110900"
+cursor = "#b8740e"
+
+[colors.vi_mode_cursor]
+text = "#110900"
+cursor = "#e6a737"
+
+[colors.search.matches]
+foreground = "#110900"
+background = "#ffc34d"
+
+[colors.search.focused_match]
+foreground = "#110900"
+background = "#b8740e"
+
+[colors.selection]
+text = "#ffc34d"
+background = "#543406"
+
+[colors.normal]
+black = "#7f4e07"
+red = "#ffc34d"
+green = "#b8740e"
+yellow = "#b8740e"
+blue = "#e6a737"
+magenta = "#ffc34d"
+cyan = "#dc9c2e"
+white = "#b8740e"
+
+[colors.bright]
+black = "#b8740e"
+red = "#ffd074"
+green = "#c89343"
+yellow = "#c89343"
+blue = "#ecba63"
+magenta = "#ffd074"
+cyan = "#e4b25c"
+white = "#ffffff"

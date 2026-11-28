@@ -1,0 +1,12 @@
+# Handheld Gold GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#4d222c"
+magenta = "#210b1b"
+red = "#210b1b"
+yellow = "#210b1b"
+green = "#4d222c"
+cyan = "#371624"
+blue = "#301321"
+foreground = "#210b1b"
+background = "#cfab51"
+dark_background = "#b6884e"
+lighter_background = "#9d654c"

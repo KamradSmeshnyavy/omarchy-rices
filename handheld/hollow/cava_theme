@@ -1,0 +1,13 @@
+[color]
+background = '#fafbf6'
+foreground = '#0f0f1b'
+gradient = 1
+gradient_count = 8
+gradient_color_1 = '#565a75'
+gradient_color_2 = '#0f0f1b'
+gradient_color_3 = '#323448'
+gradient_color_4 = '#28293a'
+gradient_color_5 = '#0f0f1b'
+gradient_color_6 = '#0f0f1b'
+gradient_color_7 = '#41445a'
+gradient_color_8 = '#565a75'

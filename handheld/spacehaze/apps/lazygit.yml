@@ -1,0 +1,17 @@
+# Handheld SpaceHaze — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#6b1fb1", bold]
+    inactiveBorderColor: ["#9c2aa3"]
+    searchingActiveBorderColor: ["#0b0630", bold]
+    optionsTextColor: ["#2d0f5d"]
+    selectedLineBgColor: ["#cc3495"]
+    inactiveViewSelectedLineBgColor: ["#e28cac"]
+    cherryPickedCommitFgColor: ["#0b0630"]
+    cherryPickedCommitBgColor: ["#cc3495"]
+    markedBaseCommitFgColor: ["#2d0f5d"]
+    markedBaseCommitBgColor: ["#cc3495"]
+    unstagedChangesColor: ["#0b0630"]
+    defaultFgColor: ["#0b0630"]
+  authorColors:
+    "*": "#3b1270"

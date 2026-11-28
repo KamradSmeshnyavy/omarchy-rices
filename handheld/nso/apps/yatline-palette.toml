@@ -1,0 +1,12 @@
+# Handheld DMG-NSO — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#375923"
+magenta = "#1f3e2e"
+red = "#1f3e2e"
+yellow = "#1f3e2e"
+green = "#263e18"
+cyan = "#233e21"
+blue = "#223d23"
+foreground = "#1f3e2e"
+background = "#8cad28"
+dark_background = "#7ca024"
+lighter_background = "#6c9421"

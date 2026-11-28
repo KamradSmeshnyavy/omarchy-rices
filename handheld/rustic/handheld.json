@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "rustic",
+ "title": "Handheld Rustic GB",
+ "author": "Kerrie Lake",
+ "c0": "#2c2137",
+ "c1": "#764462",
+ "c2": "#a96868",
+ "c3": "#edb4a1",
+ "invert": false,
+ "bg": "#edb4a1",
+ "ink": "#2c2137",
+ "mid": "#764462",
+ "soft": "#a96868",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

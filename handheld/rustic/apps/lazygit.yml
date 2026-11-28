@@ -1,0 +1,17 @@
+# Handheld Rustic GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#764462", bold]
+    inactiveBorderColor: ["#905665"]
+    searchingActiveBorderColor: ["#2c2137", bold]
+    optionsTextColor: ["#462d46"]
+    selectedLineBgColor: ["#a96868"]
+    inactiveViewSelectedLineBgColor: ["#cb8e84"]
+    cherryPickedCommitFgColor: ["#2c2137"]
+    cherryPickedCommitBgColor: ["#a96868"]
+    markedBaseCommitFgColor: ["#462d46"]
+    markedBaseCommitBgColor: ["#a96868"]
+    unstagedChangesColor: ["#2c2137"]
+    defaultFgColor: ["#2c2137"]
+  authorColors:
+    "*": "#51324c"

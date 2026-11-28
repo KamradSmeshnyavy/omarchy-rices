@@ -1,0 +1,12 @@
+# Handheld Ice Cream GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#dd6568"
+magenta = "#7c3f58"
+red = "#7c3f58"
+yellow = "#7c3f58"
+green = "#ad4f51"
+cyan = "#a9505e"
+blue = "#a34e60"
+foreground = "#7c3f58"
+background = "#fff6d3"
+dark_background = "#fccfa4"
+lighter_background = "#f9a875"

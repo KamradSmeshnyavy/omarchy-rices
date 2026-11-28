@@ -1,0 +1,39 @@
+# Handheld BLK AQU4 — omarchy-rices/handheld (свой пиксельный райс; палитра BLK AQU4 — BurakoIRL, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#005f8c"
+cursor = "#005f8c"
+selection = "#5fb8c1"
+selection_foreground = "#002b59"
+selection_background = "#5fb8c1"
+muted = "#005f8c"
+
+background = "#9ff4e5"
+dark_background = "#50d6d2"
+darker_background = "#50d6d2"
+lighter_background = "#00b9be"
+
+foreground = "#002b59"
+dark_foreground = "#005f8c"
+light_foreground = "#005f8c"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#005f8c"
+hyprland_inactive_border = "#008ca5"
+
+red = "#002b59"
+yellow = "#005f8c"
+orange = "#004f7d"
+green = "#005f8c"
+cyan = "#004572"
+blue = "#003d6b"
+magenta = "#002b59"
+brown = "#4899ac"
+
+bright_red = "#002349"
+bright_yellow = "#004e73"
+bright_green = "#004e73"
+bright_cyan = "#00395d"
+bright_blue = "#003258"
+bright_magenta = "#002349"

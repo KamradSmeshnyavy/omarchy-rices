@@ -1,0 +1,5 @@
+# Handheld Lava-GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#ff8e80,bg+:#c53a9d,fg:#4a2480,fg+:#051f39
+--color=hl:#4a2480,hl+:#4a2480,info:#4a2480,prompt:#4a2480
+--color=pointer:#4a2480,marker:#4a2480,spinner:#1d2152,header:#051f39
+--color=border:#882f8e,label:#051f39,query:#051f39,selected-bg:#b76480

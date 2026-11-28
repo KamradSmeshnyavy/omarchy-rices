@@ -1,0 +1,5 @@
+# Handheld Красный — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0c0000,bg+:#4a0000,fg:#c15a5a,fg+:#ff3030
+--color=hl:#b02b2b,hl+:#b02b2b,info:#b02b2b,prompt:#b02b2b
+--color=pointer:#b02b2b,marker:#c15a5a,spinner:#e23939,header:#ff3030
+--color=border:#750000,label:#ff3030,query:#ff3030,selected-bg:#470000

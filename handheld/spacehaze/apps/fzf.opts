@@ -1,0 +1,5 @@
+# Handheld SpaceHaze — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f8e3c4,bg+:#cc3495,fg:#6b1fb1,fg+:#0b0630
+--color=hl:#6b1fb1,hl+:#6b1fb1,info:#6b1fb1,prompt:#6b1fb1
+--color=pointer:#6b1fb1,marker:#6b1fb1,spinner:#2d0f5d,header:#0b0630
+--color=border:#9c2aa3,label:#0b0630,query:#0b0630,selected-bg:#c095bc

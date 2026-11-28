@@ -1,0 +1,17 @@
+# Handheld Nostalgia — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#637124", bold]
+    inactiveBorderColor: ["#889434"]
+    searchingActiveBorderColor: ["#405010", bold]
+    optionsTextColor: ["#4c5b17"]
+    selectedLineBgColor: ["#a0a840"]
+    inactiveViewSelectedLineBgColor: ["#b8bc4c"]
+    cherryPickedCommitFgColor: ["#405010"]
+    cherryPickedCommitBgColor: ["#a0a840"]
+    markedBaseCommitFgColor: ["#4c5b17"]
+    markedBaseCommitBgColor: ["#a0a840"]
+    unstagedChangesColor: ["#405010"]
+    defaultFgColor: ["#405010"]
+  authorColors:
+    "*": "#495617"

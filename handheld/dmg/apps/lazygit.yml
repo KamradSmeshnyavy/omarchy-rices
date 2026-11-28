@@ -1,0 +1,17 @@
+# Handheld Зелёный — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#306230", bold]
+    inactiveBorderColor: ["#5e8720"]
+    searchingActiveBorderColor: ["#0f380f", bold]
+    optionsTextColor: ["#1b471b"]
+    selectedLineBgColor: ["#8bac0f"]
+    inactiveViewSelectedLineBgColor: ["#93b40f"]
+    cherryPickedCommitFgColor: ["#0f380f"]
+    cherryPickedCommitBgColor: ["#8bac0f"]
+    markedBaseCommitFgColor: ["#1b471b"]
+    markedBaseCommitBgColor: ["#8bac0f"]
+    unstagedChangesColor: ["#0f380f"]
+    defaultFgColor: ["#0f380f"]
+  authorColors:
+    "*": "#1e481e"

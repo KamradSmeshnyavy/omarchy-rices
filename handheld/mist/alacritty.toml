@@ -1,0 +1,44 @@
+# Handheld Mist GB — alacritty
+[colors.primary]
+background = "#c4f0c2"
+foreground = "#2d1b00"
+
+[colors.cursor]
+text = "#c4f0c2"
+cursor = "#1e606e"
+
+[colors.vi_mode_cursor]
+text = "#c4f0c2"
+cursor = "#283326"
+
+[colors.search.matches]
+foreground = "#c4f0c2"
+background = "#2d1b00"
+
+[colors.search.focused_match]
+foreground = "#c4f0c2"
+background = "#1e606e"
+
+[colors.selection]
+text = "#2d1b00"
+background = "#82b6a0"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#2d1b00"
+green = "#1e606e"
+yellow = "#1e606e"
+blue = "#283326"
+magenta = "#2d1b00"
+cyan = "#263e37"
+white = "#3c8c8b"
+
+[colors.bright]
+black = "#1e606e"
+red = "#251600"
+green = "#194f5a"
+yellow = "#194f5a"
+blue = "#212a1f"
+magenta = "#251600"
+cyan = "#1f332d"
+white = "#bdbdb8"

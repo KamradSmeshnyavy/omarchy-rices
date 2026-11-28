@@ -1,0 +1,39 @@
+# Handheld Янтарь — omarchy-rices/handheld (свой пиксельный райс; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#b8740e"
+cursor = "#b8740e"
+selection = "#543406"
+selection_foreground = "#ffc34d"
+selection_background = "#543406"
+muted = "#b8740e"
+
+background = "#110900"
+dark_background = "#2c1800"
+darker_background = "#110900"
+lighter_background = "#462700"
+
+foreground = "#ffc34d"
+dark_foreground = "#b8740e"
+light_foreground = "#b8740e"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#b8740e"
+hyprland_inactive_border = "#7f4e07"
+
+red = "#ffc34d"
+yellow = "#b8740e"
+orange = "#cd8c21"
+green = "#b8740e"
+cyan = "#dc9c2e"
+blue = "#e6a737"
+magenta = "#ffc34d"
+brown = "#785112"
+
+bright_red = "#ffd074"
+bright_yellow = "#c89343"
+bright_green = "#c89343"
+bright_cyan = "#e4b25c"
+bright_blue = "#ecba63"
+bright_magenta = "#ffd074"

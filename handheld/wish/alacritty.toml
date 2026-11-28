@@ -1,0 +1,44 @@
+# Handheld Wish GB — alacritty
+[colors.primary]
+background = "#8be5ff"
+foreground = "#622e4c"
+
+[colors.cursor]
+text = "#8be5ff"
+cursor = "#7550e8"
+
+[colors.vi_mode_cursor]
+text = "#8be5ff"
+cursor = "#693a83"
+
+[colors.search.matches]
+foreground = "#8be5ff"
+background = "#622e4c"
+
+[colors.search.focused_match]
+foreground = "#8be5ff"
+background = "#7550e8"
+
+[colors.selection]
+text = "#622e4c"
+background = "#82a9f6"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#622e4c"
+green = "#6142c1"
+yellow = "#6142c1"
+blue = "#693a83"
+magenta = "#622e4c"
+cyan = "#6c3f9a"
+white = "#6a70dc"
+
+[colors.bright]
+black = "#7550e8"
+red = "#50263e"
+green = "#50369e"
+yellow = "#50369e"
+blue = "#56306b"
+magenta = "#50263e"
+cyan = "#59347e"
+white = "#bdbdb8"

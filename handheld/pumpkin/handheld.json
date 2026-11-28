@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "pumpkin",
+ "title": "Handheld Pumpkin GB",
+ "author": "Isa",
+ "c0": "#142b23",
+ "c1": "#19692c",
+ "c2": "#e06e16",
+ "c3": "#f7db7e",
+ "invert": false,
+ "bg": "#f7db7e",
+ "ink": "#142b23",
+ "mid": "#19692c",
+ "soft": "#e06e16",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

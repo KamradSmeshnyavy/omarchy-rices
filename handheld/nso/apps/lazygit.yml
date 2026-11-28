@@ -1,0 +1,17 @@
+# Handheld DMG-NSO — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#375923", bold]
+    inactiveBorderColor: ["#578025"]
+    searchingActiveBorderColor: ["#1f3e2e", bold]
+    optionsTextColor: ["#223d23"]
+    selectedLineBgColor: ["#6c9421"]
+    inactiveViewSelectedLineBgColor: ["#7ca024"]
+    cherryPickedCommitFgColor: ["#1f3e2e"]
+    cherryPickedCommitBgColor: ["#6c9421"]
+    markedBaseCommitFgColor: ["#223d23"]
+    markedBaseCommitBgColor: ["#6c9421"]
+    unstagedChangesColor: ["#1f3e2e"]
+    defaultFgColor: ["#1f3e2e"]
+  authorColors:
+    "*": "#233e21"

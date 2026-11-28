@@ -1,0 +1,39 @@
+# Handheld AYY4 — omarchy-rices/handheld (свой пиксельный райс; палитра AYY4 — Polyducks, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#d46363"
+cursor = "#d46363"
+selection = "#f7c1b2"
+selection_foreground = "#00303b"
+selection_background = "#f7c1b2"
+muted = "#d46363"
+
+background = "#f1f2da"
+dark_background = "#f8e0b8"
+darker_background = "#f8e0b8"
+lighter_background = "#ffce96"
+
+foreground = "#00303b"
+dark_foreground = "#d46363"
+light_foreground = "#a54d4d"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#d46363"
+hyprland_inactive_border = "#ffa286"
+
+red = "#00303b"
+yellow = "#a54d4d"
+orange = "#9d5659"
+green = "#a54d4d"
+cyan = "#805459"
+blue = "#594950"
+magenta = "#00303b"
+brown = "#c39c93"
+
+bright_red = "#002730"
+bright_yellow = "#873f3f"
+bright_green = "#873f3f"
+bright_cyan = "#694549"
+bright_blue = "#493c42"
+bright_magenta = "#002730"

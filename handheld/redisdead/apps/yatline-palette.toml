@@ -1,0 +1,12 @@
+# Handheld Red is Dead — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#860020"
+magenta = "#11070a"
+red = "#11070a"
+yellow = "#11070a"
+green = "#860020"
+cyan = "#4c0415"
+blue = "#3a0512"
+foreground = "#11070a"
+background = "#fffcfe"
+dark_background = "#ff7e8a"
+lighter_background = "#ff0015"

@@ -1,0 +1,12 @@
+# Handheld Mist GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#1e606e"
+magenta = "#2d1b00"
+red = "#2d1b00"
+yellow = "#2d1b00"
+green = "#1e606e"
+cyan = "#263e37"
+blue = "#283326"
+foreground = "#2d1b00"
+background = "#c4f0c2"
+dark_background = "#8fd4b5"
+lighter_background = "#5ab9a8"

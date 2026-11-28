@@ -1,0 +1,44 @@
+# Handheld SpaceHaze — alacritty
+[colors.primary]
+background = "#f8e3c4"
+foreground = "#0b0630"
+
+[colors.cursor]
+text = "#f8e3c4"
+cursor = "#6b1fb1"
+
+[colors.vi_mode_cursor]
+text = "#f8e3c4"
+cursor = "#2d0f5d"
+
+[colors.search.matches]
+foreground = "#f8e3c4"
+background = "#0b0630"
+
+[colors.search.focused_match]
+foreground = "#f8e3c4"
+background = "#6b1fb1"
+
+[colors.selection]
+text = "#0b0630"
+background = "#c095bc"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#0b0630"
+green = "#6b1fb1"
+yellow = "#6b1fb1"
+blue = "#2d0f5d"
+magenta = "#0b0630"
+cyan = "#3b1270"
+white = "#9c2aa3"
+
+[colors.bright]
+black = "#6b1fb1"
+red = "#090527"
+green = "#581991"
+yellow = "#581991"
+blue = "#250c4c"
+magenta = "#090527"
+cyan = "#300f5c"
+white = "#bdbdb8"

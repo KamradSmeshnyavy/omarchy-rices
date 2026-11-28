@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "coldfire",
+ "title": "Handheld Coldfire GB",
+ "author": "Kerrie Lake",
+ "c0": "#46425e",
+ "c1": "#5b768d",
+ "c2": "#d17c7c",
+ "c3": "#f6c6a8",
+ "invert": false,
+ "bg": "#f6c6a8",
+ "ink": "#46425e",
+ "mid": "#5b768d",
+ "soft": "#d17c7c",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

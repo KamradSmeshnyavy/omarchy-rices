@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "ayy4",
+ "title": "Handheld AYY4",
+ "author": "Polyducks",
+ "c0": "#00303b",
+ "c1": "#ff7777",
+ "c2": "#ffce96",
+ "c3": "#f1f2da",
+ "invert": false,
+ "bg": "#f1f2da",
+ "ink": "#00303b",
+ "mid": "#ff7777",
+ "soft": "#ffce96",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

@@ -1,0 +1,44 @@
+# Handheld Nostalgia — alacritty
+[colors.primary]
+background = "#d0d058"
+foreground = "#405010"
+
+[colors.cursor]
+text = "#d0d058"
+cursor = "#637124"
+
+[colors.vi_mode_cursor]
+text = "#d0d058"
+cursor = "#4c5b17"
+
+[colors.search.matches]
+foreground = "#d0d058"
+background = "#405010"
+
+[colors.search.focused_match]
+foreground = "#d0d058"
+background = "#637124"
+
+[colors.selection]
+text = "#405010"
+background = "#aab045"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#405010"
+green = "#4d581c"
+yellow = "#4d581c"
+blue = "#4c5b17"
+magenta = "#405010"
+cyan = "#495617"
+white = "#889434"
+
+[colors.bright]
+black = "#637124"
+red = "#34420d"
+green = "#3f4817"
+yellow = "#3f4817"
+blue = "#3e4b13"
+magenta = "#34420d"
+cyan = "#3c4713"
+white = "#bdbdb8"

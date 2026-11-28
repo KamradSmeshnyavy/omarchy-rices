@@ -1,0 +1,39 @@
+# Handheld Nostalgia — omarchy-rices/handheld (свой пиксельный райс; палитра Nostalgia — WildLeoKnight, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#637124"
+cursor = "#637124"
+selection = "#aab045"
+selection_foreground = "#405010"
+selection_background = "#aab045"
+muted = "#637124"
+
+background = "#d0d058"
+dark_background = "#b8bc4c"
+darker_background = "#b8bc4c"
+lighter_background = "#a0a840"
+
+foreground = "#405010"
+dark_foreground = "#637124"
+light_foreground = "#4d581c"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#637124"
+hyprland_inactive_border = "#889434"
+
+red = "#405010"
+yellow = "#4d581c"
+orange = "#4c5919"
+green = "#4d581c"
+cyan = "#495617"
+blue = "#4c5b17"
+magenta = "#405010"
+brown = "#878f35"
+
+bright_red = "#34420d"
+bright_yellow = "#3f4817"
+bright_green = "#3f4817"
+bright_cyan = "#3c4713"
+bright_blue = "#3e4b13"
+bright_magenta = "#34420d"

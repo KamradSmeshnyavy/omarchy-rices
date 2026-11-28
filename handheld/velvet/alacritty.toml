@@ -1,0 +1,44 @@
+# Handheld Velvet Cherry GB — alacritty
+[colors.primary]
+background = "#2d162c"
+foreground = "#9d7dab"
+
+[colors.cursor]
+text = "#2d162c"
+cursor = "#8a658a"
+
+[colors.vi_mode_cursor]
+text = "#2d162c"
+cursor = "#9e80a6"
+
+[colors.search.matches]
+foreground = "#2d162c"
+background = "#9d7dab"
+
+[colors.search.focused_match]
+foreground = "#2d162c"
+background = "#8a658a"
+
+[colors.selection]
+text = "#9d7dab"
+background = "#452444"
+
+[colors.normal]
+black = "#54305d"
+red = "#9d7dab"
+green = "#9e7f9e"
+yellow = "#9e7f9e"
+blue = "#9e80a6"
+magenta = "#9d7dab"
+cyan = "#9e80a4"
+white = "#9e7f9e"
+
+[colors.bright]
+black = "#8a658a"
+red = "#b39abd"
+green = "#b39bb3"
+yellow = "#b39bb3"
+blue = "#b39cba"
+magenta = "#b39abd"
+cyan = "#b39cb8"
+white = "#ffffff"

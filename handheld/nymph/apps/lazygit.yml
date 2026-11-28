@@ -1,0 +1,17 @@
+# Handheld Nymph GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#446176", bold]
+    inactiveBorderColor: ["#428686"]
+    searchingActiveBorderColor: ["#2c2137", bold]
+    optionsTextColor: ["#34374d"]
+    selectedLineBgColor: ["#3fac95"]
+    inactiveViewSelectedLineBgColor: ["#70ce90"]
+    cherryPickedCommitFgColor: ["#2c2137"]
+    cherryPickedCommitBgColor: ["#3fac95"]
+    markedBaseCommitFgColor: ["#34374d"]
+    markedBaseCommitBgColor: ["#3fac95"]
+    unstagedChangesColor: ["#2c2137"]
+    defaultFgColor: ["#2c2137"]
+  authorColors:
+    "*": "#384156"

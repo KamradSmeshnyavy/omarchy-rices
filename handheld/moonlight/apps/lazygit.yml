@@ -1,0 +1,17 @@
+# Handheld Moonlight GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#36868f", bold]
+    inactiveBorderColor: ["#2b5e80"]
+    searchingActiveBorderColor: ["#5fc75d", bold]
+    optionsTextColor: ["#51b06e"]
+    selectedLineBgColor: ["#203671"]
+    inactiveViewSelectedLineBgColor: ["#181e4f"]
+    cherryPickedCommitFgColor: ["#5fc75d"]
+    cherryPickedCommitBgColor: ["#203671"]
+    markedBaseCommitFgColor: ["#51b06e"]
+    markedBaseCommitBgColor: ["#203671"]
+    unstagedChangesColor: ["#5fc75d"]
+    defaultFgColor: ["#5fc75d"]
+  authorColors:
+    "*": "#4aa676"

@@ -1,0 +1,39 @@
+# Handheld Red is Dead — omarchy-rices/handheld (свой пиксельный райс; палитра Red is Dead — Devine Devine, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#860020"
+cursor = "#860020"
+selection = "#cf97a5"
+selection_foreground = "#11070a"
+selection_background = "#cf97a5"
+muted = "#860020"
+
+background = "#fffcfe"
+dark_background = "#ff7e8a"
+darker_background = "#ff7e8a"
+lighter_background = "#ff0015"
+
+foreground = "#11070a"
+dark_foreground = "#860020"
+light_foreground = "#860020"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#860020"
+hyprland_inactive_border = "#c2001a"
+
+red = "#11070a"
+yellow = "#860020"
+orange = "#630219"
+green = "#860020"
+cyan = "#4c0415"
+blue = "#3a0512"
+magenta = "#11070a"
+brown = "#a97280"
+
+bright_red = "#0e0608"
+bright_yellow = "#6e001a"
+bright_green = "#6e001a"
+bright_cyan = "#3e0311"
+bright_blue = "#30040f"
+bright_magenta = "#0e0608"

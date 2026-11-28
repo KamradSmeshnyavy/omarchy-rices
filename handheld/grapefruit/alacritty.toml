@@ -1,0 +1,44 @@
+# Handheld Grapefruit — alacritty
+[colors.primary]
+background = "#fff5dd"
+foreground = "#65296c"
+
+[colors.cursor]
+text = "#fff5dd"
+cursor = "#b76591"
+
+[colors.vi_mode_cursor]
+text = "#fff5dd"
+cursor = "#823e79"
+
+[colors.search.matches]
+foreground = "#fff5dd"
+background = "#65296c"
+
+[colors.search.focused_match]
+foreground = "#fff5dd"
+background = "#b76591"
+
+[colors.selection]
+text = "#65296c"
+background = "#e2bbbf"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#65296c"
+green = "#a25980"
+yellow = "#a25980"
+blue = "#823e79"
+magenta = "#65296c"
+cyan = "#8e477e"
+white = "#d68c7e"
+
+[colors.bright]
+black = "#b76591"
+red = "#532259"
+green = "#854969"
+yellow = "#854969"
+blue = "#6b3363"
+magenta = "#532259"
+cyan = "#743a67"
+white = "#bdbdb8"

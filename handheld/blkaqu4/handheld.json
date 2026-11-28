@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "blkaqu4",
+ "title": "Handheld BLK AQU4",
+ "author": "BurakoIRL",
+ "c0": "#002b59",
+ "c1": "#005f8c",
+ "c2": "#00b9be",
+ "c3": "#9ff4e5",
+ "invert": false,
+ "bg": "#9ff4e5",
+ "ink": "#002b59",
+ "mid": "#005f8c",
+ "soft": "#00b9be",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

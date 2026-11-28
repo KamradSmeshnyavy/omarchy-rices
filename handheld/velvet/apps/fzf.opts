@@ -1,0 +1,5 @@
+# Handheld Velvet Cherry GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#2d162c,bg+:#412752,fg:#9e7f9e,fg+:#9d7dab
+--color=hl:#8a658a,hl+:#8a658a,info:#8a658a,prompt:#8a658a
+--color=pointer:#8a658a,marker:#9e7f9e,spinner:#9e80a6,header:#9d7dab
+--color=border:#54305d,label:#9d7dab,query:#9d7dab,selected-bg:#452444

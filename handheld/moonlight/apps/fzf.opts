@@ -1,0 +1,5 @@
+# Handheld Moonlight GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0f052d,bg+:#203671,fg:#36868f,fg+:#5fc75d
+--color=hl:#36868f,hl+:#36868f,info:#36868f,prompt:#36868f
+--color=pointer:#36868f,marker:#36868f,spinner:#51b06e,header:#5fc75d
+--color=border:#2b5e80,label:#5fc75d,query:#5fc75d,selected-bg:#1f3954

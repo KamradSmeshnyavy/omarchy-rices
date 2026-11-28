@@ -1,0 +1,39 @@
+# Handheld Coldfire GB — omarchy-rices/handheld (свой пиксельный райс; палитра Coldfire GB — Kerrie Lake, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#5b768d"
+cursor = "#5b768d"
+selection = "#b8a69d"
+selection_foreground = "#46425e"
+selection_background = "#b8a69d"
+muted = "#5b768d"
+
+background = "#f6c6a8"
+dark_background = "#e4a192"
+darker_background = "#e4a192"
+lighter_background = "#d17c7c"
+
+foreground = "#46425e"
+dark_foreground = "#5b768d"
+light_foreground = "#435668"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#5b768d"
+hyprland_inactive_border = "#967984"
+
+red = "#46425e"
+yellow = "#435668"
+orange = "#4b5a70"
+green = "#435668"
+cyan = "#4b566f"
+blue = "#4d546e"
+magenta = "#46425e"
+brown = "#988b89"
+
+bright_red = "#39364d"
+bright_yellow = "#374755"
+bright_green = "#374755"
+bright_cyan = "#3e475b"
+bright_blue = "#3f455a"
+bright_magenta = "#39364d"

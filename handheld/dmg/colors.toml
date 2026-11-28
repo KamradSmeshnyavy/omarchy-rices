@@ -1,0 +1,39 @@
+# Handheld Зелёный — omarchy-rices/handheld (свой пиксельный райс; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#306230"
+cursor = "#306230"
+selection = "#70981c"
+selection_foreground = "#0f380f"
+selection_background = "#70981c"
+muted = "#306230"
+
+background = "#9bbc0f"
+dark_background = "#93b40f"
+darker_background = "#93b40f"
+lighter_background = "#8bac0f"
+
+foreground = "#0f380f"
+dark_foreground = "#306230"
+light_foreground = "#234723"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#306230"
+hyprland_inactive_border = "#5e8720"
+
+red = "#0f380f"
+yellow = "#234723"
+orange = "#224b22"
+green = "#234723"
+cyan = "#1e481e"
+blue = "#1b471b"
+magenta = "#0f380f"
+brown = "#587e19"
+
+bright_red = "#0c2e0c"
+bright_yellow = "#1d3a1d"
+bright_green = "#1d3a1d"
+bright_cyan = "#193b19"
+bright_blue = "#163a16"
+bright_magenta = "#0c2e0c"

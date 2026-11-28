@@ -1,0 +1,44 @@
+# Handheld AYY4 — alacritty
+[colors.primary]
+background = "#f1f2da"
+foreground = "#00303b"
+
+[colors.cursor]
+text = "#f1f2da"
+cursor = "#d46363"
+
+[colors.vi_mode_cursor]
+text = "#f1f2da"
+cursor = "#594950"
+
+[colors.search.matches]
+foreground = "#f1f2da"
+background = "#00303b"
+
+[colors.search.focused_match]
+foreground = "#f1f2da"
+background = "#d46363"
+
+[colors.selection]
+text = "#00303b"
+background = "#f7c1b2"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#00303b"
+green = "#a54d4d"
+yellow = "#a54d4d"
+blue = "#594950"
+magenta = "#00303b"
+cyan = "#805459"
+white = "#ffa286"
+
+[colors.bright]
+black = "#d46363"
+red = "#002730"
+green = "#873f3f"
+yellow = "#873f3f"
+blue = "#493c42"
+magenta = "#002730"
+cyan = "#694549"
+white = "#bdbdb8"

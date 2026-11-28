@@ -1,0 +1,12 @@
+# Handheld Nymph GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#446176"
+magenta = "#2c2137"
+red = "#2c2137"
+yellow = "#2c2137"
+green = "#446176"
+cyan = "#384156"
+blue = "#34374d"
+foreground = "#2c2137"
+background = "#a1ef8c"
+dark_background = "#70ce90"
+lighter_background = "#3fac95"

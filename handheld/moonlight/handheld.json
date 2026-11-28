@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "moonlight",
+ "title": "Handheld Moonlight GB",
+ "author": "Tofu",
+ "c0": "#0f052d",
+ "c1": "#203671",
+ "c2": "#36868f",
+ "c3": "#5fc75d",
+ "invert": true,
+ "bg": "#0f052d",
+ "ink": "#5fc75d",
+ "mid": "#36868f",
+ "soft": "#203671",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

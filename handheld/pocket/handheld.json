@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "pocket",
+ "title": "Handheld Серый",
+ "author": "",
+ "c0": "#222420",
+ "c1": "#4e5340",
+ "c2": "#8b9474",
+ "c3": "#c5cba8",
+ "invert": false,
+ "bg": "#c5cba8",
+ "ink": "#222420",
+ "mid": "#4e5340",
+ "soft": "#8b9474",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

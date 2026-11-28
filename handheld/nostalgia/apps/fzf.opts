@@ -1,0 +1,5 @@
+# Handheld Nostalgia — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#d0d058,bg+:#a0a840,fg:#4d581c,fg+:#405010
+--color=hl:#637124,hl+:#637124,info:#637124,prompt:#637124
+--color=pointer:#637124,marker:#4d581c,spinner:#4c5b17,header:#405010
+--color=border:#889434,label:#405010,query:#405010,selected-bg:#aab045

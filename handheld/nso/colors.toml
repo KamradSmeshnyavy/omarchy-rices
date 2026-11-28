@@ -1,0 +1,39 @@
+# Handheld DMG-NSO — omarchy-rices/handheld (свой пиксельный райс; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#375923"
+cursor = "#375923"
+selection = "#6e9328"
+selection_foreground = "#1f3e2e"
+selection_background = "#6e9328"
+muted = "#375923"
+
+background = "#8cad28"
+dark_background = "#7ca024"
+darker_background = "#7ca024"
+lighter_background = "#6c9421"
+
+foreground = "#1f3e2e"
+dark_foreground = "#375923"
+light_foreground = "#263e18"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#375923"
+hyprland_inactive_border = "#578025"
+
+red = "#1f3e2e"
+yellow = "#263e18"
+orange = "#253d1b"
+green = "#263e18"
+cyan = "#233e21"
+blue = "#223d23"
+magenta = "#1f3e2e"
+brown = "#536f21"
+
+bright_red = "#193326"
+bright_yellow = "#1f3314"
+bright_green = "#1f3314"
+bright_cyan = "#1d331b"
+bright_blue = "#1c321d"
+bright_magenta = "#193326"

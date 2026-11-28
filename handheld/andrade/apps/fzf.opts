@@ -1,0 +1,5 @@
+# Handheld Andrade Gameboy — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#e3eec0,bg+:#aeba89,fg:#5e6745,fg+:#202020
+--color=hl:#5e6745,hl+:#5e6745,info:#5e6745,prompt:#5e6745
+--color=pointer:#5e6745,marker:#5e6745,spinner:#36392d,header:#202020
+--color=border:#869067,label:#202020,query:#202020,selected-bg:#aeb88f

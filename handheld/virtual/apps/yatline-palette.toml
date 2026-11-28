@@ -1,0 +1,12 @@
+# Handheld Красный — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#b02b2b"
+magenta = "#ff3030"
+red = "#ff3030"
+yellow = "#ff3030"
+green = "#c15a5a"
+cyan = "#d83f3f"
+blue = "#e23939"
+foreground = "#ff3030"
+background = "#0c0000"
+dark_background = "#2b0000"
+lighter_background = "#4a0000"

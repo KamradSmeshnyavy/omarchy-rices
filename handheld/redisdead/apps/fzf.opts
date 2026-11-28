@@ -1,0 +1,5 @@
+# Handheld Red is Dead — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fffcfe,bg+:#ff0015,fg:#860020,fg+:#11070a
+--color=hl:#860020,hl+:#860020,info:#860020,prompt:#860020
+--color=pointer:#860020,marker:#860020,spinner:#3a0512,header:#11070a
+--color=border:#c2001a,label:#11070a,query:#11070a,selected-bg:#cf97a5

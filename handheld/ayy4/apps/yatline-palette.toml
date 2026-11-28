@@ -1,0 +1,12 @@
+# Handheld AYY4 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#d46363"
+magenta = "#00303b"
+red = "#00303b"
+yellow = "#00303b"
+green = "#a54d4d"
+cyan = "#805459"
+blue = "#594950"
+foreground = "#00303b"
+background = "#f1f2da"
+dark_background = "#f8e0b8"
+lighter_background = "#ffce96"

@@ -1,0 +1,39 @@
+# Handheld Lava-GB — omarchy-rices/handheld (свой пиксельный райс; палитра Lava-GB — Aero, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#4a2480"
+cursor = "#4a2480"
+selection = "#b76480"
+selection_foreground = "#051f39"
+selection_background = "#b76480"
+muted = "#4a2480"
+
+background = "#ff8e80"
+dark_background = "#e2648e"
+darker_background = "#e2648e"
+lighter_background = "#c53a9d"
+
+foreground = "#051f39"
+dark_foreground = "#4a2480"
+light_foreground = "#4a2480"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#4a2480"
+hyprland_inactive_border = "#882f8e"
+
+red = "#051f39"
+yellow = "#4a2480"
+orange = "#35226b"
+green = "#4a2480"
+cyan = "#28225c"
+blue = "#1d2152"
+magenta = "#051f39"
+brown = "#905374"
+
+bright_red = "#04192f"
+bright_yellow = "#3d1e69"
+bright_green = "#3d1e69"
+bright_cyan = "#211c4b"
+bright_blue = "#181b43"
+bright_magenta = "#04192f"

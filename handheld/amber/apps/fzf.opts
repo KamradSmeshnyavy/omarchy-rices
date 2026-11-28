@@ -1,0 +1,5 @@
+# Handheld Янтарь — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#110900,bg+:#462700,fg:#b8740e,fg+:#ffc34d
+--color=hl:#b8740e,hl+:#b8740e,info:#b8740e,prompt:#b8740e
+--color=pointer:#b8740e,marker:#b8740e,spinner:#e6a737,header:#ffc34d
+--color=border:#7f4e07,label:#ffc34d,query:#ffc34d,selected-bg:#543406

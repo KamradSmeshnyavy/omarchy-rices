@@ -1,0 +1,12 @@
+[theme]
+name = "omarchy"
+
+[colors]
+AlertInfo = "#234723"
+AlertWarn = "#234723"
+AlertError = "#0f380f"
+Annotation = "#1b471b"
+Base = "#0f380f"
+Guidance = "#306230"
+Important = "#306230"
+Title = "#0f380f"

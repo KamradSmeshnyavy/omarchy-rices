@@ -1,0 +1,17 @@
+# Handheld Янтарь — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#b8740e", bold]
+    inactiveBorderColor: ["#7f4e07"]
+    searchingActiveBorderColor: ["#ffc34d", bold]
+    optionsTextColor: ["#e6a737"]
+    selectedLineBgColor: ["#462700"]
+    inactiveViewSelectedLineBgColor: ["#2c1800"]
+    cherryPickedCommitFgColor: ["#ffc34d"]
+    cherryPickedCommitBgColor: ["#462700"]
+    markedBaseCommitFgColor: ["#e6a737"]
+    markedBaseCommitBgColor: ["#462700"]
+    unstagedChangesColor: ["#ffc34d"]
+    defaultFgColor: ["#ffc34d"]
+  authorColors:
+    "*": "#dc9c2e"

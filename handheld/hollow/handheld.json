@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "hollow",
+ "title": "Handheld Hollow",
+ "author": "Poltergasm",
+ "c0": "#0f0f1b",
+ "c1": "#565a75",
+ "c2": "#c6b7be",
+ "c3": "#fafbf6",
+ "invert": false,
+ "bg": "#fafbf6",
+ "ink": "#0f0f1b",
+ "mid": "#565a75",
+ "soft": "#c6b7be",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

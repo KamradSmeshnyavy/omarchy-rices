@@ -1,0 +1,44 @@
+# Handheld Coldfire GB — alacritty
+[colors.primary]
+background = "#f6c6a8"
+foreground = "#46425e"
+
+[colors.cursor]
+text = "#f6c6a8"
+cursor = "#5b768d"
+
+[colors.vi_mode_cursor]
+text = "#f6c6a8"
+cursor = "#4d546e"
+
+[colors.search.matches]
+foreground = "#f6c6a8"
+background = "#46425e"
+
+[colors.search.focused_match]
+foreground = "#f6c6a8"
+background = "#5b768d"
+
+[colors.selection]
+text = "#46425e"
+background = "#b8a69d"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#46425e"
+green = "#435668"
+yellow = "#435668"
+blue = "#4d546e"
+magenta = "#46425e"
+cyan = "#4b566f"
+white = "#967984"
+
+[colors.bright]
+black = "#5b768d"
+red = "#39364d"
+green = "#374755"
+yellow = "#374755"
+blue = "#3f455a"
+magenta = "#39364d"
+cyan = "#3e475b"
+white = "#bdbdb8"

@@ -1,0 +1,12 @@
+# Handheld Rustic GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#764462"
+magenta = "#2c2137"
+red = "#2c2137"
+yellow = "#2c2137"
+green = "#6f405c"
+cyan = "#51324c"
+blue = "#462d46"
+foreground = "#2c2137"
+background = "#edb4a1"
+dark_background = "#cb8e84"
+lighter_background = "#a96868"

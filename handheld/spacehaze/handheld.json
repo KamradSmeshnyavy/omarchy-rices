@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "spacehaze",
+ "title": "Handheld SpaceHaze",
+ "author": "WildLeoKnight",
+ "c0": "#0b0630",
+ "c1": "#6b1fb1",
+ "c2": "#cc3495",
+ "c3": "#f8e3c4",
+ "invert": false,
+ "bg": "#f8e3c4",
+ "ink": "#0b0630",
+ "mid": "#6b1fb1",
+ "soft": "#cc3495",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

@@ -1,0 +1,12 @@
+# Handheld Серый — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#4e5340"
+magenta = "#222420"
+red = "#222420"
+yellow = "#222420"
+green = "#4e5340"
+cyan = "#383c30"
+blue = "#31342b"
+foreground = "#222420"
+background = "#c5cba8"
+dark_background = "#a8b08e"
+lighter_background = "#8b9474"

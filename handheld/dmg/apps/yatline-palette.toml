@@ -1,0 +1,12 @@
+# Handheld Зелёный — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#306230"
+magenta = "#0f380f"
+red = "#0f380f"
+yellow = "#0f380f"
+green = "#234723"
+cyan = "#1e481e"
+blue = "#1b471b"
+foreground = "#0f380f"
+background = "#9bbc0f"
+dark_background = "#93b40f"
+lighter_background = "#8bac0f"

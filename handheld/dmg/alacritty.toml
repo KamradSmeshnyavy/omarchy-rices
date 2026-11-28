@@ -1,0 +1,44 @@
+# Handheld Зелёный — alacritty
+[colors.primary]
+background = "#9bbc0f"
+foreground = "#0f380f"
+
+[colors.cursor]
+text = "#9bbc0f"
+cursor = "#306230"
+
+[colors.vi_mode_cursor]
+text = "#9bbc0f"
+cursor = "#1b471b"
+
+[colors.search.matches]
+foreground = "#9bbc0f"
+background = "#0f380f"
+
+[colors.search.focused_match]
+foreground = "#9bbc0f"
+background = "#306230"
+
+[colors.selection]
+text = "#0f380f"
+background = "#70981c"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#0f380f"
+green = "#234723"
+yellow = "#234723"
+blue = "#1b471b"
+magenta = "#0f380f"
+cyan = "#1e481e"
+white = "#5e8720"
+
+[colors.bright]
+black = "#306230"
+red = "#0c2e0c"
+green = "#1d3a1d"
+yellow = "#1d3a1d"
+blue = "#163a16"
+magenta = "#0c2e0c"
+cyan = "#193b19"
+white = "#bdbdb8"

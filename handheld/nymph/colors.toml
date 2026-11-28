@@ -1,0 +1,39 @@
+# Handheld Nymph GB — omarchy-rices/handheld (свой пиксельный райс; палитра Nymph GB — Kerrie Lake, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#446176"
+cursor = "#446176"
+selection = "#7cb683"
+selection_foreground = "#2c2137"
+selection_background = "#7cb683"
+muted = "#446176"
+
+background = "#a1ef8c"
+dark_background = "#70ce90"
+darker_background = "#70ce90"
+lighter_background = "#3fac95"
+
+foreground = "#2c2137"
+dark_foreground = "#446176"
+light_foreground = "#446176"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#446176"
+hyprland_inactive_border = "#428686"
+
+red = "#2c2137"
+yellow = "#446176"
+orange = "#3d4e63"
+green = "#446176"
+cyan = "#384156"
+blue = "#34374d"
+magenta = "#2c2137"
+brown = "#6a9675"
+
+bright_red = "#241b2d"
+bright_yellow = "#385061"
+bright_green = "#385061"
+bright_cyan = "#2e3547"
+bright_blue = "#2b2d3f"
+bright_magenta = "#241b2d"

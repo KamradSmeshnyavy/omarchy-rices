@@ -1,0 +1,17 @@
+# Handheld Coldfire GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#5b768d", bold]
+    inactiveBorderColor: ["#967984"]
+    searchingActiveBorderColor: ["#46425e", bold]
+    optionsTextColor: ["#4d546e"]
+    selectedLineBgColor: ["#d17c7c"]
+    inactiveViewSelectedLineBgColor: ["#e4a192"]
+    cherryPickedCommitFgColor: ["#46425e"]
+    cherryPickedCommitBgColor: ["#d17c7c"]
+    markedBaseCommitFgColor: ["#4d546e"]
+    markedBaseCommitBgColor: ["#d17c7c"]
+    unstagedChangesColor: ["#46425e"]
+    defaultFgColor: ["#46425e"]
+  authorColors:
+    "*": "#4b566f"

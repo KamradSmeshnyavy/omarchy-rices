@@ -1,0 +1,17 @@
+# Handheld Mist GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#1e606e", bold]
+    inactiveBorderColor: ["#3c8c8b"]
+    searchingActiveBorderColor: ["#2d1b00", bold]
+    optionsTextColor: ["#283326"]
+    selectedLineBgColor: ["#5ab9a8"]
+    inactiveViewSelectedLineBgColor: ["#8fd4b5"]
+    cherryPickedCommitFgColor: ["#2d1b00"]
+    cherryPickedCommitBgColor: ["#5ab9a8"]
+    markedBaseCommitFgColor: ["#283326"]
+    markedBaseCommitBgColor: ["#5ab9a8"]
+    unstagedChangesColor: ["#2d1b00"]
+    defaultFgColor: ["#2d1b00"]
+  authorColors:
+    "*": "#263e37"

@@ -1,0 +1,39 @@
+# Handheld Andrade Gameboy — omarchy-rices/handheld (свой пиксельный райс; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#5e6745"
+cursor = "#5e6745"
+selection = "#aeb88f"
+selection_foreground = "#202020"
+selection_background = "#aeb88f"
+muted = "#5e6745"
+
+background = "#e3eec0"
+dark_background = "#c8d4a4"
+darker_background = "#c8d4a4"
+lighter_background = "#aeba89"
+
+foreground = "#202020"
+dark_foreground = "#5e6745"
+light_foreground = "#5e6745"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#5e6745"
+hyprland_inactive_border = "#869067"
+
+red = "#202020"
+yellow = "#5e6745"
+orange = "#4b523a"
+green = "#5e6745"
+cyan = "#3f4432"
+blue = "#36392d"
+magenta = "#202020"
+brown = "#8f9876"
+
+bright_red = "#1a1a1a"
+bright_yellow = "#4d5439"
+bright_green = "#4d5439"
+bright_cyan = "#343829"
+bright_blue = "#2c2f25"
+bright_magenta = "#1a1a1a"

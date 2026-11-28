@@ -1,0 +1,5 @@
+# Handheld Rustic GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#edb4a1,bg+:#a96868,fg:#6f405c,fg+:#2c2137
+--color=hl:#764462,hl+:#764462,info:#764462,prompt:#764462
+--color=pointer:#764462,marker:#6f405c,spinner:#462d46,header:#2c2137
+--color=border:#905665,label:#2c2137,query:#2c2137,selected-bg:#bd8788

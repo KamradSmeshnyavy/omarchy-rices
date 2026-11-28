@@ -1,0 +1,12 @@
+# Handheld Янтарь — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#b8740e"
+magenta = "#ffc34d"
+red = "#ffc34d"
+yellow = "#ffc34d"
+green = "#b8740e"
+cyan = "#dc9c2e"
+blue = "#e6a737"
+foreground = "#ffc34d"
+background = "#110900"
+dark_background = "#2c1800"
+lighter_background = "#462700"

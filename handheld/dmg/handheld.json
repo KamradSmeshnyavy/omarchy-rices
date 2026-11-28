@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "dmg",
+ "title": "Handheld Зелёный",
+ "author": "",
+ "c0": "#0f380f",
+ "c1": "#306230",
+ "c2": "#8bac0f",
+ "c3": "#9bbc0f",
+ "invert": false,
+ "bg": "#9bbc0f",
+ "ink": "#0f380f",
+ "mid": "#306230",
+ "soft": "#8bac0f",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

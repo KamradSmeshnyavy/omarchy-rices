@@ -1,0 +1,17 @@
+# Handheld Red is Dead — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#860020", bold]
+    inactiveBorderColor: ["#c2001a"]
+    searchingActiveBorderColor: ["#11070a", bold]
+    optionsTextColor: ["#3a0512"]
+    selectedLineBgColor: ["#ff0015"]
+    inactiveViewSelectedLineBgColor: ["#ff7e8a"]
+    cherryPickedCommitFgColor: ["#11070a"]
+    cherryPickedCommitBgColor: ["#ff0015"]
+    markedBaseCommitFgColor: ["#3a0512"]
+    markedBaseCommitBgColor: ["#ff0015"]
+    unstagedChangesColor: ["#11070a"]
+    defaultFgColor: ["#11070a"]
+  authorColors:
+    "*": "#4c0415"

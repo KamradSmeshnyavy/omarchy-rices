@@ -1,0 +1,44 @@
+# Handheld Серый — alacritty
+[colors.primary]
+background = "#c5cba8"
+foreground = "#222420"
+
+[colors.cursor]
+text = "#c5cba8"
+cursor = "#4e5340"
+
+[colors.vi_mode_cursor]
+text = "#c5cba8"
+cursor = "#31342b"
+
+[colors.search.matches]
+foreground = "#c5cba8"
+background = "#222420"
+
+[colors.search.focused_match]
+foreground = "#c5cba8"
+background = "#4e5340"
+
+[colors.selection]
+text = "#222420"
+background = "#959b7e"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#222420"
+green = "#4e5340"
+yellow = "#4e5340"
+blue = "#31342b"
+magenta = "#222420"
+cyan = "#383c30"
+white = "#6c745a"
+
+[colors.bright]
+black = "#4e5340"
+red = "#1c1e1a"
+green = "#404434"
+yellow = "#404434"
+blue = "#282b23"
+magenta = "#1c1e1a"
+cyan = "#2e3127"
+white = "#bdbdb8"

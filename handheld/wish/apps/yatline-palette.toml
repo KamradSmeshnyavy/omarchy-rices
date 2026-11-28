@@ -1,0 +1,12 @@
+# Handheld Wish GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#7550e8"
+magenta = "#622e4c"
+red = "#622e4c"
+yellow = "#622e4c"
+green = "#6142c1"
+cyan = "#6c3f9a"
+blue = "#693a83"
+foreground = "#622e4c"
+background = "#8be5ff"
+dark_background = "#76bae7"
+lighter_background = "#608fcf"

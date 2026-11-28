@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "nostalgia",
+ "title": "Handheld Nostalgia",
+ "author": "WildLeoKnight",
+ "c0": "#405010",
+ "c1": "#708028",
+ "c2": "#a0a840",
+ "c3": "#d0d058",
+ "invert": false,
+ "bg": "#d0d058",
+ "ink": "#405010",
+ "mid": "#708028",
+ "soft": "#a0a840",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

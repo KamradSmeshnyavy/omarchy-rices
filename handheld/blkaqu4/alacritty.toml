@@ -1,0 +1,44 @@
+# Handheld BLK AQU4 — alacritty
+[colors.primary]
+background = "#9ff4e5"
+foreground = "#002b59"
+
+[colors.cursor]
+text = "#9ff4e5"
+cursor = "#005f8c"
+
+[colors.vi_mode_cursor]
+text = "#9ff4e5"
+cursor = "#003d6b"
+
+[colors.search.matches]
+foreground = "#9ff4e5"
+background = "#002b59"
+
+[colors.search.focused_match]
+foreground = "#9ff4e5"
+background = "#005f8c"
+
+[colors.selection]
+text = "#002b59"
+background = "#5fb8c1"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#002b59"
+green = "#005f8c"
+yellow = "#005f8c"
+blue = "#003d6b"
+magenta = "#002b59"
+cyan = "#004572"
+white = "#008ca5"
+
+[colors.bright]
+black = "#005f8c"
+red = "#002349"
+green = "#004e73"
+yellow = "#004e73"
+blue = "#003258"
+magenta = "#002349"
+cyan = "#00395d"
+white = "#bdbdb8"

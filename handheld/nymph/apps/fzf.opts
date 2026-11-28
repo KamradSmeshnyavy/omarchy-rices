@@ -1,0 +1,5 @@
+# Handheld Nymph GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#a1ef8c,bg+:#3fac95,fg:#446176,fg+:#2c2137
+--color=hl:#446176,hl+:#446176,info:#446176,prompt:#446176
+--color=pointer:#446176,marker:#446176,spinner:#34374d,header:#2c2137
+--color=border:#428686,label:#2c2137,query:#2c2137,selected-bg:#7cb683

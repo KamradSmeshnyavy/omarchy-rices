@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "icecream",
+ "title": "Handheld Ice Cream GB",
+ "author": "Kerrie Lake",
+ "c0": "#7c3f58",
+ "c1": "#eb6b6f",
+ "c2": "#f9a875",
+ "c3": "#fff6d3",
+ "invert": false,
+ "bg": "#fff6d3",
+ "ink": "#7c3f58",
+ "mid": "#eb6b6f",
+ "soft": "#f9a875",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

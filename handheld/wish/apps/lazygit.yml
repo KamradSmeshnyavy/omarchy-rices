@@ -1,0 +1,17 @@
+# Handheld Wish GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#7550e8", bold]
+    inactiveBorderColor: ["#6a70dc"]
+    searchingActiveBorderColor: ["#622e4c", bold]
+    optionsTextColor: ["#693a83"]
+    selectedLineBgColor: ["#608fcf"]
+    inactiveViewSelectedLineBgColor: ["#76bae7"]
+    cherryPickedCommitFgColor: ["#622e4c"]
+    cherryPickedCommitBgColor: ["#608fcf"]
+    markedBaseCommitFgColor: ["#693a83"]
+    markedBaseCommitBgColor: ["#608fcf"]
+    unstagedChangesColor: ["#622e4c"]
+    defaultFgColor: ["#622e4c"]
+  authorColors:
+    "*": "#6c3f9a"

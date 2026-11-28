@@ -1,0 +1,5 @@
+# Handheld Wish GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#8be5ff,bg+:#608fcf,fg:#6142c1,fg+:#622e4c
+--color=hl:#7550e8,hl+:#7550e8,info:#7550e8,prompt:#7550e8
+--color=pointer:#7550e8,marker:#6142c1,spinner:#693a83,header:#622e4c
+--color=border:#6a70dc,label:#622e4c,query:#622e4c,selected-bg:#82a9f6

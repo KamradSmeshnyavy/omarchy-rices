@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "lava",
+ "title": "Handheld Lava-GB",
+ "author": "Aero",
+ "c0": "#051f39",
+ "c1": "#4a2480",
+ "c2": "#c53a9d",
+ "c3": "#ff8e80",
+ "invert": false,
+ "bg": "#ff8e80",
+ "ink": "#051f39",
+ "mid": "#4a2480",
+ "soft": "#c53a9d",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

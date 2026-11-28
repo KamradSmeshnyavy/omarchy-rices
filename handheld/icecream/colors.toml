@@ -1,0 +1,39 @@
+# Handheld Ice Cream GB — omarchy-rices/handheld (свой пиксельный райс; палитра Ice Cream GB — Kerrie Lake, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#dd6568"
+cursor = "#dd6568"
+selection = "#f7beab"
+selection_foreground = "#7c3f58"
+selection_background = "#f7beab"
+muted = "#dd6568"
+
+background = "#fff6d3"
+dark_background = "#fccfa4"
+darker_background = "#fccfa4"
+lighter_background = "#f9a875"
+
+foreground = "#7c3f58"
+dark_foreground = "#dd6568"
+light_foreground = "#ad4f51"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#dd6568"
+hyprland_inactive_border = "#f28a72"
+
+red = "#7c3f58"
+yellow = "#ad4f51"
+orange = "#a84e56"
+green = "#ad4f51"
+cyan = "#a9505e"
+blue = "#a34e60"
+magenta = "#7c3f58"
+brown = "#cf9a8e"
+
+bright_red = "#663448"
+bright_yellow = "#8e4142"
+bright_green = "#8e4142"
+bright_cyan = "#8b424d"
+bright_blue = "#86404f"
+bright_magenta = "#663448"

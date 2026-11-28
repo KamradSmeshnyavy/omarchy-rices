@@ -1,0 +1,39 @@
+# Handheld Nintendo Gameboy (bgb) — omarchy-rices/handheld (свой пиксельный райс; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#346856"
+cursor = "#346856"
+selection = "#9bbe9f"
+selection_foreground = "#081820"
+selection_background = "#9bbe9f"
+muted = "#346856"
+
+background = "#e0f8d0"
+dark_background = "#b4dca0"
+darker_background = "#b4dca0"
+lighter_background = "#88c070"
+
+foreground = "#081820"
+dark_foreground = "#346856"
+light_foreground = "#346856"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#346856"
+hyprland_inactive_border = "#5e9463"
+
+red = "#081820"
+yellow = "#346856"
+orange = "#275046"
+green = "#346856"
+cyan = "#1e403b"
+blue = "#173433"
+magenta = "#081820"
+brown = "#7a9c84"
+
+bright_red = "#07141a"
+bright_yellow = "#2b5547"
+bright_green = "#2b5547"
+bright_cyan = "#193430"
+bright_blue = "#132b2a"
+bright_magenta = "#07141a"

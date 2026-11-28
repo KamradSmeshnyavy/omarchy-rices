@@ -1,0 +1,39 @@
+# Handheld Hollow — omarchy-rices/handheld (свой пиксельный райс; палитра Hollow — Poltergasm, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#565a75"
+cursor = "#565a75"
+selection = "#b8bbc2"
+selection_foreground = "#0f0f1b"
+selection_background = "#b8bbc2"
+muted = "#565a75"
+
+background = "#fafbf6"
+dark_background = "#e0d9da"
+darker_background = "#e0d9da"
+lighter_background = "#c6b7be"
+
+foreground = "#0f0f1b"
+dark_foreground = "#565a75"
+light_foreground = "#565a75"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#565a75"
+hyprland_inactive_border = "#8e889a"
+
+red = "#0f0f1b"
+yellow = "#565a75"
+orange = "#41445a"
+green = "#565a75"
+cyan = "#323448"
+blue = "#28293a"
+magenta = "#0f0f1b"
+brown = "#9496a0"
+
+bright_red = "#0c0c16"
+bright_yellow = "#474a60"
+bright_green = "#474a60"
+bright_cyan = "#292b3b"
+bright_blue = "#212230"
+bright_magenta = "#0c0c16"

@@ -1,0 +1,44 @@
+# Handheld Kirokaze Gameboy — alacritty
+[colors.primary]
+background = "#e2f3e4"
+foreground = "#332c50"
+
+[colors.cursor]
+text = "#e2f3e4"
+cursor = "#46878f"
+
+[colors.vi_mode_cursor]
+text = "#e2f3e4"
+cursor = "#3a4c66"
+
+[colors.search.matches]
+foreground = "#e2f3e4"
+background = "#332c50"
+
+[colors.search.focused_match]
+foreground = "#e2f3e4"
+background = "#46878f"
+
+[colors.selection]
+text = "#332c50"
+background = "#a4c8c2"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#332c50"
+green = "#3a7076"
+yellow = "#3a7076"
+blue = "#3a4c66"
+magenta = "#332c50"
+cyan = "#3c5a70"
+white = "#6db56a"
+
+[colors.bright]
+black = "#46878f"
+red = "#2a2442"
+green = "#305c61"
+yellow = "#305c61"
+blue = "#303e54"
+magenta = "#2a2442"
+cyan = "#314a5c"
+white = "#bdbdb8"

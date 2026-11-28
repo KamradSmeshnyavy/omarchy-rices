@@ -1,0 +1,5 @@
+# Handheld DMG-NSO — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#8cad28,bg+:#6c9421,fg:#263e18,fg+:#1f3e2e
+--color=hl:#375923,hl+:#375923,info:#375923,prompt:#375923
+--color=pointer:#375923,marker:#263e18,spinner:#223d23,header:#1f3e2e
+--color=border:#578025,label:#1f3e2e,query:#1f3e2e,selected-bg:#6e9328

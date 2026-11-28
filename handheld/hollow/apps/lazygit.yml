@@ -1,0 +1,17 @@
+# Handheld Hollow — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#565a75", bold]
+    inactiveBorderColor: ["#8e889a"]
+    searchingActiveBorderColor: ["#0f0f1b", bold]
+    optionsTextColor: ["#28293a"]
+    selectedLineBgColor: ["#c6b7be"]
+    inactiveViewSelectedLineBgColor: ["#e0d9da"]
+    cherryPickedCommitFgColor: ["#0f0f1b"]
+    cherryPickedCommitBgColor: ["#c6b7be"]
+    markedBaseCommitFgColor: ["#28293a"]
+    markedBaseCommitBgColor: ["#c6b7be"]
+    unstagedChangesColor: ["#0f0f1b"]
+    defaultFgColor: ["#0f0f1b"]
+  authorColors:
+    "*": "#323448"

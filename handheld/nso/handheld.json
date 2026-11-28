@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "nso",
+ "title": "Handheld DMG-NSO",
+ "author": "",
+ "c0": "#214231",
+ "c1": "#426b29",
+ "c2": "#6c9421",
+ "c3": "#8cad28",
+ "invert": false,
+ "bg": "#8cad28",
+ "ink": "#214231",
+ "mid": "#426b29",
+ "soft": "#6c9421",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

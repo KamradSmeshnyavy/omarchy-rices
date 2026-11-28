@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "nymph",
+ "title": "Handheld Nymph GB",
+ "author": "Kerrie Lake",
+ "c0": "#2c2137",
+ "c1": "#446176",
+ "c2": "#3fac95",
+ "c3": "#a1ef8c",
+ "invert": false,
+ "bg": "#a1ef8c",
+ "ink": "#2c2137",
+ "mid": "#446176",
+ "soft": "#3fac95",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

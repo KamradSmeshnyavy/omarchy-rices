@@ -1,0 +1,69 @@
+// Handheld Grapefruit: omarchy-themes/rices/handheld/build.py
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.local/state/omarchy/current/theme/apps/handheld-logo.txt",
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "38;2;183;101;145",
+      "title": "38;2;101;41;108",
+      "output": "38;2;101;41;108",
+      "separator": "38;2;183;101;145"
+    },
+    "key": {
+      "width": 9
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;101;41;108mPRESS START"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;183;101;145m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+    },
+    {
+      "type": "title",
+      "key": "PLAYER 1",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "os",
+      "key": "SYSTEM",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "wm",
+      "key": "CARTRIDGE",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "SHELL",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "uptime",
+      "key": "PLAYTIME"
+    },
+    {
+      "type": "memory",
+      "key": "RAM",
+      "format": "{used} / {total}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;101;41;108m    \u001b[48;2;183;101;145m    \u001b[48;2;244;178;107m    \u001b[48;2;255;245;221m    \u001b[0m"
+    }
+  ]
+}

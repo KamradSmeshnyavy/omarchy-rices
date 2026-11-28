@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "bgb",
+ "title": "Handheld Nintendo Gameboy (bgb)",
+ "author": "",
+ "c0": "#081820",
+ "c1": "#346856",
+ "c2": "#88c070",
+ "c3": "#e0f8d0",
+ "invert": false,
+ "bg": "#e0f8d0",
+ "ink": "#081820",
+ "mid": "#346856",
+ "soft": "#88c070",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

@@ -1,0 +1,44 @@
+# Handheld Gold GB — alacritty
+[colors.primary]
+background = "#cfab51"
+foreground = "#210b1b"
+
+[colors.cursor]
+text = "#cfab51"
+cursor = "#4d222c"
+
+[colors.vi_mode_cursor]
+text = "#cfab51"
+cursor = "#301321"
+
+[colors.search.matches]
+foreground = "#cfab51"
+background = "#210b1b"
+
+[colors.search.focused_match]
+foreground = "#cfab51"
+background = "#4d222c"
+
+[colors.selection]
+text = "#210b1b"
+background = "#9b7442"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#210b1b"
+green = "#4d222c"
+yellow = "#4d222c"
+blue = "#301321"
+magenta = "#210b1b"
+cyan = "#371624"
+white = "#75443c"
+
+[colors.bright]
+black = "#4d222c"
+red = "#1b0916"
+green = "#3f1c24"
+yellow = "#3f1c24"
+blue = "#27101b"
+magenta = "#1b0916"
+cyan = "#2d121e"
+white = "#bdbdb8"

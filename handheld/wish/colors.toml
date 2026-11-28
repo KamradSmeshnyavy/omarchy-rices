@@ -1,0 +1,39 @@
+# Handheld Wish GB — omarchy-rices/handheld (свой пиксельный райс; палитра Wish GB — Kerrie Lake, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#7550e8"
+cursor = "#7550e8"
+selection = "#82a9f6"
+selection_foreground = "#622e4c"
+selection_background = "#82a9f6"
+muted = "#7550e8"
+
+background = "#8be5ff"
+dark_background = "#76bae7"
+darker_background = "#76bae7"
+lighter_background = "#608fcf"
+
+foreground = "#622e4c"
+dark_foreground = "#7550e8"
+light_foreground = "#6142c1"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#7550e8"
+hyprland_inactive_border = "#6a70dc"
+
+red = "#622e4c"
+yellow = "#6142c1"
+orange = "#6f46b9"
+green = "#6142c1"
+cyan = "#6c3f9a"
+blue = "#693a83"
+magenta = "#622e4c"
+brown = "#7c8ed8"
+
+bright_red = "#50263e"
+bright_yellow = "#50369e"
+bright_green = "#50369e"
+bright_cyan = "#59347e"
+bright_blue = "#56306b"
+bright_magenta = "#50263e"

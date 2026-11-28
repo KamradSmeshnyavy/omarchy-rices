@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "links",
+ "title": "Handheld Links Awakening (SGB)",
+ "author": "",
+ "c0": "#5a3921",
+ "c1": "#6b8c42",
+ "c2": "#7bc67b",
+ "c3": "#ffffb5",
+ "invert": false,
+ "bg": "#ffffb5",
+ "ink": "#5a3921",
+ "mid": "#6b8c42",
+ "soft": "#7bc67b",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

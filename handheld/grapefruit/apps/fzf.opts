@@ -1,0 +1,5 @@
+# Handheld Grapefruit — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fff5dd,bg+:#f4b26b,fg:#a25980,fg+:#65296c
+--color=hl:#b76591,hl+:#b76591,info:#b76591,prompt:#b76591
+--color=pointer:#b76591,marker:#a25980,spinner:#823e79,header:#65296c
+--color=border:#d68c7e,label:#65296c,query:#65296c,selected-bg:#e2bbbf

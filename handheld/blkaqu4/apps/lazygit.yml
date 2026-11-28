@@ -1,0 +1,17 @@
+# Handheld BLK AQU4 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#005f8c", bold]
+    inactiveBorderColor: ["#008ca5"]
+    searchingActiveBorderColor: ["#002b59", bold]
+    optionsTextColor: ["#003d6b"]
+    selectedLineBgColor: ["#00b9be"]
+    inactiveViewSelectedLineBgColor: ["#50d6d2"]
+    cherryPickedCommitFgColor: ["#002b59"]
+    cherryPickedCommitBgColor: ["#00b9be"]
+    markedBaseCommitFgColor: ["#003d6b"]
+    markedBaseCommitBgColor: ["#00b9be"]
+    unstagedChangesColor: ["#002b59"]
+    defaultFgColor: ["#002b59"]
+  authorColors:
+    "*": "#004572"

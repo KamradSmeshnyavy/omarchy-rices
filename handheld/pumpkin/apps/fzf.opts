@@ -1,0 +1,5 @@
+# Handheld Pumpkin GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f7db7e,bg+:#e06e16,fg:#19692c,fg+:#142b23
+--color=hl:#19692c,hl+:#19692c,info:#19692c,prompt:#19692c
+--color=pointer:#19692c,marker:#19692c,spinner:#164126,header:#142b23
+--color=border:#7c6c21,label:#142b23,query:#142b23,selected-bg:#9ead5d

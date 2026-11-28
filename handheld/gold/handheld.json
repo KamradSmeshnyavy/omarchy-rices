@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "gold",
+ "title": "Handheld Gold GB",
+ "author": "Isa",
+ "c0": "#210b1b",
+ "c1": "#4d222c",
+ "c2": "#9d654c",
+ "c3": "#cfab51",
+ "invert": false,
+ "bg": "#cfab51",
+ "ink": "#210b1b",
+ "mid": "#4d222c",
+ "soft": "#9d654c",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

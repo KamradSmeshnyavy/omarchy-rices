@@ -1,0 +1,12 @@
+# Handheld Moonlight GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#36868f"
+magenta = "#5fc75d"
+red = "#5fc75d"
+yellow = "#5fc75d"
+green = "#36868f"
+cyan = "#4aa676"
+blue = "#51b06e"
+foreground = "#5fc75d"
+background = "#0f052d"
+dark_background = "#181e4f"
+lighter_background = "#203671"

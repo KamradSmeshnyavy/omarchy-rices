@@ -1,0 +1,5 @@
+# Handheld Nintendo Gameboy (bgb) — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#e0f8d0,bg+:#88c070,fg:#346856,fg+:#081820
+--color=hl:#346856,hl+:#346856,info:#346856,prompt:#346856
+--color=pointer:#346856,marker:#346856,spinner:#173433,header:#081820
+--color=border:#5e9463,label:#081820,query:#081820,selected-bg:#9bbe9f

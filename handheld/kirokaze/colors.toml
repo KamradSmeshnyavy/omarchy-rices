@@ -1,0 +1,39 @@
+# Handheld Kirokaze Gameboy — omarchy-rices/handheld (свой пиксельный райс; палитра Kirokaze Gameboy — Kirokaze, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#46878f"
+cursor = "#46878f"
+selection = "#a4c8c2"
+selection_foreground = "#332c50"
+selection_background = "#a4c8c2"
+muted = "#46878f"
+
+background = "#e2f3e4"
+dark_background = "#bbeb94"
+darker_background = "#bbeb94"
+lighter_background = "#94e344"
+
+foreground = "#332c50"
+dark_foreground = "#46878f"
+light_foreground = "#3a7076"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#46878f"
+hyprland_inactive_border = "#6db56a"
+
+red = "#332c50"
+yellow = "#3a7076"
+orange = "#406c7c"
+green = "#3a7076"
+cyan = "#3c5a70"
+blue = "#3a4c66"
+magenta = "#332c50"
+brown = "#89a9ab"
+
+bright_red = "#2a2442"
+bright_yellow = "#305c61"
+bright_green = "#305c61"
+bright_cyan = "#314a5c"
+bright_blue = "#303e54"
+bright_magenta = "#2a2442"

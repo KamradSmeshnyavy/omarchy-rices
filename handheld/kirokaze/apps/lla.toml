@@ -1,0 +1,158 @@
+name = "omarchy"
+author = "Mohamed Achaq"
+description = "A soothing pastel theme for the high-spirited, featuring warm, cozy colors"
+
+[colors]
+file = "#332c50"
+directory = "#3a4c66"
+symlink = "#332c50"
+executable = "#3a7076"
+
+size = "#46878f"
+date = "#46878f"
+user = "#332c50"
+group = "#46878f"
+
+permission_dir = "#3a4c66"
+permission_read = "#3a7076"
+permission_write = "#332c50"
+permission_exec = "#332c50"
+permission_none = "#46878f"
+
+[special_files]
+[special_files.folders]
+"node_modules" = { h = 0, s = 0, l = 0.15 }
+"target" = "#46878f"
+"dist" = "#46878f"
+".git" = "#3a4c66"
+"build" = "#46878f"
+".cache" = "#46878f"
+"*-env" = "#3a7076"
+"venv" = "#3a7076"
+".env" = "#3a7076"
+"*.d" = "#332c50"
+"*_cache" = "#46878f"
+"*-cache" = "#46878f"
+
+[special_files.dotfiles]
+".gitignore" = "#3c5a70"
+".env" = "#3a4c66"
+".dockerignore" = "#3c5a70"
+".editorconfig" = "#3c5a70"
+".prettierrc" = "#3c5a70"
+".eslintrc" = "#3c5a70"
+".babelrc" = "#3c5a70"
+
+[special_files.exact_match]
+"Dockerfile" = "#3c5a70"
+"docker-compose.yml" = "#3c5a70"
+"Makefile" = "#332c50"
+"CMakeLists.txt" = "#332c50"
+"README.md" = "#3a4c66"
+"LICENSE" = "#3a4c66"
+"package.json" = "#3a4c66"
+"Cargo.toml" = "#332c50"
+"go.mod" = "#3c5a70"
+"flake.nix" = "#3a4c66"
+"flake.lock" = "#46878f"
+"shell.nix" = "#3a4c66"
+"default.nix" = "#3a4c66"
+
+[special_files.patterns]
+"*rc" = "#3c5a70"
+"*.min.*" = "#46878f"
+"*.test.*" = "#3a7076"
+"*.spec.*" = "#3a7076"
+"*.lock" = "#46878f"
+"*.config.*" = "#3c5a70"
+
+[extensions.groups]
+rust = ["rs", "toml"]
+python = ["py", "pyi", "pyw", "ipynb"]
+javascript = ["js", "mjs", "cjs", "jsx"]
+typescript = ["ts", "tsx", "d.ts"]
+java = ["java", "jar", "class"]
+csharp = ["cs", "csx"]
+cpp = ["cpp", "cc", "cxx", "c++", "hpp", "hxx", "h++"]
+go = ["go"]
+ruby = ["rb", "erb"]
+php = ["php", "phtml"]
+swift = ["swift"]
+kotlin = ["kt", "kts"]
+nix = ["nix"]
+
+markup = ["html", "htm", "xhtml", "xml", "svg", "vue", "wasm", "ejs"]
+style = ["css", "scss", "sass", "less", "styl"]
+web_config = ["json", "json5", "yaml", "yml", "toml", "ini", "conf", "config"]
+
+shell = ["sh", "bash", "zsh", "fish", "ps1", "psm1", "psd1"]
+script = ["pl", "pm", "t", "tcl", "lua", "vim", "vimrc", "r"]
+
+doc = [
+  "md",
+  "rst",
+  "txt",
+  "org",
+  "wiki",
+  "adoc",
+  "tex",
+  "pdf",
+  "epub",
+  "doc",
+  "docx",
+  "rtf",
+]
+
+image = ["png", "jpg", "jpeg", "gif", "bmp", "tiff", "webp", "ico", "heic"]
+video = ["mp4", "webm", "mov", "avi", "mkv", "flv", "wmv", "m4v", "3gp"]
+audio = ["mp3", "wav", "ogg", "m4a", "flac", "aac", "wma"]
+
+data = ["csv", "tsv", "sql", "sqlite", "db", "json", "xml", "yaml", "yml"]
+archive = ["zip", "tar", "gz", "bz2", "xz", "7z", "rar", "iso", "dmg"]
+
+[extensions.colors]
+rust = "#332c50"
+python = "#3a7076"
+javascript = "#332c50"
+typescript = "#3c5a70"
+java = "#332c50"
+csharp = "#3a7076"
+cpp = "#332c50"
+go = "#3c5a70"
+ruby = "#332c50"
+php = "#3a7076"
+swift = "#332c50"
+kotlin = "#3a7076"
+nix = "#3c5a70"
+
+markup = "#332c50"
+style = "#3a7076"
+web_config = "#3a4c66"
+
+shell = "#3a7076"
+script = "#3a4c66"
+
+doc = "#332c50"
+
+image = "#406c7c"
+video = "#406c7c"
+audio = "#406c7c"
+
+data = "#3a4c66"
+archive = "#332c50"
+
+rs = "#332c50"
+py = "#3a7076"
+js = "#332c50"
+ts = "#3c5a70"
+jsx = "#332c50"
+tsx = "#3c5a70"
+vue = "#3a7076"
+css = "#3a7076"
+scss = "#3a7076"
+html = "#332c50"
+md = "#332c50"
+json = "#3a4c66"
+yaml = "#3a4c66"
+toml = "#3a4c66"
+sql = "#3c5a70"

@@ -1,0 +1,12 @@
+# Handheld Grapefruit — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#b76591"
+magenta = "#65296c"
+red = "#65296c"
+yellow = "#65296c"
+green = "#a25980"
+cyan = "#8e477e"
+blue = "#823e79"
+foreground = "#65296c"
+background = "#fff5dd"
+dark_background = "#fad4a4"
+lighter_background = "#f4b26b"

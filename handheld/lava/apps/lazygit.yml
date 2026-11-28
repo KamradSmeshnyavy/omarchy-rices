@@ -1,0 +1,17 @@
+# Handheld Lava-GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#4a2480", bold]
+    inactiveBorderColor: ["#882f8e"]
+    searchingActiveBorderColor: ["#051f39", bold]
+    optionsTextColor: ["#1d2152"]
+    selectedLineBgColor: ["#c53a9d"]
+    inactiveViewSelectedLineBgColor: ["#e2648e"]
+    cherryPickedCommitFgColor: ["#051f39"]
+    cherryPickedCommitBgColor: ["#c53a9d"]
+    markedBaseCommitFgColor: ["#1d2152"]
+    markedBaseCommitBgColor: ["#c53a9d"]
+    unstagedChangesColor: ["#051f39"]
+    defaultFgColor: ["#051f39"]
+  authorColors:
+    "*": "#28225c"

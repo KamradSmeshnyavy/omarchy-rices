@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "velvet",
+ "title": "Handheld Velvet Cherry GB",
+ "author": "Klafooty",
+ "c0": "#2d162c",
+ "c1": "#412752",
+ "c2": "#683a68",
+ "c3": "#9775a6",
+ "invert": true,
+ "bg": "#2d162c",
+ "ink": "#9775a6",
+ "mid": "#683a68",
+ "soft": "#412752",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

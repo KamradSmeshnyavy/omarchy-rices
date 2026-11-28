@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "redisdead",
+ "title": "Handheld Red is Dead",
+ "author": "Devine Devine",
+ "c0": "#11070a",
+ "c1": "#860020",
+ "c2": "#ff0015",
+ "c3": "#fffcfe",
+ "invert": false,
+ "bg": "#fffcfe",
+ "ink": "#11070a",
+ "mid": "#860020",
+ "soft": "#ff0015",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

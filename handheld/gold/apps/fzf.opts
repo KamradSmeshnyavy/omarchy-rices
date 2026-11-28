@@ -1,0 +1,5 @@
+# Handheld Gold GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#cfab51,bg+:#9d654c,fg:#4d222c,fg+:#210b1b
+--color=hl:#4d222c,hl+:#4d222c,info:#4d222c,prompt:#4d222c
+--color=pointer:#4d222c,marker:#4d222c,spinner:#301321,header:#210b1b
+--color=border:#75443c,label:#210b1b,query:#210b1b,selected-bg:#9b7442

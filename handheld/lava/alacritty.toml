@@ -1,0 +1,44 @@
+# Handheld Lava-GB — alacritty
+[colors.primary]
+background = "#ff8e80"
+foreground = "#051f39"
+
+[colors.cursor]
+text = "#ff8e80"
+cursor = "#4a2480"
+
+[colors.vi_mode_cursor]
+text = "#ff8e80"
+cursor = "#1d2152"
+
+[colors.search.matches]
+foreground = "#ff8e80"
+background = "#051f39"
+
+[colors.search.focused_match]
+foreground = "#ff8e80"
+background = "#4a2480"
+
+[colors.selection]
+text = "#051f39"
+background = "#b76480"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#051f39"
+green = "#4a2480"
+yellow = "#4a2480"
+blue = "#1d2152"
+magenta = "#051f39"
+cyan = "#28225c"
+white = "#882f8e"
+
+[colors.bright]
+black = "#4a2480"
+red = "#04192f"
+green = "#3d1e69"
+yellow = "#3d1e69"
+blue = "#181b43"
+magenta = "#04192f"
+cyan = "#211c4b"
+white = "#bdbdb8"

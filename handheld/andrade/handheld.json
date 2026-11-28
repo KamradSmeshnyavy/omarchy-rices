@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "andrade",
+ "title": "Handheld Andrade Gameboy",
+ "author": "",
+ "c0": "#202020",
+ "c1": "#5e6745",
+ "c2": "#aeba89",
+ "c3": "#e3eec0",
+ "invert": false,
+ "bg": "#e3eec0",
+ "ink": "#202020",
+ "mid": "#5e6745",
+ "soft": "#aeba89",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

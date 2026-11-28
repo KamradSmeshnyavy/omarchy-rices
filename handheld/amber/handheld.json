@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "amber",
+ "title": "Handheld Янтарь",
+ "author": "",
+ "c0": "#110900",
+ "c1": "#462700",
+ "c2": "#b8740e",
+ "c3": "#ffc34d",
+ "invert": true,
+ "bg": "#110900",
+ "ink": "#ffc34d",
+ "mid": "#b8740e",
+ "soft": "#462700",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

@@ -1,0 +1,34 @@
+# Приглашение терминала райса Handheld: строка карманной консоли — «P1» и уровень-каталог, «▶» вместо стрелки,
+# «GAME OVER» при ошибке. Цвета — 16 цветов темы (в Handheld это четыре тона экрана).
+format = """[P1](bold) [$directory](bold)$git_branch$git_status$cmd_duration$status
+$character"""
+add_newline = true
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold"
+read_only = " [LOCK]"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[⎇ $branch]($style) "
+style = "bright-black"
+
+[git_status]
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+style = "bright-black"
+
+[cmd_duration]
+format = "[TIME $duration]($style) "
+style = "bright-black"
+
+[status]
+disabled = false
+format = "[GAME OVER $status]($style) "
+style = "bold"
+
+[character]
+success_symbol = "[▶](bold)"
+error_symbol = "[✕](bold)"
+vimcmd_symbol = "[◀](bold)"

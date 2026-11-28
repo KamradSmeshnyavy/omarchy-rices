@@ -1,0 +1,17 @@
+# Handheld Kirokaze Gameboy — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#46878f", bold]
+    inactiveBorderColor: ["#6db56a"]
+    searchingActiveBorderColor: ["#332c50", bold]
+    optionsTextColor: ["#3a4c66"]
+    selectedLineBgColor: ["#94e344"]
+    inactiveViewSelectedLineBgColor: ["#bbeb94"]
+    cherryPickedCommitFgColor: ["#332c50"]
+    cherryPickedCommitBgColor: ["#94e344"]
+    markedBaseCommitFgColor: ["#3a4c66"]
+    markedBaseCommitBgColor: ["#94e344"]
+    unstagedChangesColor: ["#332c50"]
+    defaultFgColor: ["#332c50"]
+  authorColors:
+    "*": "#3c5a70"

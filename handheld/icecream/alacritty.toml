@@ -1,0 +1,44 @@
+# Handheld Ice Cream GB — alacritty
+[colors.primary]
+background = "#fff6d3"
+foreground = "#7c3f58"
+
+[colors.cursor]
+text = "#fff6d3"
+cursor = "#dd6568"
+
+[colors.vi_mode_cursor]
+text = "#fff6d3"
+cursor = "#a34e60"
+
+[colors.search.matches]
+foreground = "#fff6d3"
+background = "#7c3f58"
+
+[colors.search.focused_match]
+foreground = "#fff6d3"
+background = "#dd6568"
+
+[colors.selection]
+text = "#7c3f58"
+background = "#f7beab"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#7c3f58"
+green = "#ad4f51"
+yellow = "#ad4f51"
+blue = "#a34e60"
+magenta = "#7c3f58"
+cyan = "#a9505e"
+white = "#f28a72"
+
+[colors.bright]
+black = "#dd6568"
+red = "#663448"
+green = "#8e4142"
+yellow = "#8e4142"
+blue = "#86404f"
+magenta = "#663448"
+cyan = "#8b424d"
+white = "#bdbdb8"

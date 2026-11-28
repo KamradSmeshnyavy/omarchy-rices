@@ -1,0 +1,5 @@
+# Handheld Kirokaze Gameboy — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#e2f3e4,bg+:#94e344,fg:#3a7076,fg+:#332c50
+--color=hl:#46878f,hl+:#46878f,info:#46878f,prompt:#46878f
+--color=pointer:#46878f,marker:#3a7076,spinner:#3a4c66,header:#332c50
+--color=border:#6db56a,label:#332c50,query:#332c50,selected-bg:#a4c8c2

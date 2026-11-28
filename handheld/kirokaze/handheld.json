@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "kirokaze",
+ "title": "Handheld Kirokaze Gameboy",
+ "author": "Kirokaze",
+ "c0": "#332c50",
+ "c1": "#46878f",
+ "c2": "#94e344",
+ "c3": "#e2f3e4",
+ "invert": false,
+ "bg": "#e2f3e4",
+ "ink": "#332c50",
+ "mid": "#46878f",
+ "soft": "#94e344",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

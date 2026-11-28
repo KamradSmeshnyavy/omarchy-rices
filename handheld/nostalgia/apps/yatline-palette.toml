@@ -1,0 +1,12 @@
+# Handheld Nostalgia — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#637124"
+magenta = "#405010"
+red = "#405010"
+yellow = "#405010"
+green = "#4d581c"
+cyan = "#495617"
+blue = "#4c5b17"
+foreground = "#405010"
+background = "#d0d058"
+dark_background = "#b8bc4c"
+lighter_background = "#a0a840"

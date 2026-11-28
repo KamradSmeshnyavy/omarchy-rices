@@ -1,0 +1,17 @@
+# Handheld Links Awakening (SGB) — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#6b8c42", bold]
+    inactiveBorderColor: ["#73a95e"]
+    searchingActiveBorderColor: ["#5a3921", bold]
+    optionsTextColor: ["#60562d"]
+    selectedLineBgColor: ["#7bc67b"]
+    inactiveViewSelectedLineBgColor: ["#bde298"]
+    cherryPickedCommitFgColor: ["#5a3921"]
+    cherryPickedCommitBgColor: ["#7bc67b"]
+    markedBaseCommitFgColor: ["#60562d"]
+    markedBaseCommitBgColor: ["#7bc67b"]
+    unstagedChangesColor: ["#5a3921"]
+    defaultFgColor: ["#5a3921"]
+  authorColors:
+    "*": "#626232"

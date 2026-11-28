@@ -1,0 +1,12 @@
+# Handheld Hollow — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#565a75"
+magenta = "#0f0f1b"
+red = "#0f0f1b"
+yellow = "#0f0f1b"
+green = "#565a75"
+cyan = "#323448"
+blue = "#28293a"
+foreground = "#0f0f1b"
+background = "#fafbf6"
+dark_background = "#e0d9da"
+lighter_background = "#c6b7be"

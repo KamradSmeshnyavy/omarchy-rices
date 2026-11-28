@@ -1,0 +1,17 @@
+{
+ "rice": "handheld",
+ "variant": "mist",
+ "title": "Handheld Mist GB",
+ "author": "Kerrie Lake",
+ "c0": "#2d1b00",
+ "c1": "#1e606e",
+ "c2": "#5ab9a8",
+ "c3": "#c4f0c2",
+ "invert": false,
+ "bg": "#c4f0c2",
+ "ink": "#2d1b00",
+ "mid": "#1e606e",
+ "soft": "#5ab9a8",
+ "font": "Press Start 2P",
+ "mono": "Departure Mono"
+}

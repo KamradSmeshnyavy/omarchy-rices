@@ -1,0 +1,17 @@
+# Handheld Ice Cream GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#dd6568", bold]
+    inactiveBorderColor: ["#f28a72"]
+    searchingActiveBorderColor: ["#7c3f58", bold]
+    optionsTextColor: ["#a34e60"]
+    selectedLineBgColor: ["#f9a875"]
+    inactiveViewSelectedLineBgColor: ["#fccfa4"]
+    cherryPickedCommitFgColor: ["#7c3f58"]
+    cherryPickedCommitBgColor: ["#f9a875"]
+    markedBaseCommitFgColor: ["#a34e60"]
+    markedBaseCommitBgColor: ["#f9a875"]
+    unstagedChangesColor: ["#7c3f58"]
+    defaultFgColor: ["#7c3f58"]
+  authorColors:
+    "*": "#a9505e"

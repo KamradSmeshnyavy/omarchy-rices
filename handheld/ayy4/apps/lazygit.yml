@@ -1,0 +1,17 @@
+# Handheld AYY4 — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#d46363", bold]
+    inactiveBorderColor: ["#ffa286"]
+    searchingActiveBorderColor: ["#00303b", bold]
+    optionsTextColor: ["#594950"]
+    selectedLineBgColor: ["#ffce96"]
+    inactiveViewSelectedLineBgColor: ["#f8e0b8"]
+    cherryPickedCommitFgColor: ["#00303b"]
+    cherryPickedCommitBgColor: ["#ffce96"]
+    markedBaseCommitFgColor: ["#594950"]
+    markedBaseCommitBgColor: ["#ffce96"]
+    unstagedChangesColor: ["#00303b"]
+    defaultFgColor: ["#00303b"]
+  authorColors:
+    "*": "#805459"

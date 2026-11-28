@@ -1,0 +1,44 @@
+# Handheld Red is Dead — alacritty
+[colors.primary]
+background = "#fffcfe"
+foreground = "#11070a"
+
+[colors.cursor]
+text = "#fffcfe"
+cursor = "#860020"
+
+[colors.vi_mode_cursor]
+text = "#fffcfe"
+cursor = "#3a0512"
+
+[colors.search.matches]
+foreground = "#fffcfe"
+background = "#11070a"
+
+[colors.search.focused_match]
+foreground = "#fffcfe"
+background = "#860020"
+
+[colors.selection]
+text = "#11070a"
+background = "#cf97a5"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#11070a"
+green = "#860020"
+yellow = "#860020"
+blue = "#3a0512"
+magenta = "#11070a"
+cyan = "#4c0415"
+white = "#c2001a"
+
+[colors.bright]
+black = "#860020"
+red = "#0e0608"
+green = "#6e001a"
+yellow = "#6e001a"
+blue = "#30040f"
+magenta = "#0e0608"
+cyan = "#3e0311"
+white = "#bdbdb8"

@@ -1,0 +1,5 @@
+# Handheld BLK AQU4 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#9ff4e5,bg+:#00b9be,fg:#005f8c,fg+:#002b59
+--color=hl:#005f8c,hl+:#005f8c,info:#005f8c,prompt:#005f8c
+--color=pointer:#005f8c,marker:#005f8c,spinner:#003d6b,header:#002b59
+--color=border:#008ca5,label:#002b59,query:#002b59,selected-bg:#5fb8c1

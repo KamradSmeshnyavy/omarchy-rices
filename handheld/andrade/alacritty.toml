@@ -1,0 +1,44 @@
+# Handheld Andrade Gameboy — alacritty
+[colors.primary]
+background = "#e3eec0"
+foreground = "#202020"
+
+[colors.cursor]
+text = "#e3eec0"
+cursor = "#5e6745"
+
+[colors.vi_mode_cursor]
+text = "#e3eec0"
+cursor = "#36392d"
+
+[colors.search.matches]
+foreground = "#e3eec0"
+background = "#202020"
+
+[colors.search.focused_match]
+foreground = "#e3eec0"
+background = "#5e6745"
+
+[colors.selection]
+text = "#202020"
+background = "#aeb88f"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#202020"
+green = "#5e6745"
+yellow = "#5e6745"
+blue = "#36392d"
+magenta = "#202020"
+cyan = "#3f4432"
+white = "#869067"
+
+[colors.bright]
+black = "#5e6745"
+red = "#1a1a1a"
+green = "#4d5439"
+yellow = "#4d5439"
+blue = "#2c2f25"
+magenta = "#1a1a1a"
+cyan = "#343829"
+white = "#bdbdb8"

@@ -1,0 +1,5 @@
+# Handheld Hollow — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fafbf6,bg+:#c6b7be,fg:#565a75,fg+:#0f0f1b
+--color=hl:#565a75,hl+:#565a75,info:#565a75,prompt:#565a75
+--color=pointer:#565a75,marker:#565a75,spinner:#28293a,header:#0f0f1b
+--color=border:#8e889a,label:#0f0f1b,query:#0f0f1b,selected-bg:#b8bbc2

@@ -1,0 +1,44 @@
+# Handheld DMG-NSO — alacritty
+[colors.primary]
+background = "#8cad28"
+foreground = "#1f3e2e"
+
+[colors.cursor]
+text = "#8cad28"
+cursor = "#375923"
+
+[colors.vi_mode_cursor]
+text = "#8cad28"
+cursor = "#223d23"
+
+[colors.search.matches]
+foreground = "#8cad28"
+background = "#1f3e2e"
+
+[colors.search.focused_match]
+foreground = "#8cad28"
+background = "#375923"
+
+[colors.selection]
+text = "#1f3e2e"
+background = "#6e9328"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#1f3e2e"
+green = "#263e18"
+yellow = "#263e18"
+blue = "#223d23"
+magenta = "#1f3e2e"
+cyan = "#233e21"
+white = "#578025"
+
+[colors.bright]
+black = "#375923"
+red = "#193326"
+green = "#1f3314"
+yellow = "#1f3314"
+blue = "#1c321d"
+magenta = "#193326"
+cyan = "#1d331b"
+white = "#bdbdb8"

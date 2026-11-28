@@ -1,0 +1,5 @@
+# Handheld Зелёный — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#9bbc0f,bg+:#8bac0f,fg:#234723,fg+:#0f380f
+--color=hl:#306230,hl+:#306230,info:#306230,prompt:#306230
+--color=pointer:#306230,marker:#234723,spinner:#1b471b,header:#0f380f
+--color=border:#5e8720,label:#0f380f,query:#0f380f,selected-bg:#70981c

@@ -1,0 +1,17 @@
+# Handheld Grapefruit — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#b76591", bold]
+    inactiveBorderColor: ["#d68c7e"]
+    searchingActiveBorderColor: ["#65296c", bold]
+    optionsTextColor: ["#823e79"]
+    selectedLineBgColor: ["#f4b26b"]
+    inactiveViewSelectedLineBgColor: ["#fad4a4"]
+    cherryPickedCommitFgColor: ["#65296c"]
+    cherryPickedCommitBgColor: ["#f4b26b"]
+    markedBaseCommitFgColor: ["#823e79"]
+    markedBaseCommitBgColor: ["#f4b26b"]
+    unstagedChangesColor: ["#65296c"]
+    defaultFgColor: ["#65296c"]
+  authorColors:
+    "*": "#8e477e"

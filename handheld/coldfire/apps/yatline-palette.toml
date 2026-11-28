@@ -1,0 +1,12 @@
+# Handheld Coldfire GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#5b768d"
+magenta = "#46425e"
+red = "#46425e"
+yellow = "#46425e"
+green = "#435668"
+cyan = "#4b566f"
+blue = "#4d546e"
+foreground = "#46425e"
+background = "#f6c6a8"
+dark_background = "#e4a192"
+lighter_background = "#d17c7c"

@@ -1,0 +1,39 @@
+# Handheld Links Awakening (SGB) — omarchy-rices/handheld (свой пиксельный райс; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#6b8c42"
+cursor = "#6b8c42"
+selection = "#c4d187"
+selection_foreground = "#5a3921"
+selection_background = "#c4d187"
+muted = "#6b8c42"
+
+background = "#ffffb5"
+dark_background = "#bde298"
+darker_background = "#bde298"
+lighter_background = "#7bc67b"
+
+foreground = "#5a3921"
+dark_foreground = "#6b8c42"
+light_foreground = "#5f7c3a"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#6b8c42"
+hyprland_inactive_border = "#73a95e"
+
+red = "#5a3921"
+yellow = "#5f7c3a"
+orange = "#667338"
+green = "#5f7c3a"
+cyan = "#626232"
+blue = "#60562d"
+magenta = "#5a3921"
+brown = "#abb270"
+
+bright_red = "#4a2f1b"
+bright_yellow = "#4e6630"
+bright_green = "#4e6630"
+bright_cyan = "#505029"
+bright_blue = "#4f4725"
+bright_magenta = "#4a2f1b"

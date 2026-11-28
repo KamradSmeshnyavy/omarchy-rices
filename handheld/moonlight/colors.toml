@@ -1,0 +1,39 @@
+# Handheld Moonlight GB — omarchy-rices/handheld (свой пиксельный райс; палитра Moonlight GB — Tofu, Lospec; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#36868f"
+cursor = "#36868f"
+selection = "#1f3954"
+selection_foreground = "#5fc75d"
+selection_background = "#1f3954"
+muted = "#36868f"
+
+background = "#0f052d"
+dark_background = "#181e4f"
+darker_background = "#0f052d"
+lighter_background = "#203671"
+
+foreground = "#5fc75d"
+dark_foreground = "#36868f"
+light_foreground = "#36868f"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#36868f"
+hyprland_inactive_border = "#2b5e80"
+
+red = "#5fc75d"
+yellow = "#36868f"
+orange = "#429a80"
+green = "#36868f"
+cyan = "#4aa676"
+blue = "#51b06e"
+magenta = "#5fc75d"
+brown = "#2b575b"
+
+bright_red = "#82d381"
+bright_yellow = "#62a1a8"
+bright_green = "#62a1a8"
+bright_cyan = "#72ba94"
+bright_blue = "#77c18e"
+bright_magenta = "#82d381"

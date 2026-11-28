@@ -1,0 +1,12 @@
+# Handheld Pumpkin GB — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#19692c"
+magenta = "#142b23"
+red = "#142b23"
+yellow = "#142b23"
+green = "#19692c"
+cyan = "#164a28"
+blue = "#164126"
+foreground = "#142b23"
+background = "#f7db7e"
+dark_background = "#eca44a"
+lighter_background = "#e06e16"

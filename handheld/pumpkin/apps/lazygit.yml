@@ -1,0 +1,17 @@
+# Handheld Pumpkin GB — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#19692c", bold]
+    inactiveBorderColor: ["#7c6c21"]
+    searchingActiveBorderColor: ["#142b23", bold]
+    optionsTextColor: ["#164126"]
+    selectedLineBgColor: ["#e06e16"]
+    inactiveViewSelectedLineBgColor: ["#eca44a"]
+    cherryPickedCommitFgColor: ["#142b23"]
+    cherryPickedCommitBgColor: ["#e06e16"]
+    markedBaseCommitFgColor: ["#164126"]
+    markedBaseCommitBgColor: ["#e06e16"]
+    unstagedChangesColor: ["#142b23"]
+    defaultFgColor: ["#142b23"]
+  authorColors:
+    "*": "#164a28"

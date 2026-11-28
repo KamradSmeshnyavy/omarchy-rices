@@ -1,0 +1,44 @@
+# Handheld Hollow — alacritty
+[colors.primary]
+background = "#fafbf6"
+foreground = "#0f0f1b"
+
+[colors.cursor]
+text = "#fafbf6"
+cursor = "#565a75"
+
+[colors.vi_mode_cursor]
+text = "#fafbf6"
+cursor = "#28293a"
+
+[colors.search.matches]
+foreground = "#fafbf6"
+background = "#0f0f1b"
+
+[colors.search.focused_match]
+foreground = "#fafbf6"
+background = "#565a75"
+
+[colors.selection]
+text = "#0f0f1b"
+background = "#b8bbc2"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#0f0f1b"
+green = "#565a75"
+yellow = "#565a75"
+blue = "#28293a"
+magenta = "#0f0f1b"
+cyan = "#323448"
+white = "#8e889a"
+
+[colors.bright]
+black = "#565a75"
+red = "#0c0c16"
+green = "#474a60"
+yellow = "#474a60"
+blue = "#212230"
+magenta = "#0c0c16"
+cyan = "#292b3b"
+white = "#bdbdb8"

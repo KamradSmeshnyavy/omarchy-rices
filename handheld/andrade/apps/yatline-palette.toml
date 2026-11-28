@@ -1,0 +1,12 @@
+# Handheld Andrade Gameboy — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#5e6745"
+magenta = "#202020"
+red = "#202020"
+yellow = "#202020"
+green = "#5e6745"
+cyan = "#3f4432"
+blue = "#36392d"
+foreground = "#202020"
+background = "#e3eec0"
+dark_background = "#c8d4a4"
+lighter_background = "#aeba89"

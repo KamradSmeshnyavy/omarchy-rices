@@ -1,0 +1,5 @@
+# Handheld AYY4 — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f1f2da,bg+:#ffce96,fg:#a54d4d,fg+:#00303b
+--color=hl:#d46363,hl+:#d46363,info:#d46363,prompt:#d46363
+--color=pointer:#d46363,marker:#a54d4d,spinner:#594950,header:#00303b
+--color=border:#ffa286,label:#00303b,query:#00303b,selected-bg:#f7c1b2

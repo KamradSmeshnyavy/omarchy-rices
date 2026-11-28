@@ -1,0 +1,44 @@
+# Handheld Rustic GB — alacritty
+[colors.primary]
+background = "#edb4a1"
+foreground = "#2c2137"
+
+[colors.cursor]
+text = "#edb4a1"
+cursor = "#764462"
+
+[colors.vi_mode_cursor]
+text = "#edb4a1"
+cursor = "#462d46"
+
+[colors.search.matches]
+foreground = "#edb4a1"
+background = "#2c2137"
+
+[colors.search.focused_match]
+foreground = "#edb4a1"
+background = "#764462"
+
+[colors.selection]
+text = "#2c2137"
+background = "#bd8788"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#2c2137"
+green = "#6f405c"
+yellow = "#6f405c"
+blue = "#462d46"
+magenta = "#2c2137"
+cyan = "#51324c"
+white = "#905665"
+
+[colors.bright]
+black = "#764462"
+red = "#241b2d"
+green = "#5b344b"
+yellow = "#5b344b"
+blue = "#392539"
+magenta = "#241b2d"
+cyan = "#42293e"
+white = "#bdbdb8"

@@ -1,0 +1,44 @@
+# Handheld Pumpkin GB — alacritty
+[colors.primary]
+background = "#f7db7e"
+foreground = "#142b23"
+
+[colors.cursor]
+text = "#f7db7e"
+cursor = "#19692c"
+
+[colors.vi_mode_cursor]
+text = "#f7db7e"
+cursor = "#164126"
+
+[colors.search.matches]
+foreground = "#f7db7e"
+background = "#142b23"
+
+[colors.search.focused_match]
+foreground = "#f7db7e"
+background = "#19692c"
+
+[colors.selection]
+text = "#142b23"
+background = "#9ead5d"
+
+[colors.normal]
+black = "#3a3a38"
+red = "#142b23"
+green = "#19692c"
+yellow = "#19692c"
+blue = "#164126"
+magenta = "#142b23"
+cyan = "#164a28"
+white = "#7c6c21"
+
+[colors.bright]
+black = "#19692c"
+red = "#10231d"
+green = "#145624"
+yellow = "#145624"
+blue = "#12351f"
+magenta = "#10231d"
+cyan = "#123d21"
+white = "#bdbdb8"

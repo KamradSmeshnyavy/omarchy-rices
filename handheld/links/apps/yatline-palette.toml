@@ -1,0 +1,12 @@
+# Handheld Links Awakening (SGB) — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#6b8c42"
+magenta = "#5a3921"
+red = "#5a3921"
+yellow = "#5a3921"
+green = "#5f7c3a"
+cyan = "#626232"
+blue = "#60562d"
+foreground = "#5a3921"
+background = "#ffffb5"
+dark_background = "#bde298"
+lighter_background = "#7bc67b"

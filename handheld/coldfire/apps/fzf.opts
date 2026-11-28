@@ -1,0 +1,5 @@
+# Handheld Coldfire GB — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f6c6a8,bg+:#d17c7c,fg:#435668,fg+:#46425e
+--color=hl:#5b768d,hl+:#5b768d,info:#5b768d,prompt:#5b768d
+--color=pointer:#5b768d,marker:#435668,spinner:#4d546e,header:#46425e
+--color=border:#967984,label:#46425e,query:#46425e,selected-bg:#b8a69d

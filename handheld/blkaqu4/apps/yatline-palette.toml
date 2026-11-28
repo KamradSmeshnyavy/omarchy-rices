@@ -1,0 +1,12 @@
+# Handheld BLK AQU4 — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#005f8c"
+magenta = "#002b59"
+red = "#002b59"
+yellow = "#002b59"
+green = "#005f8c"
+cyan = "#004572"
+blue = "#003d6b"
+foreground = "#002b59"
+background = "#9ff4e5"
+dark_background = "#50d6d2"
+lighter_background = "#00b9be"

@@ -1,0 +1,44 @@
+# Handheld Moonlight GB — alacritty
+[colors.primary]
+background = "#0f052d"
+foreground = "#5fc75d"
+
+[colors.cursor]
+text = "#0f052d"
+cursor = "#36868f"
+
+[colors.vi_mode_cursor]
+text = "#0f052d"
+cursor = "#51b06e"
+
+[colors.search.matches]
+foreground = "#0f052d"
+background = "#5fc75d"
+
+[colors.search.focused_match]
+foreground = "#0f052d"
+background = "#36868f"
+
+[colors.selection]
+text = "#5fc75d"
+background = "#1f3954"
+
+[colors.normal]
+black = "#2b5e80"
+red = "#5fc75d"
+green = "#36868f"
+yellow = "#36868f"
+blue = "#51b06e"
+magenta = "#5fc75d"
+cyan = "#4aa676"
+white = "#36868f"
+
+[colors.bright]
+black = "#36868f"
+red = "#82d381"
+green = "#62a1a8"
+yellow = "#62a1a8"
+blue = "#77c18e"
+magenta = "#82d381"
+cyan = "#72ba94"
+white = "#ffffff"
