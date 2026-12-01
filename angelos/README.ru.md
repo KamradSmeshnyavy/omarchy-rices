@@ -41,6 +41,23 @@ Golden Gate, его окно настроек, плагины, стрим — в
 `scripts/omarchy-angelos`: `realm hell|heaven`, `daynight light|dark`, `helper "<его команда IPC>"`, `status`, `init`
 (его настройки для Omarchy: русский, без мастера первого запуска, часы / sysmon / музыка на столе).
 
+## Свои пары маскотов (не его)
+
+Четыре пары, нарисованные здесь, свет ↔ тьма, как его ангел ↔ демоница, у каждой свои темы, спрайты, реплики и обои:
+`angelos-kitsune` ↔ `angelos-onryo`, `angelos-witch` ↔ `angelos-curse`, `angelos-android` ↔ `angelos-virus`,
+`angelos-mermaid` ↔ `angelos-siren`. Его оболочка и его движок Ада остаются; отличия приходят из темы
+(`angelos.json` → `pairLook`) через `config/AngOverride`:
+
+- `pairs/sprites.py` — спрайты в формате его SpriteRig (тело, наложения моргания и речи, качающаяся часть: лисьи
+  хвосты, призрачный огонёк, плащ, реактивные крылышки, рыбий хвост) → `adapters/modules/y2k/sprites/<имя>/`;
+- `pairs/pairs.py` — палитры обеих сторон, обои из твоих `~/Wallpapers` (пикселизация и дизер в 16 цветов темы, не в
+  git) и тёмная сторона как «круг» в формате его `circles.json` (палитра, камень бара, подписи показаний, имя) поверх
+  его HellLook;
+- `pairs/lines.py` — их реплики поверх его пулов `angel` / `demon` / болтовни (`services/AngLines`).
+
+Сбросишь светлую вниз — включится тёмная тема пары (`omarchy-angelos realm hell`), выход из тьмы возвращает светлую.
+Customizer → Райсы → AngelOS: профили Кицунэ, Ведьмочка, Андроид, Русалка.
+
 ## Оболочка
 
 | Часть | Вид |

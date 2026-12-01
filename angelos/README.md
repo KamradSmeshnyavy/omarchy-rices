@@ -41,6 +41,23 @@ writes a `qmldir` into every folder. `adapters/` (same relative paths) replace h
 `scripts/omarchy-angelos`: `realm hell|heaven`, `daynight light|dark`, `helper "<his IPC command>"`, `status`, `init`
 (his settings for Omarchy: Russian, the first-run wizard skipped, clock / sysmon / music on the desktop).
 
+## Own mascot pairs (not his)
+
+Four pairs drawn here, light ↔ dark like his angel ↔ demon, each with its own themes, sprites, lines and wallpapers:
+`angelos-kitsune` ↔ `angelos-onryo`, `angelos-witch` ↔ `angelos-curse`, `angelos-android` ↔ `angelos-virus`,
+`angelos-mermaid` ↔ `angelos-siren`. His shell and his Hell engine stay; what differs comes from the theme
+(`angelos.json` → `pairLook`) through `config/AngOverride`:
+
+- `pairs/sprites.py` — the sprites in his SpriteRig format (body, blink and talk overlays, a swinging part: fox tails,
+  a ghost wisp, a cape, jet wings, a fish tail) → `adapters/modules/y2k/sprites/<name>/`;
+- `pairs/pairs.py` — both sides' palettes, wallpapers from your `~/Wallpapers` (pixelated and dithered into the
+  theme's 16 colours, not in git) and the dark side as a «circle» in his `circles.json` format (palette, bar stone,
+  readout labels, name) laid over his HellLook;
+- `pairs/lines.py` — their lines over his `angel` / `demon` / chatter pools (`services/AngLines`).
+
+Throwing the light one down switches to the pair's dark theme (`omarchy-angelos realm hell`), seeking the way out
+brings the light one back. Customizer → Rices → AngelOS: profiles Kitsune, Witch, Android, Mermaid.
+
 ## The shell
 
 | Part | Look |
