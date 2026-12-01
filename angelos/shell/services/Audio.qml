@@ -11,7 +11,7 @@ Singleton {
     property var nodes
     property var ready: false
     property var sink
-    property var sinks
+    property var sinks: []
     property var source
     property var sources: []
     property var streams

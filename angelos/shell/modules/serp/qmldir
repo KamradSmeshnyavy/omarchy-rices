@@ -1,4 +1,9 @@
+SButton 1.0 SButton.qml
 SGlass 1.0 SGlass.qml
+SIcon 1.0 SIcon.qml
 SText 1.0 SText.qml
 SerpBackdrop 1.0 SerpBackdrop.qml
 SerpBoot 1.0 SerpBoot.qml
+SerpLauncher 1.0 SerpLauncher.qml
+SerpLauncherRow 1.0 SerpLauncherRow.qml
+SerpLockRound 1.0 SerpLockRound.qml

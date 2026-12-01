@@ -16,7 +16,7 @@ Singleton {
     property var launcherProviders
     property var loadDirs: ({})
     property var menuComponents
-    property var menuEntries
+    property var menuEntries: []
     property var plugins: []
     property var removed: []
     property var retired

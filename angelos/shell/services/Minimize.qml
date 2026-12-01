@@ -27,7 +27,7 @@ Singleton {
     property var shots: ({})
     property var socketPath: ""
     property var stateFile: ""
-    property var windows
+    property var windows: []
     signal requested(int wid, string source)
     signal slotsWanted(string output)
     function _away(q) { return false }

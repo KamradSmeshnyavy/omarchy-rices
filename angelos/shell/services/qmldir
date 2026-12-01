@@ -1,17 +1,22 @@
 singleton Achievements 1.0 Achievements.qml
 singleton Angel 1.0 Angel.qml
 singleton AppDuck 1.0 AppDuck.qml
+singleton AppMenu 1.0 AppMenu.qml
 AsyncFile 1.0 AsyncFile.qml
 singleton Audio 1.0 Audio.qml
 singleton Backlight 1.0 Backlight.qml
 singleton BarLayout 1.0 BarLayout.qml
 singleton Bass 1.0 Bass.qml
+singleton Bt 1.0 Bt.qml
+singleton Calc 1.0 Calc.qml
+singleton Capture 1.0 Capture.qml
 singleton Care 1.0 Care.qml
 singleton Chests 1.0 Chests.qml
 singleton CircleFx 1.0 CircleFx.qml
 singleton Cobweb 1.0 Cobweb.qml
 singleton Cracks 1.0 Cracks.qml
 singleton Cursors 1.0 Cursors.qml
+singleton DefaultApps 1.0 DefaultApps.qml
 singleton DeskClock 1.0 DeskClock.qml
 singleton DeskMenu 1.0 DeskMenu.qml
 singleton DesktopWidgets 1.0 DesktopWidgets.qml
@@ -29,6 +34,7 @@ singleton HellToys 1.0 HellToys.qml
 singleton Idle 1.0 Idle.qml
 IdleWatch 1.0 IdleWatch.qml
 singleton KeyCast 1.0 KeyCast.qml
+singleton Keybinds 1.0 Keybinds.qml
 singleton Laptop 1.0 Laptop.qml
 singleton LiveBeat 1.0 LiveBeat.qml
 singleton LockStream 1.0 LockStream.qml
@@ -46,6 +52,7 @@ singleton Owner 1.0 Owner.qml
 singleton Perf 1.0 Perf.qml
 singleton Peripherals 1.0 Peripherals.qml
 singleton PhoneLine 1.0 PhoneLine.qml
+singleton PhoneLink 1.0 PhoneLink.qml
 singleton Plugins 1.0 Plugins.qml
 singleton Pointer 1.0 Pointer.qml
 singleton PopupManager 1.0 PopupManager.qml
@@ -71,9 +78,13 @@ singleton Story 1.0 Story.qml
 singleton StreamAngel 1.0 StreamAngel.qml
 singleton StreamMode 1.0 StreamMode.qml
 singleton SystemInfo 1.0 SystemInfo.qml
+singleton Timers 1.0 Timers.qml
+singleton Tour 1.0 Tour.qml
 singleton Updates 1.0 Updates.qml
+singleton Vault 1.0 Vault.qml
 singleton Wallpapers 1.0 Wallpapers.qml
 singleton Weather 1.0 Weather.qml
+singleton Wifi 1.0 Wifi.qml
 singleton WindowConfig 1.0 WindowConfig.qml
 singleton WorkspaceAnim 1.0 WorkspaceAnim.qml
 singleton Zones 1.0 Zones.qml

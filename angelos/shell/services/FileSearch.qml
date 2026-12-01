@@ -28,7 +28,7 @@ Singleton {
     function pixelIcon(h) { return false }
     function previewable(h) { return false }
     function reveal(h) { return false }
-    function rows(text, limit) { return false }
+    function rows(text, limit) { return [] }
     function run() { return false }
     function same(a, b) { return false }
     function sizeText(n) { return false }

@@ -4,6 +4,7 @@ import Quickshell.Io
 import "../config"
 import "../services"
 import "y2k"
+import "bar"
 
 // omarchy: адаптер-хост. У автора shell.qml — корень Quickshell и сам создаёт AngelHelper {}, HeavenRays {}…;
 // у нас это один объект, который плагин kamradsmeshnyavy.widgets подгружает Loader'ом, пока активен райс angelos.
@@ -27,6 +28,7 @@ Scope {
     ScreenQuake {}
     HellFxOverlay {}
     CircleTransition {}
+    StartOverlay {}
 
     IpcHandler {
         target: "angelos"

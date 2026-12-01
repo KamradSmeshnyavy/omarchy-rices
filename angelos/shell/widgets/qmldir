@@ -3,6 +3,7 @@ AppIcon 1.0 AppIcon.qml
 BreakageArt 1.0 BreakageArt.qml
 CerberusSprite 1.0 CerberusSprite.qml
 CobwebBadge 1.0 CobwebBadge.qml
+FileThumb 1.0 FileThumb.qml
 FloatingHearts 1.0 FloatingHearts.qml
 HeartBurst 1.0 HeartBurst.qml
 HellBarFrame 1.0 HellBarFrame.qml

@@ -30,7 +30,8 @@
   "modules/notifications/NotificationCard.qml",
   "modules/workspace/WorkspacePopup.qml",
   "modules/background/PentagramLook.qml",
-  "modules/cobweb/CobwebView.qml"
+  "modules/cobweb/CobwebView.qml",
+  "modules/bar/StartOverlay.qml"
  ],
  "stop": [
   "Achievements",
@@ -114,7 +115,6 @@
   "PluginStudio",
   "Plugins",
   "Pointer",
-  "PopupManager",
   "Presets",
   "Privacy",
   "Programs",
@@ -134,7 +134,6 @@
   "SceneWall",
   "SceneWind",
   "ScreenTune",
-  "Search",
   "Sensors",
   "Serp",
   "SettingsKeys",

@@ -1,0 +1,4 @@
+singleton MacDockModel 1.0 MacDockModel.qml
+MacMenuView 1.0 MacMenuView.qml
+singleton MacMenus 1.0 MacMenus.qml
+MacSpotlight 1.0 MacSpotlight.qml
