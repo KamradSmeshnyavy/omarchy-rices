@@ -46,7 +46,7 @@ Singleton {
     function setPluginOn(key, on) { return false }
     function setRing(i, id) { return false }
     function showDesktop(screen) { return false }
-    function styleLabel(s) { return false }
+    function styleLabel(s) { return "" }
     function targetLabel(t) { return false }
     function taskEntry(id, w, with_) { return false }
     function widgetEntry(id, ctx, with_) { return false }

@@ -205,6 +205,22 @@ Scope {
                 "realm": Theme.realm
             })
         }
+        // проверка кнопок его «Пуска» без мыши: то же, что делают его пункты (StartMenuBody.entries)
+        function poke(what: string): string {
+            switch (what) {
+            case "apps": Shell.launcherOpen = true; break
+            case "terminal": Shell.terminal(); break
+            case "files": Shell.exec([Config.system.fileManager || "xdg-open", Config.home]); break
+            case "wallpaper": Shell.openSettings("wallpaper"); break
+            case "settings": Shell.openSettings(); break
+            case "plugins": Shell.openSettings("plugins"); break
+            case "updates": Shell.openSettings("updates"); break
+            case "theme": Config.appearance.mode = Theme.night ? "light" : "dark"; break
+            case "logout": Shell.sessionAction("logout"); break
+            default: return "apps|terminal|files|wallpaper|settings|plugins|updates|theme|logout"
+            }
+            return "ok"
+        }
         function start(): void {
             host.toggleStart()
         }

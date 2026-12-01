@@ -247,5 +247,12 @@
   "Chests.count": "0",
   "Owner.enabled": "false",
   "Updates.available": "false"
+ },
+ "stub_returns": {
+  "SettingsTree.resolve": "({ \"page\": String(id || \"main\"), \"to\": false })",
+  "StdIcon.pixel": "\"\"",
+  "DeskMenu.styleLabel": "\"\"",
+  "FileSearch.rows": "[]",
+  "Keybinds.describe": "({})"
  }
 }

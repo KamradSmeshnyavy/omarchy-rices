@@ -25,7 +25,7 @@ Singleton {
     function args(action) { return false }
     function bindFor(key, exceptId) { return false }
     function compose(m, key) { return false }
-    function describe(b) { return false }
+    function describe(b) { return ({}) }
     function isModifier(e) { return false }
     function keyName(e) { return false }
     function mods(e) { return false }

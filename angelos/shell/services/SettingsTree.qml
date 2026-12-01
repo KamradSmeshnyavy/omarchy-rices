@@ -24,7 +24,7 @@ Singleton {
     function pageOfGroup(src, name) { return false }
     function parse() { return false }
     function partsOf(id, which) { return false }
-    function resolve(id) { return false }
+    function resolve(id) { return ({ "page": String(id || "main"), "to": false }) }
     function setMoreOpen(id, open) { return false }
     function shown(p) { return false }
 }

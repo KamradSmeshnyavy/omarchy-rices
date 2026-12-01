@@ -153,7 +153,7 @@ def top_level_members(src):
 ARRAYISH = re.compile(r'^\s*(?:\([^)]*\))?\s*\.(?:find|filter|map|some|every|forEach|includes|indexOf|length|slice|concat|reduce|join)\b')
 
 
-def stub(name, orig_src, used, values=None):
+def stub(name, orig_src, used, values=None, returns=None):
     singleton, props, signals, funcs, types = top_level_members(orig_src)
     for u in used:  # то, к чему обращаются, но чего нет на верхнем уровне (вложенные объекты)
         if u not in props and u not in funcs and u not in signals and not u.startswith("on"):
@@ -181,6 +181,7 @@ def stub(name, orig_src, used, values=None):
         lines.append("    signal %s%s" % (s, a))
     for f, a in sorted(funcs.items()):
         ret = "[]" if any(ARRAYISH.match(t) for t in used.get(f, ())) else "false"
+        ret = (returns or {}).get(name + "." + f, ret)  # vendor.json "stub_returns": "Тип.функция" → выражение
         lines.append("    function %s(%s) { return %s }" % (f, re.sub(r':\s*[\w.]+', '', a), ret))
     lines.append("}")
     return "\n".join(lines) + "\n"
@@ -285,7 +286,7 @@ def main():
     for p in sorted(frontier):
         if p in adapters:
             continue
-        put(p, stub(os.path.basename(p)[:-4], repo.read(p), frontier[p], cfg.get("stub_values")))
+        put(p, stub(os.path.basename(p)[:-4], repo.read(p), frontier[p], cfg.get("stub_values"), cfg.get("stub_returns")))
     for p in sorted(adapters):
         with open(os.path.join(ADAPTERS, p), "rb") as f:
             put(p, f.read(), binary=True)
