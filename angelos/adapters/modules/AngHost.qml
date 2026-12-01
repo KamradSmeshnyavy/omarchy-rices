@@ -117,6 +117,8 @@ Scope {
     ScreenQuake {}
     HellFxOverlay {}
     CircleTransition {}
+    // его загрузка «Вставьте диск 1…» — раз за вход ($XDG_RUNTIME_DIR/angelos-booted), Y2K → boot у него в настройках
+    BootScreen {}
     StartOverlay {}
     AngDesk {}
 
