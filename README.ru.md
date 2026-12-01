@@ -24,6 +24,7 @@
 | **Cozy Room** ([пиксельный](room/README.ru.md)) | Evening, Rain, Sakura | свой |
 | **Handheld** ([пиксельный](handheld/README.ru.md)) | 27 палитр в четыре тона (4 свои, 23 с Lospec) + свои четыре цвета | свой (палитры: авторы Lospec) |
 | **Fantasy** ([пиксельный](fantasy/README.ru.md)) | 12 палитр Lospec на 16 цветов + свои 16 цветов | свой (палитры: авторы Lospec) |
+| **AngelOS** ([на его коде](angelos/README.ru.md)) | Overdose, Angel + девять кругов Ада | [MixaDoDs/AngelOS-Dotfiles](https://github.com/MixaDoDs/AngelOS-Dotfiles) (MIT) |
 
 Палитры и формы сделаны здесь заново, каждую тему генерирует `build.py` её райса поверх `nothing/build.py`.
 Оригинальных обоев райсов в репозитории **нет**: `install.sh` скачивает их из исходных репо, и они остаются на условиях

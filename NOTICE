@@ -18,6 +18,14 @@ Colours and looks ported from (palettes and forms re-made here; their own files 
                  (after his color-apply.sh / color-roles.sh / wallpaper-index.py); his library wallpapers
                  (github.com/elifouts/wallpapers, no licence) are downloaded at build, not in git
   surface-dots — github.com/snes19xx/surface-dots (reuse with credit)
+  AngelOS      — github.com/MixaDoDs/AngelOS-Dotfiles (MIT, Copyright (c) 2026 MixaDoDs): HIS OWN CODE is copied
+                 into angelos/shell/ by angelos/vendor.py (his QML, shaders, scripts, story data, sprites, sounds,
+                 fonts; his LICENSE is angelos/shell/LICENSE), with imports and paths rewritten and stubs for the
+                 parts left out; angelos/adapters/ is new. His THIRD-PARTY.md applies to what it lists: fonts
+                 (SIL OFL 1.1 / MIT: Departure Mono, DotGothic16, Jacquard 12 Hell, Jacquard 24, Handjet, Caveat,
+                 Pixeloid, Cozette), sounds (CC0, listed in data/sounds/*/SOURCES.md). His release wallpapers and
+                 the Hell pack (github.com/MixaDoDs/PixelStreetArt_Wallpapers: pixelated public-domain paintings by
+                 Doré, Martin, Bosch) are downloaded at build time, not in git.
   Rumda        — github.com/hexonide/rumda (look only)
   Cozytile     — github.com/Darkkal44/Cozytile (look only)
 
