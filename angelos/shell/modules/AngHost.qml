@@ -1,0 +1,96 @@
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import "../config"
+import "../services"
+import "y2k"
+
+// omarchy: адаптер-хост. У автора shell.qml — корень Quickshell и сам создаёт AngelHelper {}, HeavenRays {}…;
+// у нас это один объект, который плагин kamradsmeshnyavy.widgets подгружает Loader'ом, пока активен райс angelos.
+// IPC: omarchy-shell не нужен — `quickshell -p /usr/share/omarchy/shell ipc call angelos helper "status"`
+// (обёртка — omarchy-angelos). helper() — его функция из modules/Ipc.qml дословно.
+Scope {
+    id: host
+
+    AngelHelper {}
+    HeavenRays {}
+    ScreenQuake {}
+    HellFxOverlay {}
+    CircleTransition {}
+
+    IpcHandler {
+        target: "angelos"
+
+        function helper(line: string): string {
+            const cmd = String(line).trim().split(/\s+/)[0];
+            const arg = String(line).trim().slice(cmd.length).trim();
+            const debug = true; // omarchy: отладочные команды открыты (у автора — только ANGELOS_DEV / владелец)
+            if (cmd === "angel")
+                return Angel.ownerAngel() ? "ok" : !Owner.enabled ? "owner only" : Angel.demon ? "not now" : "she is an angel already";
+            if (cmd === "summon")
+                return Angel.summon();
+            if (cmd === "happiness")
+                return Happiness.invite() ? "ok" : "Angel is busy or unavailable";
+            // heaven ↔ hell at once, once the angel has come back three times (or for the owner)
+            if (cmd === "portal")
+                return Angel.portal() ? "ok" : Angel.transition ? "busy" : "closed: " + Angel.returns + "/" + Angel.returnsNeeded + " returns";
+            if (cmd === "tip")
+                Angel.tip();
+            else if (cmd === "joke")
+                Angel.joke();
+            else if (cmd === "hint")
+                Angel.hint();
+            else if (cmd === "ask")
+                Angel.answer(arg);
+            else if (cmd === "plea")
+                Angel.plea();
+            // the demon of a circle: a word, a gift her sin loves, staying (Story → closeness)
+            else if (cmd === "talk" || cmd === "gift" || cmd === "stay")
+                Angel.demonDo(cmd);
+            else if (cmd === "menu")
+                Angel.openMenu(arg || "main");
+            else if (debug && cmd === "prank")
+                return Angel.prank() ? "ok" : "not now";
+            else if (debug && cmd === "ascend")
+                Angel.getOut("stars");
+            // the angel goes to hell only by being thrown down (AngelHelper); dev: pretend
+            else if (debug && cmd === "hell")
+                Angel.toHell();
+            else if (debug && cmd === "throw")
+                Angel.released(true, -40, 30);
+            // dev: a real drag on her by dx, dy pixels over ms (TestEvent): "drag 0 90 300"
+            else if (Shell.dev && cmd === "drag") {
+                const a = arg.split(/\s+/).map(Number);
+                Angel.devDrag(a[0] || 0, a[1] || 0, a[2] || 300);
+            }
+            // dev: the pointer swung to and fro over her head N times, no button (TestEvent): "pet 8"
+            else if (Shell.dev && cmd === "pet")
+                Angel.devPet(Number(arg) || 6);
+            else if (debug && cmd === "fx")
+                Angel.effect();
+            else if (debug && cmd === "hellwall")
+                return Angel.newHell() ? "ok" : "not now (angel, off, or your own picture)";
+            // the widgets burn over to the other side and back: "realm [hell|heaven]"
+            else if (debug && cmd === "realm")
+                return "burning to " + DesktopWidgets.burnPreview(arg);
+            else if (cmd !== "status")
+                return "summon | happiness | portal | tip | joke | hint | ask <text> | plea | talk | gift | stay | menu [main|ask] | status" + (Owner.enabled ? " | angel" : "");
+            return JSON.stringify({
+                "character": Story.player.character,
+                "shown": Angel.shown,
+                "screen": Angel.screenName,
+                "transition": Angel.transition,
+                "realm": Theme.realm + (DesktopWidgets.burning ? " → " + DesktopWidgets.burnTo : ""),
+                "cursor": Cursors.active,
+                "circle": Story.circle,
+                "returns": Angel.returns + "/" + Angel.returnsNeeded + (Angel.portalOpen ? " (portal open)" : ""),
+                "pranks": (Story.player.pranks || []).map(p => p.id + (p.undone ? " (undone)" : "")),
+                "text": Angel.talking ? Angel.text : ""
+            });
+        }
+
+        function realm(): string {
+            return Theme.realm
+        }
+    }
+}

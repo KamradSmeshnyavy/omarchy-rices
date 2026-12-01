@@ -1,0 +1,8 @@
+BarLyrics 1.0 BarLyrics.qml
+Clock 1.0 Clock.qml
+StartButton 1.0 StartButton.qml
+TaskPreview 1.0 TaskPreview.qml
+Tasks 1.0 Tasks.qml
+Tray 1.0 Tray.qml
+WindowMenu 1.0 WindowMenu.qml
+Workspaces 1.0 Workspaces.qml

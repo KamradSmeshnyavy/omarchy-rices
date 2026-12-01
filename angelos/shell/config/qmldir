@@ -1,0 +1,8 @@
+singleton AngRoot 1.0 AngRoot.qml
+singleton Config 1.0 Config.qml
+singleton HellLook 1.0 HellLook.qml
+singleton I18n 1.0 I18n.qml
+JsonRescue 1.0 JsonRescue.qml
+singleton Motion 1.0 Motion.qml
+SettingsSchema 1.0 SettingsSchema.qml
+singleton Theme 1.0 Theme.qml
