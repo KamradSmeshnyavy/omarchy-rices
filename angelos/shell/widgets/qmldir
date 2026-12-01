@@ -3,6 +3,7 @@ AppIcon 1.0 AppIcon.qml
 BreakageArt 1.0 BreakageArt.qml
 CerberusSprite 1.0 CerberusSprite.qml
 CobwebBadge 1.0 CobwebBadge.qml
+ContextClick 1.0 ContextClick.qml
 FileThumb 1.0 FileThumb.qml
 FloatingHearts 1.0 FloatingHearts.qml
 HeartBurst 1.0 HeartBurst.qml
@@ -15,6 +16,7 @@ MacGlass 1.0 MacGlass.qml
 MacIcon 1.0 MacIcon.qml
 MacRing 1.0 MacRing.qml
 MacText 1.0 MacText.qml
+MacWidgetCard 1.0 MacWidgetCard.qml
 MacWidgetText 1.0 MacWidgetText.qml
 P5Slant 1.0 P5Slant.qml
 PixelSpider 1.0 PixelSpider.qml

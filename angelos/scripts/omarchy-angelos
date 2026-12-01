@@ -7,6 +7,8 @@
 #                                       ничего не делает, если текущая тема не из райса angelos
 #   omarchy-angelos helper "<команда>"  его IPC: status | hell | throw | tip | joke | summon | plea | …
 #   omarchy-angelos status              реалм, круг и тема
+#   omarchy-angelos init                его настройки для Omarchy (~/.config/omarchy/angelos/settings.json): русский,
+#                                       мастер первого запуска пройден, .exe-окна clock / sysmon / music на столе
 #
 # Состояние: ~/.local/state/omarchy/angelos/heaven-theme (к какой теме возвращаться из ада).
 set -euo pipefail
@@ -57,6 +59,38 @@ sync)
   realm "$@"
   ;;
 helper) shift; ipc helper "$*" ;;
+init)
+  mkdir -p "$HOME/.config/omarchy/angelos"
+  /usr/bin/python3 - "$HOME/.config/omarchy/angelos/settings.json" <<'PY'
+import json, os, sys
+p = sys.argv[1]
+d = {}
+if os.path.exists(p):
+    try:
+        d = json.load(open(p))
+    except Exception:
+        d = {}
+def sec(k):
+    d.setdefault(k, {})
+    return d[k]
+sec("appearance")["language"] = "ru"
+sec("appearance")["dayLook"] = "scheme"
+sec("setup")["complete"] = True
+desk = sec("desktop")
+if not desk.get("widgets"):
+    desk["widgets"] = [
+        {"uid": "clock-1", "type": "clock", "screen": "", "x": 48, "y": 48, "size": "m", "frame": "", "scale": 1, "settings": {}},
+        {"uid": "sysmon-1", "type": "sysmon", "screen": "", "x": 400, "y": 48, "size": "m", "frame": "", "scale": 1, "settings": {}},
+        {"uid": "music-1", "type": "music", "screen": "", "x": 48, "y": -96, "size": "m", "frame": "", "scale": 1, "settings": {}},
+    ]
+desk["initialized"] = True
+desk["widgetSet"] = desk.get("widgetSet") or "center"
+tmp = p + ".tmp"
+json.dump(d, open(tmp, "w"), indent=1, ensure_ascii=False)
+os.replace(tmp, p)
+print("ok:", p)
+PY
+  ;;
 status)
   printf 'тема: %s\nдневная: %s\n' "$(current)" "$(cat -- "$state/heaven-theme" 2>/dev/null || echo -)"
   ipc helper status 2>/dev/null || echo "оболочка angelOS не запущена (райс не активен?)"

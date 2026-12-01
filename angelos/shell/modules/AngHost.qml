@@ -5,6 +5,7 @@ import "../config"
 import "../services"
 import "y2k"
 import "bar"
+import "desktop"
 
 // omarchy: адаптер-хост. У автора shell.qml — корень Quickshell и сам создаёт AngelHelper {}, HeavenRays {}…;
 // у нас это один объект, который плагин kamradsmeshnyavy.widgets подгружает Loader'ом, пока активен райс angelos.
@@ -23,12 +24,48 @@ Scope {
         onTriggered: Quickshell.execDetached(["sh", "-c", 'exec omarchy-angelos sync "$@"', "sh"].concat(host.realmKey.split(" ")))
     }
 
+    // omarchy: Super+M у райса — его «Пуск» (kamradsmeshnyavy.widgets зовёт toggleStart). Его окна настроек нет в
+    // порте: всё, что открывает его Settings (Shell.settingsOpen), уходит в панель настроек Omarchy (Super+Alt+I).
+    function toggleStart() {
+        Shell.toggleStart(Shell.focusedScreen ? Shell.focusedScreen.name : "")
+    }
+    Connections {
+        target: Shell
+        function onSettingsOpenChanged() {
+            if (!Shell.settingsOpen)
+                return
+            Shell.settingsOpen = false
+            Quickshell.execDetached(["omarchy-shell", "widgets", "openPrefsPage", "home"])
+        }
+    }
+
+    // omarchy: день / ночь его оболочки — по теме Omarchy (angelos.json темы райса: mode light | dark);
+    // днём — его «бумага» (dayLook scheme), как в тёмной теме — его ночь
+    FileView {
+        path: Quickshell.env("HOME") + "/.local/state/omarchy/current/theme/angelos.json"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: {
+            try {
+                const t = JSON.parse(text())
+                if (!Config.ready || !t.mode)
+                    return
+                if (Config.appearance.mode !== t.mode)
+                    Config.appearance.mode = t.mode
+                if (Config.appearance.dayLook !== "scheme")
+                    Config.appearance.dayLook = "scheme"
+            } catch (e) {}
+        }
+    }
+
     AngelHelper {}
     HeavenRays {}
     ScreenQuake {}
     HellFxOverlay {}
     CircleTransition {}
     StartOverlay {}
+    AngDesk {}
 
     IpcHandler {
         target: "angelos"
@@ -101,6 +138,9 @@ Scope {
             });
         }
 
+        function start(): void {
+            host.toggleStart()
+        }
         function realm(): string {
             return Theme.realm
         }

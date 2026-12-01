@@ -1,3 +1,4 @@
 ClockWidget 1.0 ClockWidget.qml
 HellwheelWidget 1.0 HellwheelWidget.qml
+MusicWidget 1.0 MusicWidget.qml
 SysmonWidget 1.0 SysmonWidget.qml

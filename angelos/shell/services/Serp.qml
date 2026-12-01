@@ -71,7 +71,7 @@ Singleton {
     property var wallDrawn: ({})
     property var wallFile: ""
     property var wallPalette
-    property var widgetFaces
+    property var widgetFaces: []
     property var yellow: "transparent"
     property var zoneNow: -1
     signal devicesToggled(string screen)
