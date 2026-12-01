@@ -1,0 +1,39 @@
+# AngelOS Overdose — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ff2e7e"
+cursor = "#ff2e7e"
+selection = "#5a183d"
+selection_foreground = "#ffe1f1"
+selection_background = "#5a183d"
+muted = "#7e638c"
+
+background = "#1a0f24"
+dark_background = "#241432"
+darker_background = "#1a0f24"
+lighter_background = "#2f1a42"
+
+foreground = "#ffe1f1"
+dark_foreground = "#7e638c"
+light_foreground = "#a987b8"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ff2e7e"
+hyprland_inactive_border = "#4c3958"
+
+red = "#ff4f6d"
+yellow = "#ffe066"
+orange = "#4fe3ff"
+green = "#57e3a2"
+cyan = "#4fe3ff"
+blue = "#7b8cff"
+magenta = "#ff5cad"
+brown = "#37849c"
+
+bright_red = "#ff7a93"
+bright_yellow = "#fff0a0"
+bright_green = "#8af0c0"
+bright_cyan = "#9ff0ff"
+bright_blue = "#a3b0ff"
+bright_magenta = "#ff9fd0"

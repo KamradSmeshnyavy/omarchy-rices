@@ -1,0 +1,17 @@
+# AngelOS Hell · Wrath — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#58b8a0", bold]
+    inactiveBorderColor: ["#32413c"]
+    searchingActiveBorderColor: ["#6e9a8c", bold]
+    optionsTextColor: ["#9cbcb1"]
+    selectedLineBgColor: ["#13211d"]
+    inactiveViewSelectedLineBgColor: ["#0e1916"]
+    cherryPickedCommitFgColor: ["#c96856"]
+    cherryPickedCommitBgColor: ["#13211d"]
+    markedBaseCommitFgColor: ["#9cbcb1"]
+    markedBaseCommitBgColor: ["#13211d"]
+    unstagedChangesColor: ["#6d7f7b"]
+    defaultFgColor: ["#c9ddd6"]
+  authorColors:
+    "*": "#a6c1b8"

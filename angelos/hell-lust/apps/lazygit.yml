@@ -1,0 +1,17 @@
+# AngelOS Hell · Lust — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#cf78b9", bold]
+    inactiveBorderColor: ["#433747"]
+    searchingActiveBorderColor: ["#b07a9e", bold]
+    optionsTextColor: ["#c8a4c2"]
+    selectedLineBgColor: ["#231428"]
+    inactiveViewSelectedLineBgColor: ["#1a0f1e"]
+    cherryPickedCommitFgColor: ["#d2625b"]
+    cherryPickedCommitBgColor: ["#231428"]
+    markedBaseCommitFgColor: ["#c8a4c2"]
+    markedBaseCommitBgColor: ["#231428"]
+    unstagedChangesColor: ["#917587"]
+    defaultFgColor: ["#e0cde6"]
+  authorColors:
+    "*": "#c3aeca"

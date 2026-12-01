@@ -1,0 +1,17 @@
+# AngelOS Hell · Treachery — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#85bbea", bold]
+    inactiveBorderColor: ["#37404a"]
+    searchingActiveBorderColor: ["#7a9ab8", bold]
+    optionsTextColor: ["#a8bed4"]
+    selectedLineBgColor: ["#151d26"]
+    inactiveViewSelectedLineBgColor: ["#10161d"]
+    cherryPickedCommitFgColor: ["#cc685e"]
+    cherryPickedCommitBgColor: ["#151d26"]
+    markedBaseCommitFgColor: ["#a8bed4"]
+    markedBaseCommitBgColor: ["#151d26"]
+    unstagedChangesColor: ["#757e8a"]
+    defaultFgColor: ["#d7e3ef"]
+  authorColors:
+    "*": "#b4c4d4"

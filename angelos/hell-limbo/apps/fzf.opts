@@ -1,0 +1,5 @@
+# AngelOS Hell · Limbo — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0c0c0d,bg+:#1e1e20,fg:#9a9a9a,fg+:#d0d0cf
+--color=hl:#bcb6a8,hl+:#bcb6a8,info:#6f6f70,prompt:#bcb6a8
+--color=pointer:#bcb6a8,marker:#7e935c,spinner:#b6b5b2,header:#9c9a96
+--color=border:#3e3e3e,label:#d0d0cf,query:#d0d0cf,selected-bg:#3d3c38

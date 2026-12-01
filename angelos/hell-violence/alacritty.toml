@@ -1,0 +1,44 @@
+# AngelOS Hell · Violence — alacritty
+[colors.primary]
+background = "#0d0606"
+foreground = "#e7cfc8"
+
+[colors.cursor]
+text = "#0d0606"
+cursor = "#ec6a5a"
+
+[colors.vi_mode_cursor]
+text = "#0d0606"
+cursor = "#d6a08b"
+
+[colors.search.matches]
+foreground = "#0d0606"
+background = "#c4704e"
+
+[colors.search.focused_match]
+foreground = "#0d0606"
+background = "#ec6a5a"
+
+[colors.selection]
+text = "#e7cfc8"
+background = "#4b221e"
+
+[colors.normal]
+black = "#080404"
+red = "#bb5246"
+green = "#868e54"
+yellow = "#c29350"
+blue = "#6e769c"
+magenta = "#9a5776"
+cyan = "#678e87"
+white = "#b08d85"
+
+[colors.bright]
+black = "#4a1a18"
+red = "#d46250"
+green = "#9ca961"
+yellow = "#d6aa65"
+blue = "#858fbe"
+magenta = "#b6668c"
+cyan = "#7baba2"
+white = "#e7cfc8"

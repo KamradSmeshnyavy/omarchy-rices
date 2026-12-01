@@ -1,0 +1,17 @@
+# AngelOS Hell · Heresy — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ec7650", bold]
+    inactiveBorderColor: ["#433832"]
+    searchingActiveBorderColor: ["#cf8a52", bold]
+    optionsTextColor: ["#daad8a"]
+    selectedLineBgColor: ["#201816"]
+    inactiveViewSelectedLineBgColor: ["#171210"]
+    cherryPickedCommitFgColor: ["#d36250"]
+    cherryPickedCommitBgColor: ["#201816"]
+    markedBaseCommitFgColor: ["#daad8a"]
+    markedBaseCommitBgColor: ["#201816"]
+    unstagedChangesColor: ["#94716a"]
+    defaultFgColor: ["#e4d0c3"]
+  authorColors:
+    "*": "#c8b0a2"

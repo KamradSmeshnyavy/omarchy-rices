@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-treachery",
+ "title": "AngelOS Hell · Treachery",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "treachery",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#070a0e",
+  "face": "#10161d",
+  "faceAlt": "#151d26",
+  "sunken": "#05070a",
+  "text": "#d7e3ef",
+  "textDim": "#90a5ba",
+  "hi": "#1d2835",
+  "lo": "#04060a",
+  "edge": "#030405",
+  "accent": "#85bbea",
+  "accent2": "#7a9ab8",
+  "accent3": "#6a7e94",
+  "accent4": "#85bbea",
+  "danger": "#1c2c40",
+  "ok": "#7b9767",
+  "title1": "#85bbea",
+  "title2": "#1c2c40",
+  "shadow": "#000000",
+  "rim": "#2c3d50",
+  "plate": "#0a0e13",
+  "blood": "#1c2c40",
+  "ember": "#85bbea",
+  "flame": "#7a9ab8",
+  "gold": "#6a7e94"
+ },
+ "circleInfo": {
+  "n": 9,
+  "name": {
+   "ru": "Предательство",
+   "en": "Treachery"
+  },
+  "where": {
+   "ru": "Коцит: лёд, холодный синий. Почти ничего не движется.",
+   "en": "Cocytus: ice, a cold blue. Almost nothing moves."
+  },
+  "bar": {
+   "texture": "ice",
+   "colors": [
+    "#070a0e",
+    "#0c1117",
+    "#16202b",
+    "#2c3d50"
+   ],
+   "scale": 11,
+   "crack": 0.45,
+   "glow": 0.12,
+   "seed": 91
+  },
+  "labels": {
+   "cpu": {
+    "ru": "лёд",
+    "en": "ice"
+   },
+   "gpu": {
+    "ru": "холод",
+    "en": "cold"
+   },
+   "ram": {
+    "ru": "забвение",
+    "en": "oblivion"
+   },
+   "vram": {
+    "ru": "Коцит",
+    "en": "Cocytus"
+   }
+  }
+ }
+}

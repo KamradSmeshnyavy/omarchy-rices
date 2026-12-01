@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-greed",
+ "title": "AngelOS Hell · Greed",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "greed",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#0c0a07",
+  "face": "#19140d",
+  "faceAlt": "#211a11",
+  "sunken": "#070604",
+  "text": "#e2d5b6",
+  "textDim": "#aa9a72",
+  "hi": "#2e2516",
+  "lo": "#060503",
+  "edge": "#050403",
+  "accent": "#cfa64c",
+  "accent2": "#b8995a",
+  "accent3": "#9a7e3e",
+  "accent4": "#cfa64c",
+  "danger": "#4a3518",
+  "ok": "#84934e",
+  "title1": "#cfa64c",
+  "title2": "#4a3518",
+  "shadow": "#000000",
+  "rim": "#4a3b22",
+  "plate": "#100d09",
+  "blood": "#4a3518",
+  "ember": "#cfa64c",
+  "flame": "#b8995a",
+  "gold": "#9a7e3e"
+ },
+ "circleInfo": {
+  "n": 4,
+  "name": {
+   "ru": "Жадность",
+   "en": "Greed"
+  },
+  "where": {
+   "ru": "Потускневшее золото. Камень. Тяжесть.",
+   "en": "Tarnished gold. Stone. Weight."
+  },
+  "bar": {
+   "texture": "stone",
+   "colors": [
+    "#0c0a07",
+    "#130f0a",
+    "#1f1910",
+    "#4a3b22"
+   ],
+   "scale": 11,
+   "crack": 0.4,
+   "glow": 0.1,
+   "seed": 41
+  },
+  "labels": {
+   "cpu": {
+    "ru": "груз",
+    "en": "weight"
+   },
+   "gpu": {
+    "ru": "золото",
+    "en": "gold"
+   },
+   "ram": {
+    "ru": "казна",
+    "en": "hoard"
+   },
+   "vram": {
+    "ru": "долг",
+    "en": "debt"
+   }
+  }
+ }
+}

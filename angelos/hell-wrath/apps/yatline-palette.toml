@@ -1,0 +1,12 @@
+# AngelOS Hell · Wrath — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#58b8a0"
+magenta = "#c96856"
+red = "#6d7f7b"
+yellow = "#6e9a8c"
+green = "#76975c"
+cyan = "#a6c1b8"
+blue = "#9cbcb1"
+foreground = "#c9ddd6"
+background = "#060b0a"
+dark_background = "#0e1916"
+lighter_background = "#13211d"

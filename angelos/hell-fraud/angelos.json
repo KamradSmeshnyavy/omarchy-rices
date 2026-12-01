@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-fraud",
+ "title": "AngelOS Hell · Fraud",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "fraud",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#060606",
+  "face": "#100f0e",
+  "faceAlt": "#161413",
+  "sunken": "#040404",
+  "text": "#cbc4ba",
+  "textDim": "#8f887e",
+  "hi": "#211e1b",
+  "lo": "#030303",
+  "edge": "#020202",
+  "accent": "#c8b45c",
+  "accent2": "#a8985e",
+  "accent3": "#8a7a48",
+  "accent4": "#c8b45c",
+  "danger": "#2e2a1c",
+  "ok": "#7a8d52",
+  "title1": "#c8b45c",
+  "title2": "#2e2a1c",
+  "shadow": "#000000",
+  "rim": "#2c2824",
+  "plate": "#090808",
+  "blood": "#2e2a1c",
+  "ember": "#c8b45c",
+  "flame": "#a8985e",
+  "gold": "#8a7a48"
+ },
+ "circleInfo": {
+  "n": 8,
+  "name": {
+   "ru": "Обман",
+   "en": "Fraud"
+  },
+  "where": {
+   "ru": "Злые Щели: каменные рвы, смола, темнота.",
+   "en": "Malebolge: stone ditches, pitch, darkness."
+  },
+  "bar": {
+   "texture": "pitch",
+   "colors": [
+    "#060606",
+    "#0b0a09",
+    "#141210",
+    "#2c2824"
+   ],
+   "scale": 12,
+   "crack": 0.2,
+   "glow": 0.0,
+   "seed": 81
+  },
+  "labels": {
+   "cpu": {
+    "ru": "смола",
+    "en": "pitch"
+   },
+   "gpu": {
+    "ru": "рвы",
+    "en": "ditches"
+   },
+   "ram": {
+    "ru": "маски",
+    "en": "masks"
+   },
+   "vram": {
+    "ru": "тьма",
+    "en": "dark"
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# AngelOS Hell · Lust — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#cf78b9"
+magenta = "#d2625b"
+red = "#917587"
+yellow = "#b07a9e"
+green = "#828f63"
+cyan = "#c3aeca"
+blue = "#c8a4c2"
+foreground = "#e0cde6"
+background = "#0d0710"
+dark_background = "#1a0f1e"
+lighter_background = "#231428"

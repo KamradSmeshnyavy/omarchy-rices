@@ -1,0 +1,5 @@
+# AngelOS Hell · Lust — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0d0710,bg+:#231428,fg:#a68fae,fg+:#e0cde6
+--color=hl:#cf78b9,hl+:#cf78b9,info:#78667f,prompt:#cf78b9
+--color=pointer:#cf78b9,marker:#828f63,spinner:#c8a4c2,header:#b07a9e
+--color=border:#433747,label:#e0cde6,query:#e0cde6,selected-bg:#43273f

@@ -1,0 +1,5 @@
+# AngelOS Hell · Violence — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0d0606,bg+:#251111,fg:#b08d85,fg+:#e7cfc8
+--color=hl:#ec6a5a,hl+:#ec6a5a,info:#7f645f,prompt:#ec6a5a
+--color=pointer:#ec6a5a,marker:#868e54,spinner:#d6a08b,header:#c4704e
+--color=border:#463532,label:#e7cfc8,query:#e7cfc8,selected-bg:#4b221e

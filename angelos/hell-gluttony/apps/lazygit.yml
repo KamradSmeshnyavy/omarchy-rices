@@ -1,0 +1,17 @@
+# AngelOS Hell · Gluttony — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#a3bd4e", bold]
+    inactiveBorderColor: ["#3b4033"]
+    searchingActiveBorderColor: ["#8e9c5a", bold]
+    optionsTextColor: ["#b0ba90"]
+    selectedLineBgColor: ["#1c2317"]
+    inactiveViewSelectedLineBgColor: ["#151a11"]
+    cherryPickedCommitFgColor: ["#cd6750"]
+    cherryPickedCommitBgColor: ["#1c2317"]
+    markedBaseCommitFgColor: ["#b0ba90"]
+    markedBaseCommitBgColor: ["#1c2317"]
+    unstagedChangesColor: ["#7a7e65"]
+    defaultFgColor: ["#d3d9c5"]
+  authorColors:
+    "*": "#b4bea4"

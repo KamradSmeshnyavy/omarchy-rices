@@ -12,6 +12,16 @@ import "y2k"
 Scope {
     id: host
 
+    // omarchy: реалм → тема Omarchy (обои, цвета терминалов и приложений): angelos-hell-<круг> / дневная тема.
+    // Задержка — чтобы сначала отыграла его перебивка (CircleTransition, ScreenQuake).
+    readonly property string realmKey: (Angel.demon ? "hell " + (Story.circle || "limbo") : "heaven")
+    onRealmKeyChanged: realmSync.restart()
+    Timer {
+        id: realmSync
+        interval: 2200
+        onTriggered: Quickshell.execDetached(["sh", "-c", 'exec omarchy-angelos sync "$@"', "sh"].concat(host.realmKey.split(" ")))
+    }
+
     AngelHelper {}
     HeavenRays {}
     ScreenQuake {}

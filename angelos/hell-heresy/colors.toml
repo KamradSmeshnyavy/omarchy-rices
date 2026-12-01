@@ -1,0 +1,39 @@
+# AngelOS Hell · Heresy — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ec7650"
+cursor = "#ec7650"
+selection = "#4a271b"
+selection_foreground = "#e4d0c3"
+selection_background = "#4a271b"
+muted = "#7b675c"
+
+background = "#0b0807"
+dark_background = "#171210"
+darker_background = "#0b0807"
+lighter_background = "#201816"
+
+foreground = "#e4d0c3"
+dark_foreground = "#7b675c"
+light_foreground = "#ab9081"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ec7650"
+hyprland_inactive_border = "#433832"
+
+red = "#ba5345"
+yellow = "#c0944f"
+orange = "#658f86"
+green = "#848f53"
+cyan = "#658f86"
+blue = "#6c779a"
+magenta = "#985875"
+brown = "#3c524d"
+
+bright_red = "#d36250"
+bright_yellow = "#d4ab64"
+bright_green = "#9aaa60"
+bright_cyan = "#79aca0"
+bright_blue = "#8490bc"
+bright_magenta = "#b4678b"

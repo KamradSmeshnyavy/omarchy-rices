@@ -1,0 +1,17 @@
+# AngelOS Hell · Violence — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ec6a5a", bold]
+    inactiveBorderColor: ["#463532"]
+    searchingActiveBorderColor: ["#c4704e", bold]
+    optionsTextColor: ["#d6a08b"]
+    selectedLineBgColor: ["#251111"]
+    inactiveViewSelectedLineBgColor: ["#1b0c0c"]
+    cherryPickedCommitFgColor: ["#d46250"]
+    cherryPickedCommitBgColor: ["#251111"]
+    markedBaseCommitFgColor: ["#d6a08b"]
+    markedBaseCommitBgColor: ["#251111"]
+    unstagedChangesColor: ["#a16d6a"]
+    defaultFgColor: ["#e7cfc8"]
+  authorColors:
+    "*": "#ccaea6"

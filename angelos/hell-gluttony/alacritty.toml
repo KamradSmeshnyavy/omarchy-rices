@@ -1,0 +1,44 @@
+# AngelOS Hell · Gluttony — alacritty
+[colors.primary]
+background = "#0a0c08"
+foreground = "#d3d9c5"
+
+[colors.cursor]
+text = "#0a0c08"
+cursor = "#a3bd4e"
+
+[colors.vi_mode_cursor]
+text = "#0a0c08"
+cursor = "#b0ba90"
+
+[colors.search.matches]
+foreground = "#0a0c08"
+background = "#8e9c5a"
+
+[colors.search.focused_match]
+foreground = "#0a0c08"
+background = "#a3bd4e"
+
+[colors.selection]
+text = "#d3d9c5"
+background = "#353e1c"
+
+[colors.normal]
+black = "#060805"
+red = "#b35846"
+green = "#7c9654"
+yellow = "#b99a50"
+blue = "#647e9b"
+magenta = "#905e76"
+cyan = "#5d9687"
+white = "#95a284"
+
+[colors.bright]
+black = "#36432b"
+red = "#cd6750"
+green = "#94af61"
+yellow = "#cfb064"
+blue = "#7d95bd"
+magenta = "#ae6d8c"
+cyan = "#73b1a1"
+white = "#d3d9c5"

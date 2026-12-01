@@ -1,0 +1,44 @@
+# AngelOS Hell · Greed — alacritty
+[colors.primary]
+background = "#0c0a07"
+foreground = "#e2d5b6"
+
+[colors.cursor]
+text = "#0c0a07"
+cursor = "#cfa64c"
+
+[colors.vi_mode_cursor]
+text = "#0c0a07"
+cursor = "#cdb788"
+
+[colors.search.matches]
+foreground = "#0c0a07"
+background = "#b8995a"
+
+[colors.search.focused_match]
+foreground = "#0c0a07"
+background = "#cfa64c"
+
+[colors.selection]
+text = "#e2d5b6"
+background = "#43361a"
+
+[colors.normal]
+black = "#070604"
+red = "#b95640"
+green = "#84934e"
+yellow = "#c0974b"
+blue = "#6c7b95"
+magenta = "#985c6f"
+cyan = "#649380"
+white = "#aa9a72"
+
+[colors.bright]
+black = "#4a3b22"
+red = "#d2654c"
+green = "#9aad5c"
+yellow = "#d4ae60"
+blue = "#8493b8"
+magenta = "#b46a86"
+cyan = "#79af9c"
+white = "#e2d5b6"

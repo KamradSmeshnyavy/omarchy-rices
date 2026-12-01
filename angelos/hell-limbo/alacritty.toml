@@ -1,0 +1,44 @@
+# AngelOS Hell · Limbo — alacritty
+[colors.primary]
+background = "#0c0c0d"
+foreground = "#d0d0cf"
+
+[colors.cursor]
+text = "#0c0c0d"
+cursor = "#bcb6a8"
+
+[colors.vi_mode_cursor]
+text = "#0c0c0d"
+cursor = "#b6b5b2"
+
+[colors.search.matches]
+foreground = "#0c0c0d"
+background = "#9c9a96"
+
+[colors.search.focused_match]
+foreground = "#0c0c0d"
+background = "#bcb6a8"
+
+[colors.selection]
+text = "#d0d0cf"
+background = "#3d3c38"
+
+[colors.normal]
+black = "#080809"
+red = "#b5564c"
+green = "#7e935c"
+yellow = "#bb9757"
+blue = "#667ba3"
+magenta = "#925c7d"
+cyan = "#5f938e"
+white = "#9a9a9a"
+
+[colors.bright]
+black = "#38383c"
+red = "#ce6556"
+green = "#95ad68"
+yellow = "#d0ae6a"
+blue = "#7f93c4"
+magenta = "#af6a92"
+cyan = "#74afa8"
+white = "#d0d0cf"

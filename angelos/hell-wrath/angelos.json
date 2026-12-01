@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-wrath",
+ "title": "AngelOS Hell · Wrath",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "wrath",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#060b0a",
+  "face": "#0e1916",
+  "faceAlt": "#13211d",
+  "sunken": "#040706",
+  "text": "#c9ddd6",
+  "textDim": "#84a59a",
+  "hi": "#1a2d28",
+  "lo": "#030605",
+  "edge": "#020404",
+  "accent": "#58b8a0",
+  "accent2": "#6e9a8c",
+  "accent3": "#5f7a5a",
+  "accent4": "#58b8a0",
+  "danger": "#1e3a33",
+  "ok": "#76975c",
+  "title1": "#58b8a0",
+  "title2": "#1e3a33",
+  "shadow": "#000000",
+  "rim": "#24443d",
+  "plate": "#08100e",
+  "blood": "#1e3a33",
+  "ember": "#58b8a0",
+  "flame": "#6e9a8c",
+  "gold": "#5f7a5a"
+ },
+ "circleInfo": {
+  "n": 5,
+  "name": {
+   "ru": "Гнев",
+   "en": "Wrath"
+  },
+  "where": {
+   "ru": "Стикс. Чёрно-зелёная вода. Под поверхностью что-то шевелится.",
+   "en": "The Styx. Black-green water. Something moves under the surface."
+  },
+  "bar": {
+   "texture": "water",
+   "colors": [
+    "#060b0a",
+    "#0a1311",
+    "#112420",
+    "#24443d"
+   ],
+   "scale": 12,
+   "crack": 0.25,
+   "glow": 0.05,
+   "seed": 51
+  },
+  "labels": {
+   "cpu": {
+    "ru": "ярость",
+    "en": "rage"
+   },
+   "gpu": {
+    "ru": "Стикс",
+    "en": "Styx"
+   },
+   "ram": {
+    "ru": "топь",
+    "en": "mire"
+   },
+   "vram": {
+    "ru": "глубина",
+    "en": "depth"
+   }
+  }
+ }
+}

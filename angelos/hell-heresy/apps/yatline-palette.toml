@@ -1,0 +1,12 @@
+# AngelOS Hell · Heresy — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ec7650"
+magenta = "#d36250"
+red = "#94716a"
+yellow = "#cf8a52"
+green = "#848f53"
+cyan = "#c8b0a2"
+blue = "#daad8a"
+foreground = "#e4d0c3"
+background = "#0b0807"
+dark_background = "#171210"
+lighter_background = "#201816"

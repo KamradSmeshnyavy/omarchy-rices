@@ -1,0 +1,12 @@
+# AngelOS Overdose — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ff2e7e"
+magenta = "#ff7a93"
+red = "#ff4f6d"
+yellow = "#b36bff"
+green = "#57e3a2"
+cyan = "#d4b4d4"
+blue = "#a57cff"
+foreground = "#ffe1f1"
+background = "#1a0f24"
+dark_background = "#241432"
+lighter_background = "#2f1a42"

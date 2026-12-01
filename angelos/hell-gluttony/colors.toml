@@ -1,0 +1,39 @@
+# AngelOS Hell · Gluttony — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#a3bd4e"
+cursor = "#a3bd4e"
+selection = "#353e1c"
+selection_foreground = "#d3d9c5"
+selection_background = "#353e1c"
+muted = "#6b755f"
+
+background = "#0a0c08"
+dark_background = "#151a11"
+darker_background = "#0a0c08"
+lighter_background = "#1c2317"
+
+foreground = "#d3d9c5"
+dark_foreground = "#6b755f"
+light_foreground = "#95a284"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#a3bd4e"
+hyprland_inactive_border = "#3b4033"
+
+red = "#b35846"
+yellow = "#b99a50"
+orange = "#5d9687"
+green = "#7c9654"
+cyan = "#5d9687"
+blue = "#647e9b"
+magenta = "#905e76"
+brown = "#38584e"
+
+bright_red = "#cd6750"
+bright_yellow = "#cfb064"
+bright_green = "#94af61"
+bright_cyan = "#73b1a1"
+bright_blue = "#7d95bd"
+bright_magenta = "#ae6d8c"

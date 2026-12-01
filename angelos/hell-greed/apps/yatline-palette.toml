@@ -1,0 +1,12 @@
+# AngelOS Hell · Greed — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#cfa64c"
+magenta = "#d2654c"
+red = "#8a7b6a"
+yellow = "#b8995a"
+green = "#84934e"
+cyan = "#c6b894"
+blue = "#cdb788"
+foreground = "#e2d5b6"
+background = "#0c0a07"
+dark_background = "#19140d"
+lighter_background = "#211a11"

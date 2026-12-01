@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-violence",
+ "title": "AngelOS Hell · Violence",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "violence",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#0d0606",
+  "face": "#1b0c0c",
+  "faceAlt": "#251111",
+  "sunken": "#080404",
+  "text": "#e7cfc8",
+  "textDim": "#b08d85",
+  "hi": "#331616",
+  "lo": "#070303",
+  "edge": "#050202",
+  "accent": "#ec6a5a",
+  "accent2": "#c4704e",
+  "accent3": "#8a5a40",
+  "accent4": "#ec6a5a",
+  "danger": "#6e1e1a",
+  "ok": "#868e54",
+  "title1": "#ec6a5a",
+  "title2": "#6e1e1a",
+  "shadow": "#000000",
+  "rim": "#4a1a18",
+  "plate": "#120808",
+  "blood": "#6e1e1a",
+  "ember": "#ec6a5a",
+  "flame": "#c4704e",
+  "gold": "#8a5a40"
+ },
+ "circleInfo": {
+  "n": 7,
+  "name": {
+   "ru": "Насилие",
+   "en": "Violence"
+  },
+  "where": {
+   "ru": "Кровавая река, лес сухих ветвей, горящий песок.",
+   "en": "A river of blood, a wood of dry branches, burning sand."
+  },
+  "bar": {
+   "texture": "sand",
+   "colors": [
+    "#0d0606",
+    "#150909",
+    "#240e0d",
+    "#4a1a18"
+   ],
+   "scale": 9,
+   "crack": 0.3,
+   "glow": 0.25,
+   "seed": 71
+  },
+  "labels": {
+   "cpu": {
+    "ru": "кровь",
+    "en": "blood"
+   },
+   "gpu": {
+    "ru": "песок",
+    "en": "sand"
+   },
+   "ram": {
+    "ru": "лес",
+    "en": "wood"
+   },
+   "vram": {
+    "ru": "река",
+    "en": "river"
+   }
+  }
+ }
+}

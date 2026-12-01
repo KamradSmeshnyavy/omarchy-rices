@@ -1,0 +1,44 @@
+# AngelOS Hell · Heresy — alacritty
+[colors.primary]
+background = "#0b0807"
+foreground = "#e4d0c3"
+
+[colors.cursor]
+text = "#0b0807"
+cursor = "#ec7650"
+
+[colors.vi_mode_cursor]
+text = "#0b0807"
+cursor = "#daad8a"
+
+[colors.search.matches]
+foreground = "#0b0807"
+background = "#cf8a52"
+
+[colors.search.focused_match]
+foreground = "#0b0807"
+background = "#ec7650"
+
+[colors.selection]
+text = "#e4d0c3"
+background = "#4a271b"
+
+[colors.normal]
+black = "#070504"
+red = "#ba5345"
+green = "#848f53"
+yellow = "#c0944f"
+blue = "#6c779a"
+magenta = "#985875"
+cyan = "#658f86"
+white = "#ab9081"
+
+[colors.bright]
+black = "#4d2c22"
+red = "#d36250"
+green = "#9aaa60"
+yellow = "#d4ab64"
+blue = "#8490bc"
+magenta = "#b4678b"
+cyan = "#79aca0"
+white = "#e4d0c3"

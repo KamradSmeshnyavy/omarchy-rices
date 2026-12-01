@@ -1,0 +1,5 @@
+# AngelOS Overdose — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1a0f24,bg+:#2f1a42,fg:#a987b8,fg+:#ffe1f1
+--color=hl:#ff2e7e,hl+:#ff2e7e,info:#7e638c,prompt:#ff2e7e
+--color=pointer:#ff2e7e,marker:#57e3a2,spinner:#a57cff,header:#b36bff
+--color=border:#4c3958,label:#ffe1f1,query:#ffe1f1,selected-bg:#5a183d

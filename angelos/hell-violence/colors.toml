@@ -1,0 +1,39 @@
+# AngelOS Hell · Violence — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ec6a5a"
+cursor = "#ec6a5a"
+selection = "#4b221e"
+selection_foreground = "#e7cfc8"
+selection_background = "#4b221e"
+muted = "#7f645f"
+
+background = "#0d0606"
+dark_background = "#1b0c0c"
+darker_background = "#0d0606"
+lighter_background = "#251111"
+
+foreground = "#e7cfc8"
+dark_foreground = "#7f645f"
+light_foreground = "#b08d85"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ec6a5a"
+hyprland_inactive_border = "#463532"
+
+red = "#bb5246"
+yellow = "#c29350"
+orange = "#678e87"
+green = "#868e54"
+cyan = "#678e87"
+blue = "#6e769c"
+magenta = "#9a5776"
+brown = "#3e514d"
+
+bright_red = "#d46250"
+bright_yellow = "#d6aa65"
+bright_green = "#9ca961"
+bright_cyan = "#7baba2"
+bright_blue = "#858fbe"
+bright_magenta = "#b6668c"

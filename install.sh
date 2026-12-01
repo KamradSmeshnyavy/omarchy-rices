@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # omarchy-rices: Omarchy themes of the rices (Vitreus, Glyph, yami, Bruteon, Cozytile, Rumda, surface, Unit-3,
-# Space, Retro CRT, Modern, Quest, Cozy Room, Handheld, Fantasy, DOT-MATRIX) and the dynamic theme from the wallpaper (omarchy-rice-dynamic).
+# Space, Retro CRT, Modern, Quest, Cozy Room, Handheld, Fantasy, AngelOS, DOT-MATRIX) and the dynamic theme from the wallpaper (omarchy-rice-dynamic).
 #
 #   bash install.sh             build the themes (downloads the rices' original wallpapers), link them, link the script
 #   bash install.sh --no-build  only the links (themes as they are in the repo)
@@ -11,7 +11,9 @@
 #        ~/.local/bin/omarchy-space-world (wild worlds of the Space star map),
 #        ~/.local/bin/omarchy-crt-filter and omarchy-crt-shader (Retro CRT: wallpaper filter, screen shader),
 #        ~/.local/bin/omarchy-handheld-colors (Handheld: your own four colours),
-#        ~/.local/bin/omarchy-fantasy-colors (Fantasy: your own sixteen colours).
+#        ~/.local/bin/omarchy-fantasy-colors (Fantasy: your own sixteen colours),
+#        ~/.local/bin/omarchy-angelos and ~/.local/share/omarchy-angelos/shell (AngelOS: the realm bridge and
+#        angelOS's own shell code, loaded by the shell plugins from this one path).
 #        A path that exists and is not a link is never touched.
 # The Customizer (github.com/KamradSmeshnyavy/omarchy-customizer) shows the rices and the Dynamic tab;
 # the wallpaper plugin (omarchy-wallpaper-fx) recolours the dynamic theme on every wallpaper change.
@@ -20,7 +22,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 themes="$HOME/.config/omarchy/themes"
 bin="$HOME/.local/bin"
-rices=(vitreus unit3 space crt modern quest room handheld fantasy yami bruteon cozytile rumda surface nothing)
+rices=(vitreus unit3 space crt modern quest room handheld fantasy angelos yami bruteon cozytile rumda surface nothing)
 
 list() {
   [[ -f $here/dot-matrix/colors.toml ]] && printf 'dot-matrix\t%s\n' "$here/dot-matrix"
@@ -83,5 +85,8 @@ link "$here/crt/colors.py" "$bin/omarchy-crt-colors"
 link "$here/modern/colors.py" "$bin/omarchy-modern-colors"
 link "$here/handheld/colors.py" "$bin/omarchy-handheld-colors"
 link "$here/fantasy/colors.py" "$bin/omarchy-fantasy-colors"
+link "$here/angelos/scripts/omarchy-angelos" "$bin/omarchy-angelos"
+mkdir -p "$HOME/.local/share/omarchy-angelos"
+link "$here/angelos/shell" "$HOME/.local/share/omarchy-angelos/shell"
 echo "Done: $n themes in $themes, omarchy-rice-dynamic, omarchy-rice-accent, omarchy-space-world, omarchy-crt-filter and omarchy-crt-shader in $bin."
 case ":$PATH:" in *":$bin:"*) ;; *) echo "• add $bin to PATH" >&2 ;; esac

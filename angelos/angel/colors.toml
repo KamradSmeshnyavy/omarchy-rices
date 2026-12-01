@@ -1,0 +1,39 @@
+# AngelOS Angel — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#fb407f"
+cursor = "#fb407f"
+selection = "#fbc2c9"
+selection_foreground = "#17141f"
+selection_background = "#fbc2c9"
+muted = "#8c868c"
+
+background = "#fbf5e6"
+dark_background = "#efe5cc"
+darker_background = "#efe5cc"
+lighter_background = "#efe5cc"
+
+foreground = "#17141f"
+dark_foreground = "#8c868c"
+light_foreground = "#5d5666"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#fb407f"
+hyprland_inactive_border = "#c4bdb9"
+
+red = "#c8264b"
+yellow = "#976000"
+orange = "#0f6f8a"
+green = "#137a52"
+cyan = "#0f6f8a"
+blue = "#3d4fc0"
+magenta = "#b0207a"
+brown = "#79abb3"
+
+bright_red = "#e0305a"
+bright_yellow = "#b07a00"
+bright_green = "#1f9468"
+bright_cyan = "#178aa8"
+bright_blue = "#5a6be0"
+bright_magenta = "#d0308a"

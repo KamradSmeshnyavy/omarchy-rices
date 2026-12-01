@@ -1,0 +1,39 @@
+# AngelOS Hell · Limbo — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#bcb6a8"
+cursor = "#bcb6a8"
+selection = "#3d3c38"
+selection_foreground = "#d0d0cf"
+selection_background = "#3d3c38"
+muted = "#6f6f70"
+
+background = "#0c0c0d"
+dark_background = "#171718"
+darker_background = "#0c0c0d"
+lighter_background = "#1e1e20"
+
+foreground = "#d0d0cf"
+dark_foreground = "#6f6f70"
+light_foreground = "#9a9a9a"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#bcb6a8"
+hyprland_inactive_border = "#3e3e3e"
+
+red = "#b5564c"
+yellow = "#bb9757"
+orange = "#5f938e"
+green = "#7e935c"
+cyan = "#5f938e"
+blue = "#667ba3"
+magenta = "#925c7d"
+brown = "#3a5654"
+
+bright_red = "#ce6556"
+bright_yellow = "#d0ae6a"
+bright_green = "#95ad68"
+bright_cyan = "#74afa8"
+bright_blue = "#7f93c4"
+bright_magenta = "#af6a92"

@@ -1,0 +1,17 @@
+# AngelOS Hell · Limbo — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#bcb6a8", bold]
+    inactiveBorderColor: ["#3e3e3e"]
+    searchingActiveBorderColor: ["#9c9a96", bold]
+    optionsTextColor: ["#b6b5b2"]
+    selectedLineBgColor: ["#1e1e20"]
+    inactiveViewSelectedLineBgColor: ["#171718"]
+    cherryPickedCommitFgColor: ["#ce6556"]
+    cherryPickedCommitBgColor: ["#1e1e20"]
+    markedBaseCommitFgColor: ["#b6b5b2"]
+    markedBaseCommitBgColor: ["#1e1e20"]
+    unstagedChangesColor: ["#79797b"]
+    defaultFgColor: ["#d0d0cf"]
+  authorColors:
+    "*": "#b5b5b4"

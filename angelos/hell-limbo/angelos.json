@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-limbo",
+ "title": "AngelOS Hell · Limbo",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "limbo",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#0c0c0d",
+  "face": "#171718",
+  "faceAlt": "#1e1e20",
+  "sunken": "#080809",
+  "text": "#d0d0cf",
+  "textDim": "#9a9a9a",
+  "hi": "#2a2a2c",
+  "lo": "#070707",
+  "edge": "#050505",
+  "accent": "#bcb6a8",
+  "accent2": "#9c9a96",
+  "accent3": "#7a776f",
+  "accent4": "#bcb6a8",
+  "danger": "#3c3c3f",
+  "ok": "#7e935c",
+  "title1": "#bcb6a8",
+  "title2": "#3c3c3f",
+  "shadow": "#000000",
+  "rim": "#38383c",
+  "plate": "#101011",
+  "blood": "#3c3c3f",
+  "ember": "#bcb6a8",
+  "flame": "#9c9a96",
+  "gold": "#7a776f"
+ },
+ "circleInfo": {
+  "n": 1,
+  "name": {
+   "ru": "Лимб",
+   "en": "Limbo"
+  },
+  "where": {
+   "ru": "Пепельный туман. Почти нет цвета. Тишина.",
+   "en": "Ash-grey fog. Almost no colour. Silence."
+  },
+  "bar": {
+   "texture": "ash",
+   "colors": [
+    "#0d0d0e",
+    "#141415",
+    "#1d1d1f",
+    "#2c2c2e"
+   ],
+   "scale": 8,
+   "crack": 0.15,
+   "glow": 0.0,
+   "seed": 11
+  },
+  "labels": {
+   "cpu": {
+    "ru": "туман",
+    "en": "fog"
+   },
+   "gpu": {
+    "ru": "тень",
+    "en": "shade"
+   },
+   "ram": {
+    "ru": "души",
+    "en": "souls"
+   },
+   "vram": {
+    "ru": "ожидание",
+    "en": "waiting"
+   }
+  }
+ }
+}

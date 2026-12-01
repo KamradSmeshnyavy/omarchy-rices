@@ -1,0 +1,44 @@
+# AngelOS Hell · Fraud — alacritty
+[colors.primary]
+background = "#060606"
+foreground = "#cbc4ba"
+
+[colors.cursor]
+text = "#060606"
+cursor = "#c8b45c"
+
+[colors.vi_mode_cursor]
+text = "#060606"
+cursor = "#baae8c"
+
+[colors.search.matches]
+foreground = "#060606"
+background = "#a8985e"
+
+[colors.search.focused_match]
+foreground = "#060606"
+background = "#c8b45c"
+
+[colors.selection]
+text = "#cbc4ba"
+background = "#3c371e"
+
+[colors.normal]
+black = "#040404"
+red = "#b15144"
+green = "#7a8d52"
+yellow = "#b8924e"
+blue = "#627499"
+magenta = "#8e5574"
+cyan = "#5b8d84"
+white = "#8f887e"
+
+[colors.bright]
+black = "#2c2824"
+red = "#cc604f"
+green = "#92a85f"
+yellow = "#cda963"
+blue = "#7b8ebc"
+magenta = "#ac658a"
+cyan = "#71aaa0"
+white = "#cbc4ba"

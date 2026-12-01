@@ -1,0 +1,5 @@
+# AngelOS Angel — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fbf5e6,bg+:#efe5cc,fg:#5d5666,fg+:#17141f
+--color=hl:#fb407f,hl+:#fb407f,info:#8c868c,prompt:#fb407f
+--color=pointer:#fb407f,marker:#137a52,spinner:#7d5cc4,header:#7b4fc9
+--color=border:#c4bdb9,label:#17141f,query:#17141f,selected-bg:#fbc2c9

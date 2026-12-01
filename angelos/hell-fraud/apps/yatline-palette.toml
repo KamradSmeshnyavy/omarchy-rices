@@ -1,0 +1,12 @@
+# AngelOS Hell · Fraud — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#c8b45c"
+magenta = "#cc604f"
+red = "#807d75"
+yellow = "#a8985e"
+green = "#7a8d52"
+cyan = "#ada69c"
+blue = "#baae8c"
+foreground = "#cbc4ba"
+background = "#060606"
+dark_background = "#100f0e"
+lighter_background = "#161413"

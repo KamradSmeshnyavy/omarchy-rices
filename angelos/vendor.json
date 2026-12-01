@@ -201,7 +201,11 @@
   "scripts/fastfetch_style.py",
   "scripts/fastfetch-logo.py",
   "scripts/sprite-rig.py",
-  "scripts/wall-pixelate.py"
+  "scripts/wall-pixelate.py",
+  "scripts/gear.py",
+  "scripts/terminal-hell.py",
+  "scripts/fastfetch_anim.py",
+  "data/premium-gear.json"
  ],
  "rewrite": [
   [

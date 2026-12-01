@@ -1,0 +1,17 @@
+# AngelOS Overdose — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ff2e7e", bold]
+    inactiveBorderColor: ["#4c3958"]
+    searchingActiveBorderColor: ["#b36bff", bold]
+    optionsTextColor: ["#a57cff"]
+    selectedLineBgColor: ["#2f1a42"]
+    inactiveViewSelectedLineBgColor: ["#241432"]
+    cherryPickedCommitFgColor: ["#ff7a93"]
+    cherryPickedCommitBgColor: ["#2f1a42"]
+    markedBaseCommitFgColor: ["#a57cff"]
+    markedBaseCommitBgColor: ["#2f1a42"]
+    unstagedChangesColor: ["#ff4f6d"]
+    defaultFgColor: ["#ffe1f1"]
+  authorColors:
+    "*": "#d4b4d4"

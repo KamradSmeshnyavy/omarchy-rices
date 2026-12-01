@@ -1,0 +1,39 @@
+# AngelOS Hell · Greed — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#cfa64c"
+cursor = "#cfa64c"
+selection = "#43361a"
+selection_foreground = "#e2d5b6"
+selection_background = "#43361a"
+muted = "#7b6f52"
+
+background = "#0c0a07"
+dark_background = "#19140d"
+darker_background = "#0c0a07"
+lighter_background = "#211a11"
+
+foreground = "#e2d5b6"
+dark_foreground = "#7b6f52"
+light_foreground = "#aa9a72"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#cfa64c"
+hyprland_inactive_border = "#433c2c"
+
+red = "#b95640"
+yellow = "#c0974b"
+orange = "#649380"
+green = "#84934e"
+cyan = "#649380"
+blue = "#6c7b95"
+magenta = "#985c6f"
+brown = "#3c554a"
+
+bright_red = "#d2654c"
+bright_yellow = "#d4ae60"
+bright_green = "#9aad5c"
+bright_cyan = "#79af9c"
+bright_blue = "#8493b8"
+bright_magenta = "#b46a86"

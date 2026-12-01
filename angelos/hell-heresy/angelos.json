@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-heresy",
+ "title": "AngelOS Hell · Heresy",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "heresy",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#0b0807",
+  "face": "#171210",
+  "faceAlt": "#201816",
+  "sunken": "#070504",
+  "text": "#e4d0c3",
+  "textDim": "#ab9081",
+  "hi": "#2c201c",
+  "lo": "#060404",
+  "edge": "#040303",
+  "accent": "#ec7650",
+  "accent2": "#cf8a52",
+  "accent3": "#8a6a44",
+  "accent4": "#ec7650",
+  "danger": "#5a2418",
+  "ok": "#848f53",
+  "title1": "#ec7650",
+  "title2": "#5a2418",
+  "shadow": "#000000",
+  "rim": "#4d2c22",
+  "plate": "#0f0b0a",
+  "blood": "#5a2418",
+  "ember": "#ec7650",
+  "flame": "#cf8a52",
+  "gold": "#8a6a44"
+ },
+ "circleInfo": {
+  "n": 6,
+  "name": {
+   "ru": "Ересь",
+   "en": "Heresy"
+  },
+  "where": {
+   "ru": "Город Дит: железные стены, раскалённые гробницы. Здесь впервые появляется огонь.",
+   "en": "The city of Dis: iron walls, red-hot tombs. Fire appears here for the first time."
+  },
+  "bar": {
+   "texture": "iron",
+   "colors": [
+    "#0b0807",
+    "#120d0b",
+    "#1f1612",
+    "#4d2c22"
+   ],
+   "scale": 10,
+   "crack": 0.35,
+   "glow": 0.3,
+   "seed": 61
+  },
+  "labels": {
+   "cpu": {
+    "ru": "жар",
+    "en": "heat"
+   },
+   "gpu": {
+    "ru": "гробницы",
+    "en": "tombs"
+   },
+   "ram": {
+    "ru": "ересь",
+    "en": "heresy"
+   },
+   "vram": {
+    "ru": "пламя",
+    "en": "flame"
+   }
+  }
+ }
+}

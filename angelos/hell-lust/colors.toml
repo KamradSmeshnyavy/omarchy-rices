@@ -1,0 +1,39 @@
+# AngelOS Hell · Lust — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#cf78b9"
+cursor = "#cf78b9"
+selection = "#43273f"
+selection_foreground = "#e0cde6"
+selection_background = "#43273f"
+muted = "#78667f"
+
+background = "#0d0710"
+dark_background = "#1a0f1e"
+darker_background = "#0d0710"
+lighter_background = "#231428"
+
+foreground = "#e0cde6"
+dark_foreground = "#78667f"
+light_foreground = "#a68fae"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#cf78b9"
+hyprland_inactive_border = "#433747"
+
+red = "#b85352"
+yellow = "#be945d"
+orange = "#638f95"
+green = "#828f63"
+cyan = "#638f95"
+blue = "#6a77aa"
+magenta = "#965884"
+brown = "#3c5259"
+
+bright_red = "#d2625b"
+bright_yellow = "#d3ab6f"
+bright_green = "#99aa6e"
+bright_cyan = "#78acae"
+bright_blue = "#8290ca"
+bright_magenta = "#b36798"

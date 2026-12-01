@@ -1,0 +1,12 @@
+# AngelOS Hell · Violence — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ec6a5a"
+magenta = "#d46250"
+red = "#a16d6a"
+yellow = "#c4704e"
+green = "#868e54"
+cyan = "#ccaea6"
+blue = "#d6a08b"
+foreground = "#e7cfc8"
+background = "#0d0606"
+dark_background = "#1b0c0c"
+lighter_background = "#251111"

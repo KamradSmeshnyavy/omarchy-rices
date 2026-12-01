@@ -1,0 +1,39 @@
+# AngelOS Hell · Treachery — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#85bbea"
+cursor = "#85bbea"
+selection = "#2a3c4c"
+selection_foreground = "#d7e3ef"
+selection_background = "#2a3c4c"
+muted = "#677686"
+
+background = "#070a0e"
+dark_background = "#10161d"
+darker_background = "#070a0e"
+lighter_background = "#151d26"
+
+foreground = "#d7e3ef"
+dark_foreground = "#677686"
+light_foreground = "#90a5ba"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#85bbea"
+hyprland_inactive_border = "#37404a"
+
+red = "#b25956"
+yellow = "#b89a60"
+orange = "#5b979a"
+green = "#7b9767"
+cyan = "#5b979a"
+blue = "#627fae"
+magenta = "#8f5f89"
+brown = "#35585b"
+
+bright_red = "#cc685e"
+bright_yellow = "#ceb072"
+bright_green = "#92b071"
+bright_cyan = "#71b2b2"
+bright_blue = "#7c96ce"
+bright_magenta = "#ac6e9c"

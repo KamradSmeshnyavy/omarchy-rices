@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-lust",
+ "title": "AngelOS Hell · Lust",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "lust",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#0d0710",
+  "face": "#1a0f1e",
+  "faceAlt": "#231428",
+  "sunken": "#08040a",
+  "text": "#e0cde6",
+  "textDim": "#a68fae",
+  "hi": "#2e1a35",
+  "lo": "#070308",
+  "edge": "#050206",
+  "accent": "#cf78b9",
+  "accent2": "#b07a9e",
+  "accent3": "#8a6a7e",
+  "accent4": "#cf78b9",
+  "danger": "#4a1c3a",
+  "ok": "#828f63",
+  "title1": "#cf78b9",
+  "title2": "#4a1c3a",
+  "shadow": "#000000",
+  "rim": "#40244a",
+  "plate": "#110a14",
+  "blood": "#4a1c3a",
+  "ember": "#cf78b9",
+  "flame": "#b07a9e",
+  "gold": "#8a6a7e"
+ },
+ "circleInfo": {
+  "n": 2,
+  "name": {
+   "ru": "Похоть",
+   "en": "Lust"
+  },
+  "where": {
+   "ru": "Чёрный вихрь. Тёмный пурпур. Всё слегка сносит ветром.",
+   "en": "A black whirlwind. Dark purple. Everything drifts a little in the wind."
+  },
+  "bar": {
+   "texture": "whirl",
+   "colors": [
+    "#0c070f",
+    "#140a17",
+    "#24122a",
+    "#3a1c44"
+   ],
+   "scale": 12,
+   "crack": 0.25,
+   "glow": 0.08,
+   "seed": 21
+  },
+  "labels": {
+   "cpu": {
+    "ru": "вихрь",
+    "en": "whirl"
+   },
+   "gpu": {
+    "ru": "жар",
+    "en": "heat"
+   },
+   "ram": {
+    "ru": "желания",
+    "en": "wants"
+   },
+   "vram": {
+    "ru": "тоска",
+    "en": "longing"
+   }
+  }
+ }
+}

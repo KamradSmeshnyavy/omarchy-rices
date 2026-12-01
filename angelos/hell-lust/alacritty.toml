@@ -1,0 +1,44 @@
+# AngelOS Hell · Lust — alacritty
+[colors.primary]
+background = "#0d0710"
+foreground = "#e0cde6"
+
+[colors.cursor]
+text = "#0d0710"
+cursor = "#cf78b9"
+
+[colors.vi_mode_cursor]
+text = "#0d0710"
+cursor = "#c8a4c2"
+
+[colors.search.matches]
+foreground = "#0d0710"
+background = "#b07a9e"
+
+[colors.search.focused_match]
+foreground = "#0d0710"
+background = "#cf78b9"
+
+[colors.selection]
+text = "#e0cde6"
+background = "#43273f"
+
+[colors.normal]
+black = "#08040a"
+red = "#b85352"
+green = "#828f63"
+yellow = "#be945d"
+blue = "#6a77aa"
+magenta = "#965884"
+cyan = "#638f95"
+white = "#a68fae"
+
+[colors.bright]
+black = "#40244a"
+red = "#d2625b"
+green = "#99aa6e"
+yellow = "#d3ab6f"
+blue = "#8290ca"
+magenta = "#b36798"
+cyan = "#78acae"
+white = "#e0cde6"

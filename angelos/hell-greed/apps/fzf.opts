@@ -1,0 +1,5 @@
+# AngelOS Hell · Greed — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0c0a07,bg+:#211a11,fg:#aa9a72,fg+:#e2d5b6
+--color=hl:#cfa64c,hl+:#cfa64c,info:#7b6f52,prompt:#cfa64c
+--color=pointer:#cfa64c,marker:#84934e,spinner:#cdb788,header:#b8995a
+--color=border:#433c2c,label:#e2d5b6,query:#e2d5b6,selected-bg:#43361a

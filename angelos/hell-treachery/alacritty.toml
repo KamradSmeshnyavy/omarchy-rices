@@ -1,0 +1,44 @@
+# AngelOS Hell · Treachery — alacritty
+[colors.primary]
+background = "#070a0e"
+foreground = "#d7e3ef"
+
+[colors.cursor]
+text = "#070a0e"
+cursor = "#85bbea"
+
+[colors.vi_mode_cursor]
+text = "#070a0e"
+cursor = "#a8bed4"
+
+[colors.search.matches]
+foreground = "#070a0e"
+background = "#7a9ab8"
+
+[colors.search.focused_match]
+foreground = "#070a0e"
+background = "#85bbea"
+
+[colors.selection]
+text = "#d7e3ef"
+background = "#2a3c4c"
+
+[colors.normal]
+black = "#05070a"
+red = "#b25956"
+green = "#7b9767"
+yellow = "#b89a60"
+blue = "#627fae"
+magenta = "#8f5f89"
+cyan = "#5b979a"
+white = "#90a5ba"
+
+[colors.bright]
+black = "#2c3d50"
+red = "#cc685e"
+green = "#92b071"
+yellow = "#ceb072"
+blue = "#7c96ce"
+magenta = "#ac6e9c"
+cyan = "#71b2b2"
+white = "#d7e3ef"

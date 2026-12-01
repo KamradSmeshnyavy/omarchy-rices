@@ -1,0 +1,12 @@
+# AngelOS Angel — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#fb407f"
+magenta = "#d32d55"
+red = "#c8264b"
+yellow = "#7b4fc9"
+green = "#137a52"
+cyan = "#3a3542"
+blue = "#7d5cc4"
+foreground = "#17141f"
+background = "#fbf5e6"
+dark_background = "#efe5cc"
+lighter_background = "#efe5cc"

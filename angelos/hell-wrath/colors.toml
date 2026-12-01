@@ -1,0 +1,39 @@
+# AngelOS Hell · Wrath — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#58b8a0"
+cursor = "#58b8a0"
+selection = "#1d3b34"
+selection_foreground = "#c9ddd6"
+selection_background = "#1d3b34"
+muted = "#5e776f"
+
+background = "#060b0a"
+dark_background = "#0e1916"
+darker_background = "#060b0a"
+lighter_background = "#13211d"
+
+foreground = "#c9ddd6"
+dark_foreground = "#5e776f"
+light_foreground = "#84a59a"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#58b8a0"
+hyprland_inactive_border = "#32413c"
+
+red = "#ae594c"
+yellow = "#b49a57"
+orange = "#57978e"
+green = "#76975c"
+cyan = "#57978e"
+blue = "#5e7fa3"
+magenta = "#8a5f7d"
+brown = "#335853"
+
+bright_red = "#c96856"
+bright_yellow = "#cab06a"
+bright_green = "#8eb068"
+bright_cyan = "#6eb2a8"
+bright_blue = "#7896c4"
+bright_magenta = "#a86e92"

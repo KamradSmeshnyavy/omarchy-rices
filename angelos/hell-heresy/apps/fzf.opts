@@ -1,0 +1,5 @@
+# AngelOS Hell · Heresy — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0b0807,bg+:#201816,fg:#ab9081,fg+:#e4d0c3
+--color=hl:#ec7650,hl+:#ec7650,info:#7b675c,prompt:#ec7650
+--color=pointer:#ec7650,marker:#848f53,spinner:#daad8a,header:#cf8a52
+--color=border:#433832,label:#e4d0c3,query:#e4d0c3,selected-bg:#4a271b

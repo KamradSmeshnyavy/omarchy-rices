@@ -33,6 +33,7 @@ data/icons/battery-low.svg
 data/icons/heaven-star.svg
 data/icons/water.svg
 data/icons/wellbeing.svg
+data/premium-gear.json
 data/sounds/classic/icq.ogg
 data/sounds/hell/SOURCES.md
 data/sounds/hell/fraud-1.ogg
@@ -296,7 +297,9 @@ plugins/osu-mini/RhythmCore.js
 scripts/audio-tap.py
 scripts/cursors.py
 scripts/fastfetch-logo.py
+scripts/fastfetch_anim.py
 scripts/fastfetch_style.py
+scripts/gear.py
 scripts/gpu-stats.sh
 scripts/hell-sounds.py
 scripts/hell-wallpaper.py
@@ -305,6 +308,7 @@ scripts/pc2k-sounds.py
 scripts/sfx-player.py
 scripts/sound-pack.py
 scripts/sprite-rig.py
+scripts/terminal-hell.py
 scripts/wall-pixelate.py
 scripts/y2k-sounds.py
 services/Achievements.qml

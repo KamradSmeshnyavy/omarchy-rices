@@ -1,0 +1,5 @@
+# AngelOS Hell · Gluttony — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0a0c08,bg+:#1c2317,fg:#95a284,fg+:#d3d9c5
+--color=hl:#a3bd4e,hl+:#a3bd4e,info:#6b755f,prompt:#a3bd4e
+--color=pointer:#a3bd4e,marker:#7c9654,spinner:#b0ba90,header:#8e9c5a
+--color=border:#3b4033,label:#d3d9c5,query:#d3d9c5,selected-bg:#353e1c

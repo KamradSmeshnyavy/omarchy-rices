@@ -1,0 +1,44 @@
+# AngelOS Angel — alacritty
+[colors.primary]
+background = "#fbf5e6"
+foreground = "#17141f"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#fb407f"
+
+[colors.vi_mode_cursor]
+text = "#fbf5e6"
+cursor = "#7d5cc4"
+
+[colors.search.matches]
+foreground = "#fbf5e6"
+background = "#7b4fc9"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#fb407f"
+
+[colors.selection]
+text = "#17141f"
+background = "#fbc2c9"
+
+[colors.normal]
+black = "#17141f"
+red = "#c8264b"
+green = "#137a52"
+yellow = "#976000"
+blue = "#3d4fc0"
+magenta = "#b0207a"
+cyan = "#0f6f8a"
+white = "#6e6080"
+
+[colors.bright]
+black = "#8f7ca0"
+red = "#e0305a"
+green = "#1f9468"
+yellow = "#b07a00"
+blue = "#5a6be0"
+magenta = "#d0308a"
+cyan = "#178aa8"
+white = "#8f7ca0"

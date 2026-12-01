@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# omarchy-angelos — мост райса AngelOS (порт angelOS by MixaDoDs) с Omarchy.
+#
+#   omarchy-angelos realm hell [круг]   тема круга (angelos-hell-<круг>); дневная тема запоминается
+#   omarchy-angelos realm heaven        вернуть дневную тему райса (angel / overdose / пара маскота)
+#   omarchy-angelos sync <realm> <круг> то же, но вызывает оболочка (AngHost) при смене реалма/круга —
+#                                       ничего не делает, если текущая тема не из райса angelos
+#   omarchy-angelos helper "<команда>"  его IPC: status | hell | throw | tip | joke | summon | plea | …
+#   omarchy-angelos status              реалм, круг и тема
+#
+# Состояние: ~/.local/state/omarchy/angelos/heaven-theme (к какой теме возвращаться из ада).
+set -euo pipefail
+
+state="$HOME/.local/state/omarchy/angelos"
+name_file="$HOME/.local/state/omarchy/current/theme.name"
+mkdir -p "$state"
+circles="limbo lust gluttony greed wrath heresy violence fraud treachery"
+
+current() { [[ -f $name_file ]] && cat -- "$name_file" || echo ""; }
+is_rice() { [[ $(current) == angelos-* ]]; }
+
+set_theme() {
+  local t=$1
+  [[ $(current) == "$t" ]] && return 0
+  [[ -d $HOME/.config/omarchy/themes/$t ]] || { echo "нет темы $t (bash install.sh в omarchy-rices)" >&2; return 1; }
+  omarchy-theme-set "$t" >/dev/null 2>&1 &
+  disown
+}
+
+realm() {
+  local r=${1:-} c=${2:-limbo}
+  case $r in
+  hell)
+    [[ " $circles " == *" $c "* ]] || c=limbo
+    local cur
+    cur=$(current)
+    [[ $cur == angelos-hell-* ]] || printf '%s\n' "$cur" >"$state/heaven-theme"
+    set_theme "angelos-hell-$c"
+    ;;
+  heaven)
+    local back
+    back=$(cat -- "$state/heaven-theme" 2>/dev/null || echo angelos-overdose)
+    [[ $back == angelos-* && $back != angelos-hell-* ]] || back=angelos-overdose
+    set_theme "$back"
+    ;;
+  *) echo "realm hell [круг] | heaven" >&2; exit 2 ;;
+  esac
+}
+
+ipc() { quickshell -p /usr/share/omarchy/shell ipc call angelos "$@"; }
+
+case ${1:-status} in
+realm) shift; realm "$@" ;;
+sync)
+  shift
+  is_rice || exit 0
+  realm "$@"
+  ;;
+helper) shift; ipc helper "$*" ;;
+status)
+  printf 'тема: %s\nдневная: %s\n' "$(current)" "$(cat -- "$state/heaven-theme" 2>/dev/null || echo -)"
+  ipc helper status 2>/dev/null || echo "оболочка angelOS не запущена (райс не активен?)"
+  ;;
+-h | --help) sed -n '2,13p' "$0" ;;
+*) echo "неизвестная команда: $1 (--help)" >&2; exit 2 ;;
+esac

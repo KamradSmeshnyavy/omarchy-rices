@@ -1,0 +1,17 @@
+# AngelOS Angel — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#fb407f", bold]
+    inactiveBorderColor: ["#c4bdb9"]
+    searchingActiveBorderColor: ["#7b4fc9", bold]
+    optionsTextColor: ["#7d5cc4"]
+    selectedLineBgColor: ["#efe5cc"]
+    inactiveViewSelectedLineBgColor: ["#efe5cc"]
+    cherryPickedCommitFgColor: ["#d32d55"]
+    cherryPickedCommitBgColor: ["#efe5cc"]
+    markedBaseCommitFgColor: ["#7d5cc4"]
+    markedBaseCommitBgColor: ["#efe5cc"]
+    unstagedChangesColor: ["#c8264b"]
+    defaultFgColor: ["#17141f"]
+  authorColors:
+    "*": "#3a3542"

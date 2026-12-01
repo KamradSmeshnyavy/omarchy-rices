@@ -1,0 +1,82 @@
+{
+ "rice": "angelos",
+ "variant": "hell-gluttony",
+ "title": "AngelOS Hell · Gluttony",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "angel",
+ "circle": "gluttony",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#0a0c08",
+  "face": "#151a11",
+  "faceAlt": "#1c2317",
+  "sunken": "#060805",
+  "text": "#d3d9c5",
+  "textDim": "#95a284",
+  "hi": "#26301e",
+  "lo": "#050604",
+  "edge": "#040503",
+  "accent": "#a3bd4e",
+  "accent2": "#8e9c5a",
+  "accent3": "#7d7a48",
+  "accent4": "#a3bd4e",
+  "danger": "#3d4520",
+  "ok": "#7c9654",
+  "title1": "#a3bd4e",
+  "title2": "#3d4520",
+  "shadow": "#000000",
+  "rim": "#36432b",
+  "plate": "#0d100b",
+  "blood": "#3d4520",
+  "ember": "#a3bd4e",
+  "flame": "#8e9c5a",
+  "gold": "#7d7a48"
+ },
+ "circleInfo": {
+  "n": 3,
+  "name": {
+   "ru": "Чревоугодие",
+   "en": "Gluttony"
+  },
+  "where": {
+   "ru": "Ледяной дождь. Грязь. Гнилостная зелень.",
+   "en": "Icy rain. Mud. A rotten green."
+  },
+  "bar": {
+   "texture": "water",
+   "colors": [
+    "#0a0c08",
+    "#10140d",
+    "#1a2214",
+    "#2e3a22"
+   ],
+   "scale": 10,
+   "crack": 0.3,
+   "glow": 0.0,
+   "seed": 31
+  },
+  "labels": {
+   "cpu": {
+    "ru": "голод",
+    "en": "hunger"
+   },
+   "gpu": {
+    "ru": "грязь",
+    "en": "mire"
+   },
+   "ram": {
+    "ru": "сытость",
+    "en": "fill"
+   },
+   "vram": {
+    "ru": "гниль",
+    "en": "rot"
+   }
+  }
+ }
+}

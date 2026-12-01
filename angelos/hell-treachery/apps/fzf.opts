@@ -1,0 +1,5 @@
+# AngelOS Hell · Treachery — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#070a0e,bg+:#151d26,fg:#90a5ba,fg+:#d7e3ef
+--color=hl:#85bbea,hl+:#85bbea,info:#677686,prompt:#85bbea
+--color=pointer:#85bbea,marker:#7b9767,spinner:#a8bed4,header:#7a9ab8
+--color=border:#37404a,label:#d7e3ef,query:#d7e3ef,selected-bg:#2a3c4c

@@ -1,0 +1,12 @@
+# AngelOS Hell · Treachery — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#85bbea"
+magenta = "#cc685e"
+red = "#757e8a"
+yellow = "#7a9ab8"
+green = "#7b9767"
+cyan = "#b4c4d4"
+blue = "#a8bed4"
+foreground = "#d7e3ef"
+background = "#070a0e"
+dark_background = "#10161d"
+lighter_background = "#151d26"

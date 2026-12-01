@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Темы angelos-* — порт angelOS (MixaDoDs/AngelOS-Dotfiles, MIT). Цвета не придуманы: берутся из его же кода,
+перенесённого в shell/ (vendor.py) — config/Theme.qml (легаси-палитра ночи, «бумага» дня, акценты overdose) и
+story/circles.json (девять кругов Ада); терминал в аду — по его services/ThemeExport.qml (цвета «в пепел»).
+
+Темы:
+  angel      — день: его zine-бумага и акценты overdose (светлая)
+  overdose   — ночь: его тёмная палитра (тема по умолчанию, как у автора)
+  hell-<круг> — limbo lust gluttony greed wrath heresy violence fraud treachery: палитра круга
+Пары маскотов (kitsune, witch, android, mermaid) добавляет pairs.py — тот же make().
+
+Поверх тем приложений (../nothing/build.py) пишет:
+  angelos.json            — токены для оболочки: его палитра целиком, маскот, реалм, круг
+  apps/fastfetch.jsonc     — его scripts/fastfetch_style.py (стиль «stream», эмблема-сердце; в аду — сигил круга)
+  backgrounds/             — его обои релизов 01–04 (день/ночь), для кругов — картины Hell pack (его hell-wallpaper.py)
+
+  python3 build.py              все
+  python3 build.py overdose     выбранные
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHELL = os.path.join(HERE, "shell")
+sys.path.insert(0, os.path.join(HERE, "..", "nothing"))
+sys.path.insert(0, os.path.join(HERE, ".."))
+import build as nb  # noqa: E402
+import originals  # noqa: E402
+from palettes import contrast, delta_e  # noqa: E402
+
+REPO = "MixaDoDs/AngelOS-Dotfiles"
+CLONE = os.path.expanduser("~/src/rice-refs/angelos")
+CIRCLES = ["limbo", "lust", "gluttony", "greed", "wrath", "heresy", "violence", "fraud", "treachery"]
+
+
+# ── его палитры из перенесённого кода ──────────────────────────────────────
+
+def _theme_src():
+    return open(os.path.join(SHELL, "config", "Theme.qml"), encoding="utf-8").read()
+
+
+def _obj(text):
+    """Плоский JS-объект {key: "#hex", …, ansi: [...]} → dict."""
+    out = {k: v for k, v in re.findall(r'(\w+):\s*"(#[0-9a-fA-F]{6})"', text)}
+    m = re.search(r'ansi:\s*\[([^\]]*)\]', text)
+    if m:
+        out["ansi"] = re.findall(r'"(#[0-9a-fA-F]{6})"', m.group(1))
+    return out
+
+
+def his_palettes():
+    src = _theme_src()
+    a = src.index("function legacyFor(isDark)")
+    block = src[a:src.index("function paletteFor", a)]
+    dark_txt, light_txt = block.split("Object.assign({}, zinePaper,", 1)
+    dark = _obj(dark_txt)
+    zp = src.index("readonly property var zinePaper:")
+    paper = _obj(src[zp:src.index("})", zp)])
+    light = dict(paper, **_obj(light_txt))
+    od = src.index("overdose: {")
+    od_txt = src[od:src.index("cyberangel:", od)]
+    l_txt, d_txt = od_txt.split("dark:", 1)
+    dark.update(_obj(d_txt))
+    light.update(_obj(l_txt))
+    return {"light": light, "dark": dark}
+
+
+def circles():
+    c = json.load(open(os.path.join(SHELL, "story", "circles.json"), encoding="utf-8"))
+    base = c["base"]
+    out = {}
+    for k in CIRCLES:
+        e = c[k]
+        pal = dict(base["palette"], **e.get("palette", {}))
+        out[k] = {"n": e["n"], "name": e["name"], "where": e.get("where", {}), "palette": pal,
+                  "bar": dict(base.get("bar", {}), **e.get("bar", {})),
+                  "labels": e.get("labels", base.get("labels")),
+                  "pictures": (e.get("backdrop", {}) or {}).get("pictures") or [f"hell-{k}"]}
+    return out
+
+
+# ── варианты ────────────────────────────────────────────────────────────────
+
+# обои его релизов: (имя, путь в репо). Первое — обои темы по умолчанию.
+WALLS_NIGHT = [("uriel-free-night", "Pictures/AngelOS/04-uriel/uriel-free-night.png"),
+               ("ofanim-night", "Pictures/AngelOS/01-angel/ofanim-night.png"),
+               ("ozero-night", "Pictures/AngelOS/01-angel/ozero-night.png"),
+               ("provoda-night", "Pictures/AngelOS/01-angel/provoda-night.png"),
+               ("perya-night", "Pictures/AngelOS/01-angel/perya-night.png"),
+               ("life-night", "Pictures/AngelOS/02-archangel/life-night.png"),
+               ("numb-night", "Pictures/AngelOS/02-archangel/numb-night.png"),
+               ("dead-night", "Pictures/AngelOS/02-archangel/dead-night.png"),
+               ("principality-night", "Pictures/AngelOS/03-principality/wall-1-night.png"),
+               ("uriel-forest-night", "Pictures/AngelOS/04-uriel/uriel-forest-night.png")]
+WALLS_DAY = [("ofanim", "Pictures/AngelOS/01-angel/ofanim.png"),
+             ("uriel-free", "Pictures/AngelOS/04-uriel/uriel-free.png"),
+             ("ozero", "Pictures/AngelOS/01-angel/ozero.png"),
+             ("provoda", "Pictures/AngelOS/01-angel/provoda.png"),
+             ("life", "Pictures/AngelOS/02-archangel/life.png"),
+             ("numb", "Pictures/AngelOS/02-archangel/numb.png"),
+             ("dead", "Pictures/AngelOS/02-archangel/dead.png"),
+             ("principality", "Pictures/AngelOS/03-principality/wall-1.png"),
+             ("uriel-forest", "Pictures/AngelOS/04-uriel/uriel-forest.png"),
+             ("uriel-space", "Pictures/AngelOS/04-uriel/uriel-space.png")]
+
+
+def variants():
+    his = his_palettes()
+    v = {
+        "angel": {"title": "AngelOS Angel", "mode": "light", "realm": "heaven", "mascot": "angel",
+                  "pal": his["light"], "walls": WALLS_DAY},
+        "overdose": {"title": "AngelOS Overdose", "mode": "dark", "realm": "heaven", "mascot": "angel",
+                     "pal": his["dark"], "walls": WALLS_NIGHT},
+    }
+    for k, c in circles().items():
+        p = c["palette"]
+        v["hell-" + k] = {"title": "AngelOS Hell · " + c["name"]["en"], "mode": "dark", "realm": "hell",
+                          "mascot": "angel", "circle": k, "circleInfo": c, "pal": hell_pal(p)}
+    return v
+
+
+def _mix(a, b, t):
+    return nb.mix(a, b, t)
+
+
+def hell_pal(p):
+    """Круг → роли его общей палитры (как Theme.hell* у автора) + ANSI «в пепел» (ThemeExport.terminalPalette)."""
+    ash = lambda c, k: _mix(c, p["textDim"], k)  # noqa: E731
+    return {
+        "desk": p["body"], "face": p["face"], "faceAlt": p["faceAlt"], "sunken": p["sunken"], "text": p["text"],
+        "textDim": p["textDim"], "hi": p["hi"], "lo": p["lo"], "edge": p["edge"], "accent": p["accent"],
+        "accent2": p["flame"], "accent3": p["gold"], "accent4": p["ember"], "danger": p["blood"], "ok": ash("#6f8f3a", 0.35),
+        "title1": p["accent"], "title2": p["blood"], "shadow": "#000000", "rim": p["rim"], "plate": p["plate"],
+        "blood": p["blood"], "ember": p["ember"], "flame": p["flame"], "gold": p["gold"],
+        "ansi": [p["sunken"], ash("#c0392b", 0.3), ash("#6f8f3a", 0.35), ash("#c9963a", 0.3), ash("#4a6aa8", 0.35),
+                 ash("#8e3a6e", 0.35), ash("#3f8f88", 0.35), p["textDim"], p["rim"], ash("#e0533f", 0.25),
+                 ash("#93b552", 0.3), ash("#e2b45a", 0.25), ash("#7390d6", 0.3), ash("#b8568f", 0.3),
+                 ash("#64b8ae", 0.3), p["text"]],
+    }
+
+
+VARIANTS = variants()
+
+
+# ── палитра для генератора тем приложений ──────────────────────────────────
+
+def readable(c, bg, need, light):
+    for _ in range(40):
+        if contrast(c, bg) >= need:
+            return c
+        c = nb.mix(c, "#000000" if light else "#ffffff", 0.06)
+    return c
+
+
+def palette(v):
+    t = VARIANTS[v]
+    h, light = t["pal"], t["mode"] == "light"
+    bg = h["face"] if light else h["desk"]
+    r = lambda c, need=4.5: readable(c, bg, need, light)  # noqa: E731
+    a = h["ansi"]
+    p = {
+        "mode": t["mode"], "title": t["title"], "name": f"angelos-{v}", "out": os.path.join(HERE, v),
+        "bg": bg, "panel": h["faceAlt"] if light else h["face"], "raised": h["faceAlt"],
+        "line": nb.mix(bg, h["textDim"], 0.35), "fg": h["text"], "dim": r(h["textDim"]),
+        "comment": r(nb.mix(h["textDim"], bg, 0.3), 3), "accent": r(h["accent"], 3),
+        "on_accent": h.get("selectText", "#ffffff") if light else h["desk"],
+        "selection": nb.mix(bg, h["accent"], 0.28), "error": r(h["danger"]), "info": r(h["accent2"]),
+        "warn": r(h["accent3"]), "hint": r(h["textDim"]), "ok": r(h["ok"]),
+        "diff_add": nb.mix(bg, h["ok"], 0.22), "diff_del": nb.mix(bg, h["danger"], 0.22),
+        "diff_change": nb.mix(bg, h["accent2"], 0.2),
+        # синтаксис: розовый акцент — ключевые слова, сирень — функции, золото — константы (его ANSI)
+        "keyword": r(h["accent"]), "string": r(a[2]), "number": r(a[6]),
+        "type": r(h["accent2"]), "function": r(h["accent4"] if delta_e(h["accent4"], h["accent"]) >= 8 else nb.mix(h["accent2"], h["text"], 0.5)), "property": r(nb.mix(h["text"], h["textDim"], 0.5)),
+        "special": r(a[9]), "constant": r(h["accent3"]), "ansi_yellow": r(a[3]),
+        "ansi16": list(a), "min_de": 0 if t["realm"] == "hell" else 6,
+    }
+    if light:
+        p["light_mode_file"] = True
+    if "walls" in t:
+        p["wallpapers"] = lambda pp, d, v=v: walls(v, d)
+    elif t.get("realm") == "hell":
+        p["wallpapers"] = lambda pp, d, v=v: hell_walls(v, d)
+    return p
+
+
+def walls(v, out_dir):
+    items = [("0-original" if i == 0 else "0r-" + stem, rel, None) for i, (stem, rel) in enumerate(VARIANTS[v]["walls"])]
+    originals.place(out_dir, REPO, "main", items, clone=CLONE)
+
+
+def hell_walls(v, out_dir):
+    """Картина круга из его Hell pack (Доре/Мартин/Босх, общественное достояние) — его же скриптом."""
+    os.makedirs(out_dir, exist_ok=True)
+    c = VARIANTS[v]["circleInfo"]
+    dst = os.path.join(out_dir, "0-original.png")
+    if os.path.exists(dst):
+        return
+    tmp = tempfile.mkdtemp(prefix="angelos-hell-")
+    cache = os.path.expanduser("~/.cache/omarchy-angelos/hell-pack")
+    cmd = [sys.executable, os.path.join(SHELL, "scripts", "hell-wallpaper.py"), tmp, "2880x1800", "--cache", cache,
+           "--repo", "MixaDoDs/PixelStreetArt_Wallpapers", "--prefer"] + [x for x in c["pictures"] if "portrait" not in x]
+    try:
+        res = json.loads(subprocess.run(cmd, capture_output=True, text=True, timeout=300).stdout.strip().splitlines()[-1])
+        src = (res.get("files") or {}).get("2880x1800")
+        if src and os.path.exists(src):
+            shutil.copyfile(src, dst)
+    except Exception as e:  # noqa: BLE001
+        print(f"  {v}: обои ада не получены ({e})", file=sys.stderr)
+
+
+# ── файлы райса ─────────────────────────────────────────────────────────────
+
+def tokens(v):
+    t = VARIANTS[v]
+    d = {"rice": "angelos", "variant": v, "title": t["title"], "mode": t["mode"], "realm": t["realm"],
+         "mascot": t["mascot"], "circle": t.get("circle", ""), "font": "Pixeloid Sans", "body": "CozetteVector",
+         "mono": "Pixeloid Mono", "hellFont": "Jacquard 12 Hell", "hellText": "Departure Mono",
+         "palette": {k: x for k, x in t["pal"].items() if k != "ansi"}}
+    if "circleInfo" in t:
+        c = t["circleInfo"]
+        d["circleInfo"] = {"n": c["n"], "name": c["name"], "where": c["where"], "bar": c["bar"], "labels": c["labels"]}
+    return d
+
+
+def hypr_lua(v):
+    t = VARIANTS[v]
+    h = t["pal"]
+    a = h["accent"].lstrip("#")
+    i = (h["edge"] if t["mode"] == "light" else h.get("faceAlt")).lstrip("#")
+    return f"""-- {t['title']}: рамка активного окна — акцент angelOS, неактивного — {'контур бумаги' if t['mode'] == 'light' else 'его faceAlt'}
+-- (omarchy-themes/rices/angelos/build.py). Толщину и углы задаёт стиль Customizer «angelos».
+hl.config({{
+	general = {{ col = {{ active_border = "rgb({a})", inactive_border = "rgb({i})" }} }},
+	group = {{ col = {{ border_active = "rgb({a})", border_inactive = "rgb({i})" }} }},
+}})
+"""
+
+
+def emblem_rows(name="heart", demon=False):
+    """Logos.emblem() из его widgets/Logos.js — исполняем сам файл node'ом."""
+    js = open(os.path.join(SHELL, "widgets", "Logos.js"), encoding="utf-8").read().replace(".pragma library", "")
+    prog = js + f"\nprocess.stdout.write(JSON.stringify(emblem({json.dumps(name)}, {str(demon).lower()})));"
+    try:
+        return json.loads(subprocess.run(["node", "-e", prog], capture_output=True, text=True, timeout=30).stdout)
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def fastfetch(v, out):
+    """Его fastfetch_style.py apply во временный XDG_CONFIG_HOME → apps/fastfetch.jsonc + apps/angelos-logo.txt."""
+    t = VARIANTS[v]
+    h = t["pal"]
+    demon = t["realm"] == "hell"
+    hx = lambda c: c  # noqa: E731
+    dark = t["mode"] == "dark"
+    pal = {"#": nb.mix(h["accent"], h["edge"], 0.55) if dark else h["edge"], "o": h["accent"],
+           "x": h["accent2"], "y": nb.mix(h["accent3"], "#ffd84a", 0.6), "w": "#ffffff",
+           "f": nb.mix(h["accent2"], "#ffffff", 0.55), "r": "#e0203a", "p": nb.mix(h["accent"], "#ffffff", 0.45)}
+    colors = {"accent": h["accent"], "accent2": h["accent2"], "accent3": nb.mix(h["accent3"], "#ffd84a", 0.6),
+              "dim": h["textDim"], "pink": nb.mix(h["accent"], "#ffffff", 0.35),
+              "lilac": nb.mix(h["accent2"], "#ffffff", 0.35), "windowTitle": "AngelOS.exe", "lang": "ru"}
+    tmp = tempfile.mkdtemp(prefix="angelos-ff-")
+    os.makedirs(os.path.join(tmp, "fastfetch"))  # его скрипт пишет только в уже настроенный fastfetch
+    env = dict(os.environ, XDG_CONFIG_HOME=tmp)
+    cmd = [sys.executable, os.path.join(SHELL, "scripts", "fastfetch_style.py"), "apply", "--style", "stream",
+           "--emblem-rows", json.dumps(emblem_rows("heart", demon)), "--emblem-palette", json.dumps(pal),
+           "--colors", json.dumps(colors), "--emblem", "" if demon else "heart", "--anim", "0"]
+    if demon:  # как fastfetchHell() в его services/ThemeExport.qml
+        c = t["circleInfo"]
+        lab = lambda k: ((c["labels"] or {}).get(k) or {}).get("ru", "") if isinstance((c["labels"] or {}).get(k), dict) else ((c["labels"] or {}).get(k) or "")  # noqa: E731
+        roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][c["n"]]
+        ink = nb.mix(h["accent"], h["edge"], 0.55)
+        cmd += ["--hell", json.dumps({
+            "style": "stream", "windowTitle": "AngelOS.exe", "lang": "ru", "anim": 0, "circle": t["circle"],
+            "number": c["n"], "roman": roman, "name": c["name"]["ru"], "where": c["where"].get("ru", ""),
+            "circleWord": "Круг", "labels": {k: lab(k) for k in ("cpu", "gpu", "ram", "vram")},
+            "keys": h["accent"], "title": h["text"], "dim": h["textDim"],
+            "logo": {"rows": emblem_rows("heart", True),
+                     "palette": {"#": ink, "o": h["accent"], "x": h["blood"], "y": h["flame"], "w": h["text"],
+                                 "f": h["textDim"], "r": h["accent"], "p": nb.mix(h["accent"], h["text"], 0.45)}}}, ensure_ascii=False)]
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=120)
+    conf = os.path.join(tmp, "fastfetch", "config.jsonc")
+    logo = os.path.join(tmp, "fastfetch", "angelos-logo.txt")
+    if r.returncode != 0 or not os.path.exists(conf):
+        print(f"  {v}: fastfetch_style.py не сработал: {r.stderr.strip()[-300:]}", file=sys.stderr)
+        return
+    text = open(conf, encoding="utf-8").read().replace(logo, "~/.local/state/omarchy/current/theme/apps/angelos-logo.txt")
+    open(os.path.join(out, "apps", "fastfetch.jsonc"), "w", encoding="utf-8").write(text)
+    if os.path.exists(logo):
+        shutil.copyfile(logo, os.path.join(out, "apps", "angelos-logo.txt"))
+
+
+def make(v, out=None, name=None):
+    p = palette(v)
+    if out:
+        p["out"], p["name"] = out, name
+        p.pop("wallpapers", None)
+    nb.PALETTES[v] = p
+    nb.build(v)
+    out = p["out"]
+    f = os.path.join(out, "colors.toml")
+    lines = open(f).read().split("\n")
+    lines[0] = f"# {p['title']} — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py)."
+    open(f, "w").write("\n".join(lines))
+    open(os.path.join(out, "hyprland.lua"), "w").write(hypr_lua(v))
+    with open(os.path.join(out, "angelos.json"), "w") as fh:
+        json.dump(tokens(v), fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    fastfetch(v, out)
+
+
+# omarchy-rice-dynamic: акцент обоев вместо розового, остальное — как у overdose.
+DYNAMIC_BASE = "overdose"
+DYNAMIC_MODE = "dark"
+
+
+def base_modes():
+    return {v: VARIANTS[v]["mode"] for v in VARIANTS if v != "dynamic"}
+
+
+def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False):
+    t = json.loads(json.dumps({k: x for k, x in VARIANTS[base].items() if k != "walls"}))
+    t["pal"]["accent"] = s["accent"]
+    t["pal"]["title1"] = s["accent"]
+    t["title"] = "AngelOS Dynamic"
+    VARIANTS["dynamic"] = t
+    make("dynamic", out, name)
+
+
+if __name__ == "__main__":
+    for v in [a for a in sys.argv[1:] if not a.startswith("--")] or list(VARIANTS):
+        print("•", v)
+        make(v)

@@ -1,0 +1,5 @@
+# AngelOS Hell · Wrath — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#060b0a,bg+:#13211d,fg:#84a59a,fg+:#c9ddd6
+--color=hl:#58b8a0,hl+:#58b8a0,info:#5e776f,prompt:#58b8a0
+--color=pointer:#58b8a0,marker:#76975c,spinner:#9cbcb1,header:#6e9a8c
+--color=border:#32413c,label:#c9ddd6,query:#c9ddd6,selected-bg:#1d3b34

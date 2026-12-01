@@ -1,0 +1,17 @@
+# AngelOS Hell · Fraud — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#c8b45c", bold]
+    inactiveBorderColor: ["#363430"]
+    searchingActiveBorderColor: ["#a8985e", bold]
+    optionsTextColor: ["#baae8c"]
+    selectedLineBgColor: ["#161413"]
+    inactiveViewSelectedLineBgColor: ["#100f0e"]
+    cherryPickedCommitFgColor: ["#cc604f"]
+    cherryPickedCommitBgColor: ["#161413"]
+    markedBaseCommitFgColor: ["#baae8c"]
+    markedBaseCommitBgColor: ["#161413"]
+    unstagedChangesColor: ["#807d75"]
+    defaultFgColor: ["#cbc4ba"]
+  authorColors:
+    "*": "#ada69c"

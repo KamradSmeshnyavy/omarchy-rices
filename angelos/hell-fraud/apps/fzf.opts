@@ -1,0 +1,5 @@
+# AngelOS Hell · Fraud — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#060606,bg+:#161413,fg:#8f887e,fg+:#cbc4ba
+--color=hl:#c8b45c,hl+:#c8b45c,info:#66615a,prompt:#c8b45c
+--color=pointer:#c8b45c,marker:#7a8d52,spinner:#baae8c,header:#a8985e
+--color=border:#363430,label:#cbc4ba,query:#cbc4ba,selected-bg:#3c371e

@@ -1,0 +1,12 @@
+# AngelOS Hell · Gluttony — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#a3bd4e"
+magenta = "#cd6750"
+red = "#7a7e65"
+yellow = "#8e9c5a"
+green = "#7c9654"
+cyan = "#b4bea4"
+blue = "#b0ba90"
+foreground = "#d3d9c5"
+background = "#0a0c08"
+dark_background = "#151a11"
+lighter_background = "#1c2317"

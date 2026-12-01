@@ -1,0 +1,12 @@
+# AngelOS Hell · Limbo — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#bcb6a8"
+magenta = "#ce6556"
+red = "#79797b"
+yellow = "#9c9a96"
+green = "#7e935c"
+cyan = "#b5b5b4"
+blue = "#b6b5b2"
+foreground = "#d0d0cf"
+background = "#0c0c0d"
+dark_background = "#171718"
+lighter_background = "#1e1e20"

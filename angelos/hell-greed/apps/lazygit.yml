@@ -1,0 +1,17 @@
+# AngelOS Hell · Greed — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#cfa64c", bold]
+    inactiveBorderColor: ["#433c2c"]
+    searchingActiveBorderColor: ["#b8995a", bold]
+    optionsTextColor: ["#cdb788"]
+    selectedLineBgColor: ["#211a11"]
+    inactiveViewSelectedLineBgColor: ["#19140d"]
+    cherryPickedCommitFgColor: ["#d2654c"]
+    cherryPickedCommitBgColor: ["#211a11"]
+    markedBaseCommitFgColor: ["#cdb788"]
+    markedBaseCommitBgColor: ["#211a11"]
+    unstagedChangesColor: ["#8a7b6a"]
+    defaultFgColor: ["#e2d5b6"]
+  authorColors:
+    "*": "#c6b894"

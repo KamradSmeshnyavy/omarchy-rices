@@ -1,0 +1,44 @@
+# AngelOS Hell · Wrath — alacritty
+[colors.primary]
+background = "#060b0a"
+foreground = "#c9ddd6"
+
+[colors.cursor]
+text = "#060b0a"
+cursor = "#58b8a0"
+
+[colors.vi_mode_cursor]
+text = "#060b0a"
+cursor = "#9cbcb1"
+
+[colors.search.matches]
+foreground = "#060b0a"
+background = "#6e9a8c"
+
+[colors.search.focused_match]
+foreground = "#060b0a"
+background = "#58b8a0"
+
+[colors.selection]
+text = "#c9ddd6"
+background = "#1d3b34"
+
+[colors.normal]
+black = "#040706"
+red = "#ae594c"
+green = "#76975c"
+yellow = "#b49a57"
+blue = "#5e7fa3"
+magenta = "#8a5f7d"
+cyan = "#57978e"
+white = "#84a59a"
+
+[colors.bright]
+black = "#24443d"
+red = "#c96856"
+green = "#8eb068"
+yellow = "#cab06a"
+blue = "#7896c4"
+magenta = "#a86e92"
+cyan = "#6eb2a8"
+white = "#c9ddd6"
