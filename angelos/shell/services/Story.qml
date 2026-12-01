@@ -877,7 +877,7 @@ Singleton {
     Process {
         id: keyReader
         running: !Shell.dev
-        command: ["python3", AngRoot.dir + "/scripts/window-config.py"]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/window-config.py"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
@@ -892,7 +892,7 @@ Singleton {
     }
     Process {
         id: keyWriter
-        command: ["python3", AngRoot.dir + "/scripts/window-config.py", JSON.stringify({
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/window-config.py", JSON.stringify({
                 "quit": true
             })]
     }

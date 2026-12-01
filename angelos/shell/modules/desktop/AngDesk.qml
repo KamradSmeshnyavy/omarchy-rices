@@ -6,7 +6,7 @@ import "../../services"
 
 // omarchy: адаптер. Его .exe-окна на столе (clock.exe, sysmon.exe, music.exe…) — его же DesktopWidgetHost, но без
 // его Background.qml (там его обои и меню стола): у него виджет — две копии, «лицо» рядом с обоями и невидимая
-// копия для мыши на столе; здесь так же — лицо в окне слоя Background, копия для мыши в окне слоя Bottom (оба под
+// копия для мыши на столе; здесь так же — лицо и копия для мыши в окнах слоя Bottom (лицо раньше — ниже) (оба под
 // окнами приложений). Список и места — его Config.desktop.widgets (~/.config/omarchy/angelos/settings.json).
 Variants {
     model: Quickshell.screens
@@ -23,7 +23,8 @@ Variants {
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.namespace: "angelos-desk-face"
-            WlrLayershell.layer: WlrLayer.Background
+            // Bottom, не Background: на Background — его живые обои (AngLive), порядок окон одного слоя не гарантирован
+            WlrLayershell.layer: WlrLayer.Bottom
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
             mask: Region {}
 

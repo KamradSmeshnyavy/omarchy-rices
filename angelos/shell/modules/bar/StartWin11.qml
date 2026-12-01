@@ -78,6 +78,12 @@ PxBox {
             "icon": "gear",
             "act": () => Shell.openSettings()
         },
+        // omarchy: пункт Omarchy — меню Omarchy (Super+Space у райса занят «Пуском»)
+        {
+            "text": "Omarchy",
+            "icon": "layers",
+            "act": () => Shell.exec(["omarchy-shell", "shell", "toggle", "omarchy.menu", "{\"menu\":\"root\"}"])
+        },
         {
             "text": I18n.t("Обои", "Wallpaper"),
             "hint": I18n.t("выбрать картинку", "pick a picture"),

@@ -35,7 +35,9 @@
   "modules/desktop/DesktopWidgetHost.qml",
   "modules/desktop/widgets/MusicWidget.qml",
   "widgets/FastfetchPreview.qml",
-  "modules/bar/parts/WindowFlash.qml"
+  "modules/bar/parts/WindowFlash.qml",
+  "modules/sidebar/SidebarHost.qml",
+  "widgets/LiveWall.qml"
  ],
  "stop": [
   "Achievements",
@@ -45,11 +47,7 @@
   "AppSleep",
   "AppsSync",
   "AskPass",
-  "Audio",
   "Autostart",
-  "Awake",
-  "Backlight",
-  "Bt",
   "Calc",
   "CapsLock",
   "Capture",
@@ -93,7 +91,6 @@
   "LensSearch",
   "Links",
   "LiveCrops",
-  "LiveWalls",
   "LockStream",
   "MacGlass",
   "MacIcon",
@@ -149,7 +146,6 @@
   "Shelf",
   "ShotEdit",
   "ShotPins",
-  "Sidebar",
   "Skin",
   "SnapAssist",
   "Spell",
@@ -158,11 +154,9 @@
   "StreamAngel",
   "StreamChat",
   "StreamOverlay",
-  "SystemInfo",
   "Telemetry",
   "ThemeExport",
   "Timelapse",
-  "Timers",
   "Tour",
   "Updates",
   "Vault",
@@ -172,13 +166,14 @@
   "WallPicker",
   "WallStudio",
   "Wellbeing",
-  "Wifi",
   "WindowAnim",
   "WindowConfig",
   "WindowDither",
   "WindowPulse",
   "WorkspaceAnim",
-  "Zones"
+  "Zones",
+  "Phone",
+  "SerpSidebarPanel"
  ],
  "assets": [
   "shaders",
@@ -209,7 +204,8 @@
   "scripts/terminal-hell.py",
   "scripts/fastfetch_anim.py",
   "data/premium-gear.json",
-  "modules/serp/shaders"
+  "modules/serp/shaders",
+  "scripts/live-wall.py"
  ],
  "rewrite": [
   [
@@ -259,6 +255,18 @@
   [
    "(?<![\\w.])Lines\\.(angelChatter|demonChatter|angel|demon)\\b",
    "AngLines.\\1"
+  ],
+  [
+   "(\"act\": \\(\\) => Shell\\.openSettings\\(\\)\\n        \\},)",
+   "\\1\n        // omarchy: пункт Omarchy — меню Omarchy (Super+Space у райса занят «Пуском»)\n        {\n            \"text\": \"Omarchy\",\n            \"icon\": \"layers\",\n            \"act\": () => Shell.exec([\"omarchy-shell\", \"shell\", \"toggle\", \"omarchy.menu\", \"{\\\"menu\\\":\\\"root\\\"}\"])\n        },"
+  ],
+  [
+   "\\[\"python3\", (AngRoot\\.)",
+   "[\"/usr/bin/python3\", \\1"
+  ],
+  [
+   "echo \"power=\\$\\(powerprofilesctl get 2>/dev/null\\)\"",
+   "echo \"power=$(systemctl is-active -q power-profiles-daemon 2>/dev/null && powerprofilesctl get 2>/dev/null)\"  # omarchy: без демона powerprofilesctl падает с SIGABRT"
   ]
  ],
  "stub_values": {

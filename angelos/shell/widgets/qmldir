@@ -13,6 +13,7 @@ HellBarTint 1.0 HellBarTint.qml
 HellEdge 1.0 HellEdge.qml
 HellTexture 1.0 HellTexture.qml
 Linger 1.0 Linger.qml
+LiveWall 1.0 LiveWall.qml
 MacGlass 1.0 MacGlass.qml
 MacIcon 1.0 MacIcon.qml
 MacRing 1.0 MacRing.qml
@@ -26,12 +27,14 @@ PxButton 1.0 PxButton.qml
 PxField 1.0 PxField.qml
 PxHearts 1.0 PxHearts.qml
 PxIcon 1.0 PxIcon.qml
+PxLevelMeter 1.0 PxLevelMeter.qml
 PxMenu 1.0 PxMenu.qml
 PxMenuItem 1.0 PxMenuItem.qml
 PxMenuList 1.0 PxMenuList.qml
 PxMenuSub 1.0 PxMenuSub.qml
 PxMenuTile 1.0 PxMenuTile.qml
 PxScroll 1.0 PxScroll.qml
+PxSlider 1.0 PxSlider.qml
 PxSpell 1.0 PxSpell.qml
 PxText 1.0 PxText.qml
 PxToggle 1.0 PxToggle.qml
@@ -40,5 +43,6 @@ RightClickGuard 1.0 RightClickGuard.qml
 SceneDepthText 1.0 SceneDepthText.qml
 SceneWall 1.0 SceneWall.qml
 TintedImage 1.0 TintedImage.qml
+WheelGate 1.0 WheelGate.qml
 WindoseDecor 1.0 WindoseDecor.qml
 WsSprite 1.0 WsSprite.qml

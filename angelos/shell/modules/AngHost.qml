@@ -6,6 +6,7 @@ import "../services"
 import "y2k"
 import "bar"
 import "desktop"
+import "sidebar"
 
 // omarchy: адаптер-хост. У автора shell.qml — корень Quickshell и сам создаёт AngelHelper {}, HeavenRays {}…;
 // у нас это один объект, который плагин kamradsmeshnyavy.widgets подгружает Loader'ом, пока активен райс angelos.
@@ -26,6 +27,10 @@ Scope {
 
     // omarchy: Super+M у райса — его «Пуск» (kamradsmeshnyavy.widgets зовёт toggleStart). Его окна настроек нет в
     // порте: всё, что открывает его Settings (Shell.settingsOpen), уходит в панель настроек Omarchy (Super+Alt+I).
+    function toggleSidebar() {
+        if (Sidebar.enabled)
+            Sidebar.toggle()
+    }
     function toggleStart() {
         Shell.toggleStart(Shell.focusedScreen ? Shell.focusedScreen.name : "")
     }
@@ -137,7 +142,11 @@ Scope {
     // его загрузка «Вставьте диск 1…» — раз за вход ($XDG_RUNTIME_DIR/angelos-booted), Y2K → boot у него в настройках
     BootScreen {}
     StartOverlay {}
+    // его живые обои — под .exe-окнами (объявлены раньше AngDesk: окна одного слоя ложатся по порядку)
+    AngLive {}
     AngDesk {}
+    // его sidebar.exe (вид panel: переключатели, музыка и звук, система) — Super+M у райса
+    SidebarHost {}
 
     IpcHandler {
         target: "angelos"
@@ -241,6 +250,9 @@ Scope {
             default: return "apps|terminal|files|wallpaper|settings|plugins|updates|theme|logout"
             }
             return "ok"
+        }
+        function sidebar(): void {
+            host.toggleSidebar()
         }
         function start(): void {
             host.toggleStart()

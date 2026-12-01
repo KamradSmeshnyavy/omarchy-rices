@@ -158,7 +158,7 @@ Item {
     property int starts: 0                   // the self-test counts them
     Process {
         id: proc
-        command: ["python3", AngRoot.dir + "/scripts/audio-tap.py", "run", "--conf", root.conf, "--fifo", root.fifo, root.source]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/audio-tap.py", "run", "--conf", root.conf, "--fifo", root.fifo, root.source]
         property double startedAt: 0
         onStarted: {
             root.starts++;

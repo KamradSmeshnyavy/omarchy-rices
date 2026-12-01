@@ -145,7 +145,7 @@ Item {
     }
     Process {
         running: root.seen && root.size === "l" && !root.mac
-        command: ["python3", AngRoot.dir + "/scripts/top-procs.py", "2", "3"]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/top-procs.py", "2", "3"]
         stdout: SplitParser {
             onRead: line => {
                 try {

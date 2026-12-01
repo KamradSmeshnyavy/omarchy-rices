@@ -263,23 +263,15 @@ def main():
         print("заглушки:", " ".join(sorted(os.path.basename(f)[:-4] for f in frontier if f not in adapters)))
         return
 
-    # чистим только то, что записали в прошлый раз (манифест), никаких rmtree
+    # Собираем всё в память (путь → байты), потом пишем только изменившееся (атомарно, через .tmp) и удаляем только
+    # исчезнувшее из прошлого манифеста. Работающая оболочка (Omarchy грузит shell/ из ~/.local/share/omarchy-angelos)
+    # не должна видеть пропавших файлов: полная перезапись роняла Quickshell посреди загрузки типов.
     manifest = os.path.join(OUT, ".vendor-files")
-    if os.path.exists(manifest):
-        for r in open(manifest, encoding="utf-8").read().split("\n"):
-            f = os.path.normpath(os.path.join(OUT, r))
-            if r and f.startswith(OUT + os.sep) and os.path.isfile(f):
-                os.remove(f)
-        for d, _, _ in sorted(os.walk(OUT), key=lambda t: -len(t[0])):
-            if d != OUT and not os.listdir(d):
-                os.rmdir(d)
     has_qml_in = lambda d: d in qml_dirs
+    outputs = {}
 
     def put(rel, data, binary=False):
-        dst = os.path.join(OUT, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        with open(dst, "wb" if binary else "w", encoding=None if binary else "utf-8") as f:
-            f.write(data)
+        outputs[rel] = data if binary else data.encode("utf-8")
 
     for p in sorted(files | js):
         put(p, rewrite(p, repo.read(p), cfg, has_qml_in))
@@ -293,39 +285,61 @@ def main():
     n_assets = 0
     for pat in cfg.get("assets", []):
         src = os.path.join(root, pat)
+        pairs = []
         if os.path.isdir(src):
             for d, _, fs in os.walk(src):
-                for f in fs:
-                    s = os.path.join(d, f)
-                    r = os.path.relpath(s, root)
-                    if not os.path.exists(os.path.join(OUT, r)):
-                        os.makedirs(os.path.dirname(os.path.join(OUT, r)), exist_ok=True)
-                        shutil.copy2(s, os.path.join(OUT, r))
-                        n_assets += 1
+                pairs += [(os.path.join(d, f), os.path.relpath(os.path.join(d, f), root)) for f in fs]
         elif os.path.exists(src):
-            os.makedirs(os.path.dirname(os.path.join(OUT, pat)), exist_ok=True)
-            shutil.copy2(src, os.path.join(OUT, pat))
-            n_assets += 1
+            pairs = [(src, pat)]
         else:
             print("нет ассета:", pat, file=sys.stderr)
-
-    # qmldir в каждой папке с QML
+        for s_, r in pairs:
+            if r not in outputs:
+                with open(s_, "rb") as f:
+                    outputs[r] = f.read()
+                n_assets += 1
+    # qmldir в каждой папке с QML (по тому, что в outputs)
     for d in sorted(qml_dirs):
-        full = os.path.join(OUT, d)
         entries = []
-        for f in sorted(os.listdir(full)):
+        for rel in sorted(outputs):
+            if (os.path.dirname(rel) or ".") != d:
+                continue
+            f = os.path.basename(rel)
             if f.endswith(".qml") and f[0].isupper():
-                with open(os.path.join(full, f), encoding="utf-8", errors="replace") as fh:
-                    single = re.search(r'^\s*pragma\s+Singleton', fh.read(), re.M)
+                single = re.search(rb'^\s*pragma\s+Singleton', outputs[rel], re.M)
                 entries.append(("singleton " if single else "") + "%s 1.0 %s" % (f[:-4], f))
-        with open(os.path.join(full, "qmldir"), "w", encoding="utf-8") as fh:
-            fh.write("\n".join(entries) + "\n")
-    shutil.copy2(os.path.join(a.src, "LICENSE"), os.path.join(OUT, "LICENSE"))
-    written = []
-    for d, _, fs in os.walk(OUT):
-        written += [os.path.relpath(os.path.join(d, f), OUT) for f in fs if f != ".vendor-files"]
+        outputs[os.path.join(d, "qmldir") if d != "." else "qmldir"] = ("\n".join(entries) + "\n").encode()
+    with open(os.path.join(a.src, "LICENSE"), "rb") as f:
+        outputs["LICENSE"] = f.read()
+
+    changed = 0
+    for rel, data in outputs.items():
+        dst = os.path.join(OUT, rel)
+        try:
+            with open(dst, "rb") as f:
+                if f.read() == data:
+                    continue
+        except OSError:
+            pass
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        tmp = dst + ".vendor-tmp"
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, dst)
+        changed += 1
+    removed = 0
+    if os.path.exists(manifest):
+        for r in open(manifest, encoding="utf-8").read().split("\n"):
+            f = os.path.normpath(os.path.join(OUT, r))
+            if r and r not in outputs and f.startswith(OUT + os.sep) and os.path.isfile(f):
+                os.remove(f)
+                removed += 1
+        for d, _, _ in sorted(os.walk(OUT), key=lambda t: -len(t[0])):
+            if d != OUT and not os.listdir(d):
+                os.rmdir(d)
     with open(manifest, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(sorted(written)) + "\n")
+        fh.write("\n".join(sorted(outputs)) + "\n")
+    print("изменено файлов: %d, удалено: %d" % (changed, removed))
     print("готово: %s (ассетов %d)" % (OUT, n_assets))
 
 

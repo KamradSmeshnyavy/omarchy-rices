@@ -1110,7 +1110,7 @@ Singleton {
         _hellPending = true;
         // the circle's own paintings first (story/circles.json → backdrop.pictures)
         const own = (HellLook.backdrop && HellLook.backdrop.pictures || []).reduce((a, n) => a.concat(["--prefer", n]), []);
-        hellGen.command = ["python3", AngRoot.dir + "/scripts/hell-wallpaper.py", Config.home + "/.local/share/omarchy/angelos/hell", "--pack", Config.home + "/Pictures/Hell", "--cache", Config.home + "/.local/share/omarchy/angelos/hell-pack"].concat(Config.y2k.hellStyle === "drawn" ? ["--drawn"] : []).concat(own).concat(sizes);
+        hellGen.command = ["/usr/bin/python3", AngRoot.dir + "/scripts/hell-wallpaper.py", Config.home + "/.local/share/omarchy/angelos/hell", "--pack", Config.home + "/Pictures/Hell", "--cache", Config.home + "/.local/share/omarchy/angelos/hell-pack"].concat(Config.y2k.hellStyle === "drawn" ? ["--drawn"] : []).concat(own).concat(sizes);
         hellGen.running = true;
     }
     Process {

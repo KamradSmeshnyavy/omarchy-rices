@@ -246,7 +246,7 @@ Singleton {
     }
     Process {
         id: proc
-        command: ["python3", AngRoot.dir + "/scripts/audio-tap.py", "run", "--conf", root.conf, "--fifo", root.fifo, "--rate", "44100", ""]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/audio-tap.py", "run", "--conf", root.conf, "--fifo", root.fifo, "--rate", "44100", ""]
         stdout: SplitParser {
             onRead: line => {
                 // nine bands from 40 Hz: the first two (to ~140 Hz) the kick, the first three

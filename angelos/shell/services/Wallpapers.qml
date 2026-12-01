@@ -278,7 +278,7 @@ Singleton {
         pixeler.key = k;
         pixeler.said = false;
         pixelBusy = job[0];
-        pixeler.command = ["python3", AngRoot.dir + "/scripts/wall-pixelate.py", job[0], "--screen", job[1], "--size", String(Config.wallpaper.pixelSize), "--colors", String(Config.wallpaper.pixelColors), "--dither", String(Config.wallpaper.pixelDither), "--cache", Config.cacheDir + "/wall-pixel"];
+        pixeler.command = ["/usr/bin/python3", AngRoot.dir + "/scripts/wall-pixelate.py", job[0], "--screen", job[1], "--size", String(Config.wallpaper.pixelSize), "--colors", String(Config.wallpaper.pixelColors), "--dither", String(Config.wallpaper.pixelDither), "--cache", Config.cacheDir + "/wall-pixel"];
         pixeler.running = true;
     }
     // The copies a screen will want next are made ahead: every workspace's picture, and its
@@ -466,7 +466,7 @@ Singleton {
     Process {
         id: metaReader
         property var paths: []
-        command: ["python3", AngRoot.dir + "/scripts/wall-meta.py", "--cache", Config.cacheDir + "/wall-meta.json", "--prefer", root.releasesDir]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/wall-meta.py", "--cache", Config.cacheDir + "/wall-meta.json", "--prefer", root.releasesDir]
         stdinEnabled: true
         onStarted: {
             write(paths.join("\n") + "\n");
@@ -759,7 +759,7 @@ Singleton {
             const [w, t] = root.loginWalls();
             if (!w)
                 return;
-            loginWallsRun.command = ["python3", AngRoot.dir + "/scripts/sddm-theme.py", "walls", "--wallpaper", w, "--tall", t];
+            loginWallsRun.command = ["/usr/bin/python3", AngRoot.dir + "/scripts/sddm-theme.py", "walls", "--wallpaper", w, "--tall", t];
             loginWallsRun.running = true;
         }
     }
@@ -778,7 +778,7 @@ Singleton {
     }
     Process {
         id: fetcher
-        command: ["python3", AngRoot.dir + "/scripts/hell-wallpaper.py", root.hellDrawn, "--pack", root.hellPack, "--cache", root.hellCache, "1920x1080"]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/hell-wallpaper.py", root.hellDrawn, "--pack", root.hellPack, "--cache", root.hellCache, "1920x1080"]
         onExited: {
             root.fetching = false;
             root.scan();
@@ -835,7 +835,7 @@ Singleton {
     }
     Process {
         id: thumber
-        command: ["python3", AngRoot.dir + "/scripts/wall-thumbs.py"]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/wall-thumbs.py"]
         stdinEnabled: true
         onStarted: {
             write(root._thumbWant.join("\n") + "\n");
@@ -929,14 +929,14 @@ Singleton {
     }
     Process {
         id: addPicker
-        command: ["python3", AngRoot.dir + "/scripts/pick-file.py", "--multi", "--remember", "wallpaper-add", I18n.t("angelOS — добавить обои", "angelOS — add wallpapers"), I18n.t("Картинки", "Pictures"), "*.png", "*.jpg", "*.jpeg", "*.webp", "*.gif", "*.bmp"]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/pick-file.py", "--multi", "--remember", "wallpaper-add", I18n.t("angelOS — добавить обои", "angelOS — add wallpapers"), I18n.t("Картинки", "Pictures"), "*.png", "*.jpg", "*.jpeg", "*.webp", "*.gif", "*.bmp"]
         stdout: StdioCollector {
             onStreamFinished: root.importFiles(text.split("\n").filter(l => l !== ""))
         }
     }
     Process {
         id: dirPicker
-        command: ["python3", AngRoot.dir + "/scripts/pick-file.py", "--dir", "--start", root.heavenDir, I18n.t("angelOS — папка с обоями", "angelOS — the wallpaper folder")]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/pick-file.py", "--dir", "--start", root.heavenDir, I18n.t("angelOS — папка с обоями", "angelOS — the wallpaper folder")]
         stdout: StdioCollector {
             onStreamFinished: {
                 const d = text.trim();

@@ -35,7 +35,7 @@ Singleton {
         running: root.wanted
         // only the player's own stream (its MPRIS name is its stream's: Helium, Spotify…), never
         // the whole computer: a call, a game or a notification would set the beat
-        command: ["python3", AngRoot.dir + "/scripts/osu-beats.py", "app"].concat([Lyrics.player ? Lyrics.player.identity : "", Lyrics.player ? Lyrics.player.desktopEntry : ""].filter(n => !!n))
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/osu-beats.py", "app"].concat([Lyrics.player ? Lyrics.player.identity : "", Lyrics.player ? Lyrics.player.desktopEntry : ""].filter(n => !!n))
         onRunningChanged: if (!running) {
             root.beat = Core.newBeat();
             root.locked = false;

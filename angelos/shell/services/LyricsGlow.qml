@@ -177,7 +177,7 @@ Singleton {
     }
     Process {
         id: hear
-        command: ["python3", AngRoot.dir + "/scripts/lyrics-level.py", "stream", root.streamSerial]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/lyrics-level.py", "stream", root.streamSerial]
         stdout: SplitParser {
             onRead: line => {
                 try {

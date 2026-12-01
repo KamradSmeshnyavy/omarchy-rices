@@ -85,7 +85,7 @@ Singleton {
     property real prev: 0
     Process {
         id: proc
-        command: ["python3", AngRoot.dir + "/scripts/audio-tap.py", "run", "--conf", root.conf, "--fifo", root.fifo, ""]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/audio-tap.py", "run", "--conf", root.conf, "--fifo", root.fifo, ""]
         stdout: SplitParser {
             onRead: line => root.hear(parseInt(line.split(";")[0]) || 0, 12)
         }

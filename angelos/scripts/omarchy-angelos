@@ -8,6 +8,7 @@
 #   omarchy-angelos helper "<команда>"  его IPC: status | hell | throw | tip | joke | summon | plea | …
 #   omarchy-angelos status              реалм, круг и тема
 #   omarchy-angelos daynight light|dark день / ночь райса: angelos-angel ↔ angelos-overdose (его «Светлая тема»)
+#   omarchy-angelos space              Super+Space: у райса — его «Пуск», у остальных — меню Omarchy
 #   omarchy-angelos init                его настройки для Omarchy (~/.config/omarchy/angelos/settings.json): русский,
 #                                       мастер первого запуска пройден, .exe-окна clock / sysmon / music на столе
 #
@@ -69,6 +70,14 @@ sync)
   realm "$@"
   ;;
 helper) shift; ipc helper "$*" ;;
+space)
+  # Super+Space: у райса AngelOS — его «Пуск», иначе — меню Omarchy (как было)
+  if grep -q '"rice": *"angelos"' "$HOME/.config/omarchy/style.json" 2>/dev/null; then
+    ipc start
+  else
+    omarchy-shell shell toggle omarchy.menu '{"menu":"root"}'
+  fi
+  ;;
 daynight)
   is_rice || exit 0
   [[ $(current) == angelos-hell-* ]] && exit 0
@@ -98,6 +107,9 @@ sec("appearance")["language"] = "ru"
 sec("appearance")["dayLook"] = "scheme"
 sec("setup")["complete"] = True
 sec("system")["terminal"] = "xdg-terminal-exec"   # терминал Omarchy (у него по умолчанию kitty)
+sb = sec("sidebar")                                  # его sidebar.exe на Super+M: простое окно, не 3D-телефон
+sb["enabled"] = True
+sb["look"] = "panel"
 desk = sec("desktop")
 if not desk.get("widgets"):
     desk["widgets"] = [

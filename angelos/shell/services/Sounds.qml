@@ -654,7 +654,7 @@ Singleton {
     }
     Process {
         id: make
-        command: ["python3", AngRoot.dir + "/scripts/y2k-sounds.py", root.dir]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/y2k-sounds.py", root.dir]
         onExited: code => {
             if (code !== 0)
                 return;
@@ -683,7 +683,7 @@ Singleton {
     }
     Process {
         id: fetch
-        command: ["python3", AngRoot.dir + "/scripts/sound-pack.py", "overdose", root.base + "/overdose"]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/sound-pack.py", "overdose", root.base + "/overdose"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {

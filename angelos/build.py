@@ -250,6 +250,11 @@ def palette(v):
 def walls(v, out_dir):
     items = [("0-original" if i == 0 else "0r-" + stem, rel, None) for i, (stem, rel) in enumerate(VARIANTS[v]["walls"])]
     originals.place(out_dir, REPO, "main", items, clone=CLONE)
+    # его подсказки живым обоям (<имя>.scene.json: кольца в небе и т.п.) — рядом с копией под тем же именем
+    for name, rel, _ in items:
+        sc = os.path.join(CLONE, os.path.splitext(rel)[0] + ".scene.json")
+        if os.path.isfile(sc):
+            shutil.copyfile(sc, os.path.join(out_dir, name + ".scene.json"))
 
 
 def local_walls(v, out_dir):

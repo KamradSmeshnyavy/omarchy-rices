@@ -155,6 +155,7 @@ modules/cobweb/CobwebView.qml
 modules/cobweb/qmldir
 modules/desktop/AngDash.qml
 modules/desktop/AngDesk.qml
+modules/desktop/AngLive.qml
 modules/desktop/AngPlayer.qml
 modules/desktop/DesktopWidgetHost.qml
 modules/desktop/MusicPlayer.qml
@@ -196,6 +197,7 @@ modules/serp/SerpBoot.qml
 modules/serp/SerpLauncher.qml
 modules/serp/SerpLauncherRow.qml
 modules/serp/SerpLockRound.qml
+modules/serp/SerpSidebarPanel.qml
 modules/serp/launcher/EmojiData.js
 modules/serp/qmldir
 modules/serp/settings/SSwitch.qml
@@ -204,6 +206,11 @@ modules/serp/shaders/serp_boot.frag
 modules/serp/shaders/serp_boot.frag.qsb
 modules/serp/shaders/serp_liquid_glass.frag
 modules/serp/shaders/serp_liquid_glass.frag.qsb
+modules/sidebar/Phone.qml
+modules/sidebar/SidebarHost.qml
+modules/sidebar/SidebarPanel.qml
+modules/sidebar/SidebarToggles.qml
+modules/sidebar/qmldir
 modules/workspace/WorkspacePopup.qml
 modules/workspace/WsAnimator.qml
 modules/workspace/qmldir
@@ -383,6 +390,7 @@ scripts/gear.py
 scripts/gpu-stats.sh
 scripts/hell-sounds.py
 scripts/hell-wallpaper.py
+scripts/live-wall.py
 scripts/lyrics-level.py
 scripts/pc2k-sounds.py
 scripts/sfx-player.py
@@ -400,6 +408,7 @@ services/AppDuck.qml
 services/AppMenu.qml
 services/AsyncFile.qml
 services/Audio.qml
+services/Awake.qml
 services/Backlight.qml
 services/BarLayout.qml
 services/Bass.qml
@@ -436,6 +445,7 @@ services/KeyCast.qml
 services/Keybinds.qml
 services/Laptop.qml
 services/LiveBeat.qml
+services/LiveWalls.qml
 services/LockStream.qml
 services/Lyrics.qml
 services/LyricsBeat.qml
@@ -444,6 +454,7 @@ services/MenuLook.qml
 services/MetaTap.qml
 services/Minimize.qml
 services/Mission.qml
+services/MonoAudio.qml
 services/Niri.qml
 services/Notifs.qml
 services/Novel.qml
@@ -456,6 +467,7 @@ services/Plugins.qml
 services/Pointer.qml
 services/PopupManager.qml
 services/Power.qml
+services/QuickShare.qml
 services/SaveSchema.qml
 services/SceneDebug.qml
 services/SceneEditor.qml
@@ -465,6 +477,7 @@ services/Serp.qml
 services/SettingsSearch.qml
 services/SettingsTree.qml
 services/Shell.qml
+services/Sidebar.qml
 services/Skin.qml
 services/Sounds.qml
 services/SpectrumHub.qml
@@ -477,12 +490,14 @@ services/Story.qml
 services/StreamAngel.qml
 services/StreamMode.qml
 services/SystemInfo.qml
+services/TimerCore.js
 services/Timers.qml
 services/Tour.qml
 services/Updates.qml
 services/Vault.qml
 services/Wallpapers.qml
 services/Weather.qml
+services/Wellbeing.qml
 services/Wifi.qml
 services/WindowConfig.qml
 services/WorkspaceAnim.qml
@@ -675,6 +690,7 @@ widgets/HellTexture.qml
 widgets/IconSets.js
 widgets/Icons.js
 widgets/Linger.qml
+widgets/LiveWall.qml
 widgets/Logos.js
 widgets/MacGlass.qml
 widgets/MacIcon.qml
@@ -691,12 +707,14 @@ widgets/PxButton.qml
 widgets/PxField.qml
 widgets/PxHearts.qml
 widgets/PxIcon.qml
+widgets/PxLevelMeter.qml
 widgets/PxMenu.qml
 widgets/PxMenuItem.qml
 widgets/PxMenuList.qml
 widgets/PxMenuSub.qml
 widgets/PxMenuTile.qml
 widgets/PxScroll.qml
+widgets/PxSlider.qml
 widgets/PxSpell.qml
 widgets/PxText.qml
 widgets/PxToggle.qml
@@ -706,6 +724,7 @@ widgets/SceneDepthText.qml
 widgets/SceneWall.qml
 widgets/StdIcons.js
 widgets/TintedImage.qml
+widgets/WheelGate.qml
 widgets/WindoseDecor.qml
 widgets/WsSprite.qml
 widgets/qmldir

@@ -493,7 +493,7 @@ Singleton {
     // layer window never has the keyboard focus, so the wheel event's modifiers are stale (#84)
     property bool ctrlHeld: false
     Process {
-        command: ["python3", AngRoot.dir + "/scripts/alt-watch.py", "--mod", "ctrl", "--follow"]
+        command: ["/usr/bin/python3", AngRoot.dir + "/scripts/alt-watch.py", "--mod", "ctrl", "--follow"]
         running: root.hoverUid !== ""
         stdout: SplitParser {
             onRead: line => root.ctrlHeld = line.trim() === "down"
@@ -515,7 +515,7 @@ Singleton {
         if (picker.running)
             return;
         picking = uid + ":" + key;
-        picker.command = folder ? ["python3", AngRoot.dir + "/scripts/pick-file.py", "--dir", I18n.t("angelOS — папка для слайд-шоу", "angelOS — a folder for the slideshow")] : ["python3", AngRoot.dir + "/scripts/pick-file.py", I18n.t("angelOS — картинка на рабочий стол", "angelOS — a picture for the desktop"), I18n.t("Картинки и видео", "Pictures and videos"), "*.gif", "*.webp", "*.png", "*.apng", "*.mng", "*.jpg", "*.jpeg", "*.bmp", "*.svg", "*.avif", "*.mp4", "*.webm", "*.mkv", "*.mov"];
+        picker.command = folder ? ["/usr/bin/python3", AngRoot.dir + "/scripts/pick-file.py", "--dir", I18n.t("angelOS — папка для слайд-шоу", "angelOS — a folder for the slideshow")] : ["/usr/bin/python3", AngRoot.dir + "/scripts/pick-file.py", I18n.t("angelOS — картинка на рабочий стол", "angelOS — a picture for the desktop"), I18n.t("Картинки и видео", "Pictures and videos"), "*.gif", "*.webp", "*.png", "*.apng", "*.mng", "*.jpg", "*.jpeg", "*.bmp", "*.svg", "*.avif", "*.mp4", "*.webm", "*.mkv", "*.mov"];
         picker.running = true;
     }
     Process {
