@@ -153,7 +153,7 @@ def top_level_members(src):
 ARRAYISH = re.compile(r'^\s*(?:\([^)]*\))?\s*\.(?:find|filter|map|some|every|forEach|includes|indexOf|length|slice|concat|reduce|join)\b')
 
 
-def stub(name, orig_src, used):
+def stub(name, orig_src, used, values=None):
     singleton, props, signals, funcs, types = top_level_members(orig_src)
     for u in used:  # то, к чему обращаются, но чего нет на верхнем уровне (вложенные объекты)
         if u not in props and u not in funcs and u not in signals and not u.startswith("on"):
@@ -170,6 +170,9 @@ def stub(name, orig_src, used):
     if m and m.group(1) in BUILTIN:
         root_type = m.group(1)
     lines.append("Singleton {" if singleton else root_type + " {")
+    for k, v in (values or {}).items():  # vendor.json "stub_values": "Тип.свойство" → выражение QML
+        if k.startswith(name + "."):
+            props[k[len(name) + 1:]] = v
     for p, v in sorted(props.items()):
         if p in ("id", "objectName") or re.match(r'on[A-Z]', p):  # on+Заглавная — обработчик, не свойство
             continue
@@ -282,7 +285,7 @@ def main():
     for p in sorted(frontier):
         if p in adapters:
             continue
-        put(p, stub(os.path.basename(p)[:-4], repo.read(p), frontier[p]))
+        put(p, stub(os.path.basename(p)[:-4], repo.read(p), frontier[p], cfg.get("stub_values")))
     for p in sorted(adapters):
         with open(os.path.join(ADAPTERS, p), "rb") as f:
             put(p, f.read(), binary=True)

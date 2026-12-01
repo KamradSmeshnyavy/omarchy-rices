@@ -138,6 +138,22 @@ Scope {
             });
         }
 
+        // отладка: почему ангела не видно (Angel.shown у автора)
+        function debug(): string {
+            return JSON.stringify({
+                "ready": Config.ready,
+                "helper": Config.y2k.helper,
+                "storyEnabled": Story.enabled,
+                "limbo": Story.limbo,
+                "now": Angel.now,
+                "hiddenUntil": Angel.hiddenUntil,
+                "awayUntil": Angel.awayUntil,
+                "screen": Angel.screen ? Angel.screen.name : null,
+                "shown": Angel.shown,
+                "mode": Config.appearance.mode,
+                "realm": Theme.realm
+            })
+        }
         function start(): void {
             host.toggleStart()
         }

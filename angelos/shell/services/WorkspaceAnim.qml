@@ -6,7 +6,7 @@ import Quickshell
 Singleton {
     property var busy: false
     property var captured: false
-    property var current
+    property var current: ({ "id": "instant" })
     property var fxMs: 0
     property var legacy
     property var log: ""

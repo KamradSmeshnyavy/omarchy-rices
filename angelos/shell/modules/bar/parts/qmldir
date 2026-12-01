@@ -4,5 +4,6 @@ StartButton 1.0 StartButton.qml
 TaskPreview 1.0 TaskPreview.qml
 Tasks 1.0 Tasks.qml
 Tray 1.0 Tray.qml
+WindowFlash 1.0 WindowFlash.qml
 WindowMenu 1.0 WindowMenu.qml
 Workspaces 1.0 Workspaces.qml

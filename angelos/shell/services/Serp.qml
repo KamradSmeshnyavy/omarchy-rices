@@ -14,7 +14,7 @@ Singleton {
     property var blue: "transparent"
     property var blurOn: false
     property var cardFill: "transparent"
-    property var cfg
+    property var cfg: ({ "glassTint": 0, "radius": 0 })
     property var crust: "transparent"
     property var font: ""
     property var glassOn: false

@@ -34,7 +34,8 @@
   "modules/bar/StartOverlay.qml",
   "modules/desktop/DesktopWidgetHost.qml",
   "modules/desktop/widgets/MusicWidget.qml",
-  "widgets/FastfetchPreview.qml"
+  "widgets/FastfetchPreview.qml",
+  "modules/bar/parts/WindowFlash.qml"
  ],
  "stop": [
   "Achievements",
@@ -207,7 +208,8 @@
   "scripts/gear.py",
   "scripts/terminal-hell.py",
   "scripts/fastfetch_anim.py",
-  "data/premium-gear.json"
+  "data/premium-gear.json",
+  "modules/serp/shaders"
  ],
  "rewrite": [
   [
@@ -230,5 +232,13 @@
    "running: Config\\.ready(\\s*\\n\\s*command: \\[\"python3\", \"-u\", AngRoot\\.dir \\+ \"/scripts/obs-watch\\.py\")",
    "running: false // omarchy: стрим/OBS вне порта\\1"
   ]
- ]
+ ],
+ "stub_values": {
+  "WorkspaceAnim.current": "({ \"id\": \"instant\" })",
+  "WorkspaceAnim.captured": "false",
+  "Serp.cfg": "({ \"glassTint\": 0, \"radius\": 0 })",
+  "Serp.on": "false",
+  "Serp.glassOn": "false",
+  "GoldenGate.on": "false"
+ }
 }

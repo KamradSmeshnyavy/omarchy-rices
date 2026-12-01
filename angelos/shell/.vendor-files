@@ -145,6 +145,7 @@ modules/bar/parts/StartButton.qml
 modules/bar/parts/TaskPreview.qml
 modules/bar/parts/Tasks.qml
 modules/bar/parts/Tray.qml
+modules/bar/parts/WindowFlash.qml
 modules/bar/parts/WindowMenu.qml
 modules/bar/parts/Workspaces.qml
 modules/bar/parts/qmldir
@@ -197,6 +198,10 @@ modules/serp/launcher/EmojiData.js
 modules/serp/qmldir
 modules/serp/settings/SSwitch.qml
 modules/serp/settings/qmldir
+modules/serp/shaders/serp_boot.frag
+modules/serp/shaders/serp_boot.frag.qsb
+modules/serp/shaders/serp_liquid_glass.frag
+modules/serp/shaders/serp_liquid_glass.frag.qsb
 modules/workspace/WorkspacePopup.qml
 modules/workspace/WsAnimator.qml
 modules/workspace/qmldir
