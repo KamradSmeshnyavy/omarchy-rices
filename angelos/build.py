@@ -283,6 +283,16 @@ def fastfetch(v, out):
             "logo": {"rows": emblem_rows("heart", True),
                      "palette": {"#": ink, "o": h["accent"], "x": h["blood"], "y": h["flame"], "w": h["text"],
                                  "f": h["textDim"], "r": h["accent"], "p": nb.mix(h["accent"], h["text"], 0.45)}}}, ensure_ascii=False)]
+    # те же аргументы — в angelos.json темы: дашборд оболочки зовёт `fastfetch_style.py preview` с ними
+    tj = os.path.join(out, "angelos.json")
+    try:
+        tok = json.load(open(tj, encoding="utf-8"))
+        tok["fastfetchArgs"] = cmd[3:]
+        with open(tj, "w") as fh:
+            json.dump(tok, fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+    except Exception:  # noqa: BLE001
+        pass
     r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=120)
     conf = os.path.join(tmp, "fastfetch", "config.jsonc")
     logo = os.path.join(tmp, "fastfetch", "angelos-logo.txt")

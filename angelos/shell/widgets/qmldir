@@ -4,6 +4,7 @@ BreakageArt 1.0 BreakageArt.qml
 CerberusSprite 1.0 CerberusSprite.qml
 CobwebBadge 1.0 CobwebBadge.qml
 ContextClick 1.0 ContextClick.qml
+FastfetchPreview 1.0 FastfetchPreview.qml
 FileThumb 1.0 FileThumb.qml
 FloatingHearts 1.0 FloatingHearts.qml
 HeartBurst 1.0 HeartBurst.qml

@@ -32,5 +32,19 @@
   "accent2": "#7b4fc9",
   "title1": "#fb407f",
   "title2": "#fb407f"
- }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"......yyyyyyy......\", \".....y.......y.....\", \"......yyyyyyy......\", \"...................\", \"#.....##...##.....#\", \"#w#..#wo#.#oo#..#w#\", \"#ww###ooo#ooo###ww#\", \".#www#ooooooo#www#.\", \"..#w#.#ooooo#.#w#..\", \"...##..#ooo#..##...\", \"........#o#........\", \".........#.........\"]",
+  "--emblem-palette",
+  "{\"#\": \"#17141f\", \"o\": \"#fb407f\", \"x\": \"#7b4fc9\", \"y\": \"#d5a82c\", \"w\": \"#ffffff\", \"f\": \"#c4b0e7\", \"r\": \"#e0203a\", \"p\": \"#fd96b9\"}",
+  "--colors",
+  "{\"accent\": \"#fb407f\", \"accent2\": \"#7b4fc9\", \"accent3\": \"#d5a82c\", \"dim\": \"#5d5666\", \"pink\": \"#fc83ac\", \"lilac\": \"#a98ddc\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "heart",
+  "--anim",
+  "0"
+ ]
 }

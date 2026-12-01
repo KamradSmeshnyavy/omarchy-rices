@@ -33,7 +33,8 @@
   "modules/cobweb/CobwebView.qml",
   "modules/bar/StartOverlay.qml",
   "modules/desktop/DesktopWidgetHost.qml",
-  "modules/desktop/widgets/MusicWidget.qml"
+  "modules/desktop/widgets/MusicWidget.qml",
+  "widgets/FastfetchPreview.qml"
  ],
  "stop": [
   "Achievements",

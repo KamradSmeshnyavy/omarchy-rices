@@ -151,6 +151,7 @@ modules/bar/parts/qmldir
 modules/bar/qmldir
 modules/cobweb/CobwebView.qml
 modules/cobweb/qmldir
+modules/desktop/AngDash.qml
 modules/desktop/AngDesk.qml
 modules/desktop/DesktopWidgetHost.qml
 modules/desktop/MusicPlayer.qml
@@ -163,6 +164,8 @@ modules/desktop/widgets/HellwheelWidget.qml
 modules/desktop/widgets/MusicWidget.qml
 modules/desktop/widgets/SysmonWidget.qml
 modules/desktop/widgets/qmldir
+modules/launcher/AngLaunchList.qml
+modules/launcher/qmldir
 modules/lock/HeartPassword.qml
 modules/lock/HeavenPlate.qml
 modules/lock/LockIndicators.qml
@@ -611,6 +614,7 @@ widgets/Cerberus.js
 widgets/CerberusSprite.qml
 widgets/CobwebBadge.qml
 widgets/ContextClick.qml
+widgets/FastfetchPreview.qml
 widgets/FileThumb.qml
 widgets/FloatingHearts.qml
 widgets/HeartBurst.qml
