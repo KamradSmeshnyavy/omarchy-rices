@@ -6,7 +6,7 @@ import Quickshell
 Singleton {
     property var affordable: 0
     property var best: 0
-    property var cost: 0
+    property var cost: 1000000000
     property var count: 0
     property var freeReady: false
     property var open: false

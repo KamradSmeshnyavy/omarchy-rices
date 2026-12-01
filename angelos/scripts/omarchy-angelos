@@ -7,6 +7,7 @@
 #                                       ничего не делает, если текущая тема не из райса angelos
 #   omarchy-angelos helper "<команда>"  его IPC: status | hell | throw | tip | joke | summon | plea | …
 #   omarchy-angelos status              реалм, круг и тема
+#   omarchy-angelos daynight light|dark день / ночь райса: angelos-angel ↔ angelos-overdose (его «Светлая тема»)
 #   omarchy-angelos init                его настройки для Omarchy (~/.config/omarchy/angelos/settings.json): русский,
 #                                       мастер первого запуска пройден, .exe-окна clock / sysmon / music на столе
 #
@@ -59,6 +60,11 @@ sync)
   realm "$@"
   ;;
 helper) shift; ipc helper "$*" ;;
+daynight)
+  is_rice || exit 0
+  [[ $(current) == angelos-hell-* ]] && exit 0
+  [[ ${2:-dark} == light ]] && set_theme angelos-angel || set_theme angelos-overdose
+  ;;
 init)
   mkdir -p "$HOME/.config/omarchy/angelos"
   /usr/bin/python3 - "$HOME/.config/omarchy/angelos/settings.json" <<'PY'
@@ -76,6 +82,7 @@ def sec(k):
 sec("appearance")["language"] = "ru"
 sec("appearance")["dayLook"] = "scheme"
 sec("setup")["complete"] = True
+sec("system")["terminal"] = "xdg-terminal-exec"   # терминал Omarchy (у него по умолчанию kitty)
 desk = sec("desktop")
 if not desk.get("widgets"):
     desk["widgets"] = [

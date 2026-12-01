@@ -239,6 +239,13 @@
   "Serp.cfg": "({ \"glassTint\": 0, \"radius\": 0 })",
   "Serp.on": "false",
   "Serp.glassOn": "false",
-  "GoldenGate.on": "false"
+  "GoldenGate.on": "false",
+  "SceneEditor.allowed": "false",
+  "GameDebug.allowed": "false",
+  "Chests.freeReady": "false",
+  "Chests.cost": "1000000000",
+  "Chests.count": "0",
+  "Owner.enabled": "false",
+  "Updates.available": "false"
  }
 }

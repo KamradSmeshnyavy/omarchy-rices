@@ -29,13 +29,63 @@ Scope {
     function toggleStart() {
         Shell.toggleStart(Shell.focusedScreen ? Shell.focusedScreen.name : "")
     }
+    // omarchy: его «Пуск» и меню зовут части его оболочки, которых в порте нет (его лаунчер, окно настроек, свой
+    // экран блокировки, меню сеанса) — здесь они уходят в Omarchy.
+    function run(cmd) {
+        Quickshell.execDetached(["sh", "-c", cmd])
+    }
     Connections {
         target: Shell
+        // его окно настроек → страница обоев — пикер обоев, обновление — omarchy-update, остальное — панель настроек
         function onSettingsOpenChanged() {
             if (!Shell.settingsOpen)
                 return
+            const page = String(Shell.settingsPage || "")
             Shell.settingsOpen = false
-            Quickshell.execDetached(["omarchy-shell", "widgets", "openPrefsPage", "home"])
+            if (page.indexOf("wallpaper") === 0)
+                host.run("omarchy-theme-bg-switcher")
+            else if (page.indexOf("update") === 0)
+                host.run("omarchy-launch-floating-terminal-with-presentation omarchy-update")
+            else
+                host.run("omarchy-shell widgets openPrefsPage home")
+        }
+        // «Программы…» — лаунчер Omarchy (скин angelos — тот же «Пуск»)
+        function onLauncherOpenChanged() {
+            if (!Shell.launcherOpen)
+                return
+            Shell.launcherOpen = false
+            host.run("omarchy-apps")
+        }
+        // «Заблокировать» — экран блокировки Omarchy (дизайн angelos — его же NgoLock)
+        function onLockedChanged() {
+            if (!Shell.locked)
+                return
+            Shell.locked = false
+            host.run("omarchy-system-lock")
+        }
+        // выход / перезагрузка / выключение: у него диалог подтверждения — у нас меню выключения
+        function onSessionConfirmChanged() {
+            if (!Shell.sessionConfirm)
+                return
+            Shell.sessionConfirm = ""
+            host.run("omarchy-shell widgets openPower")
+        }
+        function onSessionOpenChanged() {
+            if (!Shell.sessionOpen)
+                return
+            Shell.sessionOpen = false
+            host.run("omarchy-shell widgets openPower")
+        }
+    }
+    // «Светлая / Тёмная тема» в его «Пуске» меняет Config.appearance.mode — у нас это смена темы Omarchy
+    // (angelos-angel ↔ angelos-overdose); обратно режим ставит FileView ниже, по angelos.json новой темы
+    property string themeMode: ""
+    Connections {
+        target: Config.appearance
+        function onModeChanged() {
+            if (!Config.ready || !host.themeMode || Config.appearance.mode === host.themeMode || Angel.demon)
+                return
+            host.run("omarchy-angelos daynight " + (Config.appearance.mode === "light" ? "light" : "dark"))
         }
     }
 
@@ -51,6 +101,7 @@ Scope {
                 const t = JSON.parse(text())
                 if (!Config.ready || !t.mode)
                     return
+                host.themeMode = t.mode
                 if (Config.appearance.mode !== t.mode)
                     Config.appearance.mode = t.mode
                 if (Config.appearance.dayLook !== "scheme")

@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 
 Singleton {
-    property var allowed: true
+    property var allowed: false
     property var claude: false
     property var dir: ""
     property var hasWindow: true

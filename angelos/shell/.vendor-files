@@ -330,6 +330,8 @@ modules/y2k/sprites/demon/wing_left.png
 modules/y2k/sprites/demon/wing_right.png
 novel/NovelCore.js
 plugins/osu-mini/RhythmCore.js
+scripts/__pycache__/fastfetch_anim.cpython-315.pyc
+scripts/__pycache__/fastfetch_style.cpython-315.pyc
 scripts/audio-tap.py
 scripts/cursors.py
 scripts/fastfetch-logo.py
