@@ -12,4 +12,6 @@ Singleton {
     property string lightRig: ""
     property string darkRig: ""
     property var hellLook: null
+    //   lines    — реплики пары поверх его пулов (pairs/lines.py: angel / demon / angelChatter / demonChatter)
+    property var lines: null
 }

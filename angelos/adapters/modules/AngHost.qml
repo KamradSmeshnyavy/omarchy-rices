@@ -120,6 +120,7 @@ Scope {
                 AngOverride.lightRig = pl ? pl.lightRig : ""
                 AngOverride.darkRig = pl ? pl.darkRig : ""
                 AngOverride.hellLook = pl ? pl.hellLook : null
+                AngOverride.lines = pl && pl.lines ? pl.lines : null
                 if (Config.appearance.mode !== t.mode)
                     Config.appearance.mode = t.mode
                 if (Config.appearance.dayLook !== "scheme")

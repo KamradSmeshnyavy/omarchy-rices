@@ -421,7 +421,7 @@ Singleton {
             else if (own && r < 0.6)
                 say(own);
             else if (r < 0.45)
-                say(line(Lines.demonChatter, "dchat"));
+                say(line(AngLines.demonChatter, "dchat"));
             else if (r < 0.65)
                 talk();
             else if (Config.y2k.jokes && r < 0.9)
@@ -443,7 +443,7 @@ Singleton {
         // warm, she has her own small talk and now and then asks something; cooler, less of it
         const r = Math.random() * (1 + step);
         if (r < 0.22)
-            say(Story.render(tr(deck(Lines.angelChatter, "achat"))));
+            say(Story.render(tr(deck(AngLines.angelChatter, "achat"))));
         else if (r < 0.32 && step < 2)
             talk();
         else if (Config.y2k.jokes && r < 0.6)
@@ -499,7 +499,7 @@ Singleton {
         const s = String(q || "").trim().toLowerCase();
         if (!s)
             return;
-        const L = demon ? Lines.demon : Lines.angel;
+        const L = demon ? AngLines.demon : AngLines.angel;
         if (/шут|анекдот|смеш|рассмеш|joke|funny|laugh/.test(s))
             return joke();
         // in hell, wanting out wins over small talk ("привет, верни ангела"): any wording,
@@ -527,7 +527,7 @@ Singleton {
         if (/спасиб|благодар|thank/.test(s))
             return say(cool("thanks") || line(L.thanks, "thanks" + demon));
         if (!demon && /(^|\s)ад(\s|$)|демон|hell|demon/.test(s))
-            return say(tr(Lines.angel.hell));
+            return say(tr(AngLines.angel.hell));
         if (/совет|подсказ|помоги|помощь|help|tip|advice/.test(s))
             return tip();
         // the questions people ask most, answered straight
@@ -536,14 +536,14 @@ Singleton {
         const r = searchLoose(q);
         if (r && r.length) {
             const best = r[0];
-            return say(tr(Lines.angel.found).replace("%1", best.crumb ? best.title + " (" + best.crumb + ")" : best.title), {
+            return say(tr(AngLines.angel.found).replace("%1", best.crumb ? best.title + " (" + best.crumb + ")" : best.title), {
                 "label": I18n.t("Покажи", "Show me"),
                 "icon": "heart",
                 "run": () => root.showResult(best)
             });
         }
         const list = demon ? (I18n.english ? Lines.demonJokesEn : Lines.demonJokesRu) : (I18n.english ? Lines.jokesEn : Lines.jokesRu);
-        say(tr(Lines.angel.notFound) + " " + pick(list, "joke" + demon));
+        say(tr(AngLines.angel.notFound) + " " + pick(list, "joke" + demon));
     }
     readonly property var intents: [
         {
@@ -635,16 +635,16 @@ Singleton {
     function grabbed() {
         if (streamer && Math.random() < 0.6)
             return say(sline(demon ? Lines.stream.demonGrab : Lines.stream.angelGrab, "sgrab" + demon), null, 2600);
-        say(tr(pick(demon ? Lines.demon.grab : Lines.angel.grab, "grab" + demon)), null, 2600);
+        say(tr(pick(demon ? AngLines.demon.grab : AngLines.angel.grab, "grab" + demon)), null, 2600);
     }
     // `fling`: thrown hard (the speed of the drop) — or pushed down slowly, on purpose
     function released(deep, x, y, fling) {
         if (demon) {
-            say(streamer ? sline(Lines.stream.demonDrop, "sdrop") : tr(Lines.demon.drop));
+            say(streamer ? sline(Lines.stream.demonDrop, "sdrop") : tr(AngLines.demon.drop));
             return;
         }
         if (!deep) {
-            say(streamer ? sline(Lines.stream.angelPhew, "sphew") : tr(Lines.angel.phew));
+            say(streamer ? sline(Lines.stream.angelPhew, "sphew") : tr(AngLines.angel.phew));
             return;
         }
         Story.act(fling ? "throw.fling" : "throw.push");
@@ -723,7 +723,7 @@ Singleton {
             return "refused";
         }
         lastReaction = Date.now();
-        say(Story.angelLine("summoned") || tr(pick(Lines.angel.summoned, "summoned")));
+        say(Story.angelLine("summoned") || tr(pick(AngLines.angel.summoned, "summoned")));
         return "ok";
     }
     // the game switched off (`angelos game off`, Settings): out of hell at once — no show,
@@ -844,7 +844,7 @@ Singleton {
                     CircleFx.run(Story.circle, null, () => root.shake("hell", () => {
                             root.breakScreen();
                             // on stream she greets the chat: they saw the throw
-                            root.say(root.streamer ? root.sline(Lines.stream.demonArrive, "sarrive") : Story.voiceLine("enter") || root.tr(Lines.demon.intro), {
+                            root.say(root.streamer ? root.sline(Lines.stream.demonArrive, "sarrive") : Story.voiceLine("enter") || root.tr(AngLines.demon.intro), {
                                 "label": I18n.t("Как отсюда выйти?", "How do I get out?"),
                                 "icon": "chat",
                                 "run": () => root.hint()
@@ -998,7 +998,7 @@ Singleton {
             else if (root.streamer && !root._undone)
                 root.say(root.sline(Lines.stream.angelBack, "sback"));
             else
-                root.say(root.tr(root._undone ? Lines.angel.back : Lines.angel.backClean));
+                root.say(root.tr(root._undone ? AngLines.angel.back : AngLines.angel.backClean));
         })
     }
     onPresentChanged: if (present && !transition)
@@ -1549,7 +1549,7 @@ Singleton {
                 "undone": true
             }) : r);
         if (speak)
-            say(tr(Lines.demon.undo));
+            say(tr(AngLines.demon.undo));
         return true;
     }
     function undoAllPranks() {
@@ -1579,7 +1579,7 @@ Singleton {
             const h = new Date().getHours();
             if (h >= 1 && h < 5 && root.nightSaid !== new Date().toDateString() && !Shell.fullscreenOn(root.screenName)) {
                 root.nightSaid = new Date().toDateString();
-                root.react(root.demon ? Story.voiceLine("night") || root.line(Lines.demonNight, "dnight") : root.tr(Lines.angel.night));
+                root.react(root.demon ? Story.voiceLine("night") || root.line(Lines.demonNight, "dnight") : root.tr(AngLines.angel.night));
             }
         }
     }

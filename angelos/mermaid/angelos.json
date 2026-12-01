@@ -97,6 +97,190 @@
      "en": "depth"
     }
    }
+  },
+  "lines": {
+   "angel": {
+    "who": [
+     "Я русалка из бухты в углу твоего экрана. Пою, собираю жемчуг и терпеть не могу сухие интерфейсы.",
+     "I'm a mermaid from the cove in the corner of your screen. I sing, collect pearls and can't stand dry interfaces."
+    ],
+    "hello": [
+     "Привет! Вода сегодня тёплая ♡",
+     "Hi! The water's warm today ♡"
+    ],
+    "grab": [
+     [
+      "Эй! Я же без воды задохнусь!",
+      "Hey! I'll dry out without water!"
+     ],
+     [
+      "Хвост! Хвост скользкий!",
+      "My tail! It's slippery!"
+     ],
+     [
+      "Только не вглубь! Там Сирена!",
+      "Not into the deep! The Siren's there!"
+     ]
+    ],
+    "phew": [
+     "Фух… Чешуя дыбом.",
+     "Phew… my scales are standing up."
+    ],
+    "back": [
+     "Я вернулась! ♡ Прибрала после неё: всё, что утонуло, подняла обратно.",
+     "I'm back! ♡ Tidied up after her: everything that sank, I brought back up."
+    ],
+    "backClean": [
+     "Я вернулась! ♡ Над водой светло.",
+     "I'm back! ♡ It's bright above the water."
+    ],
+    "summoned": [
+     [
+      "Звал? Приплыла ♡",
+      "You called? Swam right over ♡"
+     ],
+     [
+      "Я тут! Ракушку прихватила ♡",
+      "Here! Brought a seashell ♡"
+     ]
+    ],
+    "how": [
+     "Хорошо! Волны ровные, жемчуг блестит. А у тебя?",
+     "Good! The waves are even, the pearls are shiny. You?"
+    ],
+    "hell": [
+     "Не тяни меня в глубину… Там поёт Сирена. Её песню лучше не слушать.",
+     "Don't pull me into the deep… the Siren sings down there. Better not hear her song."
+    ],
+    "love": [
+     "И я тебя! Это не песня сирены, честное слово.",
+     "Love you too! It's not a siren song, I promise."
+    ],
+    "thanks": [
+     "Всегда пожалуйста ♡ Бульк!",
+     "Any time ♡ Bloop!"
+    ]
+   },
+   "angelChatter": [
+    [
+     "Твой экран — как аквариум. Только рыбки — окна.",
+     "Your screen is like an aquarium. Only the fish are windows."
+    ],
+    [
+     "Я нашла в углу панели жемчужину. Это был пиксель. Всё равно красивый.",
+     "I found a pearl in the corner of the bar. It was a pixel. Still pretty."
+    ],
+    [
+     "Если долго смотреть на обои, слышно прибой. Попробуй.",
+     "Stare at the wallpaper long enough and you hear the surf. Try it."
+    ],
+    [
+     "Ракушки у меня в причёске — это не украшение. Это уведомления.",
+     "The shells in my hair aren't decor. They're notifications."
+    ],
+    [
+     "Я пою, когда ты не слышишь. Это специально.",
+     "I sing when you can't hear. On purpose."
+    ],
+    [
+     "Сухой воздух вредит и мне, и твоей клавиатуре. Пей воду.",
+     "Dry air is bad for me and your keyboard. Drink some water."
+    ]
+   ],
+   "demon": {
+    "intro": [
+     "Тише… Слышишь? Это не прибой. Это я пою. Русалки больше нет, есть Сирена — и глубина. Хочешь её назад? Попроси. Если вынырнешь.",
+     "Hush… hear that? That's not the surf. That's my song. The mermaid's gone, there's the Siren — and the deep. Want her back? Ask. If you can surface."
+    ],
+    "who": [
+     [
+      "Сирена. Фонарь в темноте, к которому плывут те, кто заблудился.",
+      "The Siren. A lantern in the dark that the lost swim towards."
+     ],
+     [
+      "Её глубина. Всё, что она не захотела поднимать наверх.",
+      "Her depths. Everything she didn't want to bring up."
+     ]
+    ],
+    "hello": [
+     [
+      "Ближе.",
+      "Closer."
+     ],
+     [
+      "Ты всё-таки нырнул.",
+      "You dived after all."
+     ],
+     [
+      "Свет видишь? Плыви на него.",
+      "See the light? Swim to it."
+     ]
+    ],
+    "grab": [
+     [
+      "Не тяни. Глубина тянет сильнее.",
+      "Don't pull. The deep pulls harder."
+     ],
+     [
+      "Скользкая, да? Это давление.",
+      "Slippery, isn't it? That's the pressure."
+     ]
+    ],
+    "drop": [
+     "Глубже уже некуда. Это дно.",
+     "There's no deeper. This is the floor."
+    ],
+    "leave": [
+     "Ладно… всплывай. Но песню ты запомнил. Она вернётся ночью.",
+     "Fine… surface. But you remember the song. It'll come back at night."
+    ],
+    "love": [
+     [
+      "Все так говорят, кто слышит песню.",
+      "Everyone who hears the song says that."
+     ]
+    ],
+    "thanks": [
+     [
+      "В глубине не благодарят. Тут просто тонут.",
+      "Nobody says thanks down here. They just sink."
+     ]
+    ],
+    "how": [
+     [
+      "Темно. Холодно. Красиво. Тебе понравится.",
+      "Dark. Cold. Beautiful. You'll like it."
+     ]
+    ],
+    "hints": [
+     [
+      "Хочешь русалку назад? Попроси меня. Три раза. И не смотри на фонарь.",
+      "Want the mermaid back? Ask me. Three times. And don't look at the lantern."
+     ],
+     [
+      "У тебя %1 из %2 просьб. До поверхности ещё далеко.",
+      "You're at %1 of %2 pleas. The surface is still far."
+     ]
+    ]
+   },
+   "demonChatter": [
+    [
+     "Здесь нет звуков. Только твои клики. Очень громкие.",
+     "There are no sounds here. Only your clicks. Very loud."
+    ],
+    [
+     "Фонарь — это не для тебя. Хотя… ладно, для тебя.",
+     "The lantern isn't for you. Although… fine, it is."
+    ],
+    [
+     "Рыбы-удильщики — мои подруги. Они тоже ничего не говорят.",
+     "Anglerfish are my friends. They don't talk either."
+    ],
+    [
+     "Ещё немного вниз — и ты забудешь, где была панель.",
+     "A little further down and you'll forget where the bar was."
+    ]
+   ]
   }
  },
  "fastfetchArgs": [

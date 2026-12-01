@@ -149,6 +149,7 @@ def hell_pal(p):
 sys.path.insert(0, os.path.join(HERE, "pairs"))
 sys.path.insert(0, os.path.join(HERE, "..", "pixel"))
 from pairs import PAIRS  # noqa: E402
+from lines import LINES  # noqa: E402
 
 
 def pair_pal(r, mode):
@@ -185,7 +186,8 @@ def pair_variants():
     for key, pr in PAIRS.items():
         lt, dk = pr["light"], pr["dark"]
         look = {"lightRig": lt["id"], "darkRig": dk["id"], "lightTheme": "angelos-" + lt["id"],
-                "darkTheme": "angelos-" + dk["id"], "hellLook": pair_hell(dk["role"], dk["circle"])}
+                "darkTheme": "angelos-" + dk["id"], "hellLook": pair_hell(dk["role"], dk["circle"]),
+                "lines": LINES.get(key, {})}
         v[lt["id"]] = {"title": lt["title"], "mode": lt["mode"], "realm": "heaven", "mascot": lt["id"], "pair": key,
                        "pairLook": look, "pal": pair_pal(lt["role"], lt["mode"]), "localWalls": lt["walls"]}
         ci = dict(look["hellLook"], pictures=[])

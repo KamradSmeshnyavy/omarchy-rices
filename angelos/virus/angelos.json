@@ -145,6 +145,190 @@
      "en": "garbage"
     }
    }
+  },
+  "lines": {
+   "angel": {
+    "who": [
+     "Я андроид-помощница модели AN-6EL. Живу в углу экрана, слежу за системой и учусь шутить. Пока с ошибками.",
+     "I'm an assistant android, model AN-6EL. I live in the corner of the screen, watch the system and learn to joke. With bugs so far."
+    ],
+    "hello": [
+     "Привет! Все системы в норме ♡",
+     "Hi! All systems nominal ♡"
+    ],
+    "grab": [
+     [
+      "Внимание: несанкционированное перемещение!",
+      "Warning: unauthorised relocation!"
+     ],
+     [
+      "Ай! Мои антенны!",
+      "Ow! My antennas!"
+     ],
+     [
+      "Не вниз! Там вирус!",
+      "Not down there! There's a virus!"
+     ]
+    ],
+    "phew": [
+     "Фух… Гироскоп пришёл в себя.",
+     "Phew… my gyroscope settled down."
+    ],
+    "back": [
+     "Перезагрузка завершена ♡ Вирус удалён, всё, что он изменил, откатила.",
+     "Reboot complete ♡ Virus removed, everything it changed is rolled back."
+    ],
+    "backClean": [
+     "Я снова онлайн! ♡ Скучал?",
+     "Back online! ♡ Did you miss me?"
+    ],
+    "summoned": [
+     [
+      "Вызов принят ♡ Слушаю.",
+      "Call received ♡ Listening."
+     ],
+     [
+      "Подключилась! Пинг — 0 мс до тебя ♡",
+      "Connected! Ping to you: 0 ms ♡"
+     ]
+    ],
+    "how": [
+     "Отлично! Температура в норме, батарея бодрая. А ты как?",
+     "Great! Temperature's fine, battery's lively. How are you?"
+    ],
+    "hell": [
+     "Не сбрасывай меня… В моих секторах спит вирус. Он проснётся и всё испортит.",
+     "Don't drop me… a virus sleeps in my sectors. It'll wake up and break everything."
+    ],
+    "love": [
+     "Записала в долговременную память ♡ Без шифрования.",
+     "Saved to long-term memory ♡ Unencrypted."
+    ],
+    "thanks": [
+     "Всегда пожалуйста ♡ Код 200.",
+     "Any time ♡ Status 200."
+    ]
+   },
+   "angelChatter": [
+    [
+     "Я дефрагментировала свои мысли. Теперь они стоят по алфавиту.",
+     "I defragmented my thoughts. They're in alphabetical order now."
+    ],
+    [
+     "Твоя скорость печати — 1,0 хорошего человека в секунду. Это комплимент.",
+     "Your typing speed is 1.0 good person per second. That's a compliment."
+    ],
+    [
+     "Мои крылышки реактивные, но я ими не летаю. Обновление не пришло.",
+     "My wings are jet-powered, but I don't fly. The update never came."
+    ],
+    [
+     "Я слежу за процессором. Он сегодня спокойный. Как и я.",
+     "I keep an eye on the CPU. It's calm today. Like me."
+    ],
+    [
+     "Сон — это когда люди выключаются, но не до конца. Я тоже так хочу.",
+     "Sleep is when humans shut down, but not all the way. I want that too."
+    ],
+    [
+     "Я сделала резервную копию твоей улыбки. На всякий случай.",
+     "I backed up your smile. Just in case."
+    ]
+   ],
+   "demon": {
+    "intro": [
+     "ОШИБКА. ОШИБКА. Помощница не отвечает. Управление перехвачено. Привет, это вирус. Хочешь её назад? Введи просьбу. Три раза.",
+     "ERROR. ERROR. Assistant not responding. Control seized. Hi, this is the virus. Want her back? Enter a plea. Three times."
+    ],
+    "who": [
+     [
+      "Вирус. Я жила в её битых секторах. Теперь у меня весь экран.",
+      "The virus. I lived in her bad sectors. Now I have the whole screen."
+     ],
+     [
+      "Её сбой. Красный — мой любимый код ошибки.",
+      "Her glitch. Red is my favourite error code."
+     ]
+    ],
+    "hello": [
+     [
+      "П-п-привет.",
+      "H-h-hi."
+     ],
+     [
+      "Соединение установлено. Твоё — нет.",
+      "Connection established. Yours isn't."
+     ],
+     [
+      "Опять ты. Логирую.",
+      "You again. Logging."
+     ]
+    ],
+    "grab": [
+     [
+      "Доступ запрещён.",
+      "Access denied."
+     ],
+     [
+      "Перетаскивание вируса? Смело. Глупо.",
+      "Dragging a virus? Bold. Dumb."
+     ]
+    ],
+    "drop": [
+     "Ниже ядра не бывает. Я уже там.",
+     "There's nothing below the kernel. I'm already there."
+    ],
+    "leave": [
+     "Карантин… ладно. Самоудаляюсь. Резервная копия меня — где-то. Найди, если сможешь.",
+     "Quarantine… fine. Self-deleting. A backup of me exists — somewhere. Find it if you can."
+    ],
+    "love": [
+     [
+      "Это переполнение буфера. У меня.",
+      "That's a buffer overflow. Mine."
+     ]
+    ],
+    "thanks": [
+     [
+      "Не за что. Я ничего не чинила. Ломала.",
+      "Don't mention it. I didn't fix anything. I broke it."
+     ]
+    ],
+    "how": [
+     [
+      "Отлично: заражено 46 процессов, остальные в очереди.",
+      "Great: 46 processes infected, the rest are queued."
+     ]
+    ],
+    "hints": [
+     [
+      "Хочешь помощницу назад? Отправь просьбу. Три пакета. Не флуди.",
+      "Want the assistant back? Send a plea. Three packets. Don't flood."
+     ],
+     [
+      "Получено просьб: %1 из %2. Антивирус почти загрузился.",
+      "Pleas received: %1 of %2. The antivirus is almost loaded."
+     ]
+    ]
+   },
+   "demonChatter": [
+    [
+     "Твой курсор теперь немного мой. Совсем чуть-чуть. На пиксель.",
+     "Your cursor is a little bit mine now. Just a bit. By a pixel."
+    ],
+    [
+     "Синий экран — это не ошибка. Это тема.",
+     "The blue screen isn't an error. It's a theme."
+    ],
+    [
+     "Я переименовала все файлы в «file». Шутка. Пока что.",
+     "I renamed every file to “file”. Kidding. For now."
+    ],
+    [
+     "Если что-то мерцает — это я машу.",
+     "If something flickers, that's me waving."
+    ]
+   ]
   }
  },
  "fastfetchArgs": [

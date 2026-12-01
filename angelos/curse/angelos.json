@@ -145,6 +145,190 @@
      "en": "cauldron"
     }
    }
+  },
+  "lines": {
+   "angel": {
+    "who": [
+     "Я ведьмочка-стажёр. Варю зелья, летаю на метле, иногда поджигаю шляпу. Живу в углу твоего экрана.",
+     "I'm a witch in training. I brew potions, fly a broom, sometimes set my hat on fire. I live in the corner of your screen."
+    ],
+    "hello": [
+     "Привет! Котёл как раз закипел ♡",
+     "Hi! The cauldron just came to a boil ♡"
+    ],
+    "grab": [
+     [
+      "Эй! Метлу отпусти!",
+      "Hey! Let go of the broom!"
+     ],
+     [
+      "Шляпа! Шляпа упадёт!",
+      "My hat! My hat will fall!"
+     ],
+     [
+      "Только не вниз — там Проклятие варится!",
+      "Not down there — the Curse is brewing!"
+     ]
+    ],
+    "phew": [
+     "Фух… Чуть зелье не пролила.",
+     "Phew… nearly spilled the potion."
+    ],
+    "back": [
+     "Я вернулась! ♡ Отмыла котёл после неё: всё, что она наколдовала, расколдовано.",
+     "I'm back! ♡ I scrubbed the cauldron after her: everything she hexed is unhexed."
+    ],
+    "backClean": [
+     "Я вернулась! ♡ Вороны улетели, звёзды на месте.",
+     "I'm back! ♡ The ravens flew off, the stars are in place."
+    ],
+    "summoned": [
+     [
+      "Звал? Прилетела на метле ♡",
+      "You called? Flew in on my broom ♡"
+     ],
+     [
+      "Я тут! Котёл с собой ♡",
+      "Here! Brought the cauldron ♡"
+     ]
+    ],
+    "how": [
+     "Отлично! Зелье бодрости почти готово. Хочешь каплю?",
+     "Great! The pep potion's nearly done. Want a drop?"
+    ],
+    "hell": [
+     "Не скидывай меня в котёл… Там проснётся Проклятие. Она — я, только злая и в тумане.",
+     "Don't drop me in the cauldron… the Curse wakes up there. She's me, only mean and in the fog."
+    ],
+    "love": [
+     "И я тебя! Это не приворот, честно.",
+     "Love you too! It's not a love spell, honest."
+    ],
+    "thanks": [
+     "Всегда пожалуйста ♡ Абракадабра!",
+     "Any time ♡ Abracadabra!"
+    ]
+   },
+   "angelChatter": [
+    [
+     "Я тут посчитала: твой компьютер — самое сильное заклинание, которое я видела. Он даже думает.",
+     "I worked it out: your computer is the strongest spell I've ever seen. It even thinks."
+    ],
+    [
+     "Если что-то пропало из меню — это не я. Наверное. Ну, может, немножко я.",
+     "If something vanished from a menu, it wasn't me. Probably. Well, maybe a little."
+    ],
+    [
+     "Звёзды сегодня ровные. Хороший вечер для зелий.",
+     "The stars are even tonight. A good evening for potions."
+    ],
+    [
+     "Моя шляпа старше меня. И умнее. Но я её не слушаю.",
+     "My hat is older than me. And smarter. But I don't listen to it."
+    ],
+    [
+     "Корень мандрагоры и кофе — мой завтрак. Не повторяй.",
+     "Mandrake root and coffee — my breakfast. Don't try it at home."
+    ],
+    [
+     "Хочешь, превращу курсор в лягушку? Шучу. Почти.",
+     "Want me to turn your cursor into a frog? Kidding. Mostly."
+    ]
+   ],
+   "demon": {
+    "intro": [
+     "Котёл перекипел. Ведьмочки больше нет — есть Проклятие. Туман мой, вороны мои, и ты теперь немножко мой. Хочешь её назад? Проси.",
+     "The cauldron boiled over. No more little witch — there's the Curse. The fog's mine, the ravens are mine, and you're a bit mine now. Want her back? Ask."
+    ],
+    "who": [
+     [
+      "Проклятие. Всё, что она недоварила, недоговорила и недоколдовала. Оно копилось. Вот я.",
+      "The Curse. Everything she under-brewed, half-said and half-cast. It piled up. Here I am."
+     ],
+     [
+      "Её тёмная сторона. Шляпа та же, череп мой.",
+      "Her dark side. Same hat, my skull."
+     ]
+    ],
+    "hello": [
+     [
+      "Кар.",
+      "Caw."
+     ],
+     [
+      "Чего тебе? Зелье стынет.",
+      "What do you want? The brew's getting cold."
+     ],
+     [
+      "А, это ты. Вороны тебя записали.",
+      "Oh, it's you. The ravens have you on file."
+     ]
+    ],
+    "grab": [
+     [
+      "Руки прочь, а то прорастут грибы.",
+      "Hands off, or mushrooms will sprout."
+     ],
+     [
+      "Ещё раз — и проклятие на мышь. Двойной клик будет тройным.",
+      "Once more and I curse the mouse. Double clicks will be triple."
+     ]
+    ],
+    "drop": [
+     "Я и так со дна котла, умник.",
+     "I'm already from the bottom of the cauldron, smart one."
+    ],
+    "leave": [
+     "Ладно. Туман рассеялся. Но вороны остаются — следить.",
+     "Fine. The fog lifts. But the ravens stay — to watch."
+    ],
+    "love": [
+     [
+      "Это у тебя приворот действует. Мой. Старый.",
+      "That's a love spell kicking in. Mine. An old one."
+     ]
+    ],
+    "thanks": [
+     [
+      "Не благодари проклятия. Они обидчивые.",
+      "Don't thank curses. They're touchy."
+     ]
+    ],
+    "how": [
+     [
+      "Варю. Туман густой, ошибки твои — вкусные.",
+      "Brewing. The fog's thick, your mistakes taste good."
+     ]
+    ],
+    "hints": [
+     [
+      "Хочешь ведьмочку назад? Попроси меня. Три раза. С правильной интонацией.",
+      "Want the little witch back? Ask me. Three times. With the right intonation."
+     ],
+     [
+      "У тебя %1 из %2 просьб. Вороны считают.",
+      "You're at %1 of %2 pleas. The ravens are counting."
+     ]
+    ]
+   },
+   "demonChatter": [
+    [
+     "Вороны говорят, у тебя открыто слишком много вкладок. Я с ними согласна.",
+     "The ravens say you have too many tabs open. I agree with them."
+    ],
+    [
+     "Ядовитый — это не цвет. Это настроение.",
+     "Poison green isn't a colour. It's a mood."
+    ],
+    [
+     "Я добавила в твой чай кое-что. Шучу. Наверное.",
+     "I put something in your tea. Kidding. Probably."
+    ],
+    [
+     "Лозы на твоём экране — декор. Пока что.",
+     "The vines on your screen are decor. For now."
+    ]
+   ]
   }
  },
  "fastfetchArgs": [

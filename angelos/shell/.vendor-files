@@ -392,6 +392,7 @@ scripts/terminal-hell.py
 scripts/wall-pixelate.py
 scripts/y2k-sounds.py
 services/Achievements.qml
+services/AngLines.qml
 services/Angel.qml
 services/AngelLines.js
 services/AngelPetLines.js

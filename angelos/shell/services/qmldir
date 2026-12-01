@@ -1,4 +1,5 @@
 singleton Achievements 1.0 Achievements.qml
+singleton AngLines 1.0 AngLines.qml
 singleton Angel 1.0 Angel.qml
 singleton AppDuck 1.0 AppDuck.qml
 singleton AppMenu 1.0 AppMenu.qml

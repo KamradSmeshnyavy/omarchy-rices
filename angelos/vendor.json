@@ -255,6 +255,10 @@
   [
    "readonly property var look: HellLook\\.looks\\[CircleFx\\.target\\] \\|\\| \\(\\{\\}\\)",
    "readonly property var look: HellLook.merged(HellLook.looks[CircleFx.target] || ({}), AngOverride.hellLook) // omarchy: перебивка пары"
+  ],
+  [
+   "(?<![\\w.])Lines\\.(angelChatter|demonChatter|angel|demon)\\b",
+   "AngLines.\\1"
   ]
  ],
  "stub_values": {
