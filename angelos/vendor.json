@@ -231,6 +231,10 @@
   [
    "running: Config\\.ready(\\s*\\n\\s*command: \\[\"python3\", \"-u\", AngRoot\\.dir \\+ \"/scripts/obs-watch\\.py\")",
    "running: false // omarchy: стрим/OBS вне порта\\1"
+  ],
+  [
+   "readonly property color accent: macLook \\? macAccent : flavor\\.accent",
+   "readonly property color accent: macLook ? macAccent : AngOverride.accent !== '' ? AngOverride.accent : flavor.accent // omarchy: акцент темы Omarchy"
   ]
  ],
  "stub_values": {

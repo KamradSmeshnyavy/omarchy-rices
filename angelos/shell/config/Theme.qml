@@ -624,7 +624,7 @@ Singleton {
     readonly property color hi: base.hi
     readonly property color lo: highContrast ? mix(base.lo, dark ? "#ffffff" : "#000000", 0.35) : base.lo
     readonly property color edge: highContrast ? mix(base.edge, dark ? "#ffffff" : "#000000", 0.35) : base.edge
-    readonly property color accent: macLook ? macAccent : flavor.accent
+    readonly property color accent: macLook ? macAccent : AngOverride.accent !== '' ? AngOverride.accent : flavor.accent // omarchy: акцент темы Omarchy
     readonly property color accent2: macLook ? macBase.accent2 : flavor.accent2
     readonly property color accent3: base.accent3
     readonly property color accent4: base.accent4

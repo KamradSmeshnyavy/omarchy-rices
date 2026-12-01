@@ -102,6 +102,8 @@ Scope {
                 if (!Config.ready || !t.mode)
                     return
                 host.themeMode = t.mode
+                // акцент темы (omarchy-rice-accent перекрашивает её) — в его Theme
+                AngOverride.accent = t.realm !== "hell" && t.palette && t.palette.accent ? t.palette.accent : ""
                 if (Config.appearance.mode !== t.mode)
                     Config.appearance.mode = t.mode
                 if (Config.appearance.dayLook !== "scheme")

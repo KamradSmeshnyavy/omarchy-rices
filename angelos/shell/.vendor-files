@@ -1,4 +1,5 @@
 LICENSE
+config/AngOverride.qml
 config/AngRoot.qml
 config/Config.qml
 config/HellLook.qml
@@ -154,6 +155,7 @@ modules/cobweb/CobwebView.qml
 modules/cobweb/qmldir
 modules/desktop/AngDash.qml
 modules/desktop/AngDesk.qml
+modules/desktop/AngPlayer.qml
 modules/desktop/DesktopWidgetHost.qml
 modules/desktop/MusicPlayer.qml
 modules/desktop/MusicSpectrum.qml

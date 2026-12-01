@@ -305,6 +305,29 @@ def fastfetch(v, out):
         shutil.copyfile(logo, os.path.join(out, "apps", "angelos-logo.txt"))
 
 
+def bar_texture(v, out):
+    """angelos-bar.png (+ -dark): плитка подложки бара. В аду — камень круга его шейдером hell_texture (отрисован
+    offscreen его же HellTexture.qml, tools/bar-texture), в раю — прозрачная (у него бар без текстуры)."""
+    from PIL import Image
+    dst = os.path.join(out, "angelos-bar.png")
+    t = VARIANTS[v]
+    made = False
+    if t.get("realm") == "hell":
+        spec = t["circleInfo"]["bar"]
+        env = dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="rhi", QSG_RHI_BACKEND="opengl",
+                   QT_SCALE_FACTOR="1", ANG_SHELL=SHELL, ANG_SPEC=json.dumps(spec), ANG_OUT=dst, ANG_W="512", ANG_H="40")
+        env.pop("WAYLAND_DISPLAY", None)
+        try:
+            r = subprocess.run(["quickshell", "-n", "-p", os.path.join(HERE, "tools", "bar-texture")],
+                               capture_output=True, text=True, env=env, timeout=60)
+            made = "ANG-TEX-OK" in (r.stdout + r.stderr) and os.path.exists(dst)
+        except Exception as e:  # noqa: BLE001
+            print(f"  {v}: текстура бара не отрисована ({e})", file=sys.stderr)
+    if not made:
+        Image.new("RGBA", (8, 8), (0, 0, 0, 0)).save(dst)
+    shutil.copyfile(dst, os.path.join(out, "angelos-bar-dark.png"))
+
+
 def make(v, out=None, name=None):
     p = palette(v)
     if out:
@@ -322,6 +345,7 @@ def make(v, out=None, name=None):
         json.dump(tokens(v), fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     fastfetch(v, out)
+    bar_texture(v, out)
 
 
 # omarchy-rice-dynamic: акцент обоев вместо розового, остальное — как у overdose.
