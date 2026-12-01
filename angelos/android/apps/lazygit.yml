@@ -1,0 +1,17 @@
+# AngelOS Android — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#1b95c6", bold]
+    inactiveBorderColor: ["#c2c7d3"]
+    searchingActiveBorderColor: ["#c42d82", bold]
+    optionsTextColor: ["#5565d3"]
+    selectedLineBgColor: ["#dfe6f2"]
+    inactiveViewSelectedLineBgColor: ["#dfe6f2"]
+    cherryPickedCommitFgColor: ["#be294c"]
+    cherryPickedCommitBgColor: ["#dfe6f2"]
+    markedBaseCommitFgColor: ["#5565d3"]
+    markedBaseCommitBgColor: ["#dfe6f2"]
+    unstagedChangesColor: ["#d32d55"]
+    defaultFgColor: ["#1b2233"]
+  authorColors:
+    "*": "#3d465c"

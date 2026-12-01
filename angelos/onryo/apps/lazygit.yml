@@ -1,0 +1,17 @@
+# AngelOS Onryō — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#5ad0ff", bold]
+    inactiveBorderColor: ["#313942"]
+    searchingActiveBorderColor: ["#5180c7", bold]
+    optionsTextColor: ["#8fe3ff"]
+    selectedLineBgColor: ["#182030"]
+    inactiveViewSelectedLineBgColor: ["#10141c"]
+    cherryPickedCommitFgColor: ["#9c727c"]
+    cherryPickedCommitBgColor: ["#182030"]
+    markedBaseCommitFgColor: ["#8fe3ff"]
+    markedBaseCommitBgColor: ["#182030"]
+    unstagedChangesColor: ["#986c77"]
+    defaultFgColor: ["#d8e4ec"]
+  authorColors:
+    "*": "#acbcc8"

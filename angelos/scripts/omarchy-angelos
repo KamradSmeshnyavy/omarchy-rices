@@ -35,8 +35,16 @@ realm() {
   case $r in
   hell)
     [[ " $circles " == *" $c "* ]] || c=limbo
-    local cur
+    local cur dark
     cur=$(current)
+    # пара маскотов (кицунэ ↔ онрё, …): её тёмная тема вместо круга Ада
+    dark=$(/usr/bin/python3 -c 'import json,sys; print((json.load(open(sys.argv[1])).get("pairLook") or {}).get("darkTheme", ""))' \
+      "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null || true)
+    if [[ -n $dark ]]; then
+      [[ $cur == "$dark" ]] || printf '%s\n' "$cur" >"$state/heaven-theme"
+      set_theme "$dark"
+      return
+    fi
     [[ $cur == angelos-hell-* ]] || printf '%s\n' "$cur" >"$state/heaven-theme"
     set_theme "angelos-hell-$c"
     ;;
@@ -44,6 +52,7 @@ realm() {
     local back
     back=$(cat -- "$state/heaven-theme" 2>/dev/null || echo angelos-overdose)
     [[ $back == angelos-* && $back != angelos-hell-* ]] || back=angelos-overdose
+    [[ $back == "$(current)" ]] && return 0
     set_theme "$back"
     ;;
   *) echo "realm hell [круг] | heaven" >&2; exit 2 ;;
@@ -63,6 +72,12 @@ helper) shift; ipc helper "$*" ;;
 daynight)
   is_rice || exit 0
   [[ $(current) == angelos-hell-* ]] && exit 0
+  # уже в нужном режиме (оболочка могла разойтись с темой) — ничего не делать
+  mode=$(/usr/bin/python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("mode", ""))' \
+    "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null || true)
+  [[ $mode == "${2:-dark}" ]] && exit 0
+  # у пар маскотов день / ночь — свои темы, не angel / overdose
+  grep -q '"pairLook"' "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null && exit 0
   [[ ${2:-dark} == light ]] && set_theme angelos-angel || set_theme angelos-overdose
   ;;
 init)

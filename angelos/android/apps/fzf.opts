@@ -1,0 +1,5 @@
+# AngelOS Android — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f7f9fd,bg+:#dfe6f2,fg:#5f6b85,fg+:#1b2233
+--color=hl:#1b95c6,hl+:#1b95c6,info:#858d9f,prompt:#1b95c6
+--color=pointer:#1b95c6,marker:#197b56,spinner:#5565d3,header:#c42d82
+--color=border:#c2c7d3,label:#1b2233,query:#1b2233,selected-bg:#bbe2f5

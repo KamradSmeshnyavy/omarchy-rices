@@ -1,0 +1,166 @@
+{
+ "rice": "angelos",
+ "variant": "onryo",
+ "title": "AngelOS Onryō",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "onryo",
+ "circle": "onryo",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#07090e",
+  "face": "#10141c",
+  "faceAlt": "#182030",
+  "text": "#d8e4ec",
+  "textDim": "#7f93a3",
+  "accent": "#5ad0ff",
+  "accent2": "#3a6fbf",
+  "accent3": "#a6b8c6",
+  "accent4": "#8fe3ff",
+  "danger": "#6a2a3a",
+  "ok": "#4a8a7a",
+  "sunken": "#05070a",
+  "hi": "#3b4352",
+  "lo": "#040508",
+  "edge": "#020305",
+  "shadow": "#000000",
+  "title1": "#5ad0ff",
+  "title2": "#3a6fbf",
+  "selectText": "#07090e",
+  "blood": "#6a2a3a",
+  "ember": "#5ad0ff",
+  "flame": "#3a6fbf",
+  "gold": "#a6b8c6",
+  "rim": "#2f5e78",
+  "plate": "#0c0e15"
+ },
+ "circleInfo": {
+  "n": 1,
+  "name": {
+   "ru": "Онрё",
+   "en": "Onryō"
+  },
+  "where": {
+   "ru": "Сто свечей догорают. Кто-то стоит за спиной.",
+   "en": "A hundred candles burn down. Someone stands behind you."
+  },
+  "bar": {
+   "texture": "ash",
+   "colors": [
+    "#06080c",
+    "#0b1018",
+    "#121a26",
+    "#1f3048"
+   ],
+   "scale": 9,
+   "crack": 0.2,
+   "glow": 0.15,
+   "seed": 41
+  },
+  "labels": {
+   "cpu": {
+    "ru": "холод",
+    "en": "cold"
+   },
+   "gpu": {
+    "ru": "шёпот",
+    "en": "whisper"
+   },
+   "ram": {
+    "ru": "души",
+    "en": "souls"
+   },
+   "vram": {
+    "ru": "свечи",
+    "en": "candles"
+   }
+  }
+ },
+ "pair": "kitsune",
+ "pairLook": {
+  "lightRig": "kitsune",
+  "darkRig": "onryo",
+  "lightTheme": "angelos-kitsune",
+  "darkTheme": "angelos-onryo",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Онрё",
+    "en": "Onryō"
+   },
+   "where": {
+    "ru": "Сто свечей догорают. Кто-то стоит за спиной.",
+    "en": "A hundred candles burn down. Someone stands behind you."
+   },
+   "palette": {
+    "body": "#07090e",
+    "plate": "#0c0e15",
+    "face": "#10141c",
+    "faceAlt": "#182030",
+    "sunken": "#05060a",
+    "edge": "#030406",
+    "hi": "#353d4c",
+    "lo": "#040508",
+    "rim": "#2f5e78",
+    "text": "#d8e4ec",
+    "textDim": "#7f93a3",
+    "accent": "#5ad0ff",
+    "blood": "#6a2a3a",
+    "ember": "#5ad0ff",
+    "flame": "#3a6fbf",
+    "gold": "#a6b8c6"
+   },
+   "bar": {
+    "texture": "ash",
+    "colors": [
+     "#06080c",
+     "#0b1018",
+     "#121a26",
+     "#1f3048"
+    ],
+    "scale": 9,
+    "crack": 0.2,
+    "glow": 0.15,
+    "seed": 41
+   },
+   "labels": {
+    "cpu": {
+     "ru": "холод",
+     "en": "cold"
+    },
+    "gpu": {
+     "ru": "шёпот",
+     "en": "whisper"
+    },
+    "ram": {
+     "ru": "души",
+     "en": "souls"
+    },
+    "vram": {
+     "ru": "свечи",
+     "en": "candles"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"..#.............#..\", \"..##...........##..\", \"..#o#.........#o#..\", \"..#oo#########oo#..\", \"..#wwwwwwwwwwwww#..\", \"..#www#wwwww#www#..\", \"..#wpwwwowowwwpw#..\", \"...#wwwwwowwwww#...\", \"....###########....\"]",
+  "--emblem-palette",
+  "{\"#\": \"#2a5f76\", \"o\": \"#5ad0ff\", \"x\": \"#3a6fbf\", \"y\": \"#dbcb7c\", \"w\": \"#ffffff\", \"f\": \"#a6bee2\", \"r\": \"#e0203a\", \"p\": \"#a4e5ff\"}",
+  "--colors",
+  "{\"accent\": \"#5ad0ff\", \"accent2\": \"#3a6fbf\", \"accent3\": \"#dbcb7c\", \"dim\": \"#7f93a3\", \"pink\": \"#94e0ff\", \"lilac\": \"#7fa1d5\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "",
+  "--anim",
+  "0",
+  "--hell",
+  "{\"style\": \"stream\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\", \"anim\": 0, \"circle\": \"onryo\", \"number\": 1, \"roman\": \"I\", \"name\": \"Онрё\", \"where\": \"Сто свечей догорают. Кто-то стоит за спиной.\", \"circleWord\": \"Круг\", \"labels\": {\"cpu\": \"холод\", \"gpu\": \"шёпот\", \"ram\": \"души\", \"vram\": \"свечи\"}, \"keys\": \"#5ad0ff\", \"title\": \"#d8e4ec\", \"dim\": \"#7f93a3\", \"logo\": {\"rows\": [\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"..#.............#..\", \"..##...........##..\", \"..#o#.........#o#..\", \"..#oo#########oo#..\", \"..#wwwwwwwwwwwww#..\", \"..#www#wwwww#www#..\", \"..#wpwwwowowwwpw#..\", \"...#wwwwwowwwww#...\", \"....###########....\"], \"palette\": {\"#\": \"#2a5f76\", \"o\": \"#5ad0ff\", \"x\": \"#6a2a3a\", \"y\": \"#3a6fbf\", \"w\": \"#d8e4ec\", \"f\": \"#7f93a3\", \"r\": \"#5ad0ff\", \"p\": \"#93d9f6\"}}}"
+ ]
+}

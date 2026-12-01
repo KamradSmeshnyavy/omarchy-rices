@@ -1,0 +1,12 @@
+# AngelOS Mermaid — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#e0466e"
+magenta = "#b2324c"
+red = "#c53755"
+yellow = "#2a5fc6"
+green = "#1d8264"
+cyan = "#30565c"
+blue = "#237a93"
+foreground = "#123238"
+background = "#f2fbfa"
+dark_background = "#cfeceb"
+lighter_background = "#cfeceb"

@@ -55,8 +55,9 @@ class Art:
         self.d.line(pts, fill=c, width=w)
 
 
-def outline(img, ink):
-    """Контур 1 px снаружи непрозрачного (как чернильная обводка его спрайтов)."""
+def outline(img, ink=None):
+    """Контур 1 px снаружи — как у его спрайтов: цвет обводки — сильно затемнённый соседний пиксель (не один чёрный),
+    так волосы обведены тёмным цветом волос, кожа — тёплым коричневым."""
     src = img.copy()
     px = src.load()
     out = img.load()
@@ -65,10 +66,11 @@ def outline(img, ink):
         for x in range(w):
             if px[x, y][3] > 0:
                 continue
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):
                 xx, yy = x + dx, y + dy
                 if 0 <= xx < w and 0 <= yy < h and px[xx, yy][3] > 0:
-                    out[x, y] = ink
+                    r, g, b, _ = px[xx, yy]
+                    out[x, y] = (int(r * 0.32), int(g * 0.28), int(b * 0.34), 255) if ink is None else ink
                     break
     return img
 
@@ -80,70 +82,103 @@ def up(img, k=SCALE):
 # ── фигура ─────────────────────────────────────────────────────────────────
 
 def figure(p, extra_back=None, extra_front=None, legs=True):
-    """Чиби-фигура: p — палитра {skin, hair, hair2, eye, dress, dress2, trim, shoe, ink, blush}.
-    Возвращает (тело, закрытые глаза, открытый рот) — 40×60 каждое."""
+    """Чиби-фигура: p — палитра {skin, hair, hair2, eye, dress, dress2, trim, shoe, blush, sash, long}.
+    Голова — почти половина роста, глаза — крупные с бликами, волосы — прядями с бликом, платье — А-силуэт со
+    складками и рукавами-фонариками. Возвращает (тело, закрытые глаза, открытый рот) — 40×60 каждое."""
     a = Art()
-    skin, sk2 = hexc(p["skin"]), shade(hexc(p["skin"]), -0.12)
+    skin = hexc(p["skin"])
+    sk2, sk3 = shade(skin, -0.1), shade(skin, -0.22)
     hair, hair2 = hexc(p["hair"]), hexc(p.get("hair2", p["hair"]))
+    hairHi = shade(hair, 0.35)
     dress, dress2 = hexc(p["dress"]), hexc(p.get("dress2", p["dress"]))
+    dressSh = shade(dress, -0.16)
     trim = hexc(p.get("trim", "#ffffff"))
+    shoe = hexc(p.get("shoe", p.get("dress2", p["dress"])))
     if extra_back:
         extra_back(a)
-    # волосы сзади (длинные, до пояса)
-    a.ell(7, 6, 32, 30, hair2)
-    a.rect(8, 18, 31, 38 if p.get("long", True) else 28, hair2)
-    # ноги
+    # волосы сзади: мягкий силуэт, к концам — пряди
+    long = p.get("long", True)
+    a.ell(6, 4, 33, 31, hair2)
+    if long:
+        a.poly([(7, 18), (32, 18), (33, 36), (30, 40), (27, 37), (24, 41), (20, 38), (16, 41), (12, 37), (9, 40), (6, 36)], hair2)
+    # ноги в чулках и туфли
     if legs:
-        a.rect(15, 48, 18, 56, skin)
-        a.rect(21, 48, 24, 56, skin)
-        a.rect(14, 55, 18, 58, hexc(p.get("shoe", p["dress2"] if "dress2" in p else p["dress"])))
-        a.rect(21, 55, 25, 58, hexc(p.get("shoe", p["dress2"] if "dress2" in p else p["dress"])))
-    # платье: трапеция, подол
-    a.poly([(14, 31), (25, 31), (30, 49), (9, 49)], dress)
-    a.poly([(9, 46), (30, 46), (30, 49), (9, 49)], dress2)
-    a.rect(14, 31, 25, 33, dress2)
-    # руки
-    a.rect(11, 32, 13, 41, dress)
-    a.rect(26, 32, 28, 41, dress)
-    a.rect(11, 41, 13, 43, skin)
-    a.rect(26, 41, 28, 43, skin)
-    # шея и голова
-    a.rect(18, 28, 21, 31, sk2)
-    a.ell(10, 8, 29, 29, skin)
-    # чёлка
-    a.poly([(9, 14), (12, 7), (20, 5), (28, 7), (30, 15), (27, 12), (24, 15), (21, 11), (18, 15), (15, 11), (12, 15)], hair)
-    # пряди по бокам лица
-    a.rect(9, 14, 11, 27, hair)
-    a.rect(28, 14, 30, 27, hair)
-    # глаза (большие, с бликом)
-    eye = hexc(p["eye"])
-    for ex in (14, 22):
-        a.rect(ex, 17, ex + 3, 21, eye)
-        a.rect(ex, 17, ex + 3, 17, shade(eye, -0.45))
-        a.px(ex + 1, 18, (255, 255, 255, 255))
-        a.px(ex + 3, 20, shade(eye, 0.4))
-    # румянец и рот
-    blush = hexc(p.get("blush", "#ff8fb0"))
-    a.rect(12, 22, 13, 22, blush)
-    a.rect(26, 22, 27, 22, blush)
-    a.px(19, 24, shade(skin, -0.35))
-    a.px(20, 24, shade(skin, -0.35))
-    # отделка платья (воротник/пояс)
-    a.rect(16, 31, 23, 31, trim)
+        a.rect(15, 47, 18, 55, sk2)
+        a.rect(21, 47, 24, 55, sk2)
+        a.rect(15, 47, 15, 55, sk3)
+        a.rect(21, 47, 21, 55, sk3)
+        a.ell(13, 54, 19, 58, shoe)
+        a.ell(20, 54, 26, 58, shoe)
+        a.px(15, 55, shade(shoe, 0.45))
+        a.px(22, 55, shade(shoe, 0.45))
+    # платье: А-силуэт, складки, подол с отделкой
+    a.poly([(15, 31), (24, 31), (31, 48), (8, 48)], dress)
+    for x0, x1 in ((12, 14), (18, 19), (25, 27)):
+        a.line([(19, 35), (x0 if x0 < 19 else x1, 47)], dressSh)
+    a.poly([(8, 45), (31, 45), (32, 48), (7, 48)], dress2)
+    a.line([(8, 45), (31, 45)], shade(dress2, 0.25))
+    a.rect(15, 31, 24, 34, dress)
+    a.rect(15, 33, 24, 34, dressSh)
+    # рукава-фонарики и руки
+    for x0 in (10, 25):
+        a.ell(x0, 30, x0 + 5, 36, dress)
+        a.ell(x0 + 1, 34, x0 + 4, 36, dressSh)
+        a.rect(x0 + 1, 36, x0 + 3, 41, skin)
+        a.rect(x0 + 1, 40, x0 + 3, 41, sk2)
+    # воротник и бант
+    a.poly([(16, 30), (19, 33), (20, 33), (23, 30), (23, 31), (20, 34), (19, 34), (16, 31)], trim)
     if p.get("sash"):
-        a.rect(14, 38, 25, 39, hexc(p["sash"]))
+        sash = hexc(p["sash"])
+        a.rect(13, 38, 26, 39, sash)
+        a.poly([(17, 37), (19, 39), (17, 41)], sash)
+        a.poly([(22, 37), (20, 39), (22, 41)], sash)
+        a.rect(19, 38, 20, 40, shade(sash, -0.25))
+    # шея и голова: тень от подбородка, щёки
+    a.rect(18, 27, 21, 30, sk2)
+    a.ell(9, 7, 30, 29, skin)
+    a.ell(9, 7, 13, 26, sk2)
+    # чёлка: пряди с бликом
+    a.poly([(8, 16), (10, 8), (15, 4), (20, 3), (25, 4), (30, 8), (31, 16), (29, 13), (27, 17), (25, 12), (22, 16),
+            (20, 11), (18, 16), (15, 12), (13, 17), (11, 13)], hair)
+    a.line([(13, 7), (17, 5), (22, 5)], hairHi)
+    a.px(26, 7, hairHi)
+    # боковые пряди, сужаются книзу
+    a.poly([(8, 13), (12, 13), (12, 24), (10, 29), (8, 26)], hair)
+    a.poly([(27, 13), (31, 13), (31, 26), (29, 29), (27, 24)], hair)
+    a.line([(9, 16), (9, 24)], hair2)
+    a.line([(30, 16), (30, 24)], hair2)
+    # глаза: ресница, радужка с градиентом, два блика
+    eye = hexc(p["eye"])
+    for ex in (13, 22):
+        a.rect(ex, 16, ex + 4, 16, shade(hair2, -0.55))
+        a.px(ex - 1 if ex < 20 else ex + 5, 17, shade(hair2, -0.55))
+        a.rect(ex, 17, ex + 4, 22, (255, 255, 255, 255))
+        a.rect(ex + 1, 17, ex + 4, 22, shade(eye, -0.35))
+        a.rect(ex + 1, 19, ex + 4, 22, eye)
+        a.rect(ex + 1, 21, ex + 4, 22, shade(eye, 0.3))
+        a.rect(ex + 2, 18, ex + 3, 20, shade(eye, -0.6))
+        a.px(ex + 1, 18, (255, 255, 255, 255))
+        a.px(ex + 3, 21, (255, 255, 255, 255))
+    # брови-чёрточки, румянец, рот
+    blush = hexc(p.get("blush", "#ff8fb0"))
+    a.rect(11, 23, 13, 23, blush)
+    a.rect(26, 23, 28, 23, blush)
+    a.px(12, 24, shade(blush, -0.1))
+    a.px(27, 24, shade(blush, -0.1))
+    a.px(19, 25, shade(skin, -0.45))
+    a.px(20, 25, shade(skin, -0.45))
     if extra_front:
         extra_front(a)
     body = a.img
-    # закрытые глаза: полоски кожи с ресницей
+    # закрытые глаза: кожа и дуга ресниц
     e = Art()
-    for ex in (14, 22):
-        e.rect(ex, 17, ex + 3, 21, skin)
-        e.rect(ex, 20, ex + 3, 20, shade(eye, -0.5))
+    for ex in (13, 22):
+        e.rect(ex, 16, ex + 4, 22, skin)
+        e.line([(ex, 20), (ex + 1, 21), (ex + 3, 21), (ex + 4, 20)], shade(hair2, -0.55))
     # открытый рот
     m = Art()
-    m.rect(18, 23, 21, 25, shade(skin, -0.55))
-    m.rect(19, 25, 20, 25, hexc("#ff6f8f"))
+    m.ell(18, 24, 21, 27, shade(skin, -0.6))
+    m.rect(19, 26, 20, 26, hexc("#ff6f8f"))
     return body, e.img, m.img
 
 
@@ -186,10 +221,12 @@ def kitsune(dark=False):
     # часть: хвосты (кицунэ) / блуждающий огонь (онрё)
     t = Art(30, 26)
     if not dark:
-        for i, (dx, dy) in enumerate(((0, 6), (2, 0), (4, 10))):
-            t.ell(4 + dx, 2 + dy, 26 + dx // 2, 14 + dy, hexc("#f08a3a"))
-            t.ell(19 + dx // 2, 4 + dy, 26 + dx // 2, 12 + dy, hexc("#fff1e4"))
-        part = {"name": "tail", "img": t.img, "x": 24, "y": 34, "pivot": [2.0, 10.0], "angles": [14, 18, 22, 18, 14], "every": 2, "under": True}
+        fox, tip = hexc("#f08a3a"), hexc("#fff1e4")
+        for (y0, y1, x1) in ((2, 9, 27), (8, 15, 29), (14, 21, 26)):
+            t.ell(2, y0, x1, y1, fox)
+            t.ell(x1 - 7, y0, x1, y1, tip)
+            t.line([(4, (y0 + y1) // 2), (x1 - 9, (y0 + y1) // 2 - 1)], shade(fox, 0.25))
+        part = {"name": "tail", "img": t.img, "x": 25, "y": 27, "pivot": [2.0, 12.0], "angles": [14, 18, 22, 18, 14], "every": 2, "under": True}
     else:
         t.ell(6, 6, 18, 20, hexc("#3a8dff", 200))
         t.ell(9, 2, 15, 12, hexc("#7fd0ff", 230))
@@ -220,12 +257,13 @@ def witch(dark=False):
             a.px(19, 4, hat)
             a.px(20, 4, hat)
     body, eyes, mouth = figure(p, extra_front=front)
-    c = Art(26, 30)
-    c.poly([(2, 0), (14, 0), (24, 28), (0, 28)], cape)
+    c = Art(14, 22)
+    c.poly([(0, 0), (6, 0), (13, 18), (10, 21), (7, 18), (4, 21), (0, 17)], cape)
+    c.line([(2, 2), (8, 17)], shade(cape, 0.22))
     if dark:
-        for x in (3, 9, 15, 21):
-            c.poly([(x, 28), (x + 3, 24), (x + 6, 28)], (0, 0, 0, 0))
-    part = {"name": "cape", "img": c.img, "x": 26, "y": 30, "pivot": [2.0, 1.0], "angles": [0, 3, 6, 3, 0], "every": 2, "under": True}
+        for x in (1, 6, 10):
+            c.poly([(x, 21), (x + 2, 16), (x + 3, 21)], (0, 0, 0, 0))
+    part = {"name": "cape", "img": c.img, "x": 27, "y": 29, "pivot": [1.0, 1.0], "angles": [0, 4, 8, 4, 0], "every": 2, "under": True}
     return body, eyes, mouth, part, p
 
 
@@ -296,12 +334,16 @@ def mermaid(dark=False):
         else:
             a.ell(18, 2, 21, 5, hexc("#fff0f4"))
     body, eyes, mouth = figure(p, extra_front=front, legs=False)
-    t = Art(24, 26)
-    t.poly([(4, 0), (18, 0), (16, 14), (12, 20), (8, 14)], tail)
-    for y in (3, 7, 11):
-        t.rect(7, y, 15, y, shade(tail, 0.18))
-    t.poly([(12, 18), (2, 25), (11, 22), (12, 20), (13, 22), (22, 25)], fin)
-    part = {"name": "tail", "img": t.img, "x": 8, "y": 45, "pivot": [11.0, 1.0], "angles": [-6, -3, 0, 3, 6], "every": 2, "under": False}
+    t = Art(26, 17)
+    t.poly([(3, 0), (22, 0), (20, 6), (16, 11), (13, 12), (10, 11), (6, 6)], tail)
+    for y, x0, x1 in ((2, 6, 19), (5, 8, 17), (8, 10, 15)):
+        for x in range(x0, x1, 3):
+            t.px(x, y, shade(tail, 0.3))
+            t.px(x + 1, y + 1, shade(tail, -0.2))
+    t.poly([(13, 11), (3, 16), (8, 16), (13, 13), (18, 16), (23, 16)], fin)
+    t.line([(13, 12), (6, 16)], shade(fin, -0.2))
+    t.line([(13, 12), (20, 16)], shade(fin, -0.2))
+    part = {"name": "tail", "img": t.img, "x": 7, "y": 43, "pivot": [13.0, 1.0], "angles": [-6, -3, 0, 3, 6], "every": 2, "under": False}
     return body, eyes, mouth, part, p
 
 
@@ -317,8 +359,7 @@ def build(name, out):
     fn, dark = PAIRS[name]
     body, eyes, mouth, parts, p = fn(dark)
     parts = parts if isinstance(parts, list) else [parts]
-    ink = shade(hexc(p.get("hair2", p["hair"])), -0.6)
-    ink = (ink[0], ink[1], ink[2], 255)
+    ink = None  # обводка — от соседнего цвета (outline)
     # общий холст: фигура + части (под ней), обводка всего вместе — потом режем обратно
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)

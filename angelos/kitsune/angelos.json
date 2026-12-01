@@ -1,0 +1,116 @@
+{
+ "rice": "angelos",
+ "variant": "kitsune",
+ "title": "AngelOS Kitsune",
+ "mode": "light",
+ "realm": "heaven",
+ "mascot": "kitsune",
+ "circle": "",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#f6ead8",
+  "face": "#fff7ec",
+  "faceAlt": "#f2e1c6",
+  "text": "#3a2418",
+  "textDim": "#8a6a52",
+  "accent": "#e0481f",
+  "accent2": "#c43a5a",
+  "accent3": "#b07a12",
+  "accent4": "#f08a3a",
+  "danger": "#c8263b",
+  "ok": "#4f8a3a",
+  "sunken": "#fffcf7",
+  "hi": "#fffdf9",
+  "lo": "#d1bfa7",
+  "edge": "#3a2418",
+  "shadow": "#3a2418",
+  "title1": "#e0481f",
+  "title2": "#c43a5a",
+  "selectText": "#ffffff"
+ },
+ "pair": "kitsune",
+ "pairLook": {
+  "lightRig": "kitsune",
+  "darkRig": "onryo",
+  "lightTheme": "angelos-kitsune",
+  "darkTheme": "angelos-onryo",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Онрё",
+    "en": "Onryō"
+   },
+   "where": {
+    "ru": "Сто свечей догорают. Кто-то стоит за спиной.",
+    "en": "A hundred candles burn down. Someone stands behind you."
+   },
+   "palette": {
+    "body": "#07090e",
+    "plate": "#0c0e15",
+    "face": "#10141c",
+    "faceAlt": "#182030",
+    "sunken": "#05060a",
+    "edge": "#030406",
+    "hi": "#353d4c",
+    "lo": "#040508",
+    "rim": "#2f5e78",
+    "text": "#d8e4ec",
+    "textDim": "#7f93a3",
+    "accent": "#5ad0ff",
+    "blood": "#6a2a3a",
+    "ember": "#5ad0ff",
+    "flame": "#3a6fbf",
+    "gold": "#a6b8c6"
+   },
+   "bar": {
+    "texture": "ash",
+    "colors": [
+     "#06080c",
+     "#0b1018",
+     "#121a26",
+     "#1f3048"
+    ],
+    "scale": 9,
+    "crack": 0.2,
+    "glow": 0.15,
+    "seed": 41
+   },
+   "labels": {
+    "cpu": {
+     "ru": "холод",
+     "en": "cold"
+    },
+    "gpu": {
+     "ru": "шёпот",
+     "en": "whisper"
+    },
+    "ram": {
+     "ru": "души",
+     "en": "souls"
+    },
+    "vram": {
+     "ru": "свечи",
+     "en": "candles"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"......yyyyyyy......\", \".....y.......y.....\", \"......yyyyyyy......\", \"..#.............#..\", \"..##...........##..\", \"..#o#.........#o#..\", \"..#oo#########oo#..\", \"..#wwwwwwwwwwwww#..\", \"..#www#wwwww#www#..\", \"..#wpwwwowowwwpw#..\", \"...#wwwwwowwwww#...\", \"....###########....\"]",
+  "--emblem-palette",
+  "{\"#\": \"#3a2418\", \"o\": \"#e0481f\", \"x\": \"#c43a5a\", \"y\": \"#dfb234\", \"w\": \"#ffffff\", \"f\": \"#e4a6b5\", \"r\": \"#e0203a\", \"p\": \"#ee9a84\"}",
+  "--colors",
+  "{\"accent\": \"#e0481f\", \"accent2\": \"#c43a5a\", \"accent3\": \"#dfb234\", \"dim\": \"#8a6a52\", \"pink\": \"#eb886d\", \"lilac\": \"#d97f94\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "kitty",
+  "--anim",
+  "0"
+ ]
+}

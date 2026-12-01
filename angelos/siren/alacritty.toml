@@ -1,0 +1,44 @@
+# AngelOS Siren — alacritty
+[colors.primary]
+background = "#040814"
+foreground = "#cfe6ff"
+
+[colors.cursor]
+text = "#040814"
+cursor = "#7fffe0"
+
+[colors.vi_mode_cursor]
+text = "#040814"
+cursor = "#39c0a8"
+
+[colors.search.matches]
+foreground = "#040814"
+background = "#5180ab"
+
+[colors.search.focused_match]
+foreground = "#040814"
+background = "#7fffe0"
+
+[colors.selection]
+text = "#cfe6ff"
+background = "#264d4d"
+
+[colors.normal]
+black = "#202c48"
+red = "#2a4f8a"
+green = "#39c0a8"
+yellow = "#9ad0ff"
+blue = "#39c0a8"
+magenta = "#7fffe0"
+cyan = "#39c0a8"
+white = "#cfe6ff"
+
+[colors.bright]
+black = "#6f8aa8"
+red = "#5f7ba7"
+green = "#6ad0be"
+yellow = "#b3dcff"
+blue = "#6ad0be"
+magenta = "#9fffe8"
+cyan = "#6ad0be"
+white = "#ffffff"

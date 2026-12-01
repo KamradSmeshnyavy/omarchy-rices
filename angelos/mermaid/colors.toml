@@ -1,0 +1,39 @@
+# AngelOS Mermaid — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#e0466e"
+cursor = "#e0466e"
+selection = "#edc8d3"
+selection_foreground = "#123238"
+selection_background = "#edc8d3"
+muted = "#718e92"
+
+background = "#f2fbfa"
+dark_background = "#cfeceb"
+darker_background = "#cfeceb"
+lighter_background = "#cfeceb"
+
+foreground = "#123238"
+dark_foreground = "#718e92"
+light_foreground = "#4f7a80"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#e0466e"
+hyprland_inactive_border = "#b9cecf"
+
+red = "#d23b5a"
+yellow = "#b07a12"
+orange = "#217e7f"
+green = "#1f8a6a"
+cyan = "#279899"
+blue = "#2fa6c8"
+magenta = "#e0466e"
+brown = "#7fb6b6"
+
+bright_red = "#b2324c"
+bright_yellow = "#96680f"
+bright_green = "#1a755a"
+bright_cyan = "#218182"
+bright_blue = "#288daa"
+bright_magenta = "#be3c5e"

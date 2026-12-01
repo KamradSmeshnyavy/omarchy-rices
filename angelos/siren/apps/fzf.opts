@@ -1,0 +1,5 @@
+# AngelOS Siren — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#040814,bg+:#111c38,fg:#6f8aa8,fg+:#cfe6ff
+--color=hl:#7fffe0,hl+:#7fffe0,info:#4f637c,prompt:#7fffe0
+--color=pointer:#7fffe0,marker:#39c0a8,spinner:#39c0a8,header:#5180ab
+--color=border:#293648,label:#cfe6ff,query:#cfe6ff,selected-bg:#264d4d

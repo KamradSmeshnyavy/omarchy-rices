@@ -1,0 +1,44 @@
+# AngelOS Onryō — alacritty
+[colors.primary]
+background = "#07090e"
+foreground = "#d8e4ec"
+
+[colors.cursor]
+text = "#07090e"
+cursor = "#5ad0ff"
+
+[colors.vi_mode_cursor]
+text = "#07090e"
+cursor = "#8fe3ff"
+
+[colors.search.matches]
+foreground = "#07090e"
+background = "#5180c7"
+
+[colors.search.focused_match]
+foreground = "#07090e"
+background = "#5ad0ff"
+
+[colors.selection]
+text = "#d8e4ec"
+background = "#1e4151"
+
+[colors.normal]
+black = "#27303f"
+red = "#6a2a3a"
+green = "#4a8a7a"
+yellow = "#a6b8c6"
+blue = "#8fe3ff"
+magenta = "#5ad0ff"
+cyan = "#6cb6bc"
+white = "#d8e4ec"
+
+[colors.bright]
+black = "#7f93a3"
+red = "#8f5f6b"
+green = "#77a79b"
+yellow = "#bccad4"
+blue = "#abeaff"
+magenta = "#83dcff"
+cyan = "#91c8cd"
+white = "#ffffff"

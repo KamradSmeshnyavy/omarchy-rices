@@ -92,15 +92,15 @@ Item {
     }
     RigFile {
         id: angelRig
-        name: root.angelVariant === "glitch" || root.angelVariant === "ophanim" ? "angel-" + root.angelVariant : "angel"
+        name: AngOverride.lightRig !== '' ? AngOverride.lightRig : root.angelVariant === "glitch" || root.angelVariant === "ophanim" ? "angel-" + root.angelVariant : "angel" // omarchy: маскот пары
     }
     RigFile {
         id: demonRig
-        name: root.demonVariant === "glitch" ? "demon-glitch" : "demon"
+        name: AngOverride.darkRig !== '' ? AngOverride.darkRig : root.demonVariant === "glitch" ? "demon-glitch" : "demon" // omarchy: маскот пары
     }
     RigFile {
         id: skinRig
-        name: root.skin ? "demon-" + root.skin : ""
+        name: AngOverride.darkRig !== '' ? "" : root.skin ? "demon-" + root.skin : "" // omarchy: у пары нет демониц кругов
     }
     // the parts of one layer; each carries its own picture, so the old figure's
     // parts never look into the new one's folder while the swap swaps them

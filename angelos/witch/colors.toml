@@ -1,0 +1,39 @@
+# AngelOS Witch — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#b06cff"
+cursor = "#b06cff"
+selection = "#462d6a"
+selection_foreground = "#f1e6ff"
+selection_background = "#462d6a"
+muted = "#7f6c9b"
+
+background = "#1d1430"
+dark_background = "#2a1d44"
+darker_background = "#1d1430"
+lighter_background = "#36265a"
+
+foreground = "#f1e6ff"
+dark_foreground = "#7f6c9b"
+light_foreground = "#a991c9"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#b06cff"
+hyprland_inactive_border = "#4e4066"
+
+red = "#ff5a6e"
+yellow = "#ffd84a"
+orange = "#9f9e9d"
+green = "#3fae6a"
+cyan = "#9f9e9d"
+blue = "#ff8fd0"
+magenta = "#b06cff"
+brown = "#64606c"
+
+bright_red = "#ff8392"
+bright_yellow = "#ffe277"
+bright_green = "#6fc28f"
+bright_cyan = "#b7b6b6"
+bright_blue = "#ffabdc"
+bright_magenta = "#c491ff"

@@ -1,0 +1,44 @@
+# AngelOS Curse — alacritty
+[colors.primary]
+background = "#070b08"
+foreground = "#d6e8c8"
+
+[colors.cursor]
+text = "#070b08"
+cursor = "#b6ff3a"
+
+[colors.vi_mode_cursor]
+text = "#070b08"
+cursor = "#7fff8a"
+
+[colors.search.matches]
+foreground = "#070b08"
+background = "#5a8a2a"
+
+[colors.search.focused_match]
+foreground = "#070b08"
+background = "#b6ff3a"
+
+[colors.selection]
+text = "#d6e8c8"
+background = "#384f16"
+
+[colors.normal]
+black = "#253328"
+red = "#5a1a2a"
+green = "#b6ff3a"
+yellow = "#c9c35a"
+blue = "#7fff8a"
+magenta = "#b6ff3a"
+cyan = "#9aff62"
+white = "#d6e8c8"
+
+[colors.bright]
+black = "#7f9a72"
+red = "#83535f"
+green = "#c8ff6b"
+yellow = "#d6d283"
+blue = "#9fffa7"
+magenta = "#c8ff6b"
+cyan = "#b3ff89"
+white = "#ffffff"

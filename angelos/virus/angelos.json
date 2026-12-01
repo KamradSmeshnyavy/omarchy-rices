@@ -1,0 +1,166 @@
+{
+ "rice": "angelos",
+ "variant": "virus",
+ "title": "AngelOS Virus",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "virus",
+ "circle": "virus",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#08070a",
+  "face": "#120f16",
+  "faceAlt": "#1c1722",
+  "text": "#e6dce6",
+  "textDim": "#8f7f8f",
+  "accent": "#ff2a3a",
+  "accent2": "#3fff8a",
+  "accent3": "#ffcc33",
+  "accent4": "#ff6ec2",
+  "danger": "#ff2a3a",
+  "ok": "#3fff8a",
+  "sunken": "#060508",
+  "hi": "#403a45",
+  "lo": "#040406",
+  "edge": "#030204",
+  "shadow": "#000000",
+  "title1": "#ff2a3a",
+  "title2": "#3fff8a",
+  "selectText": "#08070a",
+  "blood": "#ff2a3a",
+  "ember": "#ff2a3a",
+  "flame": "#3fff8a",
+  "gold": "#ffcc33",
+  "rim": "#6b1e2a",
+  "plate": "#0d0b10"
+ },
+ "circleInfo": {
+  "n": 1,
+  "name": {
+   "ru": "Вирус",
+   "en": "Virus"
+  },
+  "where": {
+   "ru": "Синий экран моргает. Курсор больше не твой.",
+   "en": "The blue screen blinks. The cursor isn't yours any more."
+  },
+  "bar": {
+   "texture": "iron",
+   "colors": [
+    "#08060a",
+    "#120c14",
+    "#1e1420",
+    "#ff2a3a"
+   ],
+   "scale": 8,
+   "crack": 0.1,
+   "glow": 0.35,
+   "seed": 7
+  },
+  "labels": {
+   "cpu": {
+    "ru": "заражение",
+    "en": "infection"
+   },
+   "gpu": {
+    "ru": "артефакты",
+    "en": "artifacts"
+   },
+   "ram": {
+    "ru": "битые сектора",
+    "en": "bad sectors"
+   },
+   "vram": {
+    "ru": "мусор",
+    "en": "garbage"
+   }
+  }
+ },
+ "pair": "android",
+ "pairLook": {
+  "lightRig": "android",
+  "darkRig": "virus",
+  "lightTheme": "angelos-android",
+  "darkTheme": "angelos-virus",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Вирус",
+    "en": "Virus"
+   },
+   "where": {
+    "ru": "Синий экран моргает. Курсор больше не твой.",
+    "en": "The blue screen blinks. The cursor isn't yours any more."
+   },
+   "palette": {
+    "body": "#08070a",
+    "plate": "#0d0b10",
+    "face": "#120f16",
+    "faceAlt": "#1c1722",
+    "sunken": "#060507",
+    "edge": "#030304",
+    "hi": "#3a353f",
+    "lo": "#050406",
+    "rim": "#6b1e2a",
+    "text": "#e6dce6",
+    "textDim": "#8f7f8f",
+    "accent": "#ff2a3a",
+    "blood": "#ff2a3a",
+    "ember": "#ff2a3a",
+    "flame": "#3fff8a",
+    "gold": "#ffcc33"
+   },
+   "bar": {
+    "texture": "iron",
+    "colors": [
+     "#08060a",
+     "#120c14",
+     "#1e1420",
+     "#ff2a3a"
+    ],
+    "scale": 8,
+    "crack": 0.1,
+    "glow": 0.35,
+    "seed": 7
+   },
+   "labels": {
+    "cpu": {
+     "ru": "заражение",
+     "en": "infection"
+    },
+    "gpu": {
+     "ru": "артефакты",
+     "en": "artifacts"
+    },
+    "ram": {
+     "ru": "битые сектора",
+     "en": "bad sectors"
+    },
+    "vram": {
+     "ru": "мусор",
+     "en": "garbage"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"......#######......\", \".....#wwxxxoo#.....\", \"....#wxxyyyooo#....\", \"....#xxy###yoo#....\", \"....#xy##.##yo#....\", \"....#xxy###yox#....\", \"....#oxxyyyxxo#....\", \".....#ooxxxxo#.....\", \"......#######......\"]",
+  "--emblem-palette",
+  "{\"#\": \"#74141c\", \"o\": \"#ff2a3a\", \"x\": \"#3fff8a\", \"y\": \"#ffd341\", \"w\": \"#ffffff\", \"f\": \"#a9ffca\", \"r\": \"#e0203a\", \"p\": \"#ff8a93\"}",
+  "--colors",
+  "{\"accent\": \"#ff2a3a\", \"accent2\": \"#3fff8a\", \"accent3\": \"#ffd341\", \"dim\": \"#8f7f8f\", \"pink\": \"#ff757f\", \"lilac\": \"#82ffb3\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "",
+  "--anim",
+  "0",
+  "--hell",
+  "{\"style\": \"stream\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\", \"anim\": 0, \"circle\": \"virus\", \"number\": 1, \"roman\": \"I\", \"name\": \"Вирус\", \"where\": \"Синий экран моргает. Курсор больше не твой.\", \"circleWord\": \"Круг\", \"labels\": {\"cpu\": \"заражение\", \"gpu\": \"артефакты\", \"ram\": \"битые сектора\", \"vram\": \"мусор\"}, \"keys\": \"#ff2a3a\", \"title\": \"#e6dce6\", \"dim\": \"#8f7f8f\", \"logo\": {\"rows\": [\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"......#######......\", \".....#wwxxxoo#.....\", \"....#wxxyyyooo#....\", \"....#xxy###yoo#....\", \"....#xy##.##yo#....\", \"....#xxy###yox#....\", \"....#oxxyyyxxo#....\", \".....#ooxxxxo#.....\", \"......#######......\"], \"palette\": {\"#\": \"#74141c\", \"o\": \"#ff2a3a\", \"x\": \"#ff2a3a\", \"y\": \"#3fff8a\", \"w\": \"#e6dce6\", \"f\": \"#8f7f8f\", \"r\": \"#ff2a3a\", \"p\": \"#f47a87\"}}}"
+ ]
+}

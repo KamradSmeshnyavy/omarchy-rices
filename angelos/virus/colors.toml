@@ -1,0 +1,39 @@
+# AngelOS Virus — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ff2a3a"
+cursor = "#ff2a3a"
+selection = "#4d1117"
+selection_foreground = "#e6dce6"
+selection_background = "#4d1117"
+muted = "#665b67"
+
+background = "#08070a"
+dark_background = "#120f16"
+darker_background = "#08070a"
+lighter_background = "#1c1722"
+
+foreground = "#e6dce6"
+dark_foreground = "#665b67"
+light_foreground = "#8f7f8f"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ff2a3a"
+hyprland_inactive_border = "#373139"
+
+red = "#ff2a3a"
+yellow = "#ffcc33"
+orange = "#9fb6a6"
+green = "#3fff8a"
+cyan = "#9fb6a6"
+blue = "#ff6ec2"
+magenta = "#ff2a3a"
+brown = "#5b6760"
+
+bright_red = "#ff5f6b"
+bright_yellow = "#ffd966"
+bright_green = "#6fffa7"
+bright_cyan = "#b7c8bc"
+bright_blue = "#ff92d1"
+bright_magenta = "#ff5f6b"

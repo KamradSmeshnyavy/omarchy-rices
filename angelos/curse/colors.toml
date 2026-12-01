@@ -1,0 +1,39 @@
+# AngelOS Curse — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#b6ff3a"
+cursor = "#b6ff3a"
+selection = "#384f16"
+selection_foreground = "#d6e8c8"
+selection_background = "#384f16"
+muted = "#5b6f52"
+
+background = "#070b08"
+dark_background = "#0e1610"
+darker_background = "#070b08"
+lighter_background = "#16231a"
+
+foreground = "#d6e8c8"
+dark_foreground = "#5b6f52"
+light_foreground = "#7f9a72"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#b6ff3a"
+hyprland_inactive_border = "#313d2d"
+
+red = "#5a1a2a"
+yellow = "#c9c35a"
+orange = "#9aff62"
+green = "#b6ff3a"
+cyan = "#9aff62"
+blue = "#7fff8a"
+magenta = "#b6ff3a"
+brown = "#58913a"
+
+bright_red = "#83535f"
+bright_yellow = "#d6d283"
+bright_green = "#c8ff6b"
+bright_cyan = "#b3ff89"
+bright_blue = "#9fffa7"
+bright_magenta = "#c8ff6b"

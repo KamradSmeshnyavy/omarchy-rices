@@ -1,0 +1,5 @@
+# AngelOS Kitsune — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fff7ec,bg+:#f2e1c6,fg:#8a6a52,fg+:#3a2418
+--color=hl:#e0481f,hl+:#e0481f,info:#a38b78,prompt:#e0481f
+--color=pointer:#e0481f,marker:#467a34,spinner:#a56028,header:#c43a5a
+--color=border:#d6c6b6,label:#3a2418,query:#3a2418,selected-bg:#f6c6b3

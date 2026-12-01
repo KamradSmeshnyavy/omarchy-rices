@@ -1,0 +1,5 @@
+# AngelOS Onryō — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#07090e,bg+:#182030,fg:#7f93a3,fg+:#d8e4ec
+--color=hl:#5ad0ff,hl+:#5ad0ff,info:#5b6a76,prompt:#5ad0ff
+--color=pointer:#5ad0ff,marker:#4a8a7a,spinner:#8fe3ff,header:#5180c7
+--color=border:#313942,label:#d8e4ec,query:#d8e4ec,selected-bg:#1e4151

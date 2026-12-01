@@ -1,0 +1,17 @@
+# AngelOS Siren — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#7fffe0", bold]
+    inactiveBorderColor: ["#293648"]
+    searchingActiveBorderColor: ["#5180ab", bold]
+    optionsTextColor: ["#39c0a8"]
+    selectedLineBgColor: ["#111c38"]
+    inactiveViewSelectedLineBgColor: ["#0a1226"]
+    cherryPickedCommitFgColor: ["#5f7ba7"]
+    cherryPickedCommitBgColor: ["#111c38"]
+    markedBaseCommitFgColor: ["#39c0a8"]
+    markedBaseCommitBgColor: ["#111c38"]
+    unstagedChangesColor: ["#637ea9"]
+    defaultFgColor: ["#cfe6ff"]
+  authorColors:
+    "*": "#9fb8d4"

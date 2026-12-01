@@ -1,0 +1,166 @@
+{
+ "rice": "angelos",
+ "variant": "siren",
+ "title": "AngelOS Siren",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "siren",
+ "circle": "siren",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#040814",
+  "face": "#0a1226",
+  "faceAlt": "#111c38",
+  "text": "#cfe6ff",
+  "textDim": "#6f8aa8",
+  "accent": "#7fffe0",
+  "accent2": "#3a6fa0",
+  "accent3": "#9ad0ff",
+  "accent4": "#39c0a8",
+  "danger": "#2a4f8a",
+  "ok": "#39c0a8",
+  "sunken": "#03060f",
+  "hi": "#33405c",
+  "lo": "#02040b",
+  "edge": "#010307",
+  "shadow": "#000000",
+  "title1": "#7fffe0",
+  "title2": "#3a6fa0",
+  "selectText": "#040814",
+  "blood": "#2a4f8a",
+  "ember": "#7fffe0",
+  "flame": "#3a6fa0",
+  "gold": "#9ad0ff",
+  "rim": "#386b73",
+  "plate": "#070d1d"
+ },
+ "circleInfo": {
+  "n": 1,
+  "name": {
+   "ru": "Сирена",
+   "en": "Siren"
+  },
+  "where": {
+   "ru": "Глубина. Свет фонаря зовёт тебя ближе.",
+   "en": "The deep. A lantern's light calls you closer."
+  },
+  "bar": {
+   "texture": "water",
+   "colors": [
+    "#03060f",
+    "#071022",
+    "#0c1a36",
+    "#1f4f7a"
+   ],
+   "scale": 12,
+   "crack": 0.15,
+   "glow": 0.3,
+   "seed": 23
+  },
+  "labels": {
+   "cpu": {
+    "ru": "давление",
+    "en": "pressure"
+   },
+   "gpu": {
+    "ru": "мерцание",
+    "en": "glimmer"
+   },
+   "ram": {
+    "ru": "утопленники",
+    "en": "the drowned"
+   },
+   "vram": {
+    "ru": "глубина",
+    "en": "depth"
+   }
+  }
+ },
+ "pair": "mermaid",
+ "pairLook": {
+  "lightRig": "mermaid",
+  "darkRig": "siren",
+  "lightTheme": "angelos-mermaid",
+  "darkTheme": "angelos-siren",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Сирена",
+    "en": "Siren"
+   },
+   "where": {
+    "ru": "Глубина. Свет фонаря зовёт тебя ближе.",
+    "en": "The deep. A lantern's light calls you closer."
+   },
+   "palette": {
+    "body": "#040814",
+    "plate": "#070d1d",
+    "face": "#0a1226",
+    "faceAlt": "#111c38",
+    "sunken": "#03060e",
+    "edge": "#020308",
+    "hi": "#2e3a56",
+    "lo": "#02050c",
+    "rim": "#386b73",
+    "text": "#cfe6ff",
+    "textDim": "#6f8aa8",
+    "accent": "#7fffe0",
+    "blood": "#2a4f8a",
+    "ember": "#7fffe0",
+    "flame": "#3a6fa0",
+    "gold": "#9ad0ff"
+   },
+   "bar": {
+    "texture": "water",
+    "colors": [
+     "#03060f",
+     "#071022",
+     "#0c1a36",
+     "#1f4f7a"
+    ],
+    "scale": 12,
+    "crack": 0.15,
+    "glow": 0.3,
+    "seed": 23
+   },
+   "labels": {
+    "cpu": {
+     "ru": "давление",
+     "en": "pressure"
+    },
+    "gpu": {
+     "ru": "мерцание",
+     "en": "glimmer"
+    },
+    "ram": {
+     "ru": "утопленники",
+     "en": "the drowned"
+    },
+    "vram": {
+     "ru": "глубина",
+     "en": "depth"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"...r...........r...\", \"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"....###########....\", \"...#wwooo#xxxxx#...\", \"..#wooooo#xxxxxx#..\", \"..#oooooo#xxxxxw#..\", \"..#oooooo#xxxxxx#..\", \"...#ooooo#xxxxx#...\", \"....###########....\", \"...................\"]",
+  "--emblem-palette",
+  "{\"#\": \"#3a7469\", \"o\": \"#7fffe0\", \"x\": \"#3a6fa0\", \"y\": \"#d7d592\", \"w\": \"#ffffff\", \"f\": \"#a6bed4\", \"r\": \"#e0203a\", \"p\": \"#b9ffee\"}",
+  "--colors",
+  "{\"accent\": \"#7fffe0\", \"accent2\": \"#3a6fa0\", \"accent3\": \"#d7d592\", \"dim\": \"#6f8aa8\", \"pink\": \"#acffeb\", \"lilac\": \"#7fa1c1\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "",
+  "--anim",
+  "0",
+  "--hell",
+  "{\"style\": \"stream\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\", \"anim\": 0, \"circle\": \"siren\", \"number\": 1, \"roman\": \"I\", \"name\": \"Сирена\", \"where\": \"Глубина. Свет фонаря зовёт тебя ближе.\", \"circleWord\": \"Круг\", \"labels\": {\"cpu\": \"давление\", \"gpu\": \"мерцание\", \"ram\": \"утопленники\", \"vram\": \"глубина\"}, \"keys\": \"#7fffe0\", \"title\": \"#cfe6ff\", \"dim\": \"#6f8aa8\", \"logo\": {\"rows\": [\"...r...........r...\", \"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"....###########....\", \"...#wwooo#xxxxx#...\", \"..#wooooo#xxxxxx#..\", \"..#oooooo#xxxxxw#..\", \"..#oooooo#xxxxxx#..\", \"...#ooooo#xxxxx#...\", \"....###########....\", \"...................\"], \"palette\": {\"#\": \"#3a7469\", \"o\": \"#7fffe0\", \"x\": \"#2a4f8a\", \"y\": \"#3a6fa0\", \"w\": \"#cfe6ff\", \"f\": \"#6f8aa8\", \"r\": \"#7fffe0\", \"p\": \"#a3f4ee\"}}}"
+ ]
+}

@@ -1,0 +1,5 @@
+# AngelOS Mermaid — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f2fbfa,bg+:#cfeceb,fg:#4f7a80,fg+:#123238
+--color=hl:#e0466e,hl+:#e0466e,info:#718e92,prompt:#e0466e
+--color=pointer:#e0466e,marker:#1d8264,spinner:#237a93,header:#2a5fc6
+--color=border:#b9cecf,label:#123238,query:#123238,selected-bg:#edc8d3

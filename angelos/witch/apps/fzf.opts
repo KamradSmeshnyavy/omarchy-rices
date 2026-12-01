@@ -1,0 +1,5 @@
+# AngelOS Witch — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1d1430,bg+:#36265a,fg:#a991c9,fg+:#f1e6ff
+--color=hl:#b06cff,hl+:#b06cff,info:#7f6c9b,prompt:#b06cff
+--color=pointer:#b06cff,marker:#3fae6a,spinner:#ff8fd0,header:#5ac8e0
+--color=border:#4e4066,label:#f1e6ff,query:#f1e6ff,selected-bg:#462d6a

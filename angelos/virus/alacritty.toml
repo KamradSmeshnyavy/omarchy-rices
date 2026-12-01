@@ -1,0 +1,44 @@
+# AngelOS Virus — alacritty
+[colors.primary]
+background = "#08070a"
+foreground = "#e6dce6"
+
+[colors.cursor]
+text = "#08070a"
+cursor = "#ff2a3a"
+
+[colors.vi_mode_cursor]
+text = "#08070a"
+cursor = "#ff6ec2"
+
+[colors.search.matches]
+foreground = "#08070a"
+background = "#3fff8a"
+
+[colors.search.focused_match]
+foreground = "#08070a"
+background = "#ff2a3a"
+
+[colors.selection]
+text = "#e6dce6"
+background = "#4d1117"
+
+[colors.normal]
+black = "#2c2732"
+red = "#ff2a3a"
+green = "#3fff8a"
+yellow = "#ffcc33"
+blue = "#ff6ec2"
+magenta = "#ff2a3a"
+cyan = "#9fb6a6"
+white = "#e6dce6"
+
+[colors.bright]
+black = "#8f7f8f"
+red = "#ff5f6b"
+green = "#6fffa7"
+yellow = "#ffd966"
+blue = "#ff92d1"
+magenta = "#ff5f6b"
+cyan = "#b7c8bc"
+white = "#ffffff"

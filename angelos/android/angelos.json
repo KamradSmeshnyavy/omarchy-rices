@@ -1,0 +1,116 @@
+{
+ "rice": "angelos",
+ "variant": "android",
+ "title": "AngelOS Android",
+ "mode": "light",
+ "realm": "heaven",
+ "mascot": "android",
+ "circle": "",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#e8edf6",
+  "face": "#f7f9fd",
+  "faceAlt": "#dfe6f2",
+  "text": "#1b2233",
+  "textDim": "#5f6b85",
+  "accent": "#1fa8e0",
+  "accent2": "#d0308a",
+  "accent3": "#a07a00",
+  "accent4": "#5a6be0",
+  "danger": "#e0305a",
+  "ok": "#1f9468",
+  "sunken": "#fcfdfe",
+  "hi": "#fdfdfe",
+  "lo": "#bcc3d0",
+  "edge": "#1b2233",
+  "shadow": "#1b2233",
+  "title1": "#1fa8e0",
+  "title2": "#d0308a",
+  "selectText": "#ffffff"
+ },
+ "pair": "android",
+ "pairLook": {
+  "lightRig": "android",
+  "darkRig": "virus",
+  "lightTheme": "angelos-android",
+  "darkTheme": "angelos-virus",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Вирус",
+    "en": "Virus"
+   },
+   "where": {
+    "ru": "Синий экран моргает. Курсор больше не твой.",
+    "en": "The blue screen blinks. The cursor isn't yours any more."
+   },
+   "palette": {
+    "body": "#08070a",
+    "plate": "#0d0b10",
+    "face": "#120f16",
+    "faceAlt": "#1c1722",
+    "sunken": "#060507",
+    "edge": "#030304",
+    "hi": "#3a353f",
+    "lo": "#050406",
+    "rim": "#6b1e2a",
+    "text": "#e6dce6",
+    "textDim": "#8f7f8f",
+    "accent": "#ff2a3a",
+    "blood": "#ff2a3a",
+    "ember": "#ff2a3a",
+    "flame": "#3fff8a",
+    "gold": "#ffcc33"
+   },
+   "bar": {
+    "texture": "iron",
+    "colors": [
+     "#08060a",
+     "#120c14",
+     "#1e1420",
+     "#ff2a3a"
+    ],
+    "scale": 8,
+    "crack": 0.1,
+    "glow": 0.35,
+    "seed": 7
+   },
+   "labels": {
+    "cpu": {
+     "ru": "заражение",
+     "en": "infection"
+    },
+    "gpu": {
+     "ru": "артефакты",
+     "en": "artifacts"
+    },
+    "ram": {
+     "ru": "битые сектора",
+     "en": "bad sectors"
+    },
+    "vram": {
+     "ru": "мусор",
+     "en": "garbage"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"......yyyyyyy......\", \".....y.......y.....\", \"......yyyyyyy......\", \"......#######......\", \".....#wwxxxoo#.....\", \"....#wxxyyyooo#....\", \"....#xxy###yoo#....\", \"....#xy##.##yo#....\", \"....#xxy###yox#....\", \"....#oxxyyyxxo#....\", \".....#ooxxxxo#.....\", \"......#######......\"]",
+  "--emblem-palette",
+  "{\"#\": \"#1b2233\", \"o\": \"#1fa8e0\", \"x\": \"#d0308a\", \"y\": \"#d9b22c\", \"w\": \"#ffffff\", \"f\": \"#eaa2ca\", \"r\": \"#e0203a\", \"p\": \"#84cfee\"}",
+  "--colors",
+  "{\"accent\": \"#1fa8e0\", \"accent2\": \"#d0308a\", \"accent3\": \"#d9b22c\", \"dim\": \"#5f6b85\", \"pink\": \"#6dc6eb\", \"lilac\": \"#e078b3\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "cd",
+  "--anim",
+  "0"
+ ]
+}

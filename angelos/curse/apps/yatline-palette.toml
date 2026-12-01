@@ -1,0 +1,12 @@
+# AngelOS Curse — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#b6ff3a"
+magenta = "#98707a"
+red = "#9a737d"
+yellow = "#5a8a2a"
+green = "#b6ff3a"
+cyan = "#aac19d"
+blue = "#7fff8a"
+foreground = "#d6e8c8"
+background = "#070b08"
+dark_background = "#0e1610"
+lighter_background = "#16231a"

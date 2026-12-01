@@ -1,0 +1,39 @@
+# AngelOS Kitsune — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#e0481f"
+cursor = "#e0481f"
+selection = "#f6c6b3"
+selection_foreground = "#3a2418"
+selection_background = "#f6c6b3"
+muted = "#a38b78"
+
+background = "#fff7ec"
+dark_background = "#f2e1c6"
+darker_background = "#f2e1c6"
+lighter_background = "#f2e1c6"
+
+foreground = "#3a2418"
+dark_foreground = "#a38b78"
+light_foreground = "#8a6a52"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#e0481f"
+hyprland_inactive_border = "#d6c6b6"
+
+red = "#c8263b"
+yellow = "#b07a12"
+orange = "#7d6c2e"
+green = "#4f8a3a"
+cyan = "#a08a3a"
+blue = "#f08a3a"
+magenta = "#e0481f"
+brown = "#b8ab84"
+
+bright_red = "#aa2032"
+bright_yellow = "#96680f"
+bright_green = "#437531"
+bright_cyan = "#887531"
+bright_blue = "#cc7531"
+bright_magenta = "#be3d1a"

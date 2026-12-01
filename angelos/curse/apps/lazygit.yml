@@ -1,0 +1,17 @@
+# AngelOS Curse — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#b6ff3a", bold]
+    inactiveBorderColor: ["#313d2d"]
+    searchingActiveBorderColor: ["#5a8a2a", bold]
+    optionsTextColor: ["#7fff8a"]
+    selectedLineBgColor: ["#16231a"]
+    inactiveViewSelectedLineBgColor: ["#0e1610"]
+    cherryPickedCommitFgColor: ["#98707a"]
+    cherryPickedCommitBgColor: ["#16231a"]
+    markedBaseCommitFgColor: ["#7fff8a"]
+    markedBaseCommitBgColor: ["#16231a"]
+    unstagedChangesColor: ["#9a737d"]
+    defaultFgColor: ["#d6e8c8"]
+  authorColors:
+    "*": "#aac19d"

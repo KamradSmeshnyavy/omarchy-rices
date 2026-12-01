@@ -1,0 +1,5 @@
+# AngelOS Curse — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#070b08,bg+:#16231a,fg:#7f9a72,fg+:#d6e8c8
+--color=hl:#b6ff3a,hl+:#b6ff3a,info:#5b6f52,prompt:#b6ff3a
+--color=pointer:#b6ff3a,marker:#b6ff3a,spinner:#7fff8a,header:#5a8a2a
+--color=border:#313d2d,label:#d6e8c8,query:#d6e8c8,selected-bg:#384f16

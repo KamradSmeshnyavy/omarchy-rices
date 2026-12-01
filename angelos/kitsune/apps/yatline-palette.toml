@@ -1,0 +1,12 @@
+# AngelOS Kitsune — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#e0481f"
+magenta = "#aa2032"
+red = "#c8263b"
+yellow = "#c43a5a"
+green = "#467a34"
+cyan = "#624735"
+blue = "#a56028"
+foreground = "#3a2418"
+background = "#fff7ec"
+dark_background = "#f2e1c6"
+lighter_background = "#f2e1c6"

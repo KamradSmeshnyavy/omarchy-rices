@@ -1,0 +1,12 @@
+# AngelOS Siren — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#7fffe0"
+magenta = "#5f7ba7"
+red = "#637ea9"
+yellow = "#5180ab"
+green = "#39c0a8"
+cyan = "#9fb8d4"
+blue = "#39c0a8"
+foreground = "#cfe6ff"
+background = "#040814"
+dark_background = "#0a1226"
+lighter_background = "#111c38"

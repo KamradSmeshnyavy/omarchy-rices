@@ -1,0 +1,39 @@
+# AngelOS Onryō — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#5ad0ff"
+cursor = "#5ad0ff"
+selection = "#1e4151"
+selection_foreground = "#d8e4ec"
+selection_background = "#1e4151"
+muted = "#5b6a76"
+
+background = "#07090e"
+dark_background = "#10141c"
+darker_background = "#07090e"
+lighter_background = "#182030"
+
+foreground = "#d8e4ec"
+dark_foreground = "#5b6a76"
+light_foreground = "#7f93a3"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#5ad0ff"
+hyprland_inactive_border = "#313942"
+
+red = "#6a2a3a"
+yellow = "#a6b8c6"
+orange = "#6cb6bc"
+green = "#4a8a7a"
+cyan = "#6cb6bc"
+blue = "#8fe3ff"
+magenta = "#5ad0ff"
+brown = "#3f686e"
+
+bright_red = "#8f5f6b"
+bright_yellow = "#bccad4"
+bright_green = "#77a79b"
+bright_cyan = "#91c8cd"
+bright_blue = "#abeaff"
+bright_magenta = "#83dcff"

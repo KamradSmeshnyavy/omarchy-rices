@@ -1,0 +1,5 @@
+# AngelOS Virus — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#08070a,bg+:#1c1722,fg:#8f7f8f,fg+:#e6dce6
+--color=hl:#ff2a3a,hl+:#ff2a3a,info:#665b67,prompt:#ff2a3a
+--color=pointer:#ff2a3a,marker:#3fff8a,spinner:#ff6ec2,header:#3fff8a
+--color=border:#373139,label:#e6dce6,query:#e6dce6,selected-bg:#4d1117

@@ -102,7 +102,7 @@ Singleton {
         }
         return out;
     }
-    readonly property var look: merged(fallback, looks.base, circle !== "base" ? looks[circle] : null)
+    readonly property var look: merged(fallback, looks.base, circle !== "base" ? looks[circle] : null, AngOverride.hellLook) // omarchy: тьма пары поверх круга
     readonly property var palette: look.palette
     readonly property var bar: look.bar
     readonly property var edge: look.edge

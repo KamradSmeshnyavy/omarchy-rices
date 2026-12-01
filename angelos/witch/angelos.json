@@ -1,0 +1,116 @@
+{
+ "rice": "angelos",
+ "variant": "witch",
+ "title": "AngelOS Witch",
+ "mode": "dark",
+ "realm": "heaven",
+ "mascot": "witch",
+ "circle": "",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#1d1430",
+  "face": "#2a1d44",
+  "faceAlt": "#36265a",
+  "text": "#f1e6ff",
+  "textDim": "#a991c9",
+  "accent": "#b06cff",
+  "accent2": "#5ac8e0",
+  "accent3": "#ffd84a",
+  "accent4": "#ff8fd0",
+  "danger": "#ff5a6e",
+  "ok": "#3fae6a",
+  "sunken": "#160f24",
+  "hi": "#584978",
+  "lo": "#100b1a",
+  "edge": "#0a0711",
+  "shadow": "#000000",
+  "title1": "#b06cff",
+  "title2": "#5ac8e0",
+  "selectText": "#1d1430"
+ },
+ "pair": "witch",
+ "pairLook": {
+  "lightRig": "witch",
+  "darkRig": "curse",
+  "lightTheme": "angelos-witch",
+  "darkTheme": "angelos-curse",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Проклятие",
+    "en": "Curse"
+   },
+   "where": {
+    "ru": "Котёл кипит. Вороны считают твои ошибки.",
+    "en": "The cauldron boils. Ravens count your mistakes."
+   },
+   "palette": {
+    "body": "#070b08",
+    "plate": "#0a100c",
+    "face": "#0e1610",
+    "faceAlt": "#16231a",
+    "sunken": "#050806",
+    "edge": "#030403",
+    "hi": "#334134",
+    "lo": "#040705",
+    "rim": "#4e7025",
+    "text": "#d6e8c8",
+    "textDim": "#7f9a72",
+    "accent": "#b6ff3a",
+    "blood": "#5a1a2a",
+    "ember": "#b6ff3a",
+    "flame": "#5a8a2a",
+    "gold": "#c9c35a"
+   },
+   "bar": {
+    "texture": "water",
+    "colors": [
+     "#050805",
+     "#0a120b",
+     "#122016",
+     "#2f5a2e"
+    ],
+    "scale": 11,
+    "crack": 0.3,
+    "glow": 0.25,
+    "seed": 13
+   },
+   "labels": {
+    "cpu": {
+     "ru": "варево",
+     "en": "brew"
+    },
+    "gpu": {
+     "ru": "туман",
+     "en": "fog"
+    },
+    "ram": {
+     "ru": "кости",
+     "en": "bones"
+    },
+    "vram": {
+     "ru": "котёл",
+     "en": "cauldron"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"...x.....#.........\", \"..xwx...#w#........\", \"...x....#y#........\", \".......#yyy#.......\", \".....##yyyyy##.....\", \"....#yyyywyyyy#....\", \".....##yyyyy##.....\", \".......#yyy#.......\", \"........#y#.....x..\", \"........#y#....xwx.\", \".........#.......x.\"]",
+  "--emblem-palette",
+  "{\"#\": \"#55347c\", \"o\": \"#b06cff\", \"x\": \"#5ac8e0\", \"y\": \"#ffd84a\", \"w\": \"#ffffff\", \"f\": \"#b5e6f1\", \"r\": \"#e0203a\", \"p\": \"#d4aeff\"}",
+  "--colors",
+  "{\"accent\": \"#b06cff\", \"accent2\": \"#5ac8e0\", \"accent3\": \"#ffd84a\", \"dim\": \"#a991c9\", \"pink\": \"#cc9fff\", \"lilac\": \"#94dbeb\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "star",
+  "--anim",
+  "0"
+ ]
+}

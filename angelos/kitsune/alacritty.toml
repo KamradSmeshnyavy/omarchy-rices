@@ -1,0 +1,44 @@
+# AngelOS Kitsune — alacritty
+[colors.primary]
+background = "#fff7ec"
+foreground = "#3a2418"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#e0481f"
+
+[colors.vi_mode_cursor]
+text = "#fff7ec"
+cursor = "#a56028"
+
+[colors.search.matches]
+foreground = "#fff7ec"
+background = "#c43a5a"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#e0481f"
+
+[colors.selection]
+text = "#3a2418"
+background = "#f6c6b3"
+
+[colors.normal]
+black = "#3a2418"
+red = "#c8263b"
+green = "#4f8a3a"
+yellow = "#b07a12"
+blue = "#f08a3a"
+magenta = "#e0481f"
+cyan = "#a08a3a"
+white = "#8a6a52"
+
+[colors.bright]
+black = "#8a6a52"
+red = "#aa2032"
+green = "#437531"
+yellow = "#96680f"
+blue = "#cc7531"
+magenta = "#be3d1a"
+cyan = "#887531"
+white = "#8a6a52"

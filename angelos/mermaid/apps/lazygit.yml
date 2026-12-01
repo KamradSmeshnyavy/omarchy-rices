@@ -1,0 +1,17 @@
+# AngelOS Mermaid — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#e0466e", bold]
+    inactiveBorderColor: ["#b9cecf"]
+    searchingActiveBorderColor: ["#2a5fc6", bold]
+    optionsTextColor: ["#237a93"]
+    selectedLineBgColor: ["#cfeceb"]
+    inactiveViewSelectedLineBgColor: ["#cfeceb"]
+    cherryPickedCommitFgColor: ["#b2324c"]
+    cherryPickedCommitBgColor: ["#cfeceb"]
+    markedBaseCommitFgColor: ["#237a93"]
+    markedBaseCommitBgColor: ["#cfeceb"]
+    unstagedChangesColor: ["#c53755"]
+    defaultFgColor: ["#123238"]
+  authorColors:
+    "*": "#30565c"

@@ -235,6 +235,26 @@
   [
    "readonly property color accent: macLook \\? macAccent : flavor\\.accent",
    "readonly property color accent: macLook ? macAccent : AngOverride.accent !== '' ? AngOverride.accent : flavor.accent // omarchy: акцент темы Omarchy"
+  ],
+  [
+   "name: root\\.angelVariant === \"glitch\" \\|\\| root\\.angelVariant === \"ophanim\" \\? \"angel-\" \\+ root\\.angelVariant : \"angel\"",
+   "name: AngOverride.lightRig !== '' ? AngOverride.lightRig : root.angelVariant === \"glitch\" || root.angelVariant === \"ophanim\" ? \"angel-\" + root.angelVariant : \"angel\" // omarchy: маскот пары"
+  ],
+  [
+   "name: root\\.demonVariant === \"glitch\" \\? \"demon-glitch\" : \"demon\"",
+   "name: AngOverride.darkRig !== '' ? AngOverride.darkRig : root.demonVariant === \"glitch\" ? \"demon-glitch\" : \"demon\" // omarchy: маскот пары"
+  ],
+  [
+   "name: root\\.skin \\? \"demon-\" \\+ root\\.skin : \"\"",
+   "name: AngOverride.darkRig !== '' ? \"\" : root.skin ? \"demon-\" + root.skin : \"\" // omarchy: у пары нет демониц кругов"
+  ],
+  [
+   "readonly property var look: merged\\(fallback, looks\\.base, circle !== \"base\" \\? looks\\[circle\\] : null\\)",
+   "readonly property var look: merged(fallback, looks.base, circle !== \"base\" ? looks[circle] : null, AngOverride.hellLook) // omarchy: тьма пары поверх круга"
+  ],
+  [
+   "readonly property var look: HellLook\\.looks\\[CircleFx\\.target\\] \\|\\| \\(\\{\\}\\)",
+   "readonly property var look: HellLook.merged(HellLook.looks[CircleFx.target] || ({}), AngOverride.hellLook) // omarchy: перебивка пары"
   ]
  ],
  "stub_values": {

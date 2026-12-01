@@ -1,0 +1,44 @@
+# AngelOS Mermaid — alacritty
+[colors.primary]
+background = "#f2fbfa"
+foreground = "#123238"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#e0466e"
+
+[colors.vi_mode_cursor]
+text = "#f2fbfa"
+cursor = "#237a93"
+
+[colors.search.matches]
+foreground = "#f2fbfa"
+background = "#2a5fc6"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#e0466e"
+
+[colors.selection]
+text = "#123238"
+background = "#edc8d3"
+
+[colors.normal]
+black = "#123238"
+red = "#d23b5a"
+green = "#1f8a6a"
+yellow = "#b07a12"
+blue = "#2fa6c8"
+magenta = "#e0466e"
+cyan = "#279899"
+white = "#4f7a80"
+
+[colors.bright]
+black = "#4f7a80"
+red = "#b2324c"
+green = "#1a755a"
+yellow = "#96680f"
+blue = "#288daa"
+magenta = "#be3c5e"
+cyan = "#218182"
+white = "#4f7a80"

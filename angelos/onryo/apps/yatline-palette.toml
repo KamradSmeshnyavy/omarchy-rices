@@ -1,0 +1,12 @@
+# AngelOS Onryō — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#5ad0ff"
+magenta = "#9c727c"
+red = "#986c77"
+yellow = "#5180c7"
+green = "#4a8a7a"
+cyan = "#acbcc8"
+blue = "#8fe3ff"
+foreground = "#d8e4ec"
+background = "#07090e"
+dark_background = "#10141c"
+lighter_background = "#182030"

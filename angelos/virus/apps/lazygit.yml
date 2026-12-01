@@ -1,0 +1,17 @@
+# AngelOS Virus — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ff2a3a", bold]
+    inactiveBorderColor: ["#373139"]
+    searchingActiveBorderColor: ["#3fff8a", bold]
+    optionsTextColor: ["#ff6ec2"]
+    selectedLineBgColor: ["#1c1722"]
+    inactiveViewSelectedLineBgColor: ["#120f16"]
+    cherryPickedCommitFgColor: ["#ff5f6b"]
+    cherryPickedCommitBgColor: ["#1c1722"]
+    markedBaseCommitFgColor: ["#ff6ec2"]
+    markedBaseCommitBgColor: ["#1c1722"]
+    unstagedChangesColor: ["#ff2a3a"]
+    defaultFgColor: ["#e6dce6"]
+  authorColors:
+    "*": "#baaeba"

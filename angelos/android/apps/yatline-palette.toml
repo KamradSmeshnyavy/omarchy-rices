@@ -1,0 +1,12 @@
+# AngelOS Android — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#1b95c6"
+magenta = "#be294c"
+red = "#d32d55"
+yellow = "#c42d82"
+green = "#197b56"
+cyan = "#3d465c"
+blue = "#5565d3"
+foreground = "#1b2233"
+background = "#f7f9fd"
+dark_background = "#dfe6f2"
+lighter_background = "#dfe6f2"

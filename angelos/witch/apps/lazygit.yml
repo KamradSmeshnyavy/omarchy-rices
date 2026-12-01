@@ -1,0 +1,17 @@
+# AngelOS Witch — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#b06cff", bold]
+    inactiveBorderColor: ["#4e4066"]
+    searchingActiveBorderColor: ["#5ac8e0", bold]
+    optionsTextColor: ["#ff8fd0"]
+    selectedLineBgColor: ["#36265a"]
+    inactiveViewSelectedLineBgColor: ["#2a1d44"]
+    cherryPickedCommitFgColor: ["#ff8392"]
+    cherryPickedCommitBgColor: ["#36265a"]
+    markedBaseCommitFgColor: ["#ff8fd0"]
+    markedBaseCommitBgColor: ["#36265a"]
+    unstagedChangesColor: ["#ff5a6e"]
+    defaultFgColor: ["#f1e6ff"]
+  authorColors:
+    "*": "#cdbce4"

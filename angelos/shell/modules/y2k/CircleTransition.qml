@@ -41,7 +41,7 @@ Scope {
                     WlrLayershell.namespace: "angelos-circle"
                     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-                    readonly property var look: HellLook.looks[CircleFx.target] || ({})
+                    readonly property var look: HellLook.merged(HellLook.looks[CircleFx.target] || ({}), AngOverride.hellLook) // omarchy: перебивка пары
 
                     ShaderEffect {
                         anchors.fill: parent

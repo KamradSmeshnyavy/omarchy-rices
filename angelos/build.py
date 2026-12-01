@@ -144,7 +144,62 @@ def hell_pal(p):
     }
 
 
+# ── свои пары маскотов (pairs/pairs.py; спрайты — pairs/sprites.py) ─────────
+
+sys.path.insert(0, os.path.join(HERE, "pairs"))
+sys.path.insert(0, os.path.join(HERE, "..", "pixel"))
+from pairs import PAIRS  # noqa: E402
+
+
+def pair_pal(r, mode):
+    """Роли его палитры (Theme.qml) из базовых цветов пары; ANSI — как его тёмная/светлая таблица по оттенкам ролей."""
+    dark = mode == "dark"
+    h = dict(r)
+    h["sunken"] = _mix(r["desk"], "#000000", 0.25) if dark else _mix(r["face"], "#ffffff", 0.6)
+    h["hi"] = _mix(r["faceAlt"], r["text"], 0.18) if dark else _mix(r["face"], "#ffffff", 0.7)
+    h["lo"] = _mix(r["desk"], "#000000", 0.45) if dark else _mix(r["faceAlt"], r["text"], 0.18)
+    h["edge"] = _mix(r["desk"], "#000000", 0.65) if dark else r["text"]
+    h["shadow"] = "#000000" if dark else r["text"]
+    h["title1"], h["title2"] = r["accent"], r["accent2"]
+    h["selectText"] = r["desk"] if dark else "#ffffff"
+    up = (lambda c: _mix(c, "#ffffff", 0.25)) if dark else (lambda c: _mix(c, "#000000", 0.15))
+    base = [_mix(r["faceAlt"], r["text"], 0.08) if dark else r["text"], r["danger"], r["ok"], r["accent3"],
+            r["accent4"], r["accent"], _mix(r["accent4"], r["ok"], 0.5), r["text"] if dark else r["textDim"]]
+    h["ansi"] = base + [r["textDim"]] + [up(c) for c in base[1:7]] + ["#ffffff" if dark else r["textDim"]]
+    return h
+
+
+def pair_hell(r, circle):
+    """Слой поверх его HellLook (формат story/circles.json): палитра ада, камень бара, подписи, имя."""
+    pal = {"body": r["desk"], "plate": _mix(r["desk"], r["face"], 0.5), "face": r["face"], "faceAlt": r["faceAlt"],
+           "sunken": _mix(r["desk"], "#000000", 0.3), "edge": _mix(r["desk"], "#000000", 0.6),
+           "hi": _mix(r["faceAlt"], r["text"], 0.15), "lo": _mix(r["desk"], "#000000", 0.4),
+           "rim": _mix(r["faceAlt"], r["accent"], 0.35), "text": r["text"], "textDim": r["textDim"],
+           "accent": r["accent"], "blood": r["danger"], "ember": r["accent"], "flame": r["accent2"], "gold": r["accent3"]}
+    return {"n": 1, "name": circle["name"], "where": circle["where"], "palette": pal, "bar": circle["bar"],
+            "labels": circle["labels"]}
+
+
+def pair_variants():
+    v = {}
+    for key, pr in PAIRS.items():
+        lt, dk = pr["light"], pr["dark"]
+        look = {"lightRig": lt["id"], "darkRig": dk["id"], "lightTheme": "angelos-" + lt["id"],
+                "darkTheme": "angelos-" + dk["id"], "hellLook": pair_hell(dk["role"], dk["circle"])}
+        v[lt["id"]] = {"title": lt["title"], "mode": lt["mode"], "realm": "heaven", "mascot": lt["id"], "pair": key,
+                       "pairLook": look, "pal": pair_pal(lt["role"], lt["mode"]), "localWalls": lt["walls"]}
+        ci = dict(look["hellLook"], pictures=[])
+        dpal = pair_pal(dk["role"], dk["mode"])
+        hp = look["hellLook"]["palette"]
+        dpal.update({k: hp[k] for k in ("blood", "ember", "flame", "gold", "rim", "plate")})
+        v[dk["id"]] = {"title": dk["title"], "mode": dk["mode"], "realm": "hell", "mascot": dk["id"], "pair": key,
+                       "pairLook": look, "circle": dk["id"], "circleInfo": ci, "pal": dpal,
+                       "localWalls": dk["walls"]}
+    return v
+
+
 VARIANTS = variants()
+VARIANTS.update(pair_variants())
 
 
 # ── палитра для генератора тем приложений ──────────────────────────────────
@@ -177,11 +232,13 @@ def palette(v):
         "keyword": r(h["accent"]), "string": r(a[2]), "number": r(a[6]),
         "type": r(h["accent2"]), "function": r(h["accent4"] if delta_e(h["accent4"], h["accent"]) >= 8 else nb.mix(h["accent2"], h["text"], 0.5)), "property": r(nb.mix(h["text"], h["textDim"], 0.5)),
         "special": r(a[9]), "constant": r(h["accent3"]), "ansi_yellow": r(a[3]),
-        "ansi16": list(a), "min_de": 0 if t["realm"] == "hell" else 6,
+        "ansi16": list(a), "min_de": 0 if t["realm"] == "hell" else 3 if t.get("pair") else 6,
     }
     if light:
         p["light_mode_file"] = True
-    if "walls" in t:
+    if "localWalls" in t:
+        p["wallpapers"] = lambda pp, d, v=v: local_walls(v, d)
+    elif "walls" in t:
         p["wallpapers"] = lambda pp, d, v=v: walls(v, d)
     elif t.get("realm") == "hell":
         p["wallpapers"] = lambda pp, d, v=v: hell_walls(v, d)
@@ -191,6 +248,21 @@ def palette(v):
 def walls(v, out_dir):
     items = [("0-original" if i == 0 else "0r-" + stem, rel, None) for i, (stem, rel) in enumerate(VARIANTS[v]["walls"])]
     originals.place(out_dir, REPO, "main", items, clone=CLONE)
+
+
+def local_walls(v, out_dir):
+    """Обои пары: картинки из ~/Wallpapers, пикселизация и дизер Байера в 16 цветов темы (kit.quantize) — в духе его
+    пиксельных обоев. Нет картинки — пропускаем (у другого пользователя своих обоев нет)."""
+    import kit
+    os.makedirs(out_dir, exist_ok=True)
+    t = VARIANTS[v]
+    pal = list(dict.fromkeys(t["pal"]["ansi"] + [t["pal"][k] for k in ("desk", "face", "faceAlt", "accent", "text")]))
+    for i, (stem, rel) in enumerate(t["localWalls"]):
+        src = os.path.join(kit.WALLS, rel)
+        dst = os.path.join(out_dir, ("0-original" if i == 0 else "0r-" + stem) + ".png")
+        if not os.path.isfile(src) or os.path.exists(dst):
+            continue
+        kit.quantize(src, dst, pal, pixel=4, dither=0.22)
 
 
 def hell_walls(v, out_dir):
@@ -224,6 +296,9 @@ def tokens(v):
     if "circleInfo" in t:
         c = t["circleInfo"]
         d["circleInfo"] = {"n": c["n"], "name": c["name"], "where": c["where"], "bar": c["bar"], "labels": c["labels"]}
+    if "pairLook" in t:
+        d["pair"] = t["pair"]
+        d["pairLook"] = t["pairLook"]
     return d
 
 
@@ -264,12 +339,14 @@ def fastfetch(v, out):
     colors = {"accent": h["accent"], "accent2": h["accent2"], "accent3": nb.mix(h["accent3"], "#ffd84a", 0.6),
               "dim": h["textDim"], "pink": nb.mix(h["accent"], "#ffffff", 0.35),
               "lilac": nb.mix(h["accent2"], "#ffffff", 0.35), "windowTitle": "AngelOS.exe", "lang": "ru"}
+    # эмблема: у его ангела — сердце; у пар — его же эмблемы (Logos.js): котик, звезда, диск, таблетка
+    emblem = {"kitsune": "kitty", "witch": "star", "android": "cd", "mermaid": "pill"}.get(t.get("pair", ""), "heart")
     tmp = tempfile.mkdtemp(prefix="angelos-ff-")
     os.makedirs(os.path.join(tmp, "fastfetch"))  # его скрипт пишет только в уже настроенный fastfetch
     env = dict(os.environ, XDG_CONFIG_HOME=tmp)
     cmd = [sys.executable, os.path.join(SHELL, "scripts", "fastfetch_style.py"), "apply", "--style", "stream",
-           "--emblem-rows", json.dumps(emblem_rows("heart", demon)), "--emblem-palette", json.dumps(pal),
-           "--colors", json.dumps(colors), "--emblem", "" if demon else "heart", "--anim", "0"]
+           "--emblem-rows", json.dumps(emblem_rows(emblem, demon)), "--emblem-palette", json.dumps(pal),
+           "--colors", json.dumps(colors), "--emblem", "" if demon else emblem, "--anim", "0"]
     if demon:  # как fastfetchHell() в его services/ThemeExport.qml
         c = t["circleInfo"]
         lab = lambda k: ((c["labels"] or {}).get(k) or {}).get("ru", "") if isinstance((c["labels"] or {}).get(k), dict) else ((c["labels"] or {}).get(k) or "")  # noqa: E731
@@ -280,7 +357,7 @@ def fastfetch(v, out):
             "number": c["n"], "roman": roman, "name": c["name"]["ru"], "where": c["where"].get("ru", ""),
             "circleWord": "Круг", "labels": {k: lab(k) for k in ("cpu", "gpu", "ram", "vram")},
             "keys": h["accent"], "title": h["text"], "dim": h["textDim"],
-            "logo": {"rows": emblem_rows("heart", True),
+            "logo": {"rows": emblem_rows(emblem, True),
                      "palette": {"#": ink, "o": h["accent"], "x": h["blood"], "y": h["flame"], "w": h["text"],
                                  "f": h["textDim"], "r": h["accent"], "p": nb.mix(h["accent"], h["text"], 0.45)}}}, ensure_ascii=False)]
     # те же аргументы — в angelos.json темы: дашборд оболочки зовёт `fastfetch_style.py preview` с ними

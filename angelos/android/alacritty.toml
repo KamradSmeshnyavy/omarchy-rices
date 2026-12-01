@@ -1,0 +1,44 @@
+# AngelOS Android — alacritty
+[colors.primary]
+background = "#f7f9fd"
+foreground = "#1b2233"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#1b95c6"
+
+[colors.vi_mode_cursor]
+text = "#f7f9fd"
+cursor = "#5565d3"
+
+[colors.search.matches]
+foreground = "#f7f9fd"
+background = "#c42d82"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#1b95c6"
+
+[colors.selection]
+text = "#1b2233"
+background = "#bbe2f5"
+
+[colors.normal]
+black = "#1b2233"
+red = "#e0305a"
+green = "#1f9468"
+yellow = "#a07a00"
+blue = "#5a6be0"
+magenta = "#1fa8e0"
+cyan = "#3c80a4"
+white = "#5f6b85"
+
+[colors.bright]
+black = "#5f6b85"
+red = "#be294c"
+green = "#1a7e58"
+yellow = "#886800"
+blue = "#4c5bbe"
+magenta = "#1a8fbe"
+cyan = "#336d8b"
+white = "#5f6b85"

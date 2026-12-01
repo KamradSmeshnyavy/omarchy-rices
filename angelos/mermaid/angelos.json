@@ -1,0 +1,116 @@
+{
+ "rice": "angelos",
+ "variant": "mermaid",
+ "title": "AngelOS Mermaid",
+ "mode": "light",
+ "realm": "heaven",
+ "mascot": "mermaid",
+ "circle": "",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#dff3f2",
+  "face": "#f2fbfa",
+  "faceAlt": "#cfeceb",
+  "text": "#123238",
+  "textDim": "#4f7a80",
+  "accent": "#e0466e",
+  "accent2": "#2a5fc6",
+  "accent3": "#b07a12",
+  "accent4": "#2fa6c8",
+  "danger": "#d23b5a",
+  "ok": "#1f8a6a",
+  "sunken": "#fafdfd",
+  "hi": "#fbfefe",
+  "lo": "#adcbcb",
+  "edge": "#123238",
+  "shadow": "#123238",
+  "title1": "#e0466e",
+  "title2": "#2a5fc6",
+  "selectText": "#ffffff"
+ },
+ "pair": "mermaid",
+ "pairLook": {
+  "lightRig": "mermaid",
+  "darkRig": "siren",
+  "lightTheme": "angelos-mermaid",
+  "darkTheme": "angelos-siren",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Сирена",
+    "en": "Siren"
+   },
+   "where": {
+    "ru": "Глубина. Свет фонаря зовёт тебя ближе.",
+    "en": "The deep. A lantern's light calls you closer."
+   },
+   "palette": {
+    "body": "#040814",
+    "plate": "#070d1d",
+    "face": "#0a1226",
+    "faceAlt": "#111c38",
+    "sunken": "#03060e",
+    "edge": "#020308",
+    "hi": "#2e3a56",
+    "lo": "#02050c",
+    "rim": "#386b73",
+    "text": "#cfe6ff",
+    "textDim": "#6f8aa8",
+    "accent": "#7fffe0",
+    "blood": "#2a4f8a",
+    "ember": "#7fffe0",
+    "flame": "#3a6fa0",
+    "gold": "#9ad0ff"
+   },
+   "bar": {
+    "texture": "water",
+    "colors": [
+     "#03060f",
+     "#071022",
+     "#0c1a36",
+     "#1f4f7a"
+    ],
+    "scale": 12,
+    "crack": 0.15,
+    "glow": 0.3,
+    "seed": 23
+   },
+   "labels": {
+    "cpu": {
+     "ru": "давление",
+     "en": "pressure"
+    },
+    "gpu": {
+     "ru": "мерцание",
+     "en": "glimmer"
+    },
+    "ram": {
+     "ru": "утопленники",
+     "en": "the drowned"
+    },
+    "vram": {
+     "ru": "глубина",
+     "en": "depth"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"......yyyyyyy......\", \".....y.......y.....\", \"......yyyyyyy......\", \"...................\", \"....###########....\", \"...#wwooo#xxxxx#...\", \"..#wooooo#xxxxxx#..\", \"..#oooooo#xxxxxw#..\", \"..#oooooo#xxxxxx#..\", \"...#ooooo#xxxxx#...\", \"....###########....\", \"...................\"]",
+  "--emblem-palette",
+  "{\"#\": \"#123238\", \"o\": \"#e0466e\", \"x\": \"#2a5fc6\", \"y\": \"#dfb234\", \"w\": \"#ffffff\", \"f\": \"#9fb7e5\", \"r\": \"#e0203a\", \"p\": \"#ee99af\"}",
+  "--colors",
+  "{\"accent\": \"#e0466e\", \"accent2\": \"#2a5fc6\", \"accent3\": \"#dfb234\", \"dim\": \"#4f7a80\", \"pink\": \"#eb87a1\", \"lilac\": \"#7597da\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "pill",
+  "--anim",
+  "0"
+ ]
+}

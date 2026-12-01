@@ -1,0 +1,44 @@
+# AngelOS Witch — alacritty
+[colors.primary]
+background = "#1d1430"
+foreground = "#f1e6ff"
+
+[colors.cursor]
+text = "#1d1430"
+cursor = "#b06cff"
+
+[colors.vi_mode_cursor]
+text = "#1d1430"
+cursor = "#ff8fd0"
+
+[colors.search.matches]
+foreground = "#1d1430"
+background = "#5ac8e0"
+
+[colors.search.focused_match]
+foreground = "#1d1430"
+background = "#b06cff"
+
+[colors.selection]
+text = "#f1e6ff"
+background = "#462d6a"
+
+[colors.normal]
+black = "#453567"
+red = "#ff5a6e"
+green = "#3fae6a"
+yellow = "#ffd84a"
+blue = "#ff8fd0"
+magenta = "#b06cff"
+cyan = "#9f9e9d"
+white = "#f1e6ff"
+
+[colors.bright]
+black = "#a991c9"
+red = "#ff8392"
+green = "#6fc28f"
+yellow = "#ffe277"
+blue = "#ffabdc"
+magenta = "#c491ff"
+cyan = "#b7b6b6"
+white = "#ffffff"

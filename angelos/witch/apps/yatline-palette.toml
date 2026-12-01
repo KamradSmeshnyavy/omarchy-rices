@@ -1,0 +1,12 @@
+# AngelOS Witch — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#b06cff"
+magenta = "#ff8392"
+red = "#ff5a6e"
+yellow = "#5ac8e0"
+green = "#3fae6a"
+cyan = "#cdbce4"
+blue = "#ff8fd0"
+foreground = "#f1e6ff"
+background = "#1d1430"
+dark_background = "#2a1d44"
+lighter_background = "#36265a"

@@ -1,0 +1,166 @@
+{
+ "rice": "angelos",
+ "variant": "curse",
+ "title": "AngelOS Curse",
+ "mode": "dark",
+ "realm": "hell",
+ "mascot": "curse",
+ "circle": "curse",
+ "font": "Pixeloid Sans",
+ "body": "CozetteVector",
+ "mono": "Pixeloid Mono",
+ "hellFont": "Jacquard 12 Hell",
+ "hellText": "Departure Mono",
+ "palette": {
+  "desk": "#070b08",
+  "face": "#0e1610",
+  "faceAlt": "#16231a",
+  "text": "#d6e8c8",
+  "textDim": "#7f9a72",
+  "accent": "#b6ff3a",
+  "accent2": "#5a8a2a",
+  "accent3": "#c9c35a",
+  "accent4": "#7fff8a",
+  "danger": "#5a1a2a",
+  "ok": "#b6ff3a",
+  "sunken": "#050806",
+  "hi": "#394639",
+  "lo": "#040604",
+  "edge": "#020403",
+  "shadow": "#000000",
+  "title1": "#b6ff3a",
+  "title2": "#5a8a2a",
+  "selectText": "#070b08",
+  "blood": "#5a1a2a",
+  "ember": "#b6ff3a",
+  "flame": "#5a8a2a",
+  "gold": "#c9c35a",
+  "rim": "#4e7025",
+  "plate": "#0a100c"
+ },
+ "circleInfo": {
+  "n": 1,
+  "name": {
+   "ru": "Проклятие",
+   "en": "Curse"
+  },
+  "where": {
+   "ru": "Котёл кипит. Вороны считают твои ошибки.",
+   "en": "The cauldron boils. Ravens count your mistakes."
+  },
+  "bar": {
+   "texture": "water",
+   "colors": [
+    "#050805",
+    "#0a120b",
+    "#122016",
+    "#2f5a2e"
+   ],
+   "scale": 11,
+   "crack": 0.3,
+   "glow": 0.25,
+   "seed": 13
+  },
+  "labels": {
+   "cpu": {
+    "ru": "варево",
+    "en": "brew"
+   },
+   "gpu": {
+    "ru": "туман",
+    "en": "fog"
+   },
+   "ram": {
+    "ru": "кости",
+    "en": "bones"
+   },
+   "vram": {
+    "ru": "котёл",
+    "en": "cauldron"
+   }
+  }
+ },
+ "pair": "witch",
+ "pairLook": {
+  "lightRig": "witch",
+  "darkRig": "curse",
+  "lightTheme": "angelos-witch",
+  "darkTheme": "angelos-curse",
+  "hellLook": {
+   "n": 1,
+   "name": {
+    "ru": "Проклятие",
+    "en": "Curse"
+   },
+   "where": {
+    "ru": "Котёл кипит. Вороны считают твои ошибки.",
+    "en": "The cauldron boils. Ravens count your mistakes."
+   },
+   "palette": {
+    "body": "#070b08",
+    "plate": "#0a100c",
+    "face": "#0e1610",
+    "faceAlt": "#16231a",
+    "sunken": "#050806",
+    "edge": "#030403",
+    "hi": "#334134",
+    "lo": "#040705",
+    "rim": "#4e7025",
+    "text": "#d6e8c8",
+    "textDim": "#7f9a72",
+    "accent": "#b6ff3a",
+    "blood": "#5a1a2a",
+    "ember": "#b6ff3a",
+    "flame": "#5a8a2a",
+    "gold": "#c9c35a"
+   },
+   "bar": {
+    "texture": "water",
+    "colors": [
+     "#050805",
+     "#0a120b",
+     "#122016",
+     "#2f5a2e"
+    ],
+    "scale": 11,
+    "crack": 0.3,
+    "glow": 0.25,
+    "seed": 13
+   },
+   "labels": {
+    "cpu": {
+     "ru": "варево",
+     "en": "brew"
+    },
+    "gpu": {
+     "ru": "туман",
+     "en": "fog"
+    },
+    "ram": {
+     "ru": "кости",
+     "en": "bones"
+    },
+    "vram": {
+     "ru": "котёл",
+     "en": "cauldron"
+    }
+   }
+  }
+ },
+ "fastfetchArgs": [
+  "--style",
+  "stream",
+  "--emblem-rows",
+  "[\"...x.....#.........\", \"..xwx...#w#........\", \"...x....#y#........\", \".......#yyy#.......\", \".....##yyyyy##.....\", \"....#yyyywyyyy#....\", \".....##yyyyy##.....\", \".......#yyy#.......\", \"........#y#.....x..\", \"........#y#....xwx.\", \".........#.......x.\"]",
+  "--emblem-palette",
+  "{\"#\": \"#53751c\", \"o\": \"#b6ff3a\", \"x\": \"#5a8a2a\", \"y\": \"#e9d050\", \"w\": \"#ffffff\", \"f\": \"#b5ca9f\", \"r\": \"#e0203a\", \"p\": \"#d7ff93\"}",
+  "--colors",
+  "{\"accent\": \"#b6ff3a\", \"accent2\": \"#5a8a2a\", \"accent3\": \"#e9d050\", \"dim\": \"#7f9a72\", \"pink\": \"#d0ff7f\", \"lilac\": \"#94b375\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
+  "--emblem",
+  "",
+  "--anim",
+  "0",
+  "--hell",
+  "{\"style\": \"stream\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\", \"anim\": 0, \"circle\": \"curse\", \"number\": 1, \"roman\": \"I\", \"name\": \"Проклятие\", \"where\": \"Котёл кипит. Вороны считают твои ошибки.\", \"circleWord\": \"Круг\", \"labels\": {\"cpu\": \"варево\", \"gpu\": \"туман\", \"ram\": \"кости\", \"vram\": \"котёл\"}, \"keys\": \"#b6ff3a\", \"title\": \"#d6e8c8\", \"dim\": \"#7f9a72\", \"logo\": {\"rows\": [\"...x.....#.........\", \"..xwx...#w#........\", \"...x....#y#........\", \".......#yyy#.......\", \".....##yyyyy##.....\", \"....#yyyywyyyy#....\", \".....##yyyyy##.....\", \".......#yyy#.......\", \"........#y#.....x..\", \"........#y#....xwx.\", \".........#.......x.\"], \"palette\": {\"#\": \"#53751c\", \"o\": \"#b6ff3a\", \"x\": \"#5a1a2a\", \"y\": \"#5a8a2a\", \"w\": \"#d6e8c8\", \"f\": \"#7f9a72\", \"r\": \"#b6ff3a\", \"p\": \"#c4f57a\"}}}"
+ ]
+}

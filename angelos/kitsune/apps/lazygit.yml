@@ -1,0 +1,17 @@
+# AngelOS Kitsune — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#e0481f", bold]
+    inactiveBorderColor: ["#d6c6b6"]
+    searchingActiveBorderColor: ["#c43a5a", bold]
+    optionsTextColor: ["#a56028"]
+    selectedLineBgColor: ["#f2e1c6"]
+    inactiveViewSelectedLineBgColor: ["#f2e1c6"]
+    cherryPickedCommitFgColor: ["#aa2032"]
+    cherryPickedCommitBgColor: ["#f2e1c6"]
+    markedBaseCommitFgColor: ["#a56028"]
+    markedBaseCommitBgColor: ["#f2e1c6"]
+    unstagedChangesColor: ["#c8263b"]
+    defaultFgColor: ["#3a2418"]
+  authorColors:
+    "*": "#624735"

@@ -1,0 +1,12 @@
+# AngelOS Virus — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ff2a3a"
+magenta = "#ff5f6b"
+red = "#ff2a3a"
+yellow = "#3fff8a"
+green = "#3fff8a"
+cyan = "#baaeba"
+blue = "#ff6ec2"
+foreground = "#e6dce6"
+background = "#08070a"
+dark_background = "#120f16"
+lighter_background = "#1c1722"

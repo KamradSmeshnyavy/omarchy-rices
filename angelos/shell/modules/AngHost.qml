@@ -91,7 +91,18 @@ Scope {
 
     // omarchy: день / ночь его оболочки — по теме Omarchy (angelos.json темы райса: mode light | dark);
     // днём — его «бумага» (dayLook scheme), как в тёмной теме — его ночь
+    // omarchy-theme-set заменяет папку текущей темы целиком — слежка за файлом теряется; поколение темы — надёжный знак
     FileView {
+        path: Quickshell.env("HOME") + "/.local/state/omarchy/current/theme.generation"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: {
+            reload()
+            themeTokens.reload()
+        }
+    }
+    FileView {
+        id: themeTokens
         path: Quickshell.env("HOME") + "/.local/state/omarchy/current/theme/angelos.json"
         watchChanges: true
         printErrors: false
@@ -104,6 +115,11 @@ Scope {
                 host.themeMode = t.mode
                 // акцент темы (omarchy-rice-accent перекрашивает её) — в его Theme
                 AngOverride.accent = t.realm !== "hell" && t.palette && t.palette.accent ? t.palette.accent : ""
+                // пара маскотов (кицунэ ↔ онрё, …): её спрайты и её тьма поверх его Ада
+                const pl = t.pairLook || null
+                AngOverride.lightRig = pl ? pl.lightRig : ""
+                AngOverride.darkRig = pl ? pl.darkRig : ""
+                AngOverride.hellLook = pl ? pl.hellLook : null
                 if (Config.appearance.mode !== t.mode)
                     Config.appearance.mode = t.mode
                 if (Config.appearance.dayLook !== "scheme")

@@ -1,0 +1,39 @@
+# AngelOS Siren — omarchy-rices/angelos (порт angelOS by MixaDoDs, MIT; сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#7fffe0"
+cursor = "#7fffe0"
+selection = "#264d4d"
+selection_foreground = "#cfe6ff"
+selection_background = "#264d4d"
+muted = "#4f637c"
+
+background = "#040814"
+dark_background = "#0a1226"
+darker_background = "#040814"
+lighter_background = "#111c38"
+
+foreground = "#cfe6ff"
+dark_foreground = "#4f637c"
+light_foreground = "#6f8aa8"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#7fffe0"
+hyprland_inactive_border = "#293648"
+
+red = "#2a4f8a"
+yellow = "#9ad0ff"
+orange = "#39c0a8"
+green = "#39c0a8"
+cyan = "#39c0a8"
+blue = "#39c0a8"
+magenta = "#7fffe0"
+brown = "#216d65"
+
+bright_red = "#5f7ba7"
+bright_yellow = "#b3dcff"
+bright_green = "#6ad0be"
+bright_cyan = "#6ad0be"
+bright_blue = "#6ad0be"
+bright_magenta = "#9fffe8"
