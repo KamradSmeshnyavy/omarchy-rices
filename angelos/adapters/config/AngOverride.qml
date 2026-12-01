@@ -14,4 +14,6 @@ Singleton {
     property var hellLook: null
     //   lines    — реплики пары поверх его пулов (pairs/lines.py: angel / demon / angelChatter / demonChatter)
     property var lines: null
+    //   noHell   — без рая и ада (пары маскотов: Андроид, Кицунэ…): бросок даёт «фух», toHell / портал не работают
+    property bool noHell: false
 }

@@ -22,7 +22,8 @@ Scope {
     Timer {
         id: realmSync
         interval: 2200
-        onTriggered: Quickshell.execDetached(["sh", "-c", 'exec omarchy-angelos sync "$@"', "sh"].concat(host.realmKey.split(" ")))
+        onTriggered: if (!AngOverride.noHell)
+            Quickshell.execDetached(["sh", "-c", 'exec omarchy-angelos sync "$@"', "sh"].concat(host.realmKey.split(" ")))
     }
 
     // omarchy: Super+M у райса — его «Пуск» (kamradsmeshnyavy.widgets зовёт toggleStart). Его окна настроек нет в
@@ -114,24 +115,53 @@ Scope {
         onFileChanged: reload()
         onLoaded: {
             try {
-                const t = JSON.parse(text())
-                if (!Config.ready || !t.mode)
-                    return
-                host.themeMode = t.mode
-                // акцент темы (omarchy-rice-accent перекрашивает её) — в его Theme
-                AngOverride.accent = t.realm !== "hell" && t.palette && t.palette.accent ? t.palette.accent : ""
-                // пара маскотов (кицунэ ↔ онрё, …): её спрайты и её тьма поверх его Ада
-                const pl = t.pairLook || null
-                AngOverride.lightRig = pl ? pl.lightRig : ""
-                AngOverride.darkRig = pl ? pl.darkRig : ""
-                AngOverride.hellLook = pl ? pl.hellLook : null
-                AngOverride.lines = pl && pl.lines ? pl.lines : null
-                if (Config.appearance.mode !== t.mode)
-                    Config.appearance.mode = t.mode
-                if (Config.appearance.dayLook !== "scheme")
-                    Config.appearance.dayLook = "scheme"
-            } catch (e) {}
+                host.tokens = JSON.parse(text())
+            } catch (e) {
+                host.tokens = null
+            }
+            host.applyTokens()
         }
+    }
+    // токены темы Omarchy (angelos.json) → его оболочка. Применяются, когда есть и токены, и его настройки
+    // (Config.ready приходит позже чтения файла при старте — тогда применение повторяется по onReadyChanged)
+    property var tokens: null
+    Connections {
+        target: Config
+        function onReadyChanged() {
+            host.applyTokens()
+        }
+    }
+    // поверх Story: демоница могла прийти из сохранения уже после применения
+    Connections {
+        target: Angel
+        function onDemonChanged() {
+            if (AngOverride.noHell && Angel.demon)
+                Qt.callLater(Angel.leaveNow)
+        }
+    }
+    function applyTokens() {
+        const t = host.tokens
+        if (!t || !t.mode)
+            return
+        // пара маскотов: её персонаж, её реплики, без рая и ада (только у его ангела) — это до Config.ready тоже
+        const pl = t.pairLook || null
+        AngOverride.accent = t.realm !== "hell" && t.palette && t.palette.accent ? t.palette.accent : ""
+        AngOverride.lightRig = pl ? pl.lightRig : ""
+        AngOverride.darkRig = pl ? pl.darkRig || "" : ""
+        AngOverride.hellLook = pl ? pl.hellLook || null : null
+        AngOverride.lines = pl && pl.lines ? pl.lines : null
+        AngOverride.noHell = !!(pl && pl.noHell)
+        if (!Config.ready)
+            return
+        // сначала — режим темы: иначе смена режима ниже выглядела бы как его «Светлая / Тёмная тема»
+        host.themeMode = t.mode
+        // тема пары, а правит демоница: ангела назад тихо, без шоу и без смены темы
+        if (AngOverride.noHell && Angel.demon)
+            Angel.leaveNow()
+        if (Config.appearance.mode !== t.mode)
+            Config.appearance.mode = t.mode
+        if (Config.appearance.dayLook !== "scheme")
+            Config.appearance.dayLook = "scheme"
     }
 
     AngelHelper {}

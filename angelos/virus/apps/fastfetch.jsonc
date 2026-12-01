@@ -18,7 +18,7 @@
     "separator": ": ",
     "color": {
       "keys": "38;2;255;42;58",
-      "title": "38;2;230;220;230",
+      "title": "38;2;63;255;138",
       "separator": "38;2;143;127;143"
     },
     "size": {
@@ -28,15 +28,7 @@
   "modules": [
     {
       "type": "title",
-      "format": "{#1;38;2;230;220;230}{user-name}{#} {#38;2;143;127;143}стримит с {host-name}{#}"
-    },
-    {
-      "type": "custom",
-      "format": "{#1;38;2;255;42;58}⛧ Круг I · Вирус{#}"
-    },
-    {
-      "type": "custom",
-      "format": "{#38;2;143;127;143}Синий экран моргает. Курсор больше не твой.{#}"
+      "format": "{#1;38;2;63;255;138}{user-name}{#} {#38;2;143;127;143}стримит с {host-name}{#}"
     },
     {
       "type": "custom",
@@ -50,9 +42,9 @@
     },
     {
       "type": "gpu",
-      "key": "gpu_burner",
+      "key": "rtx_tyan",
       "keyColor": "1;38;2;186;104;200",
-      "format": "{name:20}"
+      "format": "{name:22}"
     },
     {
       "type": "memory",
@@ -121,7 +113,7 @@
     {
       "type": "command",
       "key": " ",
-      "text": "python3 /home/kamradsmeshnyavy/dotfiles/omarchy-themes/rices/angelos/shell/scripts/gear.py --fmt '{#1;38;2;255;211;65}⛧ донатов на сетап: {total}{#}' --lang ru --total --zero"
+      "text": "python3 /home/kamradsmeshnyavy/dotfiles/omarchy-themes/rices/angelos/shell/scripts/gear.py --fmt '{#1;38;2;255;211;65}♡ донатов на сетап: {total}{#}' --lang ru --total --zero"
     }
   ]
 }

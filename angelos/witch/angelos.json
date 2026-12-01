@@ -34,70 +34,12 @@
  },
  "pair": "witch",
  "pairLook": {
-  "lightRig": "witch",
-  "darkRig": "curse",
   "lightTheme": "angelos-witch",
   "darkTheme": "angelos-curse",
-  "hellLook": {
-   "n": 1,
-   "name": {
-    "ru": "Проклятие",
-    "en": "Curse"
-   },
-   "where": {
-    "ru": "Котёл кипит. Вороны считают твои ошибки.",
-    "en": "The cauldron boils. Ravens count your mistakes."
-   },
-   "palette": {
-    "body": "#070b08",
-    "plate": "#0a100c",
-    "face": "#0e1610",
-    "faceAlt": "#16231a",
-    "sunken": "#050806",
-    "edge": "#030403",
-    "hi": "#334134",
-    "lo": "#040705",
-    "rim": "#4e7025",
-    "text": "#d6e8c8",
-    "textDim": "#7f9a72",
-    "accent": "#b6ff3a",
-    "blood": "#5a1a2a",
-    "ember": "#b6ff3a",
-    "flame": "#5a8a2a",
-    "gold": "#c9c35a"
-   },
-   "bar": {
-    "texture": "water",
-    "colors": [
-     "#050805",
-     "#0a120b",
-     "#122016",
-     "#2f5a2e"
-    ],
-    "scale": 11,
-    "crack": 0.3,
-    "glow": 0.25,
-    "seed": 13
-   },
-   "labels": {
-    "cpu": {
-     "ru": "варево",
-     "en": "brew"
-    },
-    "gpu": {
-     "ru": "туман",
-     "en": "fog"
-    },
-    "ram": {
-     "ru": "кости",
-     "en": "bones"
-    },
-    "vram": {
-     "ru": "котёл",
-     "en": "cauldron"
-    }
-   }
-  },
+  "noHell": true,
+  "darkRig": "",
+  "hellLook": null,
+  "lightRig": "witch",
   "lines": {
    "angel": {
     "who": [
@@ -185,100 +127,6 @@
     [
      "Хочешь, превращу курсор в лягушку? Шучу. Почти.",
      "Want me to turn your cursor into a frog? Kidding. Mostly."
-    ]
-   ],
-   "demon": {
-    "intro": [
-     "Котёл перекипел. Ведьмочки больше нет — есть Проклятие. Туман мой, вороны мои, и ты теперь немножко мой. Хочешь её назад? Проси.",
-     "The cauldron boiled over. No more little witch — there's the Curse. The fog's mine, the ravens are mine, and you're a bit mine now. Want her back? Ask."
-    ],
-    "who": [
-     [
-      "Проклятие. Всё, что она недоварила, недоговорила и недоколдовала. Оно копилось. Вот я.",
-      "The Curse. Everything she under-brewed, half-said and half-cast. It piled up. Here I am."
-     ],
-     [
-      "Её тёмная сторона. Шляпа та же, череп мой.",
-      "Her dark side. Same hat, my skull."
-     ]
-    ],
-    "hello": [
-     [
-      "Кар.",
-      "Caw."
-     ],
-     [
-      "Чего тебе? Зелье стынет.",
-      "What do you want? The brew's getting cold."
-     ],
-     [
-      "А, это ты. Вороны тебя записали.",
-      "Oh, it's you. The ravens have you on file."
-     ]
-    ],
-    "grab": [
-     [
-      "Руки прочь, а то прорастут грибы.",
-      "Hands off, or mushrooms will sprout."
-     ],
-     [
-      "Ещё раз — и проклятие на мышь. Двойной клик будет тройным.",
-      "Once more and I curse the mouse. Double clicks will be triple."
-     ]
-    ],
-    "drop": [
-     "Я и так со дна котла, умник.",
-     "I'm already from the bottom of the cauldron, smart one."
-    ],
-    "leave": [
-     "Ладно. Туман рассеялся. Но вороны остаются — следить.",
-     "Fine. The fog lifts. But the ravens stay — to watch."
-    ],
-    "love": [
-     [
-      "Это у тебя приворот действует. Мой. Старый.",
-      "That's a love spell kicking in. Mine. An old one."
-     ]
-    ],
-    "thanks": [
-     [
-      "Не благодари проклятия. Они обидчивые.",
-      "Don't thank curses. They're touchy."
-     ]
-    ],
-    "how": [
-     [
-      "Варю. Туман густой, ошибки твои — вкусные.",
-      "Brewing. The fog's thick, your mistakes taste good."
-     ]
-    ],
-    "hints": [
-     [
-      "Хочешь ведьмочку назад? Попроси меня. Три раза. С правильной интонацией.",
-      "Want the little witch back? Ask me. Three times. With the right intonation."
-     ],
-     [
-      "У тебя %1 из %2 просьб. Вороны считают.",
-      "You're at %1 of %2 pleas. The ravens are counting."
-     ]
-    ]
-   },
-   "demonChatter": [
-    [
-     "Вороны говорят, у тебя открыто слишком много вкладок. Я с ними согласна.",
-     "The ravens say you have too many tabs open. I agree with them."
-    ],
-    [
-     "Ядовитый — это не цвет. Это настроение.",
-     "Poison green isn't a colour. It's a mood."
-    ],
-    [
-     "Я добавила в твой чай кое-что. Шучу. Наверное.",
-     "I put something in your tea. Kidding. Probably."
-    ],
-    [
-     "Лозы на твоём экране — декор. Пока что.",
-     "The vines on your screen are decor. For now."
     ]
    ]
   }

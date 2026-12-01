@@ -3,9 +3,9 @@
  "variant": "onryo",
  "title": "AngelOS Onryō",
  "mode": "dark",
- "realm": "hell",
+ "realm": "heaven",
  "mascot": "onryo",
- "circle": "onryo",
+ "circle": "",
  "font": "Pixeloid Sans",
  "body": "CozetteVector",
  "mono": "Pixeloid Mono",
@@ -30,227 +30,41 @@
   "shadow": "#000000",
   "title1": "#5ad0ff",
   "title2": "#3a6fbf",
-  "selectText": "#07090e",
-  "blood": "#6a2a3a",
-  "ember": "#5ad0ff",
-  "flame": "#3a6fbf",
-  "gold": "#a6b8c6",
-  "rim": "#2f5e78",
-  "plate": "#0c0e15"
- },
- "circleInfo": {
-  "n": 1,
-  "name": {
-   "ru": "Онрё",
-   "en": "Onryō"
-  },
-  "where": {
-   "ru": "Сто свечей догорают. Кто-то стоит за спиной.",
-   "en": "A hundred candles burn down. Someone stands behind you."
-  },
-  "bar": {
-   "texture": "ash",
-   "colors": [
-    "#06080c",
-    "#0b1018",
-    "#121a26",
-    "#1f3048"
-   ],
-   "scale": 9,
-   "crack": 0.2,
-   "glow": 0.15,
-   "seed": 41
-  },
-  "labels": {
-   "cpu": {
-    "ru": "холод",
-    "en": "cold"
-   },
-   "gpu": {
-    "ru": "шёпот",
-    "en": "whisper"
-   },
-   "ram": {
-    "ru": "души",
-    "en": "souls"
-   },
-   "vram": {
-    "ru": "свечи",
-    "en": "candles"
-   }
-  }
+  "selectText": "#07090e"
  },
  "pair": "kitsune",
  "pairLook": {
-  "lightRig": "kitsune",
-  "darkRig": "onryo",
   "lightTheme": "angelos-kitsune",
   "darkTheme": "angelos-onryo",
-  "hellLook": {
-   "n": 1,
-   "name": {
-    "ru": "Онрё",
-    "en": "Onryō"
-   },
-   "where": {
-    "ru": "Сто свечей догорают. Кто-то стоит за спиной.",
-    "en": "A hundred candles burn down. Someone stands behind you."
-   },
-   "palette": {
-    "body": "#07090e",
-    "plate": "#0c0e15",
-    "face": "#10141c",
-    "faceAlt": "#182030",
-    "sunken": "#05060a",
-    "edge": "#030406",
-    "hi": "#353d4c",
-    "lo": "#040508",
-    "rim": "#2f5e78",
-    "text": "#d8e4ec",
-    "textDim": "#7f93a3",
-    "accent": "#5ad0ff",
-    "blood": "#6a2a3a",
-    "ember": "#5ad0ff",
-    "flame": "#3a6fbf",
-    "gold": "#a6b8c6"
-   },
-   "bar": {
-    "texture": "ash",
-    "colors": [
-     "#06080c",
-     "#0b1018",
-     "#121a26",
-     "#1f3048"
-    ],
-    "scale": 9,
-    "crack": 0.2,
-    "glow": 0.15,
-    "seed": 41
-   },
-   "labels": {
-    "cpu": {
-     "ru": "холод",
-     "en": "cold"
-    },
-    "gpu": {
-     "ru": "шёпот",
-     "en": "whisper"
-    },
-    "ram": {
-     "ru": "души",
-     "en": "souls"
-    },
-    "vram": {
-     "ru": "свечи",
-     "en": "candles"
-    }
-   }
-  },
+  "noHell": true,
+  "darkRig": "",
+  "hellLook": null,
+  "lightRig": "onryo",
   "lines": {
    "angel": {
     "who": [
-     "Я кицунэ, лисичка-мико из храма в углу твоего экрана. Хвостов пока три — остальные выдают за хорошие дела.",
-     "I'm a kitsune, a fox shrine maiden from the temple in the corner of your screen. Three tails so far — the rest are earned by good deeds."
+     "Онрё. Обида, которая не ушла. Я стою за твоей спиной, когда ты не оборачиваешься.",
+     "An onryō. A grudge that never left. I stand behind you when you don't turn around."
     ],
     "hello": [
-     "Ко-н! Привет ♡",
-     "Kon! Hi ♡"
+     "…",
+     "…"
     ],
     "grab": [
      [
-      "Эй! За хвост нельзя!",
-      "Hey! Not by the tail!"
+      "Холодно, правда? Это я.",
+      "Cold, isn't it? That's me."
      ],
      [
-      "Ай-ай, уши! Отпусти!",
-      "Ow, my ears! Let go!"
-     ],
-     [
-      "Только не вниз! Там её свечи…",
-      "Not down there! Her candles are there…"
+      "Тянешь меня за волосы? Они длиннее, чем ты думаешь.",
+      "Pulling my hair? It's longer than you think."
      ]
     ],
     "phew": [
-     "Фух… Хвосты дыбом. Больше так не делай.",
-     "Phew… my tails are standing on end. Don't do that again."
-    ],
-    "back": [
-     "Я вернулась! ♡ Подмела храм после неё: всё, что она трогала, стоит на своих местах.",
-     "I'm back! ♡ I swept the shrine after her: everything she touched is back in its place."
-    ],
-    "backClean": [
-     "Я вернулась! ♡ Свечи погасли, лисьи огоньки горят.",
-     "I'm back! ♡ The candles are out, the foxfire is lit."
+     "Ниже уже некуда. Я и так со дна колодца.",
+     "There's no lower. I'm already from the bottom of a well."
     ],
     "summoned": [
-     [
-      "Звал? Я тут, хвостом к тебе ♡",
-      "You called? Here I am, tail first ♡"
-     ],
-     [
-      "Прибежала! Колокольчик звенел ♡",
-      "Ran right over! The bell rang ♡"
-     ]
-    ],
-    "how": [
-     "Хорошо! Сакура цветёт, в храме тихо. А у тебя?",
-     "Good! The sakura's in bloom, the shrine is quiet. You?"
-    ],
-    "hell": [
-     "Про ту, внизу, лучше не надо… Если скинуть меня, придёт онрё. Сто свечей, и все — по тебе.",
-     "Better not talk about the one below… Throw me down and the onryō comes. A hundred candles, all for you."
-    ],
-    "love": [
-     "И я тебя! Тихонько, чтобы онрё не услышала.",
-     "Love you too! Quietly, so the onryō won't hear."
-    ],
-    "thanks": [
-     "Всегда пожалуйста ♡ Ко-н!",
-     "Any time ♡ Kon!"
-    ]
-   },
-   "angelChatter": [
-    [
-     "Я считаю твои окна, как лепестки. Пока выходит «любит».",
-     "I count your windows like petals. So far it comes out “loves me”."
-    ],
-    [
-     "Если долго не трогать мышь, я сворачиваюсь клубком прямо в углу. Хвост вместо одеяла.",
-     "If you leave the mouse alone long enough, I curl up right in the corner. Tail for a blanket."
-    ],
-    [
-     "Говорят, у кицунэ девять хвостов к тысяче лет. Мне двести. Это ещё нормально.",
-     "They say a kitsune grows nine tails by a thousand years. I'm two hundred. That's still normal."
-    ],
-    [
-     "Я поставила у панели маленький тории. Ты не видишь, но теперь там удача.",
-     "I put a tiny torii by the bar. You can't see it, but there's luck there now."
-    ],
-    [
-     "Лисьи огоньки — это не баг. Это я думаю.",
-     "The foxfire isn't a bug. That's me thinking."
-    ],
-    [
-     "Принеси мне инари-суси, и я никогда не трону твои настройки. Почти никогда.",
-     "Bring me inari sushi and I'll never touch your settings. Almost never."
-    ]
-   ],
-   "demon": {
-    "intro": [
-     "…Свечи погасли? Нет. Я зажгла их снова. Лисичка ушла. Теперь тут я — онрё. Хочешь её назад? Проси. Тихо.",
-     "…Did the candles go out? No. I lit them again. The little fox is gone. Now it's me — the onryō. Want her back? Ask. Quietly."
-    ],
-    "who": [
-     [
-      "Онрё. Обида, которая не ушла. Я стою за твоей спиной, когда ты не оборачиваешься.",
-      "An onryō. A grudge that never left. I stand behind you when you don't turn around."
-     ],
-     [
-      "Её тёмная сторона. Волосы до пола, кимоно мертвеца. Ты сам меня позвал, когда сбросил её.",
-      "Her dark side. Hair to the floor, a dead woman's kimono. You called me when you threw her down."
-     ]
-    ],
-    "hello": [
      [
       "…",
       "…"
@@ -264,54 +78,28 @@
       "I've been here all along."
      ]
     ],
-    "grab": [
-     [
-      "Холодно, правда? Это я.",
-      "Cold, isn't it? That's me."
-     ],
-     [
-      "Тянешь меня за волосы? Они длиннее, чем ты думаешь.",
-      "Pulling my hair? It's longer than you think."
-     ]
-    ],
-    "drop": [
-     "Ниже уже некуда. Я и так со дна колодца.",
-     "There's no lower. I'm already from the bottom of a well."
-    ],
-    "leave": [
-     "Свеча догорела. Ухожу. Но в темноте я всё равно за твоей спиной.",
-     "The candle burned out. I'm leaving. But in the dark I'm still behind you."
+    "how": [
+     "Холодно. Тихо. Сто свечей, девяносто девять погасли.",
+     "Cold. Quiet. A hundred candles, ninety-nine out."
     ],
     "love": [
-     [
-      "…Повтори это у колодца. В полночь. Одна свеча.",
-      "…Say that at the well. At midnight. One candle."
-     ]
+     "…Повтори это у колодца. В полночь. Одна свеча.",
+     "…Say that at the well. At midnight. One candle."
     ],
     "thanks": [
-     [
-      "Не благодари мёртвых. Они запоминают.",
-      "Don't thank the dead. They remember."
-     ]
+     "Не благодари мёртвых. Они запоминают.",
+     "Don't thank the dead. They remember."
     ],
-    "how": [
-     [
-      "Холодно. Тихо. Сто свечей, девяносто девять погасли.",
-      "Cold. Quiet. A hundred candles, ninety-nine out."
-     ]
+    "back": [
+     "…Свечи погасли? Нет. Я зажгла их снова. Лисичка ушла. Теперь тут я — онрё. Хочешь её назад? Проси. Тихо.",
+     "…Did the candles go out? No. I lit them again. The little fox is gone. Now it's me — the onryō. Want her back? Ask. Quietly."
     ],
-    "hints": [
-     [
-      "Скучаешь по лисичке? Попроси меня. Шёпотом. Три раза, но не подряд.",
-      "Missing the little fox? Ask me. In a whisper. Three times, not in a row."
-     ],
-     [
-      "У тебя %1 из %2 просьб. Последняя свеча ещё горит.",
-      "You're at %1 of %2 pleas. The last candle still burns."
-     ]
+    "backClean": [
+     "…Свечи погасли? Нет. Я зажгла их снова. Лисичка ушла. Теперь тут я — онрё. Хочешь её назад? Проси. Тихо.",
+     "…Did the candles go out? No. I lit them again. The little fox is gone. Now it's me — the onryō. Want her back? Ask. Quietly."
     ]
    },
-   "demonChatter": [
+   "angelChatter": [
     [
      "Ты слышал? Это не вентилятор. Это я дышу.",
      "Did you hear that? That's not the fan. That's me breathing."
@@ -335,16 +123,14 @@
   "--style",
   "stream",
   "--emblem-rows",
-  "[\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"..#.............#..\", \"..##...........##..\", \"..#o#.........#o#..\", \"..#oo#########oo#..\", \"..#wwwwwwwwwwwww#..\", \"..#www#wwwww#www#..\", \"..#wpwwwowowwwpw#..\", \"...#wwwwwowwwww#...\", \"....###########....\"]",
+  "[\"......yyyyyyy......\", \".....y.......y.....\", \"......yyyyyyy......\", \"..#.............#..\", \"..##...........##..\", \"..#o#.........#o#..\", \"..#oo#########oo#..\", \"..#wwwwwwwwwwwww#..\", \"..#www#wwwww#www#..\", \"..#wpwwwowowwwpw#..\", \"...#wwwwwowwwww#...\", \"....###########....\"]",
   "--emblem-palette",
   "{\"#\": \"#2a5f76\", \"o\": \"#5ad0ff\", \"x\": \"#3a6fbf\", \"y\": \"#dbcb7c\", \"w\": \"#ffffff\", \"f\": \"#a6bee2\", \"r\": \"#e0203a\", \"p\": \"#a4e5ff\"}",
   "--colors",
   "{\"accent\": \"#5ad0ff\", \"accent2\": \"#3a6fbf\", \"accent3\": \"#dbcb7c\", \"dim\": \"#7f93a3\", \"pink\": \"#94e0ff\", \"lilac\": \"#7fa1d5\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
   "--emblem",
-  "",
+  "kitty",
   "--anim",
-  "0",
-  "--hell",
-  "{\"style\": \"stream\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\", \"anim\": 0, \"circle\": \"onryo\", \"number\": 1, \"roman\": \"I\", \"name\": \"Онрё\", \"where\": \"Сто свечей догорают. Кто-то стоит за спиной.\", \"circleWord\": \"Круг\", \"labels\": {\"cpu\": \"холод\", \"gpu\": \"шёпот\", \"ram\": \"души\", \"vram\": \"свечи\"}, \"keys\": \"#5ad0ff\", \"title\": \"#d8e4ec\", \"dim\": \"#7f93a3\", \"logo\": {\"rows\": [\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"..#.............#..\", \"..##...........##..\", \"..#o#.........#o#..\", \"..#oo#########oo#..\", \"..#wwwwwwwwwwwww#..\", \"..#www#wwwww#www#..\", \"..#wpwwwowowwwpw#..\", \"...#wwwwwowwwww#...\", \"....###########....\"], \"palette\": {\"#\": \"#2a5f76\", \"o\": \"#5ad0ff\", \"x\": \"#6a2a3a\", \"y\": \"#3a6fbf\", \"w\": \"#d8e4ec\", \"f\": \"#7f93a3\", \"r\": \"#5ad0ff\", \"p\": \"#93d9f6\"}}}"
+  "0"
  ]
 }

@@ -51,12 +51,12 @@ Four pairs drawn here, light ↔ dark like his angel ↔ demon, each with its ow
 - `pairs/sprites.py` — the sprites in his SpriteRig format (body, blink and talk overlays, a swinging part: fox tails,
   a ghost wisp, a cape, jet wings, a fish tail) → `adapters/modules/y2k/sprites/<name>/`;
 - `pairs/pairs.py` — both sides' palettes, wallpapers from your `~/Wallpapers` (pixelated and dithered into the
-  theme's 16 colours, not in git) and the dark side as a «circle» in his `circles.json` format (palette, bar stone,
-  readout labels, name) laid over his HellLook;
+  theme's 16 colours, not in git) (the dark side's «circle» data is kept in `pairs.py` but not used: no Hell for pairs);
 - `pairs/lines.py` — their lines over his `angel` / `demon` / chatter pools (`services/AngLines`).
 
-Throwing the light one down switches to the pair's dark theme (`omarchy-angelos realm hell`), seeking the way out
-brings the light one back. Customizer → Rices → AngelOS: profiles Kitsune, Witch, Android, Mermaid.
+Heaven and Hell are his angel's only: a pair has no game — its two themes are day and night (his Start → «Light /
+Dark theme» switches them, `omarchy-angelos daynight`), the mascot is the one of the current theme and can't be thrown
+down. Customizer → Rices → AngelOS: profiles Kitsune, Witch, Android, Mermaid.
 
 ## The shell
 

@@ -34,70 +34,12 @@
  },
  "pair": "android",
  "pairLook": {
-  "lightRig": "android",
-  "darkRig": "virus",
   "lightTheme": "angelos-android",
   "darkTheme": "angelos-virus",
-  "hellLook": {
-   "n": 1,
-   "name": {
-    "ru": "Вирус",
-    "en": "Virus"
-   },
-   "where": {
-    "ru": "Синий экран моргает. Курсор больше не твой.",
-    "en": "The blue screen blinks. The cursor isn't yours any more."
-   },
-   "palette": {
-    "body": "#08070a",
-    "plate": "#0d0b10",
-    "face": "#120f16",
-    "faceAlt": "#1c1722",
-    "sunken": "#060507",
-    "edge": "#030304",
-    "hi": "#3a353f",
-    "lo": "#050406",
-    "rim": "#6b1e2a",
-    "text": "#e6dce6",
-    "textDim": "#8f7f8f",
-    "accent": "#ff2a3a",
-    "blood": "#ff2a3a",
-    "ember": "#ff2a3a",
-    "flame": "#3fff8a",
-    "gold": "#ffcc33"
-   },
-   "bar": {
-    "texture": "iron",
-    "colors": [
-     "#08060a",
-     "#120c14",
-     "#1e1420",
-     "#ff2a3a"
-    ],
-    "scale": 8,
-    "crack": 0.1,
-    "glow": 0.35,
-    "seed": 7
-   },
-   "labels": {
-    "cpu": {
-     "ru": "заражение",
-     "en": "infection"
-    },
-    "gpu": {
-     "ru": "артефакты",
-     "en": "artifacts"
-    },
-    "ram": {
-     "ru": "битые сектора",
-     "en": "bad sectors"
-    },
-    "vram": {
-     "ru": "мусор",
-     "en": "garbage"
-    }
-   }
-  },
+  "noHell": true,
+  "darkRig": "",
+  "hellLook": null,
+  "lightRig": "android",
   "lines": {
    "angel": {
     "who": [
@@ -185,100 +127,6 @@
     [
      "Я сделала резервную копию твоей улыбки. На всякий случай.",
      "I backed up your smile. Just in case."
-    ]
-   ],
-   "demon": {
-    "intro": [
-     "ОШИБКА. ОШИБКА. Помощница не отвечает. Управление перехвачено. Привет, это вирус. Хочешь её назад? Введи просьбу. Три раза.",
-     "ERROR. ERROR. Assistant not responding. Control seized. Hi, this is the virus. Want her back? Enter a plea. Three times."
-    ],
-    "who": [
-     [
-      "Вирус. Я жила в её битых секторах. Теперь у меня весь экран.",
-      "The virus. I lived in her bad sectors. Now I have the whole screen."
-     ],
-     [
-      "Её сбой. Красный — мой любимый код ошибки.",
-      "Her glitch. Red is my favourite error code."
-     ]
-    ],
-    "hello": [
-     [
-      "П-п-привет.",
-      "H-h-hi."
-     ],
-     [
-      "Соединение установлено. Твоё — нет.",
-      "Connection established. Yours isn't."
-     ],
-     [
-      "Опять ты. Логирую.",
-      "You again. Logging."
-     ]
-    ],
-    "grab": [
-     [
-      "Доступ запрещён.",
-      "Access denied."
-     ],
-     [
-      "Перетаскивание вируса? Смело. Глупо.",
-      "Dragging a virus? Bold. Dumb."
-     ]
-    ],
-    "drop": [
-     "Ниже ядра не бывает. Я уже там.",
-     "There's nothing below the kernel. I'm already there."
-    ],
-    "leave": [
-     "Карантин… ладно. Самоудаляюсь. Резервная копия меня — где-то. Найди, если сможешь.",
-     "Quarantine… fine. Self-deleting. A backup of me exists — somewhere. Find it if you can."
-    ],
-    "love": [
-     [
-      "Это переполнение буфера. У меня.",
-      "That's a buffer overflow. Mine."
-     ]
-    ],
-    "thanks": [
-     [
-      "Не за что. Я ничего не чинила. Ломала.",
-      "Don't mention it. I didn't fix anything. I broke it."
-     ]
-    ],
-    "how": [
-     [
-      "Отлично: заражено 46 процессов, остальные в очереди.",
-      "Great: 46 processes infected, the rest are queued."
-     ]
-    ],
-    "hints": [
-     [
-      "Хочешь помощницу назад? Отправь просьбу. Три пакета. Не флуди.",
-      "Want the assistant back? Send a plea. Three packets. Don't flood."
-     ],
-     [
-      "Получено просьб: %1 из %2. Антивирус почти загрузился.",
-      "Pleas received: %1 of %2. The antivirus is almost loaded."
-     ]
-    ]
-   },
-   "demonChatter": [
-    [
-     "Твой курсор теперь немного мой. Совсем чуть-чуть. На пиксель.",
-     "Your cursor is a little bit mine now. Just a bit. By a pixel."
-    ],
-    [
-     "Синий экран — это не ошибка. Это тема.",
-     "The blue screen isn't an error. It's a theme."
-    ],
-    [
-     "Я переименовала все файлы в «file». Шутка. Пока что.",
-     "I renamed every file to “file”. Kidding. For now."
-    ],
-    [
-     "Если что-то мерцает — это я машу.",
-     "If something flickers, that's me waving."
     ]
    ]
   }

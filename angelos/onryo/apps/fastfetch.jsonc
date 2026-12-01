@@ -18,7 +18,7 @@
     "separator": ": ",
     "color": {
       "keys": "38;2;90;208;255",
-      "title": "38;2;216;228;236",
+      "title": "38;2;58;111;191",
       "separator": "38;2;127;147;163"
     },
     "size": {
@@ -28,15 +28,7 @@
   "modules": [
     {
       "type": "title",
-      "format": "{#1;38;2;216;228;236}{user-name}{#} {#38;2;127;147;163}стримит с {host-name}{#}"
-    },
-    {
-      "type": "custom",
-      "format": "{#1;38;2;90;208;255}⛧ Круг I · Онрё{#}"
-    },
-    {
-      "type": "custom",
-      "format": "{#38;2;127;147;163}Сто свечей догорают. Кто-то стоит за спиной.{#}"
+      "format": "{#1;38;2;58;111;191}{user-name}{#} {#38;2;127;147;163}стримит с {host-name}{#}"
     },
     {
       "type": "custom",
@@ -50,9 +42,9 @@
     },
     {
       "type": "gpu",
-      "key": "gpu_burner",
+      "key": "rtx_tyan",
       "keyColor": "1;38;2;186;104;200",
-      "format": "{name:20}"
+      "format": "{name:22}"
     },
     {
       "type": "memory",
@@ -121,7 +113,7 @@
     {
       "type": "command",
       "key": " ",
-      "text": "python3 /home/kamradsmeshnyavy/dotfiles/omarchy-themes/rices/angelos/shell/scripts/gear.py --fmt '{#1;38;2;219;203;124}⛧ донатов на сетап: {total}{#}' --lang ru --total --zero"
+      "text": "python3 /home/kamradsmeshnyavy/dotfiles/omarchy-themes/rices/angelos/shell/scripts/gear.py --fmt '{#1;38;2;219;203;124}♡ донатов на сетап: {total}{#}' --lang ru --total --zero"
     }
   ]
 }

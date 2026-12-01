@@ -38,14 +38,8 @@ realm() {
     [[ " $circles " == *" $c "* ]] || c=limbo
     local cur dark
     cur=$(current)
-    # пара маскотов (кицунэ ↔ онрё, …): её тёмная тема вместо круга Ада
-    dark=$(/usr/bin/python3 -c 'import json,sys; print((json.load(open(sys.argv[1])).get("pairLook") or {}).get("darkTheme", ""))' \
-      "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null || true)
-    if [[ -n $dark ]]; then
-      [[ $cur == "$dark" ]] || printf '%s\n' "$cur" >"$state/heaven-theme"
-      set_theme "$dark"
-      return
-    fi
+    # у пар маскотов ада нет (только у ангела)
+    grep -q '"noHell": true' "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null && return 0
     [[ $cur == angelos-hell-* ]] || printf '%s\n' "$cur" >"$state/heaven-theme"
     set_theme "angelos-hell-$c"
     ;;
@@ -85,8 +79,14 @@ daynight)
   mode=$(/usr/bin/python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("mode", ""))' \
     "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null || true)
   [[ $mode == "${2:-dark}" ]] && exit 0
-  # у пар маскотов день / ночь — свои темы, не angel / overdose
-  grep -q '"pairLook"' "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null && exit 0
+  # у пар маскотов день / ночь — их две темы (Андроид ↔ Вирус и т.п.), не angel / overdose
+  pair=$(/usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])).get("pairLook") or {}; print(p.get("lightTheme",""), p.get("darkTheme",""))' \
+    "$HOME/.local/state/omarchy/current/theme/angelos.json" 2>/dev/null || true)
+  if [[ -n ${pair// /} ]]; then
+    read -r lt dt <<<"$pair"
+    [[ ${2:-dark} == light ]] && set_theme "$lt" || set_theme "$dt"
+    exit 0
+  fi
   [[ ${2:-dark} == light ]] && set_theme angelos-angel || set_theme angelos-overdose
   ;;
 init)

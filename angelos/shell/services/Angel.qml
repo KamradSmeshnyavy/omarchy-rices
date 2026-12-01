@@ -643,7 +643,7 @@ Singleton {
             say(streamer ? sline(Lines.stream.demonDrop, "sdrop") : tr(AngLines.demon.drop));
             return;
         }
-        if (!deep) {
+        if (!deep || AngOverride.noHell) { // omarchy: ад только у ангела
             say(streamer ? sline(Lines.stream.angelPhew, "sphew") : tr(AngLines.angel.phew));
             return;
         }
@@ -654,7 +654,7 @@ Singleton {
         toHell();
     }
     function toHell() {
-        if (demon || transition)
+        if (demon || transition || AngOverride.noHell) // omarchy: ад только у ангела
             return;
         hush();
         startSwap("toHell");

@@ -267,6 +267,14 @@
   [
    "echo \"power=\\$\\(powerprofilesctl get 2>/dev/null\\)\"",
    "echo \"power=$(systemctl is-active -q power-profiles-daemon 2>/dev/null && powerprofilesctl get 2>/dev/null)\"  # omarchy: без демона powerprofilesctl падает с SIGABRT"
+  ],
+  [
+   "(function released\\(deep, x, y, fling\\) \\{\\n(?:.*\\n){4})        if \\(!deep\\) \\{",
+   "\\1        if (!deep || AngOverride.noHell) { // omarchy: ад только у ангела"
+  ],
+  [
+   "(function toHell\\(\\) \\{\\n        if \\(demon \\|\\| transition)\\)",
+   "\\1 || AngOverride.noHell) // omarchy: ад только у ангела"
   ]
  ],
  "stub_values": {

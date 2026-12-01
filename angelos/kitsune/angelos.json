@@ -34,70 +34,12 @@
  },
  "pair": "kitsune",
  "pairLook": {
-  "lightRig": "kitsune",
-  "darkRig": "onryo",
   "lightTheme": "angelos-kitsune",
   "darkTheme": "angelos-onryo",
-  "hellLook": {
-   "n": 1,
-   "name": {
-    "ru": "Онрё",
-    "en": "Onryō"
-   },
-   "where": {
-    "ru": "Сто свечей догорают. Кто-то стоит за спиной.",
-    "en": "A hundred candles burn down. Someone stands behind you."
-   },
-   "palette": {
-    "body": "#07090e",
-    "plate": "#0c0e15",
-    "face": "#10141c",
-    "faceAlt": "#182030",
-    "sunken": "#05060a",
-    "edge": "#030406",
-    "hi": "#353d4c",
-    "lo": "#040508",
-    "rim": "#2f5e78",
-    "text": "#d8e4ec",
-    "textDim": "#7f93a3",
-    "accent": "#5ad0ff",
-    "blood": "#6a2a3a",
-    "ember": "#5ad0ff",
-    "flame": "#3a6fbf",
-    "gold": "#a6b8c6"
-   },
-   "bar": {
-    "texture": "ash",
-    "colors": [
-     "#06080c",
-     "#0b1018",
-     "#121a26",
-     "#1f3048"
-    ],
-    "scale": 9,
-    "crack": 0.2,
-    "glow": 0.15,
-    "seed": 41
-   },
-   "labels": {
-    "cpu": {
-     "ru": "холод",
-     "en": "cold"
-    },
-    "gpu": {
-     "ru": "шёпот",
-     "en": "whisper"
-    },
-    "ram": {
-     "ru": "души",
-     "en": "souls"
-    },
-    "vram": {
-     "ru": "свечи",
-     "en": "candles"
-    }
-   }
-  },
+  "noHell": true,
+  "darkRig": "",
+  "hellLook": null,
+  "lightRig": "kitsune",
   "lines": {
    "angel": {
     "who": [
@@ -185,100 +127,6 @@
     [
      "Принеси мне инари-суси, и я никогда не трону твои настройки. Почти никогда.",
      "Bring me inari sushi and I'll never touch your settings. Almost never."
-    ]
-   ],
-   "demon": {
-    "intro": [
-     "…Свечи погасли? Нет. Я зажгла их снова. Лисичка ушла. Теперь тут я — онрё. Хочешь её назад? Проси. Тихо.",
-     "…Did the candles go out? No. I lit them again. The little fox is gone. Now it's me — the onryō. Want her back? Ask. Quietly."
-    ],
-    "who": [
-     [
-      "Онрё. Обида, которая не ушла. Я стою за твоей спиной, когда ты не оборачиваешься.",
-      "An onryō. A grudge that never left. I stand behind you when you don't turn around."
-     ],
-     [
-      "Её тёмная сторона. Волосы до пола, кимоно мертвеца. Ты сам меня позвал, когда сбросил её.",
-      "Her dark side. Hair to the floor, a dead woman's kimono. You called me when you threw her down."
-     ]
-    ],
-    "hello": [
-     [
-      "…",
-      "…"
-     ],
-     [
-      "Ты обернулся. Зря.",
-      "You turned around. Shouldn't have."
-     ],
-     [
-      "Я была здесь всё это время.",
-      "I've been here all along."
-     ]
-    ],
-    "grab": [
-     [
-      "Холодно, правда? Это я.",
-      "Cold, isn't it? That's me."
-     ],
-     [
-      "Тянешь меня за волосы? Они длиннее, чем ты думаешь.",
-      "Pulling my hair? It's longer than you think."
-     ]
-    ],
-    "drop": [
-     "Ниже уже некуда. Я и так со дна колодца.",
-     "There's no lower. I'm already from the bottom of a well."
-    ],
-    "leave": [
-     "Свеча догорела. Ухожу. Но в темноте я всё равно за твоей спиной.",
-     "The candle burned out. I'm leaving. But in the dark I'm still behind you."
-    ],
-    "love": [
-     [
-      "…Повтори это у колодца. В полночь. Одна свеча.",
-      "…Say that at the well. At midnight. One candle."
-     ]
-    ],
-    "thanks": [
-     [
-      "Не благодари мёртвых. Они запоминают.",
-      "Don't thank the dead. They remember."
-     ]
-    ],
-    "how": [
-     [
-      "Холодно. Тихо. Сто свечей, девяносто девять погасли.",
-      "Cold. Quiet. A hundred candles, ninety-nine out."
-     ]
-    ],
-    "hints": [
-     [
-      "Скучаешь по лисичке? Попроси меня. Шёпотом. Три раза, но не подряд.",
-      "Missing the little fox? Ask me. In a whisper. Three times, not in a row."
-     ],
-     [
-      "У тебя %1 из %2 просьб. Последняя свеча ещё горит.",
-      "You're at %1 of %2 pleas. The last candle still burns."
-     ]
-    ]
-   },
-   "demonChatter": [
-    [
-     "Ты слышал? Это не вентилятор. Это я дышу.",
-     "Did you hear that? That's not the fan. That's me breathing."
-    ],
-    [
-     "Я поправила тебе обои. Теперь там лес. И тропинка. И кто-то на тропинке.",
-     "I fixed your wallpaper. It's a forest now. And a path. And someone on the path."
-    ],
-    [
-     "Сто историй — сто свечей. Расскажешь одну? Тогда одна погаснет.",
-     "A hundred tales, a hundred candles. Tell me one? Then one goes out."
-    ],
-    [
-     "Синий огонь не греет. Как и я.",
-     "Blue fire doesn't keep you warm. Neither do I."
     ]
    ]
   }

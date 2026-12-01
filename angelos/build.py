@@ -181,22 +181,33 @@ def pair_hell(r, circle):
             "labels": circle["labels"]}
 
 
+def dark_as_own(ln):
+    """Реплики тёмной стороны пары в «ангельских» пулах его кода: у пар нет ада, персонаж темы — один."""
+    d = ln.get("demon", {})
+    one = lambda k: (d.get(k) or [None])[0] if isinstance(d.get(k), list) and d.get(k) and isinstance(d.get(k)[0], list) else d.get(k)  # noqa: E731
+    angel = {k: v for k, v in {
+        "who": one("who"), "hello": one("hello"), "grab": d.get("grab"), "phew": d.get("drop"),
+        "summoned": d.get("hello"), "how": one("how"), "love": one("love"), "thanks": one("thanks"),
+        "back": d.get("intro"), "backClean": d.get("intro"),
+    }.items() if v}
+    return {"angel": angel, "angelChatter": ln.get("demonChatter", [])}
+
+
 def pair_variants():
+    """Пары — без рая и ада (только у его ангела): у каждой две темы, день и ночь, персонаж своей темы; «Светлая /
+    Тёмная тема» в его «Пуске» переключает их (omarchy-angelos daynight)."""
     v = {}
     for key, pr in PAIRS.items():
         lt, dk = pr["light"], pr["dark"]
-        look = {"lightRig": lt["id"], "darkRig": dk["id"], "lightTheme": "angelos-" + lt["id"],
-                "darkTheme": "angelos-" + dk["id"], "hellLook": pair_hell(dk["role"], dk["circle"]),
-                "lines": LINES.get(key, {})}
+        ln = LINES.get(key, {})
+        both = {"lightTheme": "angelos-" + lt["id"], "darkTheme": "angelos-" + dk["id"], "noHell": True,
+                "darkRig": "", "hellLook": None}
         v[lt["id"]] = {"title": lt["title"], "mode": lt["mode"], "realm": "heaven", "mascot": lt["id"], "pair": key,
-                       "pairLook": look, "pal": pair_pal(lt["role"], lt["mode"]), "localWalls": lt["walls"]}
-        ci = dict(look["hellLook"], pictures=[])
-        dpal = pair_pal(dk["role"], dk["mode"])
-        hp = look["hellLook"]["palette"]
-        dpal.update({k: hp[k] for k in ("blood", "ember", "flame", "gold", "rim", "plate")})
-        v[dk["id"]] = {"title": dk["title"], "mode": dk["mode"], "realm": "hell", "mascot": dk["id"], "pair": key,
-                       "pairLook": look, "circle": dk["id"], "circleInfo": ci, "pal": dpal,
-                       "localWalls": dk["walls"]}
+                       "pairLook": dict(both, lightRig=lt["id"], lines={"angel": ln.get("angel", {}), "angelChatter": ln.get("angelChatter", [])}),
+                       "pal": pair_pal(lt["role"], lt["mode"]), "localWalls": lt["walls"]}
+        v[dk["id"]] = {"title": dk["title"], "mode": dk["mode"], "realm": "heaven", "mascot": dk["id"], "pair": key,
+                       "pairLook": dict(both, lightRig=dk["id"], lines=dark_as_own(ln)),
+                       "pal": pair_pal(dk["role"], dk["mode"]), "localWalls": dk["walls"]}
     return v
 
 
@@ -234,7 +245,7 @@ def palette(v):
         "keyword": r(h["accent"]), "string": r(a[2]), "number": r(a[6]),
         "type": r(h["accent2"]), "function": r(h["accent4"] if delta_e(h["accent4"], h["accent"]) >= 8 else nb.mix(h["accent2"], h["text"], 0.5)), "property": r(nb.mix(h["text"], h["textDim"], 0.5)),
         "special": r(a[9]), "constant": r(h["accent3"]), "ansi_yellow": r(a[3]),
-        "ansi16": list(a), "min_de": 0 if t["realm"] == "hell" else 3 if t.get("pair") else 6,
+        "ansi16": list(a), "min_de": 0 if t["realm"] == "hell" or (t.get("pair") and t["mode"] == "dark") else 3 if t.get("pair") else 6,
     }
     if light:
         p["light_mode_file"] = True

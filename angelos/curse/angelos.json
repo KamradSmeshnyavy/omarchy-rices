@@ -3,9 +3,9 @@
  "variant": "curse",
  "title": "AngelOS Curse",
  "mode": "dark",
- "realm": "hell",
+ "realm": "heaven",
  "mascot": "curse",
- "circle": "curse",
+ "circle": "",
  "font": "Pixeloid Sans",
  "body": "CozetteVector",
  "mono": "Pixeloid Mono",
@@ -30,227 +30,41 @@
   "shadow": "#000000",
   "title1": "#b6ff3a",
   "title2": "#5a8a2a",
-  "selectText": "#070b08",
-  "blood": "#5a1a2a",
-  "ember": "#b6ff3a",
-  "flame": "#5a8a2a",
-  "gold": "#c9c35a",
-  "rim": "#4e7025",
-  "plate": "#0a100c"
- },
- "circleInfo": {
-  "n": 1,
-  "name": {
-   "ru": "Проклятие",
-   "en": "Curse"
-  },
-  "where": {
-   "ru": "Котёл кипит. Вороны считают твои ошибки.",
-   "en": "The cauldron boils. Ravens count your mistakes."
-  },
-  "bar": {
-   "texture": "water",
-   "colors": [
-    "#050805",
-    "#0a120b",
-    "#122016",
-    "#2f5a2e"
-   ],
-   "scale": 11,
-   "crack": 0.3,
-   "glow": 0.25,
-   "seed": 13
-  },
-  "labels": {
-   "cpu": {
-    "ru": "варево",
-    "en": "brew"
-   },
-   "gpu": {
-    "ru": "туман",
-    "en": "fog"
-   },
-   "ram": {
-    "ru": "кости",
-    "en": "bones"
-   },
-   "vram": {
-    "ru": "котёл",
-    "en": "cauldron"
-   }
-  }
+  "selectText": "#070b08"
  },
  "pair": "witch",
  "pairLook": {
-  "lightRig": "witch",
-  "darkRig": "curse",
   "lightTheme": "angelos-witch",
   "darkTheme": "angelos-curse",
-  "hellLook": {
-   "n": 1,
-   "name": {
-    "ru": "Проклятие",
-    "en": "Curse"
-   },
-   "where": {
-    "ru": "Котёл кипит. Вороны считают твои ошибки.",
-    "en": "The cauldron boils. Ravens count your mistakes."
-   },
-   "palette": {
-    "body": "#070b08",
-    "plate": "#0a100c",
-    "face": "#0e1610",
-    "faceAlt": "#16231a",
-    "sunken": "#050806",
-    "edge": "#030403",
-    "hi": "#334134",
-    "lo": "#040705",
-    "rim": "#4e7025",
-    "text": "#d6e8c8",
-    "textDim": "#7f9a72",
-    "accent": "#b6ff3a",
-    "blood": "#5a1a2a",
-    "ember": "#b6ff3a",
-    "flame": "#5a8a2a",
-    "gold": "#c9c35a"
-   },
-   "bar": {
-    "texture": "water",
-    "colors": [
-     "#050805",
-     "#0a120b",
-     "#122016",
-     "#2f5a2e"
-    ],
-    "scale": 11,
-    "crack": 0.3,
-    "glow": 0.25,
-    "seed": 13
-   },
-   "labels": {
-    "cpu": {
-     "ru": "варево",
-     "en": "brew"
-    },
-    "gpu": {
-     "ru": "туман",
-     "en": "fog"
-    },
-    "ram": {
-     "ru": "кости",
-     "en": "bones"
-    },
-    "vram": {
-     "ru": "котёл",
-     "en": "cauldron"
-    }
-   }
-  },
+  "noHell": true,
+  "darkRig": "",
+  "hellLook": null,
+  "lightRig": "curse",
   "lines": {
    "angel": {
     "who": [
-     "Я ведьмочка-стажёр. Варю зелья, летаю на метле, иногда поджигаю шляпу. Живу в углу твоего экрана.",
-     "I'm a witch in training. I brew potions, fly a broom, sometimes set my hat on fire. I live in the corner of your screen."
+     "Проклятие. Всё, что она недоварила, недоговорила и недоколдовала. Оно копилось. Вот я.",
+     "The Curse. Everything she under-brewed, half-said and half-cast. It piled up. Here I am."
     ],
     "hello": [
-     "Привет! Котёл как раз закипел ♡",
-     "Hi! The cauldron just came to a boil ♡"
+     "Кар.",
+     "Caw."
     ],
     "grab": [
      [
-      "Эй! Метлу отпусти!",
-      "Hey! Let go of the broom!"
+      "Руки прочь, а то прорастут грибы.",
+      "Hands off, or mushrooms will sprout."
      ],
      [
-      "Шляпа! Шляпа упадёт!",
-      "My hat! My hat will fall!"
-     ],
-     [
-      "Только не вниз — там Проклятие варится!",
-      "Not down there — the Curse is brewing!"
+      "Ещё раз — и проклятие на мышь. Двойной клик будет тройным.",
+      "Once more and I curse the mouse. Double clicks will be triple."
      ]
     ],
     "phew": [
-     "Фух… Чуть зелье не пролила.",
-     "Phew… nearly spilled the potion."
-    ],
-    "back": [
-     "Я вернулась! ♡ Отмыла котёл после неё: всё, что она наколдовала, расколдовано.",
-     "I'm back! ♡ I scrubbed the cauldron after her: everything she hexed is unhexed."
-    ],
-    "backClean": [
-     "Я вернулась! ♡ Вороны улетели, звёзды на месте.",
-     "I'm back! ♡ The ravens flew off, the stars are in place."
+     "Я и так со дна котла, умник.",
+     "I'm already from the bottom of the cauldron, smart one."
     ],
     "summoned": [
-     [
-      "Звал? Прилетела на метле ♡",
-      "You called? Flew in on my broom ♡"
-     ],
-     [
-      "Я тут! Котёл с собой ♡",
-      "Here! Brought the cauldron ♡"
-     ]
-    ],
-    "how": [
-     "Отлично! Зелье бодрости почти готово. Хочешь каплю?",
-     "Great! The pep potion's nearly done. Want a drop?"
-    ],
-    "hell": [
-     "Не скидывай меня в котёл… Там проснётся Проклятие. Она — я, только злая и в тумане.",
-     "Don't drop me in the cauldron… the Curse wakes up there. She's me, only mean and in the fog."
-    ],
-    "love": [
-     "И я тебя! Это не приворот, честно.",
-     "Love you too! It's not a love spell, honest."
-    ],
-    "thanks": [
-     "Всегда пожалуйста ♡ Абракадабра!",
-     "Any time ♡ Abracadabra!"
-    ]
-   },
-   "angelChatter": [
-    [
-     "Я тут посчитала: твой компьютер — самое сильное заклинание, которое я видела. Он даже думает.",
-     "I worked it out: your computer is the strongest spell I've ever seen. It even thinks."
-    ],
-    [
-     "Если что-то пропало из меню — это не я. Наверное. Ну, может, немножко я.",
-     "If something vanished from a menu, it wasn't me. Probably. Well, maybe a little."
-    ],
-    [
-     "Звёзды сегодня ровные. Хороший вечер для зелий.",
-     "The stars are even tonight. A good evening for potions."
-    ],
-    [
-     "Моя шляпа старше меня. И умнее. Но я её не слушаю.",
-     "My hat is older than me. And smarter. But I don't listen to it."
-    ],
-    [
-     "Корень мандрагоры и кофе — мой завтрак. Не повторяй.",
-     "Mandrake root and coffee — my breakfast. Don't try it at home."
-    ],
-    [
-     "Хочешь, превращу курсор в лягушку? Шучу. Почти.",
-     "Want me to turn your cursor into a frog? Kidding. Mostly."
-    ]
-   ],
-   "demon": {
-    "intro": [
-     "Котёл перекипел. Ведьмочки больше нет — есть Проклятие. Туман мой, вороны мои, и ты теперь немножко мой. Хочешь её назад? Проси.",
-     "The cauldron boiled over. No more little witch — there's the Curse. The fog's mine, the ravens are mine, and you're a bit mine now. Want her back? Ask."
-    ],
-    "who": [
-     [
-      "Проклятие. Всё, что она недоварила, недоговорила и недоколдовала. Оно копилось. Вот я.",
-      "The Curse. Everything she under-brewed, half-said and half-cast. It piled up. Here I am."
-     ],
-     [
-      "Её тёмная сторона. Шляпа та же, череп мой.",
-      "Her dark side. Same hat, my skull."
-     ]
-    ],
-    "hello": [
      [
       "Кар.",
       "Caw."
@@ -264,54 +78,28 @@
       "Oh, it's you. The ravens have you on file."
      ]
     ],
-    "grab": [
-     [
-      "Руки прочь, а то прорастут грибы.",
-      "Hands off, or mushrooms will sprout."
-     ],
-     [
-      "Ещё раз — и проклятие на мышь. Двойной клик будет тройным.",
-      "Once more and I curse the mouse. Double clicks will be triple."
-     ]
-    ],
-    "drop": [
-     "Я и так со дна котла, умник.",
-     "I'm already from the bottom of the cauldron, smart one."
-    ],
-    "leave": [
-     "Ладно. Туман рассеялся. Но вороны остаются — следить.",
-     "Fine. The fog lifts. But the ravens stay — to watch."
+    "how": [
+     "Варю. Туман густой, ошибки твои — вкусные.",
+     "Brewing. The fog's thick, your mistakes taste good."
     ],
     "love": [
-     [
-      "Это у тебя приворот действует. Мой. Старый.",
-      "That's a love spell kicking in. Mine. An old one."
-     ]
+     "Это у тебя приворот действует. Мой. Старый.",
+     "That's a love spell kicking in. Mine. An old one."
     ],
     "thanks": [
-     [
-      "Не благодари проклятия. Они обидчивые.",
-      "Don't thank curses. They're touchy."
-     ]
+     "Не благодари проклятия. Они обидчивые.",
+     "Don't thank curses. They're touchy."
     ],
-    "how": [
-     [
-      "Варю. Туман густой, ошибки твои — вкусные.",
-      "Brewing. The fog's thick, your mistakes taste good."
-     ]
+    "back": [
+     "Котёл перекипел. Ведьмочки больше нет — есть Проклятие. Туман мой, вороны мои, и ты теперь немножко мой. Хочешь её назад? Проси.",
+     "The cauldron boiled over. No more little witch — there's the Curse. The fog's mine, the ravens are mine, and you're a bit mine now. Want her back? Ask."
     ],
-    "hints": [
-     [
-      "Хочешь ведьмочку назад? Попроси меня. Три раза. С правильной интонацией.",
-      "Want the little witch back? Ask me. Three times. With the right intonation."
-     ],
-     [
-      "У тебя %1 из %2 просьб. Вороны считают.",
-      "You're at %1 of %2 pleas. The ravens are counting."
-     ]
+    "backClean": [
+     "Котёл перекипел. Ведьмочки больше нет — есть Проклятие. Туман мой, вороны мои, и ты теперь немножко мой. Хочешь её назад? Проси.",
+     "The cauldron boiled over. No more little witch — there's the Curse. The fog's mine, the ravens are mine, and you're a bit mine now. Want her back? Ask."
     ]
    },
-   "demonChatter": [
+   "angelChatter": [
     [
      "Вороны говорят, у тебя открыто слишком много вкладок. Я с ними согласна.",
      "The ravens say you have too many tabs open. I agree with them."
@@ -341,10 +129,8 @@
   "--colors",
   "{\"accent\": \"#b6ff3a\", \"accent2\": \"#5a8a2a\", \"accent3\": \"#e9d050\", \"dim\": \"#7f9a72\", \"pink\": \"#d0ff7f\", \"lilac\": \"#94b375\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
   "--emblem",
-  "",
+  "star",
   "--anim",
-  "0",
-  "--hell",
-  "{\"style\": \"stream\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\", \"anim\": 0, \"circle\": \"curse\", \"number\": 1, \"roman\": \"I\", \"name\": \"Проклятие\", \"where\": \"Котёл кипит. Вороны считают твои ошибки.\", \"circleWord\": \"Круг\", \"labels\": {\"cpu\": \"варево\", \"gpu\": \"туман\", \"ram\": \"кости\", \"vram\": \"котёл\"}, \"keys\": \"#b6ff3a\", \"title\": \"#d6e8c8\", \"dim\": \"#7f9a72\", \"logo\": {\"rows\": [\"...x.....#.........\", \"..xwx...#w#........\", \"...x....#y#........\", \".......#yyy#.......\", \".....##yyyyy##.....\", \"....#yyyywyyyy#....\", \".....##yyyyy##.....\", \".......#yyy#.......\", \"........#y#.....x..\", \"........#y#....xwx.\", \".........#.......x.\"], \"palette\": {\"#\": \"#53751c\", \"o\": \"#b6ff3a\", \"x\": \"#5a1a2a\", \"y\": \"#5a8a2a\", \"w\": \"#d6e8c8\", \"f\": \"#7f9a72\", \"r\": \"#b6ff3a\", \"p\": \"#c4f57a\"}}}"
+  "0"
  ]
 }

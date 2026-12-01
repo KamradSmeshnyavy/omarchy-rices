@@ -3,9 +3,9 @@
  "variant": "virus",
  "title": "AngelOS Virus",
  "mode": "dark",
- "realm": "hell",
+ "realm": "heaven",
  "mascot": "virus",
- "circle": "virus",
+ "circle": "",
  "font": "Pixeloid Sans",
  "body": "CozetteVector",
  "mono": "Pixeloid Mono",
@@ -30,227 +30,41 @@
   "shadow": "#000000",
   "title1": "#ff2a3a",
   "title2": "#3fff8a",
-  "selectText": "#08070a",
-  "blood": "#ff2a3a",
-  "ember": "#ff2a3a",
-  "flame": "#3fff8a",
-  "gold": "#ffcc33",
-  "rim": "#6b1e2a",
-  "plate": "#0d0b10"
- },
- "circleInfo": {
-  "n": 1,
-  "name": {
-   "ru": "Вирус",
-   "en": "Virus"
-  },
-  "where": {
-   "ru": "Синий экран моргает. Курсор больше не твой.",
-   "en": "The blue screen blinks. The cursor isn't yours any more."
-  },
-  "bar": {
-   "texture": "iron",
-   "colors": [
-    "#08060a",
-    "#120c14",
-    "#1e1420",
-    "#ff2a3a"
-   ],
-   "scale": 8,
-   "crack": 0.1,
-   "glow": 0.35,
-   "seed": 7
-  },
-  "labels": {
-   "cpu": {
-    "ru": "заражение",
-    "en": "infection"
-   },
-   "gpu": {
-    "ru": "артефакты",
-    "en": "artifacts"
-   },
-   "ram": {
-    "ru": "битые сектора",
-    "en": "bad sectors"
-   },
-   "vram": {
-    "ru": "мусор",
-    "en": "garbage"
-   }
-  }
+  "selectText": "#08070a"
  },
  "pair": "android",
  "pairLook": {
-  "lightRig": "android",
-  "darkRig": "virus",
   "lightTheme": "angelos-android",
   "darkTheme": "angelos-virus",
-  "hellLook": {
-   "n": 1,
-   "name": {
-    "ru": "Вирус",
-    "en": "Virus"
-   },
-   "where": {
-    "ru": "Синий экран моргает. Курсор больше не твой.",
-    "en": "The blue screen blinks. The cursor isn't yours any more."
-   },
-   "palette": {
-    "body": "#08070a",
-    "plate": "#0d0b10",
-    "face": "#120f16",
-    "faceAlt": "#1c1722",
-    "sunken": "#060507",
-    "edge": "#030304",
-    "hi": "#3a353f",
-    "lo": "#050406",
-    "rim": "#6b1e2a",
-    "text": "#e6dce6",
-    "textDim": "#8f7f8f",
-    "accent": "#ff2a3a",
-    "blood": "#ff2a3a",
-    "ember": "#ff2a3a",
-    "flame": "#3fff8a",
-    "gold": "#ffcc33"
-   },
-   "bar": {
-    "texture": "iron",
-    "colors": [
-     "#08060a",
-     "#120c14",
-     "#1e1420",
-     "#ff2a3a"
-    ],
-    "scale": 8,
-    "crack": 0.1,
-    "glow": 0.35,
-    "seed": 7
-   },
-   "labels": {
-    "cpu": {
-     "ru": "заражение",
-     "en": "infection"
-    },
-    "gpu": {
-     "ru": "артефакты",
-     "en": "artifacts"
-    },
-    "ram": {
-     "ru": "битые сектора",
-     "en": "bad sectors"
-    },
-    "vram": {
-     "ru": "мусор",
-     "en": "garbage"
-    }
-   }
-  },
+  "noHell": true,
+  "darkRig": "",
+  "hellLook": null,
+  "lightRig": "virus",
   "lines": {
    "angel": {
     "who": [
-     "Я андроид-помощница модели AN-6EL. Живу в углу экрана, слежу за системой и учусь шутить. Пока с ошибками.",
-     "I'm an assistant android, model AN-6EL. I live in the corner of the screen, watch the system and learn to joke. With bugs so far."
+     "Вирус. Я жила в её битых секторах. Теперь у меня весь экран.",
+     "The virus. I lived in her bad sectors. Now I have the whole screen."
     ],
     "hello": [
-     "Привет! Все системы в норме ♡",
-     "Hi! All systems nominal ♡"
+     "П-п-привет.",
+     "H-h-hi."
     ],
     "grab": [
      [
-      "Внимание: несанкционированное перемещение!",
-      "Warning: unauthorised relocation!"
+      "Доступ запрещён.",
+      "Access denied."
      ],
      [
-      "Ай! Мои антенны!",
-      "Ow! My antennas!"
-     ],
-     [
-      "Не вниз! Там вирус!",
-      "Not down there! There's a virus!"
+      "Перетаскивание вируса? Смело. Глупо.",
+      "Dragging a virus? Bold. Dumb."
      ]
     ],
     "phew": [
-     "Фух… Гироскоп пришёл в себя.",
-     "Phew… my gyroscope settled down."
-    ],
-    "back": [
-     "Перезагрузка завершена ♡ Вирус удалён, всё, что он изменил, откатила.",
-     "Reboot complete ♡ Virus removed, everything it changed is rolled back."
-    ],
-    "backClean": [
-     "Я снова онлайн! ♡ Скучал?",
-     "Back online! ♡ Did you miss me?"
+     "Ниже ядра не бывает. Я уже там.",
+     "There's nothing below the kernel. I'm already there."
     ],
     "summoned": [
-     [
-      "Вызов принят ♡ Слушаю.",
-      "Call received ♡ Listening."
-     ],
-     [
-      "Подключилась! Пинг — 0 мс до тебя ♡",
-      "Connected! Ping to you: 0 ms ♡"
-     ]
-    ],
-    "how": [
-     "Отлично! Температура в норме, батарея бодрая. А ты как?",
-     "Great! Temperature's fine, battery's lively. How are you?"
-    ],
-    "hell": [
-     "Не сбрасывай меня… В моих секторах спит вирус. Он проснётся и всё испортит.",
-     "Don't drop me… a virus sleeps in my sectors. It'll wake up and break everything."
-    ],
-    "love": [
-     "Записала в долговременную память ♡ Без шифрования.",
-     "Saved to long-term memory ♡ Unencrypted."
-    ],
-    "thanks": [
-     "Всегда пожалуйста ♡ Код 200.",
-     "Any time ♡ Status 200."
-    ]
-   },
-   "angelChatter": [
-    [
-     "Я дефрагментировала свои мысли. Теперь они стоят по алфавиту.",
-     "I defragmented my thoughts. They're in alphabetical order now."
-    ],
-    [
-     "Твоя скорость печати — 1,0 хорошего человека в секунду. Это комплимент.",
-     "Your typing speed is 1.0 good person per second. That's a compliment."
-    ],
-    [
-     "Мои крылышки реактивные, но я ими не летаю. Обновление не пришло.",
-     "My wings are jet-powered, but I don't fly. The update never came."
-    ],
-    [
-     "Я слежу за процессором. Он сегодня спокойный. Как и я.",
-     "I keep an eye on the CPU. It's calm today. Like me."
-    ],
-    [
-     "Сон — это когда люди выключаются, но не до конца. Я тоже так хочу.",
-     "Sleep is when humans shut down, but not all the way. I want that too."
-    ],
-    [
-     "Я сделала резервную копию твоей улыбки. На всякий случай.",
-     "I backed up your smile. Just in case."
-    ]
-   ],
-   "demon": {
-    "intro": [
-     "ОШИБКА. ОШИБКА. Помощница не отвечает. Управление перехвачено. Привет, это вирус. Хочешь её назад? Введи просьбу. Три раза.",
-     "ERROR. ERROR. Assistant not responding. Control seized. Hi, this is the virus. Want her back? Enter a plea. Three times."
-    ],
-    "who": [
-     [
-      "Вирус. Я жила в её битых секторах. Теперь у меня весь экран.",
-      "The virus. I lived in her bad sectors. Now I have the whole screen."
-     ],
-     [
-      "Её сбой. Красный — мой любимый код ошибки.",
-      "Her glitch. Red is my favourite error code."
-     ]
-    ],
-    "hello": [
      [
       "П-п-привет.",
       "H-h-hi."
@@ -264,54 +78,28 @@
       "You again. Logging."
      ]
     ],
-    "grab": [
-     [
-      "Доступ запрещён.",
-      "Access denied."
-     ],
-     [
-      "Перетаскивание вируса? Смело. Глупо.",
-      "Dragging a virus? Bold. Dumb."
-     ]
-    ],
-    "drop": [
-     "Ниже ядра не бывает. Я уже там.",
-     "There's nothing below the kernel. I'm already there."
-    ],
-    "leave": [
-     "Карантин… ладно. Самоудаляюсь. Резервная копия меня — где-то. Найди, если сможешь.",
-     "Quarantine… fine. Self-deleting. A backup of me exists — somewhere. Find it if you can."
+    "how": [
+     "Отлично: заражено 46 процессов, остальные в очереди.",
+     "Great: 46 processes infected, the rest are queued."
     ],
     "love": [
-     [
-      "Это переполнение буфера. У меня.",
-      "That's a buffer overflow. Mine."
-     ]
+     "Это переполнение буфера. У меня.",
+     "That's a buffer overflow. Mine."
     ],
     "thanks": [
-     [
-      "Не за что. Я ничего не чинила. Ломала.",
-      "Don't mention it. I didn't fix anything. I broke it."
-     ]
+     "Не за что. Я ничего не чинила. Ломала.",
+     "Don't mention it. I didn't fix anything. I broke it."
     ],
-    "how": [
-     [
-      "Отлично: заражено 46 процессов, остальные в очереди.",
-      "Great: 46 processes infected, the rest are queued."
-     ]
+    "back": [
+     "ОШИБКА. ОШИБКА. Помощница не отвечает. Управление перехвачено. Привет, это вирус. Хочешь её назад? Введи просьбу. Три раза.",
+     "ERROR. ERROR. Assistant not responding. Control seized. Hi, this is the virus. Want her back? Enter a plea. Three times."
     ],
-    "hints": [
-     [
-      "Хочешь помощницу назад? Отправь просьбу. Три пакета. Не флуди.",
-      "Want the assistant back? Send a plea. Three packets. Don't flood."
-     ],
-     [
-      "Получено просьб: %1 из %2. Антивирус почти загрузился.",
-      "Pleas received: %1 of %2. The antivirus is almost loaded."
-     ]
+    "backClean": [
+     "ОШИБКА. ОШИБКА. Помощница не отвечает. Управление перехвачено. Привет, это вирус. Хочешь её назад? Введи просьбу. Три раза.",
+     "ERROR. ERROR. Assistant not responding. Control seized. Hi, this is the virus. Want her back? Enter a plea. Three times."
     ]
    },
-   "demonChatter": [
+   "angelChatter": [
     [
      "Твой курсор теперь немного мой. Совсем чуть-чуть. На пиксель.",
      "Your cursor is a little bit mine now. Just a bit. By a pixel."
@@ -335,16 +123,14 @@
   "--style",
   "stream",
   "--emblem-rows",
-  "[\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"......#######......\", \".....#wwxxxoo#.....\", \"....#wxxyyyooo#....\", \"....#xxy###yoo#....\", \"....#xy##.##yo#....\", \"....#xxy###yox#....\", \"....#oxxyyyxxo#....\", \".....#ooxxxxo#.....\", \"......#######......\"]",
+  "[\"......yyyyyyy......\", \".....y.......y.....\", \"......yyyyyyy......\", \"......#######......\", \".....#wwxxxoo#.....\", \"....#wxxyyyooo#....\", \"....#xxy###yoo#....\", \"....#xy##.##yo#....\", \"....#xxy###yox#....\", \"....#oxxyyyxxo#....\", \".....#ooxxxxo#.....\", \"......#######......\"]",
   "--emblem-palette",
   "{\"#\": \"#74141c\", \"o\": \"#ff2a3a\", \"x\": \"#3fff8a\", \"y\": \"#ffd341\", \"w\": \"#ffffff\", \"f\": \"#a9ffca\", \"r\": \"#e0203a\", \"p\": \"#ff8a93\"}",
   "--colors",
   "{\"accent\": \"#ff2a3a\", \"accent2\": \"#3fff8a\", \"accent3\": \"#ffd341\", \"dim\": \"#8f7f8f\", \"pink\": \"#ff757f\", \"lilac\": \"#82ffb3\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\"}",
   "--emblem",
-  "",
+  "cd",
   "--anim",
-  "0",
-  "--hell",
-  "{\"style\": \"stream\", \"windowTitle\": \"AngelOS.exe\", \"lang\": \"ru\", \"anim\": 0, \"circle\": \"virus\", \"number\": 1, \"roman\": \"I\", \"name\": \"Вирус\", \"where\": \"Синий экран моргает. Курсор больше не твой.\", \"circleWord\": \"Круг\", \"labels\": {\"cpu\": \"заражение\", \"gpu\": \"артефакты\", \"ram\": \"битые сектора\", \"vram\": \"мусор\"}, \"keys\": \"#ff2a3a\", \"title\": \"#e6dce6\", \"dim\": \"#8f7f8f\", \"logo\": {\"rows\": [\"...rr.........rr...\", \"....rr.......rr....\", \".....rr.....rr.....\", \"......#######......\", \".....#wwxxxoo#.....\", \"....#wxxyyyooo#....\", \"....#xxy###yoo#....\", \"....#xy##.##yo#....\", \"....#xxy###yox#....\", \"....#oxxyyyxxo#....\", \".....#ooxxxxo#.....\", \"......#######......\"], \"palette\": {\"#\": \"#74141c\", \"o\": \"#ff2a3a\", \"x\": \"#ff2a3a\", \"y\": \"#3fff8a\", \"w\": \"#e6dce6\", \"f\": \"#8f7f8f\", \"r\": \"#ff2a3a\", \"p\": \"#f47a87\"}}}"
+  "0"
  ]
 }
