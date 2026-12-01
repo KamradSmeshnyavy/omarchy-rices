@@ -172,6 +172,7 @@ modules/mac/MacSpotlight.qml
 modules/mac/qmldir
 modules/notifications/NotificationCard.qml
 modules/notifications/qmldir
+modules/osd/AngOsdCard.qml
 modules/osd/Osd.qml
 modules/osd/qmldir
 modules/qmldir
