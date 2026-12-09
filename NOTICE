@@ -28,6 +28,10 @@ Colours and looks ported from (palettes and forms re-made here; their own files 
                  Doré, Martin, Bosch) are downloaded at build time, not in git.
   Rumda        — github.com/hexonide/rumda (look only)
   Cozytile     — github.com/Darkkal44/Cozytile (look only)
+  Mono         — github.com/agridyne/dotfiles-dt (look only: the repository has no licence and no code of its own,
+                 only KDE plugin settings and a screenshot; everything here is written from scratch). Its palette
+                 comes from github.com/pwyde/monochrome-kde (GPL-3.0). His wallpapers (desktophut.com: Synthwave
+                 Dreamwave Girl, Digital Gaze) are downloaded and desaturated at build time, not in git.
 
 Own rices (no upstream): Quest, Cozy Room, Handheld, Fantasy (pixel/kit.py, sprites, scenes and the shell parts are
 own work). Their four-tone (handheld/build.py) and sixteen-colour (fantasy/build.py) palettes come from Lospec
