@@ -1,5 +1,8 @@
--- Mono: серая рамка, неактивные — тёмные (omarchy-themes/rices/mono/build.py).
+-- Mono: окна как KWin у него — без рамки (рамку убирает стиль Customizer, borderSize 0; цвета — на случай, если
+-- её включат), а размытие под полупрозрачными окнами притемнено, чтобы светлые обои их не высветляли
+-- (omarchy-themes/rices/mono/build.py).
 hl.config({
 	general = { col = { active_border = "rgba(6e6e70ff)", inactive_border = "rgba(323234aa)" } },
 	group = { col = { border_active = "rgba(6e6e70ff)", border_inactive = "rgba(323234aa)" } },
+	decoration = { blur = { brightness = 0.55, contrast = 0.95 } },
 })

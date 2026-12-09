@@ -144,10 +144,13 @@ def plain(dst):
 def hypr_lua():
     """Окна как Breeze у него: тонкая серая рамка, неактивные — почти фон."""
     on, off = T["border_on"].lstrip("#"), T["border_off"].lstrip("#")
-    return f"""-- Mono: серая рамка, неактивные — тёмные (omarchy-themes/rices/mono/build.py).
+    return f"""-- Mono: окна как KWin у него — без рамки (рамку убирает стиль Customizer, borderSize 0; цвета — на случай, если
+-- её включат), а размытие под полупрозрачными окнами притемнено, чтобы светлые обои их не высветляли
+-- (omarchy-themes/rices/mono/build.py).
 hl.config({{
 	general = {{ col = {{ active_border = "rgba({on}ff)", inactive_border = "rgba({off}aa)" }} }},
 	group = {{ col = {{ border_active = "rgba({on}ff)", border_inactive = "rgba({off}aa)" }} }},
+	decoration = {{ blur = {{ brightness = 0.55, contrast = 0.95 }} }},
 }})
 """
 
@@ -183,6 +186,16 @@ def make(v, out=None, name=None):
     open(f, "w").write("\n".join(lines))
     open(os.path.join(out, "hyprland.lua"), "w").write(hypr_lua())
     open(os.path.join(out, "apps", "fastfetch.jsonc"), "w").write(FASTFETCH)
+    # терминал как его cool-retro-term: шейдер kitty (kitty/mono-crt.*) и прозрачный фон
+    import shutil
+    kdir = os.path.join(out, "kitty")
+    os.makedirs(kdir, exist_ok=True)
+    for f in ("mono-crt.slang", "mono-crt.pipeline"):
+        shutil.copyfile(os.path.join(HERE, "kitty", f), os.path.join(kdir, f))
+    with open(os.path.join(out, "kitty.conf"), "a") as f:
+        f.write("\n# Mono: его cool-retro-term «Monochrome» — прозрачность и CRT-шейдер (omarchy-themes/rices/mono/kitty)\n"
+                "background_opacity 0.85\n"
+                f"custom_shaders ~/.config/omarchy/themes/{p['name']}/kitty/mono-crt.pipeline\n")
 
 
 # omarchy-rice-dynamic
