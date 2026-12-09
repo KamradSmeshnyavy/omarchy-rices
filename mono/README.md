@@ -15,18 +15,22 @@ match the screenshot and his settings.
   `0-original.mp4` — the girl in a VR helmet (Synthwave Dreamwave Girl, blue in the original, grey on his screenshot),
   `0r-gaze.mp4` — Digital Gaze; `0r-still.jpg` — a still for the lock screen and the Still profile;
   `1-mono.png` — an own graphite screen without someone else's art.
-- **Top bar** (his Panel Colorizer islands): every module its own dark island with steel-blue lines above and below —
-  CPU graph, ring gauges CPU / RAM / disk / network, a long light fill with the workspaces and the window title,
-  Omarchy menu, night light, the CatWalk cat (asleep below 15 % CPU, walking, running), a two-line clock and the
-  control-station sliders.
-- **Bottom panel**: grey islands — app menu, pinned apps with greyscale icons, tray, trash, settings.
-- **Desktop**: the Kurve visualizer (cava blocks from the left edge), his binary BCD clock (HH MM SS × 8 4 2 1) and a
-  YoRHa-style HUD on the right with real CPU / RAM / GPU / Wi-Fi data and CPU / GPU temperatures.
-- **Super+M** — a HUD terminal «BUNKER_CONTROL // STATION 01»: sections are HUD rows, the chosen one unfolds below
-  with a typed heading; sliders `[|||....]`, toggles `[ ON ]` / `[ OFF ]`, all from the keyboard.
-- **Dashboard** — his HUD over the whole screen; **player** (Super+Alt+M), **OSD**, **notifications**, **launcher**,
-  **lock screen** — in the same islands; JetBrains Mono everywhere (font profile `mono`), KWin-like Scale / Slide
-  animations, desaturated blur.
+- **Top bar** — transparent, with dark pills as on his video (the steel-blue islands of his GitHub screenshot were
+  only Panel Colorizer's edit mode): a CPU graph and four rings (CPU / disk / RAM / network) on the left; the
+  night-light moon, the sleeping CatWalk cat (it runs under load) and a two-line clock, then the control-station
+  sliders on the right.
+- **Bottom panel** — transparent with pills: app menu and pinned apps on the left, the workspace's windows in the
+  middle, the tray with sound / Bluetooth / Wi-Fi, trash and settings on the right.
+- **Desktop**: the Kurve visualizer (square cava blocks along the whole left edge), his binary BCD clock
+  (HH MM SS × 8 4 2 1) and the YoRHa-style HUD on the right (spinning `[ | ]`, changing pod programme and status
+  such as «CRITICAL CHECK REQUIRED», real CPU / RAM / GPU / Wi-Fi data, CPU / GPU temperatures).
+- **Super+M** — his KDE Control Station under the sliders: user card and power, Wi-Fi / Bluetooth tiles, display
+  brightness, Do Not Disturb / Stay Awake / Night Light / Dark Theme, volume, the player; Wi-Fi, Bluetooth and the
+  volume arrow open their lists in place.
+- **Lock screen** — his Plasma lock: a frame of the Digital Gaze video, a big translucent clock and date, a round
+  avatar, the password field with an eye and an arrow, what is playing, Sleep / Switch User.
+- **Dashboard**, **player** (Super+Alt+M), **OSD**, **notifications**, **launcher** — in the same greys;
+  JetBrains Mono everywhere, standard fastfetch, see-through windows over a desaturated blur.
 
 ## Profiles
 

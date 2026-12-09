@@ -118,6 +118,10 @@ def walls(out_dir):
     if os.path.isfile(src) and not os.path.isfile(still):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "4", "-i", src, "-frames:v", "1", "-q:v", "2",
                         still], check=False)
+    gaze, gstill = os.path.join(out_dir, "0r-gaze.mp4"), os.path.join(out_dir, "0r-gaze-still.jpg")
+    if os.path.isfile(gaze) and not os.path.isfile(gstill):  # глаз — фон его экрана блокировки
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "3", "-i", gaze, "-frames:v", "1", "-q:v", "2",
+                        gstill], check=False)
     plain(os.path.join(out_dir, "1-mono.png"))
 
 
@@ -150,26 +154,13 @@ hl.config({{
 
 FASTFETCH = """{
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  "logo": { "type": "builtin", "source": "arch_small", "color": { "1": "white", "2": "90" },
-            "padding": { "top": 1, "left": 2, "right": 4 } },
-  "display": { "separator": " : ", "color": { "keys": "97", "title": "white", "separator": "90" },
-               "key": { "width": 11 } },
+  "logo": { "type": "builtin", "source": "arch", "color": { "1": "white", "2": "white" },
+            "padding": { "top": 1, "left": 2, "right": 6 } },
+  "display": { "separator": ": ", "color": { "keys": "white", "title": "white" } },
   "modules": [
-    { "type": "title", "format": "BUNKER_LINK : ESTABLISHED [ | ]" },
-    "break",
-    { "type": "os", "key": "UNIT_ID" },
-    { "type": "kernel", "key": "CORE" },
-    { "type": "wm", "key": "POD_PROG" },
-    { "type": "shell", "key": "SHELL" },
-    { "type": "terminal", "key": "TERMINAL" },
-    { "type": "uptime", "key": "UPTIME" },
-    "break",
-    { "type": "cpu", "key": "CPU_LOAD", "format": "{name}" },
-    { "type": "gpu", "key": "GPU_LOAD", "format": "{name}" },
-    { "type": "memory", "key": "RAM_USE" },
-    { "type": "disk", "key": "DISK", "folders": "/" },
-    "break",
-    { "type": "custom", "format": "\\u001b[97m[ ALL SYSTEMS NOMINAL ]" }
+    "title", "separator", "os", "host", "kernel", "uptime", "packages", "shell", "display", "de", "wm", "wmtheme",
+    "theme", "icons", "font", "cursor", "terminal", "cpu", "gpu", "memory", "swap", "disk", "localip", "locale",
+    "break", { "type": "colors", "symbol": "block" }
   ]
 }
 """
