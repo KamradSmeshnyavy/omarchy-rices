@@ -188,8 +188,10 @@ def make(v, out=None, name=None):
     open(os.path.join(out, "apps", "fastfetch.jsonc"), "w").write(FASTFETCH)
     # терминал как его cool-retro-term: прозрачный фон; CRT-шейдер подключает omarchy-mono-crt (~/.config/kitty/shader.conf)
     with open(os.path.join(out, "kitty.conf"), "a") as f:
-        f.write("\n# Mono: прозрачность его cool-retro-term; CRT-шейдер — omarchy-mono-crt (rices/mono/crt.py)\n"
-                "background_opacity 0.85\n")
+        # 1.0: просвечивание даёт только прозрачность окон Hyprland 0.88 — фон почти сплошной, как на его видео (замер по кадрам:
+        # его терминал ≈ #1e1e20–#252525 при любых обоях; 0.85 просвечивал вдвое сильнее)
+        f.write("\n# Mono: тёмный почти сплошной фон, как его cool-retro-term на видео; CRT-шейдер — omarchy-mono-crt (rices/mono/crt.py)\n"
+                "background_opacity 1.0\n")
 
 
 # omarchy-rice-dynamic

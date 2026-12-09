@@ -40,9 +40,19 @@ static const float3 spiral[12] = {
     float3(-1.5736713846521535, -3.0860263079123245, 0.2886751345948129)
 };
 
+// целочисленный хэш (PCG): у sin()-хэша на больших аргументах (пиксель × 78 + время) float32 теряет точность —
+// шум превращался в ступени яркости вдоль наклонных линий (видимая косая полоса через весь терминал)
+uint
+pcg(uint v) {
+    uint state = v * 747796405u + 2891336453u;
+    uint word = ((state >> ((state >> 28u) + 4u)) ^ state) * 277803737u;
+    return (word >> 22u) ^ word;
+}
+
 float
 hash(float2 p) {
-    return frac(sin(dot(p, float2(12.9898f, 78.233f))) * 43758.5453f);
+    int2 q = int2(floor(p));
+    return float(pcg(uint(q.x) ^ pcg(uint(q.y)))) * (1.0f / 4294967296.0f);
 }
 
 float
@@ -77,7 +87,7 @@ fragment_main(float4 color, KittyTextures t, KittyCustomShaderData d) {
         // бегущая полоса, зерно, мерцание
         float band = frac(time * 0.12f);
         s += exp(-abs(t.pos.y - (1.0f - band)) * 90.0f) * GLOW_LINE * 0.25f;
-        float n = hash(t.pos * float2(d.viewport_size_pixels) + float2(time * 61.0f, time * 37.0f));
+        float n = hash(floor(t.pos * float2(d.viewport_size_pixels)) + float2(0.0f, floor(time * 30.0f) * 4099.0f));
         s += (n - 0.5f) * NOISE * 0.22f;
         s *= 1.0f + (hash(float2(floor(time * 18.0f), 3.0f)) - 0.5f) * FLICKER * 0.35f;
         return float4(clamp(s, 0.0f, 1.0f) * c.a, c.a);
