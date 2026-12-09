@@ -1,0 +1,10 @@
+{
+  "roles": {
+    "crust": "#060607",
+    "mantle": "#09090a",
+    "base": "#0d0d0e",
+    "surface0": "#161618",
+    "surface1": "#1f1f21",
+    "surface2": "#29292b"
+  }
+}

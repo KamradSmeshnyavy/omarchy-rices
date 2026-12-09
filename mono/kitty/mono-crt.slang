@@ -87,8 +87,9 @@ fragment_main(float4 color, KittyTextures t, KittyCustomShaderData d) {
         // бегущая полоса, зерно, мерцание
         float band = frac(time * 0.12f);
         s += exp(-abs(t.pos.y - (1.0f - band)) * 90.0f) * GLOW_LINE * 0.25f;
-        float n = hash(floor(t.pos * float2(d.viewport_size_pixels)) + float2(0.0f, floor(time * 30.0f) * 4099.0f));
-        s += (n - 0.5f) * NOISE * 0.22f;
+        // зерно — крупинка 2×2 пикселя (HiDPI ≈ его cool-retro-term) и вдвое слабее: мелкий белый шум был слишком заметен
+        float n = hash(floor(t.pos * float2(d.viewport_size_pixels) * 0.5f) + float2(0.0f, floor(time * 30.0f) * 4099.0f));
+        s += (n - 0.5f) * NOISE * 0.11f;
         s *= 1.0f + (hash(float2(floor(time * 18.0f), 3.0f)) - 0.5f) * FLICKER * 0.35f;
         return float4(clamp(s, 0.0f, 1.0f) * c.a, c.a);
     }

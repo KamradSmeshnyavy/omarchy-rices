@@ -14,6 +14,7 @@
 
   python3 build.py              тема
 """
+import json
 import os
 import subprocess
 import sys
@@ -141,6 +142,10 @@ def plain(dst):
     im.save(dst, optimize=True)
 
 
+STYLUS_ROLES = {"crust": "#060607", "mantle": "#09090a", "base": "#0d0d0e",
+                "surface0": "#161618", "surface1": "#1f1f21", "surface2": "#29292b"}
+
+
 def hypr_lua():
     """Окна как Breeze у него: тонкая серая рамка, неактивные — почти фон."""
     on, off = T["border_on"].lstrip("#"), T["border_off"].lstrip("#")
@@ -151,6 +156,13 @@ hl.config({{
 	general = {{ col = {{ active_border = "rgba({on}ff)", inactive_border = "rgba({off}aa)" }} }},
 	group = {{ col = {{ border_active = "rgba({on}ff)", border_inactive = "rgba({off}aa)" }} }},
 	decoration = {{ blur = {{ brightness = 0.55, contrast = 0.95 }} }},
+}})
+
+-- терминалы — сплошные, как его cool-retro-term на видео (замер по кадрам: ≈ #1e1e20–#252525 при любых обоях);
+-- иначе стоковое правило Omarchy 0.985/0.96 перемножается с прозрачностью окон Customizer и обои просвечивают
+hl.window_rule({{
+	match = {{ tag = "terminal" }},
+	opacity = "1.0 override 1.0 override",
 }})
 """
 
@@ -186,6 +198,10 @@ def make(v, out=None, name=None):
     open(f, "w").write("\n".join(lines))
     open(os.path.join(out, "hyprland.lua"), "w").write(hypr_lua())
     open(os.path.join(out, "apps", "fastfetch.jsonc"), "w").write(FASTFETCH)
+    # Stylus: фоны сайтов почти чёрные — как страницы его Zen (обои × 0.20), а не серые панели #1e1e20 (omarchy-stylus)
+    with open(os.path.join(out, "stylus.json"), "w") as f:
+        json.dump({"roles": STYLUS_ROLES}, f, indent=2)
+        f.write("\n")
     # терминал как его cool-retro-term: прозрачный фон; CRT-шейдер подключает omarchy-mono-crt (~/.config/kitty/shader.conf)
     with open(os.path.join(out, "kitty.conf"), "a") as f:
         # 1.0: просвечивание даёт только прозрачность окон Hyprland 0.88 — фон почти сплошной, как на его видео (замер по кадрам:
