@@ -1,18 +1,19 @@
 #language slang 2026
 // Mono CRT — его профиль cool-retro-term «Monochrome» (agridyne/dotfiles-dt, cool-retro-term-monochrome.json) шейдером
-// kitty (custom_shaders, kitty ≥ 0.51). Своё, по значениям профиля:
-//   burnIn 0.2   — выгорание: прошлый кадр гаснет за ~0.35 с (STAGE 0 смешивает его с текущим через persist);
-//   bloom 0.3    — свечение ярких символов (золотая спираль, как bloom.slang kitty);
-//   flickering 0.1, staticNoise 0.1, jitter 0.2, horizontalSync 0.2 — мерцание яркости, зерно, дрожание по горизонтали
-//                  и редкие сбои строчной развёртки;
-//   glowingLine 0.1 — медленно бегущая сверху вниз светлая полоса;
-//   contrast 0.75, ambientLight 0.3 — мягкий контраст и лёгкое свечение стекла к центру;
-//   screenCurvature 0, rgbShift 0, chroma 0 — без кривизны и цвета.
-// Конвейер — mono-crt.pipeline: STAGE 0 → текстура a, STAGE 1 копирует a в persist, STAGE 2 — итог на экран.
+// kitty (custom_shaders, kitty ≥ 0.51). Своё, по значениям профиля: burnIn 0.2, bloom 0.3, flickering 0.1,
+// staticNoise 0.1, jitter 0.2, horizontalSync 0.2, glowingLine 0.1, contrast 0.75, ambientLight 0.3, без кривизны.
+//
+// Два слоя (варианты — mono-crt-*.pipeline, выбор — omarchy-mono-crt):
+//   анимированный — STAGE 0 выгорание (прошлый кадр из persist гаснет поверх текущего), STAGE 1 копия кадра в persist,
+//                   STAGE 2 зерно, мерцание, дрожание, сбои развёртки, бегущая полоса; работает, пока окно в фокусе
+//                   и есть активность (или всегда — вариант always), в простое останавливается;
+//   статичный     — STAGE 3 свечение, контраст и подсветка стекла; виден всегда, но кадры рисует только когда
+//                   меняется содержимое (animation_step 0) — терминал в простое выглядит как ЭЛТ и не тратит энергию.
+// Анимированные стадии пишут прямо в backbuffer, поэтому, когда они стоят, статичная стадия берёт чистый кадр kitty.
 
 import kitty_custom_shader_types;
 
-static const int STAGE = 0;
+static const int STAGE = 3;
 static const float BURN_IN = 0.2f;
 static const float BLOOM = 0.3f;
 static const float FLICKER = 0.1f;
@@ -22,6 +23,7 @@ static const float HSYNC = 0.2f;
 static const float GLOW_LINE = 0.1f;
 static const float CONTRAST = 0.75f;
 static const float AMBIENT = 0.3f;
+static const int BLOOM_TAPS = 12;
 
 static const float3 spiral[12] = {
     float3(0.1693761725038636, 0.9855514761735895, 1.0),
@@ -54,53 +56,50 @@ fragment_main(float4 color, KittyTextures t, KittyCustomShaderData d) {
         // выгорание: прошлый кадр гаснет экспоненциально, текущий — поверх
         float4 prev = t.persist.Sample(t.pos);
         float dt = clamp(d.time_since_last_render, 0.0f, 0.5f);
-        float fade = exp(-dt / (0.05f + BURN_IN * 1.5f));
-        float3 ghost = prev.rgb * fade * 0.85f;
-        return float4(max(color.rgb, ghost), color.a);
+        // после паузы (анимация стояла) прошлый кадр устарел — не показывать его призрак
+        float fade = dt > 0.3f ? 0.0f : exp(-dt / (0.05f + BURN_IN * 1.5f));
+        return float4(max(color.rgb, prev.rgb * fade * 0.85f), color.a);
     }
     if (STAGE == 1) {
-        return t.a.Sample(t.pos);
+        return color;  // в persist — уже с выгоранием (output_texture persist, backbuffer не меняется)
+    }
+    if (STAGE == 2) {
+        float time = d.wrapped_time(3600);
+        float2 uv = t.pos;
+        float2 px = float2(1.0f) / float2(d.viewport_size_pixels);
+        // дрожание кадра и редкие сбои строчной развёртки
+        float jit = (hash(float2(floor(time * 24.0f), 1.0f)) - 0.5f) * JITTER * 1.2f * px.x;
+        float glitch = step(0.985f, hash(float2(floor(time * 6.0f), 7.0f)));
+        uv.x += jit + glitch * HSYNC * 0.004f * sin(uv.y * 60.0f + time * 20.0f);
+        float4 c = t.backbuffer.Sample(uv);
+        float a = max(c.a, 0.001f);
+        float3 s = c.rgb / a;
+        // бегущая полоса, зерно, мерцание
+        float band = frac(time * 0.12f);
+        s += exp(-abs(t.pos.y - (1.0f - band)) * 90.0f) * GLOW_LINE * 0.25f;
+        float n = hash(t.pos * float2(d.viewport_size_pixels) + float2(time * 61.0f, time * 37.0f));
+        s += (n - 0.5f) * NOISE * 0.22f;
+        s *= 1.0f + (hash(float2(floor(time * 18.0f), 3.0f)) - 0.5f) * FLICKER * 0.35f;
+        return float4(clamp(s, 0.0f, 1.0f) * c.a, c.a);
     }
 
-    float time = d.wrapped_time(3600);
-    float2 uv = t.pos;
-    float2 px = float2(1.0f) / float2(d.viewport_size_pixels);
-
-    // дрожание кадра и редкие сбои строчной развёртки
-    float jit = (hash(float2(floor(time * 24.0f), 1.0f)) - 0.5f) * JITTER * 1.2f * px.x;
-    float glitch = step(0.985f, hash(float2(floor(time * 6.0f), 7.0f)));
-    float hs = glitch * HSYNC * 0.004f * sin(uv.y * 60.0f + time * 20.0f);
-    uv.x += jit + hs;
-
-    float4 c = t.a.Sample(uv);
-
-    // свечение
+    // STAGE 3 — статичный слой: свечение, контраст, подсветка стекла
+    float2 px3 = float2(1.0f) / float2(d.viewport_size_pixels);
+    float4 c3 = color;
     float3 glow = float3(0.0f);
     [ForceUnroll]
     for (int i = 0; i < 12; i++) {
-        float3 s = spiral[i];
-        float4 sc = t.a.Sample(uv + s.xy * px * 1.6f);
-        float l = lum(sc.rgb);
-        glow += sc.rgb * l * s.z * step(0.18f, l);
+        if (i < BLOOM_TAPS) {
+            float3 sp = spiral[i];
+            float4 sc = t.backbuffer.Sample(t.pos + sp.xy * px3 * 1.6f);
+            float l = lum(sc.rgb);
+            glow += sc.rgb * l * sp.z * step(0.18f, l);
+        }
     }
-    c.rgb += glow * BLOOM * 0.35f;
-
-    // бегущая светлая полоса
-    float band = frac(time * 0.12f);
-    float line = exp(-abs(uv.y - (1.0f - band)) * 90.0f);
-    c.rgb += float3(line * GLOW_LINE * 0.25f) * c.a;
-
-    // контраст и свечение стекла к центру
-    float a = max(c.a, 0.001f);
-    float3 straight = c.rgb / a;
-    straight = (straight - 0.5f) * (0.55f + CONTRAST * 0.6f) + 0.5f;
-    float vign = 1.0f - length(t.pos - 0.5f) * 0.9f;
-    straight += AMBIENT * 0.06f * vign;
-
-    // зерно и мерцание
-    float n = hash(t.pos * float2(d.viewport_size_pixels) + float2(time * 61.0f, time * 37.0f));
-    straight += (n - 0.5f) * NOISE * 0.22f;
-    straight *= 1.0f + (hash(float2(floor(time * 18.0f), 3.0f)) - 0.5f) * FLICKER * 0.35f;
-
-    return float4(clamp(straight, 0.0f, 1.0f) * c.a, c.a);
+    c3.rgb += glow * BLOOM * 0.35f;
+    float a3 = max(c3.a, 0.001f);
+    float3 st = c3.rgb / a3;
+    st = (st - 0.5f) * (0.55f + CONTRAST * 0.6f) + 0.5f;
+    st += AMBIENT * 0.06f * (1.0f - length(t.pos - 0.5f) * 0.9f);
+    return float4(clamp(st, 0.0f, 1.0f) * c3.a, c3.a);
 }

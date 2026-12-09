@@ -1,0 +1,33 @@
+# Mono CRT (always) — его профиль cool-retro-term «Monochrome» для kitty (mono-crt.slang). Как max, но анимация не останавливается в простое и без фокуса — ~30 к/с,
+# пока окно открыто.
+# Выбор варианта — omarchy-mono-crt (панель настроек → Screen → Terminal).
+textures persist
+
+startgroup
+    animation_start os-window-focus-in
+    animation_stop never
+    animation_step 33
+    var int STAGE = 0
+    shaders mono-crt
+endgroup
+
+startgroup
+    attach
+    var int STAGE = 1
+    shaders mono-crt
+    output_texture persist
+endgroup
+
+startgroup
+    attach
+    var int STAGE = 2
+    shaders mono-crt
+endgroup
+
+# статичный слой: на каждом кадре, но сам кадров не добавляет — виден всегда, тратит только при изменении текста
+startgroup
+    animation_step 0
+    var int STAGE = 3
+    var int BLOOM_TAPS = 12
+    shaders mono-crt
+endgroup

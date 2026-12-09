@@ -1,0 +1,10 @@
+# Mono CRT (eco) — его профиль cool-retro-term «Monochrome» для kitty (mono-crt.slang). Только статичный слой (свечение, контраст, подсветка стекла): ни одного лишнего
+# кадра — терминал рисуется, только когда меняется текст.
+# Выбор варианта — omarchy-mono-crt (панель настроек → Screen → Terminal).
+# статичный слой: на каждом кадре, но сам кадров не добавляет — виден всегда, тратит только при изменении текста
+startgroup
+    animation_step 0
+    var int STAGE = 3
+    var int BLOOM_TAPS = 6
+    shaders mono-crt
+endgroup

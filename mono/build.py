@@ -186,16 +186,10 @@ def make(v, out=None, name=None):
     open(f, "w").write("\n".join(lines))
     open(os.path.join(out, "hyprland.lua"), "w").write(hypr_lua())
     open(os.path.join(out, "apps", "fastfetch.jsonc"), "w").write(FASTFETCH)
-    # терминал как его cool-retro-term: шейдер kitty (kitty/mono-crt.*) и прозрачный фон
-    import shutil
-    kdir = os.path.join(out, "kitty")
-    os.makedirs(kdir, exist_ok=True)
-    for f in ("mono-crt.slang", "mono-crt.pipeline"):
-        shutil.copyfile(os.path.join(HERE, "kitty", f), os.path.join(kdir, f))
+    # терминал как его cool-retro-term: прозрачный фон; CRT-шейдер подключает omarchy-mono-crt (~/.config/kitty/shader.conf)
     with open(os.path.join(out, "kitty.conf"), "a") as f:
-        f.write("\n# Mono: его cool-retro-term «Monochrome» — прозрачность и CRT-шейдер (omarchy-themes/rices/mono/kitty)\n"
-                "background_opacity 0.85\n"
-                f"custom_shaders ~/.config/omarchy/themes/{p['name']}/kitty/mono-crt.pipeline\n")
+        f.write("\n# Mono: прозрачность его cool-retro-term; CRT-шейдер — omarchy-mono-crt (rices/mono/crt.py)\n"
+                "background_opacity 0.85\n")
 
 
 # omarchy-rice-dynamic

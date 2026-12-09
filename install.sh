@@ -9,6 +9,7 @@
 # Links: ~/.config/omarchy/themes/<rice>-<variant> → <repo>/<rice>/<variant> (DOT-MATRIX: dot-matrix),
 #        ~/.local/bin/omarchy-rice-dynamic, ~/.local/bin/omarchy-rice-accent (the accent of any rice, settings sheet → COLORS),
 #        ~/.local/bin/omarchy-space-world (wild worlds of the Space star map),
+#        ~/.local/bin/omarchy-mono-crt (Mono: the terminal's CRT shader variant),
 #        ~/.local/bin/omarchy-crt-filter and omarchy-crt-shader (Retro CRT: wallpaper filter, screen shader),
 #        ~/.local/bin/omarchy-handheld-colors (Handheld: your own four colours),
 #        ~/.local/bin/omarchy-fantasy-colors (Fantasy: your own sixteen colours),
@@ -78,6 +79,7 @@ done < <(list)
 link "$here/scripts/omarchy-rice-dynamic" "$bin/omarchy-rice-dynamic"
 link "$here/scripts/omarchy-rice-accent" "$bin/omarchy-rice-accent"
 link "$here/space/world.py" "$bin/omarchy-space-world"
+link "$here/mono/crt.py" "$bin/omarchy-mono-crt"
 link "$here/crt/filter.py" "$bin/omarchy-crt-filter"
 link "$here/crt/shader.py" "$bin/omarchy-crt-shader"
 link "$here/crt/library.py" "$bin/omarchy-crt-library"
