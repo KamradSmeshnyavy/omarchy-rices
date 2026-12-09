@@ -1,0 +1,39 @@
+# Mono — omarchy-themes/rices/mono (по мотивам agridyne/dotfiles-dt; палитра Monochrome KDE, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#dcdcde"
+cursor = "#dcdcde"
+selection = "#4c4c4e"
+selection_foreground = "#bebec0"
+selection_background = "#4c4c4e"
+muted = "#6d6d6f"
+
+background = "#1e1e20"
+dark_background = "#262628"
+darker_background = "#1e1e20"
+lighter_background = "#323234"
+
+foreground = "#bebec0"
+dark_foreground = "#6d6d6f"
+light_foreground = "#8a8a8c"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#dcdcde"
+hyprland_inactive_border = "#3b3b3d"
+
+red = "#9a9a9c"
+yellow = "#dcdcde"
+orange = "#dcdcde"
+green = "#b4b4b6"
+cyan = "#c8c8ca"
+blue = "#7e7e80"
+magenta = "#a6a6a8"
+brown = "#868688"
+
+bright_red = "#b0b0b2"
+bright_yellow = "#f0f0f2"
+bright_green = "#cacacc"
+bright_cyan = "#dcdcde"
+bright_blue = "#949496"
+bright_magenta = "#bcbcbe"

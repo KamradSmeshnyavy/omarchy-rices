@@ -18,3 +18,6 @@ crt/*/source/
 # Сцены Handheld и Fantasy рисуются с сеткой из ~/.config/omarchy/{handheld,fantasy}-walls.json (у каждого своя) — собирает build.py
 handheld/*/backgrounds/1-scene.png
 fantasy/*/backgrounds/1-scene.png
+# Mono: недокачанные / неперекодированные видео (build.py держит их рядом до перекодирования в ч/б)
+*/*/backgrounds/.*.mp4
+*/*/backgrounds/*.part

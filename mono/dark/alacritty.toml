@@ -1,0 +1,44 @@
+# Mono — alacritty
+[colors.primary]
+background = "#1e1e20"
+foreground = "#bebec0"
+
+[colors.cursor]
+text = "#1e1e20"
+cursor = "#dcdcde"
+
+[colors.vi_mode_cursor]
+text = "#1e1e20"
+cursor = "#ffffff"
+
+[colors.search.matches]
+foreground = "#1e1e20"
+background = "#c8c8ca"
+
+[colors.search.focused_match]
+foreground = "#1e1e20"
+background = "#dcdcde"
+
+[colors.selection]
+text = "#bebec0"
+background = "#4c4c4e"
+
+[colors.normal]
+black = "#323234"
+red = "#9a9a9c"
+green = "#b4b4b6"
+yellow = "#dcdcde"
+blue = "#7e7e80"
+magenta = "#a6a6a8"
+cyan = "#c8c8ca"
+white = "#bebec0"
+
+[colors.bright]
+black = "#6e6e70"
+red = "#b0b0b2"
+green = "#cacacc"
+yellow = "#f0f0f2"
+blue = "#949496"
+magenta = "#bcbcbe"
+cyan = "#dcdcde"
+white = "#ffffff"

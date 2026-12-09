@@ -1,0 +1,17 @@
+# Mono — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#dcdcde", bold]
+    inactiveBorderColor: ["#3b3b3d"]
+    searchingActiveBorderColor: ["#c8c8ca", bold]
+    optionsTextColor: ["#ffffff"]
+    selectedLineBgColor: ["#323234"]
+    inactiveViewSelectedLineBgColor: ["#262628"]
+    cherryPickedCommitFgColor: ["#f0f0f2"]
+    cherryPickedCommitBgColor: ["#323234"]
+    markedBaseCommitFgColor: ["#ffffff"]
+    markedBaseCommitBgColor: ["#323234"]
+    unstagedChangesColor: ["#ffffff"]
+    defaultFgColor: ["#bebec0"]
+  authorColors:
+    "*": "#9a9a9c"

@@ -1,0 +1,12 @@
+# Mono — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#dcdcde"
+magenta = "#f0f0f2"
+red = "#ffffff"
+yellow = "#c8c8ca"
+green = "#a6a6a8"
+cyan = "#9a9a9c"
+blue = "#ffffff"
+foreground = "#bebec0"
+background = "#1e1e20"
+dark_background = "#262628"
+lighter_background = "#323234"

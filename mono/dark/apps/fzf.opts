@@ -1,0 +1,5 @@
+# Mono — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1e1e20,bg+:#323234,fg:#8a8a8c,fg+:#bebec0
+--color=hl:#dcdcde,hl+:#dcdcde,info:#6d6d6f,prompt:#dcdcde
+--color=pointer:#dcdcde,marker:#a6a6a8,spinner:#ffffff,header:#c8c8ca
+--color=border:#3b3b3d,label:#bebec0,query:#bebec0,selected-bg:#4c4c4e
