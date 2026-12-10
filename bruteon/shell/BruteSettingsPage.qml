@@ -55,16 +55,6 @@ Item {
         ] }
     ]
 
-    // «Не беспокоить» Omarchy
-    property bool dnd: false
-    Process {
-        id: dndProc
-        command: ["omarchy-shell", "notifications", "dndState"]
-        stdout: StdioCollector { onStreamFinished: root.dnd = text.trim() === "on" }
-    }
-    onPageChanged: if (page === 2) dndProc.running = true
-    Component.onCompleted: dndProc.running = true
-
     ColumnLayout {
         id: pageCol
         width: root.width
@@ -174,12 +164,9 @@ Item {
                 title: "Do not disturb"
                 desc: "Silence popups, keep them in the notification history"
                 KeycapSwitch {
-                    checked: root.dnd
+                    checked: AppState.dnd   // хост (BruteHost) держит его в паре с режимом уведомлений Omarchy
                     onColor: Theme.rose
-                    onToggled: (v) => {
-                        root.dnd = v;
-                        Quickshell.execDetached(["omarchy-shell", "notifications", "toggleDnd"]);
-                    }
+                    onToggled: (v) => AppState.dnd = v
                 }
             }
 

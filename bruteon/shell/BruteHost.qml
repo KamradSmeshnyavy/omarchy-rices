@@ -2,13 +2,15 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "./applets"
+import "./bar"
 import "./services"
 
 // omarchy: адаптер. Хост оболочки Bruteon (Darkkal44/Bruteon, GPL-3.0) внутри kamradsmeshnyavy.widgets — грузится,
 // пока стиль райса bruteon, из ~/.local/share/omarchy-bruteon/shell (один путь на все плагины: его синглтоны
 // AppState / Theme / Settings общие). Его апплеты — как есть (его shell.qml), флаги открытия — его AppState.
-// Нет здесь: бар (модули kamradsmeshnyavy.bar), блокировка (kamradsmeshnyavy.lock), уведомления (свой сервер —
-// у Omarchy он уже есть).
+// Его бар — целиком (bar/Bar.qml: острова, «динамический остров» и микшер разворачиваются вниз из окна бара);
+// kamradsmeshnyavy.bar при райсе bruteon сам уходит за край. Нет здесь: блокировка (kamradsmeshnyavy.lock),
+// уведомления (свой сервер — у Omarchy он уже есть).
 //
 // IPC bruteon: toggle | open | close <имя> — dashboard settings wifi bluetooth power tasks clipboard search
 // wallpaper clock nowplaying switcher notifications
@@ -54,7 +56,32 @@ Scope {
         }
     }
 
-    // его апплеты (shell.qml), кроме Lockscreen и Notifications
+    // уведомления — Omarchy: его колокольчик показывает её историю, его «Не беспокоить» (AppState.dnd) — её режим
+    property bool dndSynced: false
+    Process {
+        id: dndProbe
+        command: ["omarchy-shell", "notifications", "dndState"]
+        stdout: StdioCollector {
+            onStreamFinished: { host.dndSynced = false; AppState.dnd = text.trim() === "on"; host.dndSynced = true; }
+        }
+    }
+    // после чтения его state.json (там свой dnd) — иначе тот перебьёт режим Omarchy
+    Timer { interval: 1500; running: true; onTriggered: dndProbe.running = true }
+    Connections {
+        target: AppState
+        function onDndChanged() {
+            if (host.dndSynced)
+                Quickshell.execDetached(["omarchy-shell", "notifications", "setDnd", AppState.dnd ? "on" : "off"]);
+        }
+        function onNotificationsOpenChanged() {
+            if (!AppState.notificationsOpen) return;
+            AppState.notificationsOpen = false;
+            Quickshell.execDetached(["omarchy-shell", "notifications", "showHistory"]);
+        }
+    }
+
+    // его бар и апплеты (shell.qml), кроме Lockscreen и Notifications
+    Bar {}
     Bluetooth {}
     Wifi {}
     Powermenu {}
