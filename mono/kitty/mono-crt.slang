@@ -21,8 +21,8 @@ static const float JITTER = 0.2f;
 static const float HSYNC = 0.2f;
 static const float GLOW_LINE = 0.1f;
 static const float CONTRAST = 0.75f;
-static const float BLOOM_RADIUS = 10.0f;  // радиус ореола в пикселях (HiDPI)
-static const float BLOOM_GAIN = 0.8f;
+static const float BLOOM_RADIUS = 6.0f;   // радиус ореола в пикселях (HiDPI)
+static const float BLOOM_GAIN = 0.3f;
 static const float TEXT_GAIN = 0.22f;     // #bebec0 → почти белый, как у него
 
 
