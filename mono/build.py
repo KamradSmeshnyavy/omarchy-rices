@@ -218,6 +218,29 @@ def make(v, out=None, name=None):
                 "background-opacity = 0.8\nwindow-padding-x = 16\nwindow-padding-y = 16\n")
 
 
+# терминал nvim в сплите (snacks: Normal → SnacksNormal → NormalFloat с плотным фоном панели) — фоном редактора, то есть
+# прозрачным; плавающие окна сохраняют подложку. Правило снимается, когда включают другую colorscheme
+NVIM_TERM = """
+local mono_term = vim.api.nvim_create_augroup("MonoTransparentTerm", { clear = true })
+local function mono_term_win()
+	local win = vim.api.nvim_get_current_win()
+	if vim.bo.buftype ~= "terminal" or vim.api.nvim_win_get_config(win).relative ~= "" then return end
+	local wh = vim.wo[win].winhighlight:gsub("Normal:SnacksNormal", "Normal:Normal"):gsub("NormalNC:SnacksNormalNC", "NormalNC:NormalNC")
+	vim.wo[win].winhighlight = wh
+end
+vim.api.nvim_create_autocmd({ "TermOpen", "BufWinEnter", "WinEnter" }, {
+	group = mono_term,
+	callback = function() vim.schedule(mono_term_win) end,
+})
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = mono_term,
+	callback = function()
+		if vim.g.colors_name ~= "mono-dark" then vim.api.nvim_del_augroup_by_name("MonoTransparentTerm") end
+	end,
+})
+"""
+
+
 def transparent_nvim(out):
     """nvim без своего фона: группы с фоном Normal рисуются фоном терминала по умолчанию. kitty гасит и ячейки, явно
     залитые цветом фона темы, а ghostty — только фон по умолчанию (background-opacity-cells гасит все заливки и
@@ -231,7 +254,7 @@ def transparent_nvim(out):
         src = re.sub(rf', bg = "{bg}"', "", src)
         src = re.sub(rf'bg = "{bg}", ', "", src)
         src = re.sub(rf'\{{ bg = "{bg}" \}}', "{}", src)
-        open(f, "w").write(src)
+        open(f, "w").write(src.rstrip("\n") + "\n" + NVIM_TERM)
 
 
 # omarchy-rice-dynamic

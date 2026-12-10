@@ -328,3 +328,21 @@ vim.g.terminal_color_12 = "#949496"
 vim.g.terminal_color_13 = "#bcbcbe"
 vim.g.terminal_color_14 = "#dcdcde"
 vim.g.terminal_color_15 = "#ffffff"
+
+local mono_term = vim.api.nvim_create_augroup("MonoTransparentTerm", { clear = true })
+local function mono_term_win()
+	local win = vim.api.nvim_get_current_win()
+	if vim.bo.buftype ~= "terminal" or vim.api.nvim_win_get_config(win).relative ~= "" then return end
+	local wh = vim.wo[win].winhighlight:gsub("Normal:SnacksNormal", "Normal:Normal"):gsub("NormalNC:SnacksNormalNC", "NormalNC:NormalNC")
+	vim.wo[win].winhighlight = wh
+end
+vim.api.nvim_create_autocmd({ "TermOpen", "BufWinEnter", "WinEnter" }, {
+	group = mono_term,
+	callback = function() vim.schedule(mono_term_win) end,
+})
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = mono_term,
+	callback = function()
+		if vim.g.colors_name ~= "mono-dark" then vim.api.nvim_del_augroup_by_name("MonoTransparentTerm") end
+	end,
+})
