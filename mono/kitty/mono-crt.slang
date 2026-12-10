@@ -7,7 +7,7 @@
 //   анимированный — STAGE 0 выгорание (прошлый кадр из persist гаснет поверх текущего), STAGE 1 копия кадра в persist,
 //                   STAGE 2 зерно, мерцание, дрожание, сбои развёртки, бегущая полоса; работает, пока окно в фокусе
 //                   и есть активность (или всегда — вариант always), в простое останавливается;
-//   статичный     — STAGE 3 свечение, контраст и подсветка стекла; виден всегда, но кадры рисует только когда
+//   статичный     — STAGE 3 свечение текста, контраст, яркость светлого; виден всегда, но кадры рисует только когда
 //                   меняется содержимое (animation_step 0) — терминал в простое выглядит как ЭЛТ и не тратит энергию.
 // Анимированные стадии пишут прямо в backbuffer, поэтому, когда они стоят, статичная стадия берёт чистый кадр kitty.
 
@@ -21,22 +21,10 @@ static const float JITTER = 0.2f;
 static const float HSYNC = 0.2f;
 static const float GLOW_LINE = 0.1f;
 static const float CONTRAST = 0.75f;
-static const int BLOOM_TAPS = 12;
+static const float BLOOM_RADIUS = 10.0f;  // радиус ореола в пикселях (HiDPI)
+static const float BLOOM_GAIN = 0.8f;
+static const float TEXT_GAIN = 0.22f;     // #bebec0 → почти белый, как у него
 
-static const float3 spiral[12] = {
-    float3(0.1693761725038636, 0.9855514761735895, 1.0),
-    float3(-1.333070830962943, 0.4721463328627773, 0.7071067811865475),
-    float3(-0.8464394909806497, -1.51113870578065, 0.5773502691896258),
-    float3(1.554155680728463, -1.2588090085709776, 0.5),
-    float3(1.681364377589461, 1.4741145918052656, 0.4472135954999579),
-    float3(-1.2795157692199817, 2.088741103228784, 0.4082482904638631),
-    float3(-2.4575847530631187, -0.9799373355024756, 0.3779644730092272),
-    float3(0.5874641440200847, -2.7667464429345077, 0.35355339059327373),
-    float3(2.997715703369726, 0.11704939884745152, 0.3333333333333333),
-    float3(0.41360842451688395, 3.1351121305574803, 0.31622776601683794),
-    float3(-3.167149933769243, 0.9844599011770256, 0.30151134457776363),
-    float3(-1.5736713846521535, -3.0860263079123245, 0.2886751345948129)
-};
 
 // целочисленный хэш (PCG): у sin()-хэша на больших аргументах (пиксель × 78 + время) float32 теряет точность —
 // шум превращался в ступени яркости вдоль наклонных линий (видимая косая полоса через весь терминал)
@@ -90,23 +78,30 @@ fragment_main(float4 color, KittyTextures t, KittyCustomShaderData d) {
         return float4(clamp(s, 0.0f, 1.0f) * c.a, c.a);
     }
 
-    // STAGE 3 — статичный слой: свечение, контраст, подсветка стекла
+    // STAGE 3 — статичный слой: свечение текста (как его cool-retro-term: ореол заметно подсвечивает фон между буквами)
+    // и яркость светлого — текст почти белый
     float2 px3 = float2(1.0f) / float2(d.viewport_size_pixels);
     float4 c3 = color;
+    // плотная спираль (золотой угол): 24 выборки, вес спадает к краю — мягкий ореол без «копий» букв
     float3 glow = float3(0.0f);
+    float wsum = 0.0f;
     [ForceUnroll]
-    for (int i = 0; i < 12; i++) {
-        if (i < BLOOM_TAPS) {
-            float3 sp = spiral[i];
-            float4 sc = t.backbuffer.Sample(t.pos + sp.xy * px3 * 1.6f);
-            float l = lum(sc.rgb);
-            glow += sc.rgb * l * sp.z * step(0.18f, l);
-        }
+    for (int i = 0; i < 24; i++) {
+        float r = sqrt((float(i) + 0.5f) / 24.0f);
+        float ang = float(i) * 2.39996f;
+        float w = 1.0f - r * 0.85f;
+        float4 sc = t.backbuffer.Sample(t.pos + float2(cos(ang), sin(ang)) * r * BLOOM_RADIUS * px3);
+        glow += sc.rgb * smoothstep(0.12f, 0.6f, lum(sc.rgb)) * w;
+        wsum += w;
     }
-    c3.rgb += glow * BLOOM * 0.35f;
+    glow *= 6.0f / wsum;
+    c3.rgb += glow * BLOOM * BLOOM_GAIN;
     float a3 = max(c3.a, 0.001f);
     float3 st = c3.rgb / a3;
     st = (st - 0.5f) * (0.55f + CONTRAST * 0.6f) + 0.5f;
-    // подсветки стекла (ambientLight) нет: она осветляла фон, а у него фон ровный и тёмный
-    return float4(clamp(st, 0.0f, 1.0f) * c3.a, c3.a);
+    st *= 1.0f + TEXT_GAIN * smoothstep(0.3f, 0.9f, lum(st));
+    // ореол виден и на прозрачном фоне: альфа поднимается под свечением
+    float ga = clamp(lum(glow * BLOOM * BLOOM_GAIN) * 2.0f, 0.0f, 1.0f);
+    float outA = max(c3.a, ga);
+    return float4(clamp(st, 0.0f, 1.0f) * outA, outA);
 }
