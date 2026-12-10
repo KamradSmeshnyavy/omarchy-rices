@@ -138,6 +138,13 @@
    [
     "applets/lock/LockView.qml"
    ]
+  ],
+  [
+   "command: \\[\"awww\", \"query\"\\]",
+   "command: [\"sh\", \"-c\", \"readlink -f \\\"$HOME/.local/state/omarchy/current/background\\\"\"]  // omarchy: обои Omarchy, не awww",
+   [
+    "applets/WallpaperSwitcher.qml"
+   ]
   ]
  ]
 }

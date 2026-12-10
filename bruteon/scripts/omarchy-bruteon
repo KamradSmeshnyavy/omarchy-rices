@@ -6,6 +6,8 @@
 #   omarchy-bruteon wallpaper ФАЙЛ      его выбор обоев → обои Omarchy (у dynamic-bruteon тема пересоберётся по ним)
 #   omarchy-bruteon toggle ИМЯ          его апплет: dashboard | settings | wifi | bluetooth | power | tasks |
 #                                       notifications | clipboard | search | wallpaper | clock | nowplaying | switcher
+#   omarchy-bruteon picker              Super+Ctrl+Space: у райса bruteon — его выбор обоев, у остальных — меню обоев Omarchy
+#   omarchy-bruteon search              Super+Alt+Space (через omarchy-apps): его поиск приложений
 #   omarchy-bruteon init                его настройки для Omarchy (~/.config/omarchy/bruteon/settings.json): 24 ч, °C
 set -euo pipefail
 
@@ -40,6 +42,14 @@ wallpaper)
   omarchy-theme-bg-set "$f"
   ;;
 toggle) ipc toggle "${2:-dashboard}" ;;
+picker)
+  if grep -q '"rice": *"bruteon"' "$HOME/.config/omarchy/style.json" 2>/dev/null; then
+    ipc toggle wallpaper
+  else
+    exec omarchy-menu toggle background
+  fi
+  ;;
+search) ipc toggle search ;;
 init)
   mkdir -p "$cfg"
   [[ -f $cfg/settings.json ]] && exit 0

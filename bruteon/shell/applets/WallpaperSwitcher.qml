@@ -210,7 +210,7 @@ Process {
 
     Process {
         id: currentWallProc
-        command: ["awww", "query"]
+        command: ["sh", "-c", "readlink -f \"$HOME/.local/state/omarchy/current/background\""]  // omarchy: обои Omarchy, не awww
         running: false
         stdout: StdioCollector {
             onStreamFinished: {
