@@ -224,3 +224,24 @@ def windows(d, mode):
                 "bar_text": d["on_surface"], "button": ch["edge"], "button_fg": "#efdfd6"}
     return {"border": "#161110", "shadow": "#161110", "bar": d["on_surface"], "bar_inactive": d["on_surface_variant"],
             "bar_text": d["surface"], "button": "#85736b", "button_fg": "#efdfd6"}
+
+
+# ── его Theme.qml (цвета оболочки в светлом / тёмном режиме) ────────────────────────────────────────────────────────
+
+
+def qs_theme(d, mode):
+    """services/Theme.qml при t = 0 / 1: base, container, panel, ink, line, shadow и пастели — для скина бара
+    (ключи bruteon_* в colors.toml темы) и прочих частей Omarchy, что рисуют «как у него»."""
+    if mode == "dark":
+        t = {"base": tint(d, 0.145, 0.22), "container": tint(d, 0.075, 0.22), "panel": tint(d, 0.07, 0.22),
+             "ink": d["on_surface"], "line": "#04060a", "shadow": "#050403"}
+        for k in ("peach", "rose", "mint", "lavender"):
+            t[k] = pop(d[k])
+    else:
+        t = {"base": d["base"], "container": d["container"], "panel": d["base"], "ink": d["ink"], "line": d["ink"],
+             "shadow": d["ink"]}
+        for k in ("peach", "rose", "mint", "lavender"):
+            t[k] = d[k]
+    t["yellow"] = d["yellow"]
+    t["outline"] = d["outline"]
+    return t

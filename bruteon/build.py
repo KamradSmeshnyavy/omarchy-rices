@@ -223,6 +223,13 @@ def make(v, color, out=None, name=None, d=None):
     f = os.path.join(out, "colors.toml")
     lines = open(f).read().split("\n")
     lines[0] = f"# {p['title']} — omarchy-themes/rices/bruteon (Bruteon by Darkkal44, его движок цветов: engine.py)."
+    # его Theme.qml — для скина бара и модулей (bar-skin.json: "background": "bruteon_base" и т.п.)
+    qt = en.qs_theme(d, t["mode"])
+    lines = [l for l in lines if not l.startswith("bruteon_")]
+    while lines and lines[-1] == "":
+        lines.pop()
+    lines += ["", "# Bruteon: его Theme.qml (скин бара kamradsmeshnyavy.bar и модули bruteon)"]
+    lines += [f'bruteon_{k} = "{v}"' for k, v in qt.items()] + [""]
     open(f, "w").write("\n".join(lines))
     open(os.path.join(out, "apps", "fastfetch.jsonc"), "w").write(fastfetch_conf(d, t["mode"]))
     open(os.path.join(out, "btop.theme"), "w").write(btop_theme(p, en.nvim(d, t["mode"]), color))

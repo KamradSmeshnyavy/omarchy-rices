@@ -2,14 +2,13 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "./applets"
-import "./bar"
 import "./services"
 
 // omarchy: адаптер. Хост оболочки Bruteon (Darkkal44/Bruteon, GPL-3.0) внутри kamradsmeshnyavy.widgets — грузится,
 // пока стиль райса bruteon, из ~/.local/share/omarchy-bruteon/shell (один путь на все плагины: его синглтоны
 // AppState / Theme / Settings общие). Его апплеты — как есть (его shell.qml), флаги открытия — его AppState.
-// Его бар — целиком (bar/Bar.qml: острова, «динамический остров» и микшер разворачиваются вниз из окна бара);
-// kamradsmeshnyavy.bar при райсе bruteon сам уходит за край. Нет здесь: блокировка (kamradsmeshnyavy.lock),
+// Его бар — модулями kamradsmeshnyavy.bar (bar/BarPart.qml), чтобы он настраивался в Customizer. Нет здесь:
+// блокировка (kamradsmeshnyavy.lock),
 // уведомления (свой сервер — у Omarchy он уже есть).
 //
 // IPC bruteon: toggle | open | close <имя> — dashboard settings wifi bluetooth power tasks clipboard search
@@ -80,8 +79,7 @@ Scope {
         }
     }
 
-    // его бар и апплеты (shell.qml), кроме Lockscreen и Notifications
-    Bar {}
+    // его апплеты (shell.qml), кроме Lockscreen и Notifications
     Bluetooth {}
     Wifi {}
     Powermenu {}
