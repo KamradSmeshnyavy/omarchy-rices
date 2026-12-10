@@ -23,6 +23,7 @@ colors (прежде material) — только colors.toml, остальное 
 import argparse
 import fcntl
 import importlib.util
+import inspect
 import json
 import os
 import shutil
@@ -323,6 +324,9 @@ def build(rice, image=None, apply=True, **over):
         seed.setdefault("image", str(image))  # картинка — генераторам, что считают палитру сами (crt: pywal)
         if s["engine"] == "rice":
             kw = {"flip": True} if flip else {}  # build.py без flip — как раньше
+            # облик Glass (пресет с base glass): окна стеклом, как бар — если build.py райса это умеет
+            if preset.get("base") == "glass" and "glass_windows" in inspect.signature(gen.dynamic).parameters:
+                kw["glass_windows"] = True
             gen.dynamic(seed, str(tmp), name, base=base, scheme=s["scheme"], **kw)
         elif variant_colors:
             text, acc = dm.colors_from_variant(variant_colors[0], variant_colors[1], seed, image, mode)

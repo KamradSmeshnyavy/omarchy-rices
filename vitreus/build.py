@@ -367,7 +367,48 @@ FLIP_ROLES = {"tint": "surface", "panel": "surface", "off": "surface", "ink": "t
               "deep": "auto", "alert": "color"}
 
 
-def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="tonal-spot", flip=False):
+# Окна облика Glass — как его бар: на стекле обои, сверху доля цвета панели (у бара tint 0.28, glass.json), светлый
+# ободок. Терминалам прозрачен только фон (текст чёткий); прочие окна гасит пресет прозрачности vitreus-glass Customizer.
+GLASS_BG = 0.3       # фон терминала — как бар
+GLASS_PANEL = 0.45   # фон панелей TUI (nvim cursorline / float, полосы zellij) — чуть плотнее
+GLASS_RAISED = 0.55
+
+
+def add_glass_windows(out, v="dynamic"):
+    """Дописать в собранную тему стекло окон: прозрачный фон терминалов, ободок и размытие только обоев (xray)."""
+    p = palette(v)
+
+    def add(f, text):
+        path = os.path.join(out, f)
+        if os.path.isfile(path):
+            with open(path, "a") as fh:
+                fh.write(text)
+
+    # kitty: фон по умолчанию и те же цвета, когда их явно красит TUI (nvim, zellij, btop), — стеклом
+    add("kitty.conf", "\n# Glass: окно как бар — прозрачен только фон, размывает Hyprland\n"
+        f"background_opacity {GLASS_BG}\nbackground_blur 0\n"
+        f"transparent_background_colors {p['bg']}@{GLASS_BG} {p['panel']}@{GLASS_PANEL} {p['raised']}@{GLASS_RAISED}\n")
+    add("ghostty.conf", f"\n# Glass: окно как бар\nbackground-opacity = {GLASS_BG}\nbackground-opacity-cells = true\n")
+    add("alacritty.toml", f"\n# Glass: окно как бар\n[window]\nopacity = {GLASS_BG}\n")
+    add("foot.ini", f"\n# Glass: окно как бар\n[colors]\nalpha={GLASS_BG}\n")
+    add("hyprland.lua", """
+-- Glass: окна как бар — светлый стеклянный ободок, размытие только обоев (xray), терминал целиком не гасится
+-- (прозрачен его фон, см. kitty.conf), прочие окна — пресет прозрачности vitreus-glass Customizer.
+local glass_active = { colors = { "rgba(ffffff59)", "rgba(ffffff14)" }, angle = 45 }
+local glass_inactive = "rgba(ffffff1f)"
+hl.config({
+	general = { col = { active_border = glass_active, inactive_border = glass_inactive } },
+	group = { col = { border_active = glass_active, border_inactive = glass_inactive } },
+	decoration = { blur = { xray = true } },
+})
+hl.window_rule({
+	match = { tag = "terminal" },
+	opacity = "1.0 override 1.0 override",
+})
+""")
+
+
+def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="tonal-spot", flip=False, glass_windows=False):
     """Тема из обоев (omarchy-rice-dynamic, движок rice): слоты dynamic_map → одиннадцать цветов Vitreus, как
     build_palette Glass (mint — акцент Iris, mintlo / minthi ∓ светлота, deep — фон к чёрному, off — фон к тексту).
     scheme accent — палитра варианта base как есть, с обоев только mint / mintlo / minthi / onmint; flip — та же
@@ -394,6 +435,8 @@ def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="tonal-spot", flip=False):
     t["title"] = "Dynamic (Vitreus)"
     VITREUS["dynamic"] = t
     make("dynamic", out, name)
+    if glass_windows:  # облик Glass (пресет с base glass) — окна стеклом, как бар
+        add_glass_windows(out)
 
 
 if __name__ == "__main__":
