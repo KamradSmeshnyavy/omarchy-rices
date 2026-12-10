@@ -9,6 +9,12 @@ import "../../widgets"
 PxWindow {
     id: win
     property string screenName: ""
+    // omarchy: его цвета и шрифты — хосту (кнопки «текст» / «полный экран» под окном, облик полного экрана)
+    readonly property var pal: ({
+            "face": Theme.face, "text": Theme.text, "accent": Theme.accent, "accent2": Theme.accent2,
+            "shadow": Theme.shadow, "panel": Theme.panel, "dark": Theme.dark, "u": Theme.u,
+            "fontTitle": Theme.hell ? Theme.fontHell : Theme.fontTitle, "fontBody": Theme.hell ? Theme.fontHellText : Theme.fontBody
+        })
     readonly property var widget: ({
             "size": "m",
             "settings": {}
