@@ -29,6 +29,7 @@ SUB = os.path.join("files", "home", ".config", "quickshell")
 TEXT = (".qml", ".js", ".py", ".sh", ".json", ".frag", ".vert", "qmldir")
 IMPORT_QS = re.compile(r'^(\s*)import\s+qs((?:\.[A-Za-z0-9_]+)+)[ \t]*(as\s+\w+)?[ \t]*;?[ \t]*$', re.M)
 SHELL = "/.local/share/omarchy-bruteon/shell"
+EXEC = set()  # исполняемые (у автора или в adapters/) — такими и остаются в shell/
 
 # порядок важен: частные пути раньше общих
 PATHS = [
@@ -79,13 +80,20 @@ def collect(src, cfg):
             if any(rel == s or rel.startswith(s.rstrip("/") + "/") for s in skip):
                 continue
             data = open(full, "rb").read()
+            if os.access(full, os.X_OK):
+                EXEC.add(rel)
             if rel.endswith(TEXT):
                 data = rewrite(rel, data.decode("utf-8"), cfg).encode("utf-8")
             out[rel] = data
     for d, _, files in os.walk(ADAPTERS):
         for f in files:
             full = os.path.join(d, f)
-            out[os.path.relpath(full, ADAPTERS)] = open(full, "rb").read()
+            rel = os.path.relpath(full, ADAPTERS)
+            out[rel] = open(full, "rb").read()
+            if os.access(full, os.X_OK):
+                EXEC.add(rel)
+            else:
+                EXEC.discard(rel)
     return out
 
 
@@ -93,6 +101,8 @@ def sync(files, check=False):
     changed, removed = [], []
     for rel, data in sorted(files.items()):
         dst = os.path.join(OUT, rel)
+        if not check and os.path.exists(dst):
+            os.chmod(dst, 0o755 if rel in EXEC else 0o644)
         try:
             same = open(dst, "rb").read() == data
         except OSError:
@@ -105,7 +115,7 @@ def sync(files, check=False):
             tmp = dst + ".vendor-tmp"
             with open(tmp, "wb") as f:
                 f.write(data)
-            shutil.copymode(os.path.join(HERE, "vendor.py"), tmp) if rel.endswith((".sh", ".py")) else None
+            os.chmod(tmp, 0o755 if rel in EXEC else 0o644)
             os.replace(tmp, dst)
     if os.path.isdir(OUT):
         for d, _, fs in os.walk(OUT):

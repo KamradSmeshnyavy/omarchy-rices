@@ -145,6 +145,27 @@
    [
     "applets/WallpaperSwitcher.qml"
    ]
+  ],
+  [
+   "                                        onPositionChanged: \\{\\n                                            appsListView\\.currentIndex = index;\\n                                        \\}",
+   "                                        // omarchy: выделять мышью, только если мышь сдвинулась сама — не когда список проехал под ней\n                                        onPositionChanged: (mouse) => {\n                                            var p = mapToGlobal(mouse.x, mouse.y);\n                                            if (p.x === appsListView.hoverAt.x && p.y === appsListView.hoverAt.y) return;\n                                            appsListView.hoverAt = p;\n                                            if (!appsListView.moving) appsListView.currentIndex = index;\n                                        }",
+   [
+    "applets/Search.qml"
+   ]
+  ],
+  [
+   "(                            id: appsListView\\n(?:.*\\n)*?                            currentIndex: 0\\n)",
+   "\\1                            // omarchy: стрелки — список доезжает до выделенного; hoverAt — где мышь была последний раз\n                            property point hoverAt: Qt.point(-1, -1)\n                            onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)\n",
+   [
+    "applets/Search.qml"
+   ]
+  ],
+  [
+   "(                                            \\} else if \\(event\\.key === Qt\\.Key_Down\\) \\{\\n                                                appsListView\\.currentIndex = \\(appsListView\\.currentIndex \\+ 1\\) % appsListView\\.count;\\n                                                event\\.accepted = true;\\n)",
+   "\\1                                            } else if (event.key === Qt.Key_PageDown || event.key === Qt.Key_PageUp) {  // omarchy\n                                                var step = Math.max(1, Math.floor(appsListView.height / 56));\n                                                appsListView.currentIndex = Math.max(0, Math.min(appsListView.count - 1, appsListView.currentIndex + (event.key === Qt.Key_PageDown ? step : -step)));\n                                                event.accepted = true;\n",
+   [
+    "applets/Search.qml"
+   ]
   ]
  ]
 }

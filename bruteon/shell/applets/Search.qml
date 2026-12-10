@@ -422,6 +422,10 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
                                             } else if (event.key === Qt.Key_Down) {
                                                 appsListView.currentIndex = (appsListView.currentIndex + 1) % appsListView.count;
                                                 event.accepted = true;
+                                            } else if (event.key === Qt.Key_PageDown || event.key === Qt.Key_PageUp) {  // omarchy
+                                                var step = Math.max(1, Math.floor(appsListView.height / 56));
+                                                appsListView.currentIndex = Math.max(0, Math.min(appsListView.count - 1, appsListView.currentIndex + (event.key === Qt.Key_PageDown ? step : -step)));
+                                                event.accepted = true;
                                             } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                                                 root.launchSelected();
                                                 event.accepted = true;
@@ -460,6 +464,9 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
                             clip: true
                             boundsBehavior: Flickable.StopAtBounds
                             currentIndex: 0
+                            // omarchy: стрелки — список доезжает до выделенного; hoverAt — где мышь была последний раз
+                            property point hoverAt: Qt.point(-1, -1)
+                            onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
                             visible: filteredModel.values.length > 0
 
                             model: ScriptModel {
@@ -651,8 +658,12 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
                                                 recordLaunchAndExecute(modelData);
                                             }
                                         }
-                                        onPositionChanged: {
-                                            appsListView.currentIndex = index;
+                                        // omarchy: выделять мышью, только если мышь сдвинулась сама — не когда список проехал под ней
+                                        onPositionChanged: (mouse) => {
+                                            var p = mapToGlobal(mouse.x, mouse.y);
+                                            if (p.x === appsListView.hoverAt.x && p.y === appsListView.hoverAt.y) return;
+                                            appsListView.hoverAt = p;
+                                            if (!appsListView.moving) appsListView.currentIndex = index;
                                         }
                                     }
                                 }
