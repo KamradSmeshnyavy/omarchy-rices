@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# omarchy-bruteon — мост райса Bruteon (оболочка Darkkal44/Bruteon, GPL-3.0) с Omarchy.
+#
+#   omarchy-bruteon mode light|dark     его «Светлая / Тёмная» (Settings.themeMode): bruteon-light ↔ bruteon-dark
+#                                       (-color сохраняется); не трогает, если текущая тема не bruteon-light/-dark
+#   omarchy-bruteon wallpaper ФАЙЛ      его выбор обоев → обои Omarchy (у dynamic-bruteon тема пересоберётся по ним)
+#   omarchy-bruteon toggle ИМЯ          его апплет: dashboard | settings | wifi | bluetooth | power | tasks |
+#                                       notifications | clipboard | search | wallpaper | clock | nowplaying | switcher
+#   omarchy-bruteon init                его настройки для Omarchy (~/.config/omarchy/bruteon/settings.json): 24 ч, °C
+set -euo pipefail
+
+name_file="$HOME/.local/state/omarchy/current/theme.name"
+cfg="$HOME/.config/omarchy/bruteon"
+current() { [[ -f $name_file ]] && command cat -- "$name_file" || echo ""; }
+
+set_theme() {
+  local t=$1
+  [[ $(current) == "$t" ]] && return 0
+  [[ -d $HOME/.config/omarchy/themes/$t ]] || { echo "нет темы $t (bash install.sh в omarchy-rices)" >&2; return 1; }
+  omarchy-theme-set "$t" >/dev/null 2>&1 &
+  disown
+}
+
+ipc() { quickshell -p /usr/share/omarchy/shell ipc call bruteon "$@"; }
+
+case ${1:-} in
+mode)
+  want=${2:-}
+  [[ $want == light || $want == dark ]] || { echo "mode light|dark" >&2; exit 2; }
+  cur=$(current)
+  case $cur in
+  bruteon-light | bruteon-dark) set_theme "bruteon-$want" ;;
+  bruteon-light-color | bruteon-dark-color) set_theme "bruteon-$want-color" ;;
+  *) exit 0 ;;
+  esac
+  ;;
+wallpaper)
+  f=${2:-}
+  [[ -f $f ]] || { echo "нет файла $f" >&2; exit 1; }
+  omarchy-theme-bg-set "$f"
+  ;;
+toggle) ipc toggle "${2:-dashboard}" ;;
+init)
+  mkdir -p "$cfg"
+  [[ -f $cfg/settings.json ]] && exit 0
+  printf '{\n  "clock24": true,\n  "tempF": false,\n  "themeMode": 0\n}\n' >"$cfg/settings.json"
+  ;;
+*)
+  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+  exit 2
+  ;;
+esac

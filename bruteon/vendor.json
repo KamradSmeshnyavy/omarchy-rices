@@ -1,0 +1,86 @@
+{
+ "_comment": "Для vendor.py: skip — что не переносим; rewrite — [регулярка, замена, (необяз.) [окончания путей]] по каждому перенесённому текстовому файлу после переноса путей. Всё, что больше пары строк, — адаптер в adapters/.",
+ "upstream": "https://github.com/Darkkal44/Bruteon",
+ "skip": [
+  "scripts/sddm_sync.py",
+  "scripts/gtk_theme.py",
+  "scripts/gtk_icons.py",
+  "scripts/firefox_theme.py",
+  "scripts/cli_theme.py",
+  "scripts/charcoal.py",
+  "scripts/darkify_templates.py",
+  "scripts/wall_accents.py"
+ ],
+ "rewrite": [
+  [
+   "^(\\s+)property string yellow: \"#5a422e\"\\n",
+   "\\g<0>\\1property string mode: \"light\"\n",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property bool dark: Settings\\.dark",
+   "readonly property bool dark: adapter.mode === \"dark\"  // omarchy: режим — из темы (bruteon.json)",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "^    // Mode\\n",
+   "    // omarchy: omarchy-theme-set заменяет папку темы целиком — слежка за bruteon.json теряется; поколение темы — надёжный знак\n    readonly property FileView _gen: FileView {\n        path: Quickshell.env(\"HOME\") + \"/.local/state/omarchy/current/theme.generation\"\n        watchChanges: true\n        printErrors: false\n        onFileChanged: { reload(); root._file.reload(); }\n    }\n\n\\g<0>",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "Quickshell\\.execDetached\\(\\[Quickshell\\.env\\(\"HOME\"\\) \\+ \"[^\"]*apply_mode\\.sh\", ",
+   "Quickshell.execDetached([\"omarchy-bruteon\", \"mode\", ",
+   [
+    "services/Settings.qml"
+   ]
+  ],
+  [
+   "^    Component\\.onCompleted: syncTimer\\.restart\\(\\)\\n",
+   "    // omarchy: при старте режим не навязываем — он уже в теме\n",
+   [
+    "services/Settings.qml"
+   ]
+  ],
+  [
+   "\\$HOME/Pictures/Wallpapers",
+   "$HOME/.local/state/omarchy/current/theme/backgrounds",
+   [
+    "applets/WallpaperSwitcher.qml"
+   ]
+  ],
+  [
+   "^ShellRoot \\{",
+   "Scope {  // omarchy: в плагине — Scope (корень оболочки — Omarchy)",
+   [
+    "applets/Bluetooth.qml",
+    "applets/Clipboard.qml",
+    "applets/Dashboard.qml",
+    "applets/ExpandedClock.qml",
+    "applets/Search.qml",
+    "applets/Tasks.qml",
+    "applets/SettingsPanel.qml",
+    "applets/Powermenu.qml",
+    "applets/Notifications.qml",
+    "applets/WindowSwitcher.qml",
+    "applets/WallpaperSwitcher.qml",
+    "applets/Wifi.qml",
+    "bar/Bar.qml"
+   ]
+  ],
+  [
+   "target: \"(wall|theme|recording|osd)\"",
+   "target: \"bruteon-\\1\"  // omarchy: свои имена — общие цели IPC Omarchy заняты",
+   [
+    "components/WallReveal.qml",
+    "services/Settings.qml",
+    "bar/DynamicOsd.qml"
+   ]
+  ]
+ ]
+}

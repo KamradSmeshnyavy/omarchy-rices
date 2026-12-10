@@ -34,6 +34,17 @@ python3 build.py dark     # только выбранные
 
 Нужны `matugen` и `magick` (палитры кэшируются в `.palette-cache.json`).
 
+## Его оболочка (переносится)
+
+`vendor.py` копирует его Quickshell-оболочку (`files/home/.config/quickshell`) в `shell/` почти дословно: импорты
+`qs.*` → относительные, пути → `~/.local/share/omarchy-bruteon/shell` (скрипты), `~/.config/omarchy/bruteon` (его
+настройки, задачи, события), цвета — `bruteon.json` текущей темы. Правки — только в `adapters/` (тот же путь) и
+`vendor.json`, затем `python3 vendor.py`; `shell/` руками не править. `adapters/BruteHost.qml` — его апплеты в плагине
+kamradsmeshnyavy.widgets (стиль райса `bruteon`), IPC `bruteon toggle|open|close <имя>`; клавиши Omarchy (Super+M,
+Super+Alt+D, Super+Escape, Super+Alt+M, Super+Ctrl+V) открывают его настройки, дашборд, питание, плеер, буфер.
+`scripts/omarchy-bruteon` — мост: его «Светлая / Тёмная» → `bruteon-light` ↔ `bruteon-dark`, его выбор обоев → обои
+Omarchy. Проверка: `test/compile` (все QML), `test/host` (живой хост отдельным процессом, `env -u QT_SCALE_FACTOR`).
+
 ## Dynamic
 
 `dynamic-<райс>` из обоев (`../scripts/omarchy-rice-dynamic`, движок rice, `build.py` → `dynamic()`) — как его

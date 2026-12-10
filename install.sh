@@ -14,7 +14,9 @@
 #        ~/.local/bin/omarchy-handheld-colors (Handheld: your own four colours),
 #        ~/.local/bin/omarchy-fantasy-colors (Fantasy: your own sixteen colours),
 #        ~/.local/bin/omarchy-angelos and ~/.local/share/omarchy-angelos/shell (AngelOS: the realm bridge and
-#        angelOS's own shell code, loaded by the shell plugins from this one path).
+#        angelOS's own shell code, loaded by the shell plugins from this one path),
+#        ~/.local/bin/omarchy-bruteon and ~/.local/share/omarchy-bruteon/shell (Bruteon: the mode / wallpaper bridge
+#        and Bruteon's own shell code, same idea).
 #        A path that exists and is not a link is never touched.
 # The Customizer (github.com/KamradSmeshnyavy/omarchy-customizer) shows the rices and the Dynamic tab;
 # the wallpaper plugin (omarchy-wallpaper-fx) recolours the dynamic theme on every wallpaper change.
@@ -90,5 +92,8 @@ link "$here/fantasy/colors.py" "$bin/omarchy-fantasy-colors"
 link "$here/angelos/scripts/omarchy-angelos" "$bin/omarchy-angelos"
 mkdir -p "$HOME/.local/share/omarchy-angelos"
 link "$here/angelos/shell" "$HOME/.local/share/omarchy-angelos/shell"
+link "$here/bruteon/scripts/omarchy-bruteon" "$bin/omarchy-bruteon"
+mkdir -p "$HOME/.local/share/omarchy-bruteon"
+link "$here/bruteon/shell" "$HOME/.local/share/omarchy-bruteon/shell"
 echo "Done: $n themes in $themes, omarchy-rice-dynamic, omarchy-rice-accent, omarchy-space-world, omarchy-crt-filter and omarchy-crt-shader in $bin."
 case ":$PATH:" in *":$bin:"*) ;; *) echo "• add $bin to PATH" >&2 ;; esac

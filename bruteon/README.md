@@ -34,6 +34,18 @@ python3 build.py dark     # only these
 
 Needs `matugen` and `magick` (palettes are cached in `.palette-cache.json`).
 
+## His shell (being ported)
+
+`vendor.py` copies his Quickshell shell (`files/home/.config/quickshell`) into `shell/` nearly verbatim: `qs.*` imports
+become relative, paths move to `~/.local/share/omarchy-bruteon/shell` (scripts) and `~/.config/omarchy/bruteon` (his
+settings, tasks, events), colours come from the current theme's `bruteon.json`. Change only `adapters/` (same path) and
+`vendor.json`, then run `python3 vendor.py`; never edit `shell/` by hand. `adapters/BruteHost.qml` hosts his applets in
+the kamradsmeshnyavy.widgets plugin (rice style `bruteon`), IPC `bruteon toggle|open|close <name>`; Omarchy keys
+(Super+M, Super+Alt+D, Super+Escape, Super+Alt+M, Super+Ctrl+V) open his settings, dashboard, power menu, player and
+clipboard. `scripts/omarchy-bruteon` is the bridge: his Light / Dark → `bruteon-light` ↔ `bruteon-dark`, his wallpaper
+pick → the Omarchy wallpaper. Checks: `test/compile` (every QML file), `test/host` (live host as a separate process,
+`env -u QT_SCALE_FACTOR`).
+
 ## Dynamic
 
 `dynamic-<rice>` from the wallpaper (`../scripts/omarchy-rice-dynamic`, rice engine, `build.py` → `dynamic()`) works
