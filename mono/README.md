@@ -17,10 +17,11 @@ match the screenshot and his settings.
   `1-mono.png` — an own graphite screen without someone else's art.
 - **Top bar** — transparent, with dark pills as on his video (the steel-blue islands of his GitHub screenshot were
   only Panel Colorizer's edit mode): a CPU graph and four rings (CPU / disk / RAM / network) on the left; the
-  night-light moon, the sleeping CatWalk cat (it runs under load) and a two-line clock, then the control-station
-  sliders on the right.
-- **Bottom panel** — transparent with pills: app menu and pinned apps on the left, the workspace's windows in the
-  middle, the tray with sound / Bluetooth / Wi-Fi, trash and settings on the right.
+  battery with its percentage, the night-light moon, the sleeping CatWalk cat (it runs under load) and a two-line clock,
+  then the control-station sliders on the right. Stats are read from `/proc` without spawning processes.
+- **Bottom panel** — transparent with pills: workspace numbers on the left (wheel — next / previous), the workspace's
+  windows in the middle; on the right the Omarchy indicators (do not disturb, stay awake, screen recording — followed
+  through their state files), the greyscale tray with sound / Bluetooth / Wi-Fi, trash and settings.
 - **Desktop**: the Kurve visualizer (square cava blocks along the whole left edge), his binary BCD clock
   (HH MM SS × 8 4 2 1) and the YoRHa-style HUD on the right (spinning `[ | ]`, changing pod programme and status
   such as «CRITICAL CHECK REQUIRED», real CPU / RAM / GPU / Wi-Fi data, CPU / GPU temperatures).
