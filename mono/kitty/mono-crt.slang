@@ -35,6 +35,21 @@ pcg(uint v) {
     return (word >> 22u) ^ word;
 }
 
+static const float3 GLOW_TAPS[12] = {
+    float3(0.20412f, 0.00000f, 0.82649f),
+    float3(-0.26070f, 0.23882f, 0.69948f),
+    float3(0.03990f, -0.45469f, 0.61203f),
+    float3(0.32860f, 0.42859f, 0.54095f),
+    float3(-0.60301f, -0.10666f, 0.47948f),
+    float3(0.57122f, -0.36338f, 0.42455f),
+    float3(-0.19105f, 0.71075f, 0.37442f),
+    float3(-0.36439f, -0.70158f, 0.32802f),
+    float3(0.79056f, 0.28869f, 0.28462f),
+    float3(-0.82243f, 0.33952f, 0.24371f),
+    float3(0.39644f, -0.84725f, 0.20490f),
+    float3(0.29302f, 0.93406f, 0.16790f)
+};
+
 float
 hash(float2 p) {
     int2 q = int2(floor(p));
@@ -82,19 +97,24 @@ fragment_main(float4 color, KittyTextures t, KittyCustomShaderData d) {
     // и яркость светлого — текст почти белый
     float2 px3 = float2(1.0f) / float2(d.viewport_size_pixels);
     float4 c3 = color;
-    // плотная спираль (золотой угол): 24 выборки, вес спадает к краю — мягкий ореол без «копий» букв
+    // свечение: 12 смещений посчитаны заранее (золотой угол, вес спадает к краю). Сначала 4 дешёвые пробы на краю радиуса
+    // и в центре: если рядом нет текста (большая часть терминала), остальное не считается
     float3 glow = float3(0.0f);
-    float wsum = 0.0f;
+    float probe = lum(c3.rgb);
     [ForceUnroll]
-    for (int i = 0; i < 24; i++) {
-        float r = sqrt((float(i) + 0.5f) / 24.0f);
-        float ang = float(i) * 2.39996f;
-        float w = 1.0f - r * 0.85f;
-        float4 sc = t.backbuffer.Sample(t.pos + float2(cos(ang), sin(ang)) * r * BLOOM_RADIUS * px3);
-        glow += sc.rgb * smoothstep(0.12f, 0.6f, lum(sc.rgb)) * w;
-        wsum += w;
+    for (int i = 0; i < 4; i++) {
+        float2 o = float2(i < 2 ? (i == 0 ? 1.0f : -1.0f) : 0.0f, i >= 2 ? (i == 2 ? 1.0f : -1.0f) : 0.0f) * 0.7f;
+        probe = max(probe, lum(t.backbuffer.Sample(t.pos + o * BLOOM_RADIUS * px3).rgb));
     }
-    glow *= 6.0f / wsum;
+    if (probe > 0.12f) {
+        [ForceUnroll]
+        for (int i = 0; i < 12; i++) {
+            float3 g = GLOW_TAPS[i];
+            float4 sc = t.backbuffer.Sample(t.pos + g.xy * BLOOM_RADIUS * px3);
+            glow += sc.rgb * smoothstep(0.12f, 0.6f, lum(sc.rgb)) * g.z;
+        }
+        glow *= 1.15684f;
+    }
     c3.rgb += glow * BLOOM * BLOOM_GAIN;
     float a3 = max(c3.a, 0.001f);
     float3 st = c3.rgb / a3;

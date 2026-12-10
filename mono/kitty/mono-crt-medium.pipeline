@@ -1,10 +1,10 @@
-# Mono CRT (medium) — его профиль cool-retro-term «Monochrome» для kitty (mono-crt.slang). Без выгорания; зерно, мерцание и дрожание ~15 к/с, пока окно в фокусе
-# и есть активность; в простое — статичный слой.
+# Mono CRT (medium) — его профиль cool-retro-term «Monochrome» для kitty (mono-crt.slang). Без выгорания; мерцание и дрожание
+# ~10 к/с — 2.5 с после ввода (и пока окно в фокусе), затем статичный слой. Для ноутбука.
 # Выбор варианта — omarchy-mono-crt (панель настроек → Screen → Terminal).
 startgroup
     animation_start os-window-focus-in | user-activity
-    animation_stop os-window-focus-out | user-idle
-    animation_step 66
+    animation_stop os-window-focus-out | user-idle | 2500
+    animation_step 100
     var int STAGE = 2
     shaders mono-crt
 endgroup
@@ -13,6 +13,5 @@ endgroup
 startgroup
     animation_step 0
     var int STAGE = 3
-    var int BLOOM_TAPS = 8
     shaders mono-crt
 endgroup
