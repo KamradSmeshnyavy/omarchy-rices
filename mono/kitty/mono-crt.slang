@@ -17,12 +17,10 @@ static const int STAGE = 3;
 static const float BURN_IN = 0.2f;
 static const float BLOOM = 0.3f;
 static const float FLICKER = 0.1f;
-static const float NOISE = 0.1f;
 static const float JITTER = 0.2f;
 static const float HSYNC = 0.2f;
 static const float GLOW_LINE = 0.1f;
 static const float CONTRAST = 0.75f;
-static const float AMBIENT = 0.3f;
 static const int BLOOM_TAPS = 12;
 
 static const float3 spiral[12] = {
@@ -87,9 +85,7 @@ fragment_main(float4 color, KittyTextures t, KittyCustomShaderData d) {
         // бегущая полоса, зерно, мерцание
         float band = frac(time * 0.12f);
         s += exp(-abs(t.pos.y - (1.0f - band)) * 90.0f) * GLOW_LINE * 0.25f;
-        // зерно — крупинка 2×2 пикселя (HiDPI ≈ его cool-retro-term) и вдвое слабее: мелкий белый шум был слишком заметен
-        float n = hash(floor(t.pos * float2(d.viewport_size_pixels) * 0.5f) + float2(0.0f, floor(time * 30.0f) * 4099.0f));
-        s += (n - 0.5f) * NOISE * 0.11f;
+        // зерна нет: на его видео картинка гладкая (staticNoise профиля не виден после сжатия), а у нас оно бросалось в глаза
         s *= 1.0f + (hash(float2(floor(time * 18.0f), 3.0f)) - 0.5f) * FLICKER * 0.35f;
         return float4(clamp(s, 0.0f, 1.0f) * c.a, c.a);
     }
@@ -111,6 +107,6 @@ fragment_main(float4 color, KittyTextures t, KittyCustomShaderData d) {
     float a3 = max(c3.a, 0.001f);
     float3 st = c3.rgb / a3;
     st = (st - 0.5f) * (0.55f + CONTRAST * 0.6f) + 0.5f;
-    st += AMBIENT * 0.06f * (1.0f - length(t.pos - 0.5f) * 0.9f);
+    // подсветки стекла (ambientLight) нет: она осветляла фон, а у него фон ровный и тёмный
     return float4(clamp(st, 0.0f, 1.0f) * c3.a, c3.a);
 }

@@ -158,11 +158,12 @@ hl.config({{
 	decoration = {{ blur = {{ brightness = 0.55, contrast = 0.95 }} }},
 }})
 
--- терминалы — сплошные, как его cool-retro-term на видео (замер по кадрам: ≈ #1e1e20–#252525 при любых обоях);
--- иначе стоковое правило Omarchy 0.985/0.96 перемножается с прозрачностью окон Customizer и обои просвечивают
+-- терминалы — как его cool-retro-term на видео: прозрачность только у фона (kitty background_opacity 0.8), окно целиком
+-- не гасится (стоковые 0.985/0.96 Omarchy перемножались с прозрачностью Customizer), обои под ним не размыты
 hl.window_rule({{
 	match = {{ tag = "terminal" }},
 	opacity = "1.0 override 1.0 override",
+	no_blur = true,
 }})
 """
 
@@ -204,10 +205,10 @@ def make(v, out=None, name=None):
         f.write("\n")
     # терминал как его cool-retro-term: прозрачный фон; CRT-шейдер подключает omarchy-mono-crt (~/.config/kitty/shader.conf)
     with open(os.path.join(out, "kitty.conf"), "a") as f:
-        # 1.0: просвечивание даёт только прозрачность окон Hyprland 0.88 — фон почти сплошной, как на его видео (замер по кадрам:
-        # его терминал ≈ #1e1e20–#252525 при любых обоях; 0.85 просвечивал вдвое сильнее)
-        f.write("\n# Mono: тёмный почти сплошной фон, как его cool-retro-term на видео; CRT-шейдер — omarchy-mono-crt (rices/mono/crt.py)\n"
-                "background_opacity 1.0\n")
+        # как его cool-retro-term на видео (замер по кадрам: терминал ≈ 0.19 × обои + 22): тёмный фон 0.8 поверх
+        # НЕразмытых обоев (размытие у него только у Zen), отступ текста ~1.6% ширины экрана
+        f.write("\n# Mono: как его cool-retro-term на видео; CRT-шейдер — omarchy-mono-crt (rices/mono/crt.py)\n"
+                "background_opacity 0.8\nbackground_blur 0\nwindow_padding_width 16\n")
 
 
 # omarchy-rice-dynamic

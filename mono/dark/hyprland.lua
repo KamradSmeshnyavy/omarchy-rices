@@ -7,9 +7,10 @@ hl.config({
 	decoration = { blur = { brightness = 0.55, contrast = 0.95 } },
 })
 
--- терминалы — сплошные, как его cool-retro-term на видео (замер по кадрам: ≈ #1e1e20–#252525 при любых обоях);
--- иначе стоковое правило Omarchy 0.985/0.96 перемножается с прозрачностью окон Customizer и обои просвечивают
+-- терминалы — как его cool-retro-term на видео: прозрачность только у фона (kitty background_opacity 0.8), окно целиком
+-- не гасится (стоковые 0.985/0.96 Omarchy перемножались с прозрачностью Customizer), обои под ним не размыты
 hl.window_rule({
 	match = { tag = "terminal" },
 	opacity = "1.0 override 1.0 override",
+	no_blur = true,
 })
