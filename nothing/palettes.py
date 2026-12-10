@@ -189,6 +189,31 @@ for _name, _title in (("glyph-dark", "Glyph Dark Mono (glyph-rice)"), ("glyph-li
     PALETTES[_name + "-mono"] = mono(PALETTES[_name], _title)
 
 
+# ── Steel White: steel-mono, где видимая сталь (special, выделение, фоны диффа, magenta терминала) заменена белым,
+# а красного столько же мало, как в btop. Серые оставлены от steel-mono: их едва заметный холодный оттенок и узкий
+# диапазон (#a8…#dd, без чистого #fff) и дают спокойную картинку, которая нравится в его btop.
+# Красный (#ff4d55) — только точки выхода из функции (return, yield, raise, try/except: flow) и ошибки, #d71921 — сигнал
+# интерфейса (курсор, NORMAL, горячие буквы btop). Остальные ключевые слова — самый светлый тон, жирные; self/cls —
+# как типы курсивом (это экземпляр класса); определения функций — жирные. Рамка окна и акцент оболочки — белые.
+def _steel_white():
+    m = dict(PALETTES["steel-mono"])
+    fg, dim = m["fg"], m["dim"]
+    g = lambda k: _mix(dim, fg, k)
+    bright = _mix(fg, "#ffffff", 0.5)
+    m.update({
+        "title": "Nothing Steel White", "tonal": True, "min_de": 0,
+        "ui_accent": fg,
+        "keyword": bright, "flow": "#ff4d55", "special": g(0.7), "builtin": "type", "call": "fg",
+        "selection": "#22282d", "diff_add": "#1a2026", "diff_change": "#13171b",
+    })
+    a = list(m["ansi16"])
+    a[5], a[13] = g(0.9), bright          # magenta: вместо стали — белые
+    m["ansi16"] = a
+    return m
+
+
+PALETTES["steel-white"] = _steel_white()
+
 def rgb(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
@@ -244,3 +269,4 @@ if __name__ == "__main__":
         probs = check(name, p)
         print(f"{name}: {'ok' if not probs else '; '.join(probs)}")
         print("   " + "  ".join(f"{r}={contrast(p[r], p['bg']):.1f}" for r in SYNTAX + ["comment"]))
+

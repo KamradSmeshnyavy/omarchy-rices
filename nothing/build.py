@@ -81,8 +81,8 @@ def colors_toml(p):
         "# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.",
         f'mode = "{p["mode"]}"',
         "",
-        f'accent = "{p["accent"]}"',
-        f'cursor = "{p["accent"]}"',
+        f'accent = "{p.get("ui_accent", p["accent"])}"',
+        f'cursor = "{p.get("ui_accent", p["accent"])}"',
         f'selection = "{p["selection"]}"',
         f'selection_foreground = "{p["fg"]}"',
         f'selection_background = "{p["selection"]}"',
@@ -98,7 +98,7 @@ def colors_toml(p):
         f'light_foreground = "{p["dim"]}"',
         f'bright_foreground = "{"#ffffff" if dark else "#000000"}"',
         "",
-        f'hyprland_active_border = "{p["accent"]}"',
+        f'hyprland_active_border = "{p.get("ui_accent", p["accent"])}"',
         f'hyprland_inactive_border = "{p["line"]}"',
         "",
         f'red = "{a[1]}"',
@@ -205,7 +205,7 @@ def foot(p):
 
 def hyprland(p):
     return f"""-- {p['title']}: тонкая рамка — активная в сигнальном цвете, неактивная — линия.
-local active_border_color = "rgb({bare(p['accent'])})"
+local active_border_color = "rgb({bare(p.get('ui_accent', p['accent']))})"
 local inactive_border_color = "rgb({bare(p['line'])})"
 
 hl.config({{
@@ -288,6 +288,10 @@ def helix(p):
         "diagnostic.error": {"underline": {"style": "curl", "color": "error"}},
         "diagnostic.warning": {"underline": {"style": "curl", "color": "warn"}},
     }
+    if p.get("flow"):
+        rows.update({"keyword.control.return": p["flow"], "keyword.control.exception": p["flow"]})
+    if p.get("builtin"):
+        rows["variable.builtin"] = p["builtin"]
     out = [f"# {p['title']} — helix"]
     for k, v in rows.items():
         if isinstance(v, str):
@@ -529,7 +533,7 @@ def nvim_colors(name, p):
         "SpecialComment": {"fg": "comment", "italic": True}, "Debug": {"fg": "warn"},
         "Underlined": {"underline": True}, "Error": {"fg": "error"}, "Todo": {"fg": "on_accent", "bg": "accent", "bold": True},
         # treesitter
-        "@variable": {"fg": "fg"}, "@variable.builtin": {"fg": "keyword", "italic": True},
+        "@variable": {"fg": "fg"}, "@variable.builtin": {"fg": p.get("builtin", "keyword"), "italic": True},
         "@variable.parameter": {"fg": "fg", "italic": True}, "@variable.member": {"fg": "property"},
         "@property": {"fg": "property"}, "@field": {"fg": "property"},
         "@constant": {"fg": "constant"}, "@constant.builtin": {"fg": "number"}, "@constant.macro": {"fg": "special"},
@@ -539,8 +543,8 @@ def nvim_colors(name, p):
         "@character": {"fg": "string"}, "@number": {"fg": "number"}, "@boolean": {"fg": "number"},
         "@type": {"fg": "type"}, "@type.builtin": {"fg": "type", "italic": True}, "@type.definition": {"fg": "type"},
         "@attribute": {"fg": "special"}, "@function": {"fg": "function"}, "@function.builtin": {"fg": "function", "italic": True},
-        "@function.call": {"fg": "function"}, "@function.macro": {"fg": "special"}, "@function.method": {"fg": "function"},
-        "@function.method.call": {"fg": "function"}, "@constructor": {"fg": "type"},
+        "@function.call": {"fg": p.get("call", "function")}, "@function.macro": {"fg": "special"}, "@function.method": {"fg": "function"},
+        "@function.method.call": {"fg": p.get("call", "function")}, "@constructor": {"fg": "type"},
         "@operator": {"fg": "dim"}, "@keyword": {"fg": "keyword"}, "@keyword.function": {"fg": "keyword"},
         "@keyword.return": {"fg": "keyword", "italic": True}, "@keyword.import": {"fg": "keyword"},
         "@keyword.operator": {"fg": "keyword"}, "@keyword.exception": {"fg": "keyword"},
@@ -630,6 +634,19 @@ def nvim_colors(name, p):
         "TodoBgNOTE": {"fg": "bg", "bg": "info", "bold": True}, "TodoFgNOTE": {"fg": "info"},
         "TodoBgWARN": {"fg": "bg", "bg": "warn", "bold": True}, "TodoFgWARN": {"fg": "warn"},
     }
+
+    if p.get("flow"):
+        for g in ["Exception", "@keyword.return", "@keyword.exception"]:
+            hl[g] = dict(hl[g], fg=p["flow"])
+
+    if p.get("call"):
+        # Вызовы отдельно от определений: LSP помечает функцией и вызов, красим по модификатору declaration
+        for g in ["@lsp.type.function", "@lsp.type.method", "@function.builtin"]:
+            hl[g] = dict(hl[g], fg=p["call"])
+        for g in ["@lsp.typemod.function.declaration", "@lsp.typemod.method.declaration"]:
+            hl[g] = {"fg": "function", "bold": True}
+        hl["@function"] = dict(hl["@function"], bold=True)
+        hl["@function.method"] = dict(hl["@function.method"], bold=True)
 
     if p.get("tonal"):
         # Тональная палитра: роли одного цвета дополнительно различаются начертанием.
@@ -793,7 +810,7 @@ def vscode(p):
         tok(["comment", "punctuation.definition.comment"], p["comment"], "italic"),
         tok(["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.new",
              "keyword.operator.expression", "keyword.operator.logical.python"], p["keyword"], kw_style),
-        tok(["keyword.control.flow", "keyword.control.return"], p["keyword"], "bold italic" if tonal else "italic"),
+        tok(["keyword.control.flow", "keyword.control.return"], p.get("flow", p["keyword"]), "bold italic" if tonal else "italic"),
         tok(["string", "string.quoted", "string.template", "markup.inline.raw", "markup.fenced_code"], p["string"]),
         tok(["constant.character.escape", "string.regexp", "constant.other.placeholder"], p["special"]),
         tok(["constant.numeric", "constant.language.boolean", "constant.language"], p["number"]),
@@ -867,6 +884,8 @@ WALLPAPERS = {
                    ("blackhole.png", "accent")],
     "glyph-light": [("01-night.png", "fg"), ("02-arch.png", "accent"), ("galaxy.png", "dim"), ("antenna.png", "fg")],
 }
+# Steel White — обои steel-mono: точки белым и красным
+WALLPAPERS["steel-white"] = [("galaxy.png", "fg"), ("blackhole.png", "accent"), ("antenna.png", "fg"), ("02-arch.png", "accent")]
 # у одноцветных двойников — те же обои, что у их тем; цвет точек в одну краску
 for _v in ("glyph-dark", "glyph-light", "steel", "ashlight"):
     WALLPAPERS[_v + "-mono"] = [(f, r if r in ("fg", "dim", "accent") else "fg") for f, r in WALLPAPERS[_v]]
