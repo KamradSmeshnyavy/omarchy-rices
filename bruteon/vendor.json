@@ -131,6 +131,13 @@
    [
     "bar/island/StatusIsland.qml"
    ]
+  ],
+  [
+   "/\\.cache/current_wallpaper\\?v=",
+   "/.local/state/omarchy/current/background?v=",
+   [
+    "applets/lock/LockView.qml"
+   ]
   ]
  ]
 }

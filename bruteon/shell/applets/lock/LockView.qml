@@ -26,7 +26,7 @@ Item {
     Image {
         id: wall
         anchors.fill: parent
-        source: "file://" + view.home + "/.cache/current_wallpaper?v=" + view.ctl.wallTimestamp
+        source: "file://" + view.home + "/.local/state/omarchy/current/background?v=" + view.ctl.wallTimestamp
         sourceSize.width: view.width
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
