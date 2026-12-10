@@ -368,8 +368,9 @@ FLIP_ROLES = {"tint": "surface", "panel": "surface", "off": "surface", "ink": "t
 
 
 # Окна облика Glass — как его бар: на стекле обои, сверху доля цвета панели (у бара tint 0.28, glass.json), светлый
-# ободок. Терминалам прозрачен только фон (текст чёткий); прочие окна гасит пресет прозрачности vitreus-glass Customizer.
-GLASS_BG = 0.3       # фон терминала — как бар
+# ободок. Терминалам прозрачен только фон (текст чёткий); прочие окна гасит пресет прозрачности vitreus-glass Customizer,
+# размытие — его же пресет vitreus-glass (слабое, как frost бара).
+GLASS_BG = 0.28      # фон терминала — ровно тон бара (glass.json tint)
 GLASS_PANEL = 0.45   # фон панелей TUI (nvim cursorline / float, полосы zellij) — чуть плотнее
 GLASS_RAISED = 0.55
 
@@ -399,7 +400,9 @@ local glass_inactive = "rgba(ffffff1f)"
 hl.config({
 	general = { col = { active_border = glass_active, inactive_border = glass_inactive } },
 	group = { col = { border_active = glass_active, border_inactive = glass_inactive } },
-	decoration = { blur = { xray = true } },
+	-- как стекло бара: обои почти не размыты (frost 0.15 — пресет размытия vitreus-glass Customizer), без притемнения
+	-- и приглушения Hyprland (по умолчанию brightness 0.82, contrast 0.89) и без лишней насыщенности
+	decoration = { blur = { xray = true, brightness = 1.0, contrast = 1.0, vibrancy = 0.0, noise = 0.0 } },
 })
 hl.window_rule({
 	match = { tag = "terminal" },
