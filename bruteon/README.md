@@ -38,7 +38,9 @@ Needs `matugen` and `magick` (palettes are cached in `.palette-cache.json`).
 
 `vendor.py` copies his Quickshell shell (`files/home/.config/quickshell`) into `shell/` nearly verbatim: `qs.*` imports
 become relative, paths move to `~/.local/share/omarchy-bruteon/shell` (scripts) and `~/.config/omarchy/bruteon` (his
-settings, tasks, events), colours come from the current theme's `bruteon.json`. Change only `adapters/` (same path) and
+settings, tasks, events), colours come from the current theme's `bruteon.json`. Any other theme gets one from the
+dotfiles template `omarchy-themes/themed/bruteon.json.tpl` (Omarchy renders it only when the theme ships none) with
+`"exact": true`: his Theme.qml then uses that theme's colours as they are (cards, outline, pastels) instead of his charcoal. Change only `adapters/` (same path) and
 `vendor.json`, then run `python3 vendor.py`; never edit `shell/` by hand. `adapters/BruteHost.qml` hosts his applets in
 the kamradsmeshnyavy.widgets plugin (rice style `bruteon`), IPC `bruteon toggle|open|close <name>`; Omarchy keys
 (Super+M, Super+Alt+D, Super+Escape, Super+Alt+M, Super+Ctrl+V) open his settings, dashboard, power menu, player and

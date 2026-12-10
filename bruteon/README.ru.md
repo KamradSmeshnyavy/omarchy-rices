@@ -38,7 +38,9 @@ python3 build.py dark     # только выбранные
 
 `vendor.py` копирует его Quickshell-оболочку (`files/home/.config/quickshell`) в `shell/` почти дословно: импорты
 `qs.*` → относительные, пути → `~/.local/share/omarchy-bruteon/shell` (скрипты), `~/.config/omarchy/bruteon` (его
-настройки, задачи, события), цвета — `bruteon.json` текущей темы. Правки — только в `adapters/` (тот же путь) и
+настройки, задачи, события), цвета — `bruteon.json` текущей темы. Любая другая тема получает его из шаблона dotfiles
+`omarchy-themes/themed/bruteon.json.tpl` (Omarchy рендерит его, только если тема не везёт свой) с `"exact": true`: тогда
+его Theme.qml берёт цвета этой темы как есть (карточки, обводка, пастели), без своего «угля». Правки — только в `adapters/` (тот же путь) и
 `vendor.json`, затем `python3 vendor.py`; `shell/` руками не править. `adapters/BruteHost.qml` — его апплеты в плагине
 kamradsmeshnyavy.widgets (стиль райса `bruteon`), IPC `bruteon toggle|open|close <имя>`; клавиши Omarchy (Super+M,
 Super+Alt+D, Super+Escape, Super+Alt+M, Super+Ctrl+V) открывают его настройки, дашборд, питание, плеер, буфер.

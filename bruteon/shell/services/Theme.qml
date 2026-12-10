@@ -36,6 +36,12 @@ Singleton {
             property string lavender: "#e3c0a5"
             property string yellow: "#5a422e"
             property string mode: "light"
+            // omarchy: exact — тема не Bruteon (bruteon.json из omarchy-themes/themed/bruteon.json.tpl): её цвета как есть,
+            // без «угля»; panel — фон, edge / drop — обводка и тень в тёмном режиме
+            property bool exact: false
+            property string panel: ""
+            property string edge: "#04060a"
+            property string drop: "#050403"
         }
     }
 
@@ -49,9 +55,9 @@ Singleton {
 
     // Mode
     readonly property bool dark: adapter.mode === "dark"  // omarchy: режим — из темы (bruteon.json)
-    property real t: dark ? 1 : 0
+    property real t: dark && !adapter.exact ? 1 : 0  // omarchy: у чужой темы — её цвета без «угля»
     Behavior on t { NumberAnimation { duration: 420; easing.type: Easing.InOutCubic } }
-    readonly property bool isDark: t > 0.5
+    readonly property bool isDark: adapter.exact ? dark : t > 0.5
 
     function mix(a, b, k) {
         var x = Qt.color(a), y = Qt.color(b);
@@ -113,13 +119,13 @@ Singleton {
     // Flip
     readonly property color base: mix(adapter.base, dCard, t)
     readonly property color container: mix(adapter.container, dWell, t)
-    readonly property color panel: mix(adapter.base, dPanel, t)
-    readonly property color well: mix(adapter.base, dPanel, t)
+    readonly property color panel: adapter.exact && adapter.panel ? adapter.panel : mix(adapter.base, dPanel, t)
+    readonly property color well: adapter.exact && adapter.panel ? adapter.panel : mix(adapter.base, dPanel, t)
     readonly property color ink: mix(adapter.ink, adapter.on_surface, t)
-    readonly property color line: mix(adapter.ink, dEdge, t)
-    readonly property color lineOuter: mix(adapter.ink, "#04060a", t)
-    readonly property color shadow: mix(adapter.ink, dDrop, t)
-    readonly property color onAccent: adapter.ink
+    readonly property color line: adapter.exact && dark ? Qt.darker(adapter.edge, 1.8) : mix(adapter.ink, dEdge, t)
+    readonly property color lineOuter: adapter.exact && dark ? Qt.darker(adapter.edge, 1.8) : mix(adapter.ink, "#04060a", t)
+    readonly property color shadow: adapter.exact && dark ? Qt.darker(adapter.drop, 1.8) : mix(adapter.ink, dDrop, t)
+    readonly property color onAccent: adapter.exact && dark ? adapter.surface : adapter.ink
     readonly property real shadowScale: Settings.shadowDepth
 
     // Accents

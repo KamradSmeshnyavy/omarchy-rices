@@ -14,7 +14,7 @@
  "rewrite": [
   [
    "^(\\s+)property string yellow: \"#5a422e\"\\n",
-   "\\g<0>\\1property string mode: \"light\"\n",
+   "\\g<0>\\1property string mode: \"light\"\n\\1// omarchy: exact — тема не Bruteon (bruteon.json из omarchy-themes/themed/bruteon.json.tpl): её цвета как есть,\n\\1// без «угля»; panel — фон, edge / drop — обводка и тень в тёмном режиме\n\\1property bool exact: false\n\\1property string panel: \"\"\n\\1property string edge: \"#04060a\"\n\\1property string drop: \"#050403\"\n",
    [
     "services/Theme.qml"
    ]
@@ -186,6 +186,62 @@
    "        path: \"\"  // omarchy: история — Omarchy (omHistory)\n",
    [
     "applets/Notifications.qml"
+   ]
+  ],
+  [
+   "property real t: dark \\? 1 : 0",
+   "property real t: dark && !adapter.exact ? 1 : 0  // omarchy: у чужой темы — её цвета без «угля»",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property bool isDark: t > 0\\.5",
+   "readonly property bool isDark: adapter.exact ? dark : t > 0.5",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property color panel: mix\\(adapter\\.base, dPanel, t\\)",
+   "readonly property color panel: adapter.exact && adapter.panel ? adapter.panel : mix(adapter.base, dPanel, t)",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property color well: mix\\(adapter\\.base, dPanel, t\\)",
+   "readonly property color well: adapter.exact && adapter.panel ? adapter.panel : mix(adapter.base, dPanel, t)",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property color line: mix\\(adapter\\.ink, dEdge, t\\)",
+   "readonly property color line: adapter.exact && dark ? Qt.darker(adapter.edge, 1.8) : mix(adapter.ink, dEdge, t)",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property color lineOuter: mix\\(adapter\\.ink, \"#04060a\", t\\)",
+   "readonly property color lineOuter: adapter.exact && dark ? Qt.darker(adapter.edge, 1.8) : mix(adapter.ink, \"#04060a\", t)",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property color shadow: mix\\(adapter\\.ink, dDrop, t\\)",
+   "readonly property color shadow: adapter.exact && dark ? Qt.darker(adapter.drop, 1.8) : mix(adapter.ink, dDrop, t)",
+   [
+    "services/Theme.qml"
+   ]
+  ],
+  [
+   "readonly property color onAccent: adapter\\.ink",
+   "readonly property color onAccent: adapter.exact && dark ? adapter.surface : adapter.ink",
+   [
+    "services/Theme.qml"
    ]
   ]
  ]
