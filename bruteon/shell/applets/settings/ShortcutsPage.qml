@@ -31,7 +31,7 @@ ColumnLayout {
     }
 
     function save(line, keys) {
-        setProc.command = ["python3", script, "set", String(line), keys];
+        setProc.command = ["/usr/bin/python3", script, "set", String(line), keys];
         setProc.running = true;
     }
 
@@ -79,7 +79,7 @@ ColumnLayout {
     // Processes
     Process {
         id: listProc
-        command: ["python3", page.script]
+        command: ["/usr/bin/python3", page.script]
         stdout: StdioCollector {
             onStreamFinished: {
                 try { page.binds = JSON.parse(this.text); } catch (e) { page.binds = []; }

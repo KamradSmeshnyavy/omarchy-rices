@@ -48,7 +48,7 @@ Singleton {
 
     Process {
         id: watcher
-        command: ["python3", Quickshell.env("HOME") + "/.local/share/omarchy-bruteon/shell/scripts/camera_watch.py"]
+        command: ["/usr/bin/python3", Quickshell.env("HOME") + "/.local/share/omarchy-bruteon/shell/scripts/camera_watch.py"]
         running: true
         stdout: SplitParser {
             onRead: (line) => {

@@ -29,7 +29,7 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
     property string errorText: ""
     property int activeIndex: 0
     readonly property int totalSelectable: 2 + savedWifiList.length + discoveredWifiList.length
-    readonly property string helper: Quickshell.shellDir + "/scripts/wifi.py"
+    readonly property string helper: Quickshell.env("HOME") + "/.local/share/omarchy-bruteon/shell/scripts/wifi.py"
     readonly property var activeNetwork: networks.find(n => n.active) || null
 
     // Lists
@@ -162,7 +162,7 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
         if (actionProc.running) return;
         actionProc.lastCmd = args[0];
         actionProc.environment = env;
-        actionProc.command = ["python3", root.helper].concat(args);
+        actionProc.command = ["/usr/bin/python3", root.helper].concat(args);
         actionProc.running = true;
     }
 
@@ -176,7 +176,7 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
             return;
         }
         if (rescanToo) root.isScanning = true;
-        stateProc.command = ["python3", root.helper, "state", rescanToo ? "rescan" : ""];
+        stateProc.command = ["/usr/bin/python3", root.helper, "state", rescanToo ? "rescan" : ""];
         stateProc.running = true;
     }
 
@@ -326,7 +326,7 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
             id: cardWrapper
             anchors.centerIn: parent
             width: 440
-            height: root.detailsVisible ? 486 : Math.round(Math.min(486, Math.max(300, titlebar.height + contentCol.implicitHeight + 34)))
+            height: root.detailsVisible ? 486 : Math.round(Math.min(600, Math.max(300, titlebar.height + contentCol.implicitHeight + 34)))
             Behavior on height { NumberAnimation { duration: Theme.durMed; easing.type: Easing.OutCubic } }
 
             scale: root.isReady ? 1.0 : 0.92
@@ -423,6 +423,11 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
 
                     // Toggles
                     ToggleRow {
+                        panel: root
+                    }
+
+                    // omarchy: расширенные настройки сети из виджета Omarchy (адаптер wifi/OmarchyExtras.qml)
+                    OmarchyExtras {
                         panel: root
                     }
 

@@ -90,7 +90,7 @@ Item {
 
     Process {
         id: checkRecordProc
-        command: ["pgrep", "-f", "gpu-screen-recorder -w (screen|region)"]
+        command: ["pgrep", "-f", "gpu-screen-recorder -w "]  // omarchy: у Omarchy -w <монитор> | <регион> | portal
         running: osd.isReady
         stdout: StdioCollector {
             onStreamFinished: {

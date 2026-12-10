@@ -85,7 +85,7 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
         onExited: (exitCode, exitStatus) => {
             if (exitCode === 0) {
                 root.avatarVersion += 1;
-                Quickshell.execDetached(["python3", Quickshell.env("HOME") + "/.local/share/omarchy-bruteon/shell/scripts/sddm_sync.py", "--avatar"]);
+                Quickshell.execDetached(["/usr/bin/python3", Quickshell.env("HOME") + "/.local/share/omarchy-bruteon/shell/scripts/sddm_sync.py", "--avatar"]);
             }
         }
     }

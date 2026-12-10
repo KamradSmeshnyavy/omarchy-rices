@@ -88,6 +88,49 @@
    [
     "services/MediaService.qml"
    ]
+  ],
+  [
+   "Quickshell\\.shellDir \\+ \"/scripts/",
+   "Quickshell.env(\"HOME\") + \"/.local/share/omarchy-bruteon/shell/scripts/",
+   [
+    "applets/Bluetooth.qml",
+    "applets/Wifi.qml"
+   ]
+  ],
+  [
+   "(\\n                    // Toggles\\n                    ToggleRow \\{\\n                        panel: root\\n                    \\}\\n)",
+   "\\1\n                    // omarchy: расширенные настройки сети из виджета Omarchy (адаптер wifi/OmarchyExtras.qml)\n                    OmarchyExtras {\n                        panel: root\n                    }\n",
+   [
+    "applets/Wifi.qml"
+   ]
+  ],
+  [
+   "height: root\\.detailsVisible \\? 486 : Math\\.round\\(Math\\.min\\(486,",
+   "height: root.detailsVisible ? 486 : Math.round(Math.min(600,",
+   [
+    "applets/Wifi.qml"
+   ]
+  ],
+  [
+   "\\[\"python3\",",
+   "[\"/usr/bin/python3\",",
+   [
+    ".qml"
+   ]
+  ],
+  [
+   "command: \\[\"pgrep\", \"-f\", \"gpu-screen-recorder -w \\(screen\\|region\\)\"\\]",
+   "command: [\"pgrep\", \"-f\", \"gpu-screen-recorder -w \"]  // omarchy: у Omarchy -w <монитор> | <регион> | portal",
+   [
+    "bar/DynamicOsd.qml"
+   ]
+  ],
+  [
+   "Quickshell\\.execDetached\\(\\[\"pkill\", \"-SIGINT\", \"-f\", \"gpu-screen-recorder -w \\(screen\\|region\\)\"\\]\\)",
+   "Quickshell.execDetached([\"omarchy-capture-screenrecording\", \"--stop-recording\"])",
+   [
+    "bar/island/StatusIsland.qml"
+   ]
   ]
  ]
 }

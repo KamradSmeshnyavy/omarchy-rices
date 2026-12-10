@@ -58,7 +58,7 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
     property var prompt: null
     property var jobs: ({})
     property string errorText: ""
-    readonly property string agentPath: Quickshell.shellDir + "/scripts/bt_agent.py"
+    readonly property string agentPath: Quickshell.env("HOME") + "/.local/share/omarchy-bruteon/shell/scripts/bt_agent.py"
 
     function send(msg) {
         if (agentProc.running) agentProc.write(JSON.stringify(msg) + "\n");
@@ -133,7 +133,7 @@ Scope {  // omarchy: в плагине — Scope (корень оболочки 
 
     Process {
         id: agentProc
-        command: ["python3", "-u", root.agentPath]
+        command: ["/usr/bin/python3", "-u", root.agentPath]
         running: true
         stdinEnabled: true
         stdout: SplitParser {

@@ -56,7 +56,7 @@ Rectangle {
         pskField.text = "";
         pskField.revealed = false;
         flick.contentY = 0;
-        detailsProc.command = ["python3", panel.helper, "details", ssid];
+        detailsProc.command = ["/usr/bin/python3", panel.helper, "details", ssid];
         detailsProc.running = true;
     }
 
@@ -96,7 +96,7 @@ Rectangle {
         message = "";
         errorField = "";
         applyProc.environment = { "WIFI_SET": JSON.stringify(set) };
-        applyProc.command = ["python3", panel.helper, "apply", info.ssid];
+        applyProc.command = ["/usr/bin/python3", panel.helper, "apply", info.ssid];
         applyProc.running = true;
     }
 
@@ -105,7 +105,7 @@ Rectangle {
             pskField.revealed = !pskField.revealed;
             return;
         }
-        secretProc.command = ["python3", panel.helper, "secret", info.ssid];
+        secretProc.command = ["/usr/bin/python3", panel.helper, "secret", info.ssid];
         secretProc.running = true;
     }
 
@@ -168,7 +168,7 @@ Rectangle {
         id: reloadTimer
         interval: 600
         onTriggered: {
-            detailsProc.command = ["python3", details.panel.helper, "details", details.info.ssid];
+            detailsProc.command = ["/usr/bin/python3", details.panel.helper, "details", details.info.ssid];
             detailsProc.running = true;
         }
     }

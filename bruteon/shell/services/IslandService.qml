@@ -182,7 +182,7 @@ Singleton {
 
     Process {
         id: watcher
-        command: ["python3", root.home + "/.local/share/omarchy-bruteon/shell/scripts/island_watch.py"]
+        command: ["/usr/bin/python3", root.home + "/.local/share/omarchy-bruteon/shell/scripts/island_watch.py"]
         running: true
         stdout: SplitParser {
             onRead: (line) => {
@@ -225,7 +225,7 @@ Singleton {
     readonly property bool authNeeded: authWindow.length > 0
 
     function focusWindow(pids) {
-        Quickshell.execDetached(["python3", home + "/.local/share/omarchy-bruteon/shell/scripts/focus_window.py"].concat(pids.map(String)));
+        Quickshell.execDetached(["/usr/bin/python3", home + "/.local/share/omarchy-bruteon/shell/scripts/focus_window.py"].concat(pids.map(String)));
     }
 
     property string authKind: "password"

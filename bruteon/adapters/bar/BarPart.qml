@@ -90,8 +90,14 @@ Item {
         id: islandC
         Item {
             id: slot
-            width: pill.width
+            // место в баре — ширина острова, но только когда он успокоился: следить за ней на каждом кадре анимации
+            // значит перекладывать весь бар 60 раз в секунду (рывки); сам остров растёт поверх во всплывающем окне
+            property real held: 160
+            width: held
             height: 28
+            Timer { id: settle; interval: 380; onTriggered: slot.held = pill.isExpanded ? slot.held : pill.width }
+            Connections { target: pill; function onWidthChanged() { settle.restart() } }
+            Component.onCompleted: settle.start()
             PopupWindow {
                 id: islandWin
                 visible: !!slot.QsWindow.window

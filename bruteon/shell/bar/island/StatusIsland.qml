@@ -65,7 +65,7 @@ Item {
                 tint: Theme.rose
                 announce: true
                 sticky: true
-                onClicked: Quickshell.execDetached(["pkill", "-SIGINT", "-f", "gpu-screen-recorder -w (screen|region)"])
+                onClicked: Quickshell.execDetached(["omarchy-capture-screenrecording", "--stop-recording"])
             }
 
             // Password
