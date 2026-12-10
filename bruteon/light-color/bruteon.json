@@ -1,0 +1,21 @@
+{
+  "surface": "#19120c",
+  "surface_container": "#261e18",
+  "surface_variant": "#51443b",
+  "primary": "#ffb77a",
+  "primary_container": "#6b3b05",
+  "on_primary_container": "#ffdcc1",
+  "on_surface": "#efe0d6",
+  "on_surface_variant": "#d6c3b6",
+  "outline": "#9e8e82",
+  "outline_variant": "#51443b",
+  "base": "#efe0d6",
+  "container": "#d6c3b6",
+  "ink": "#19120c",
+  "peach": "#e6bda2",
+  "rose": "#ffb4ab",
+  "mint": "#a2bfe6",
+  "lavender": "#dca17a",
+  "yellow": "#7aa3dc",
+  "mode": "light"
+}

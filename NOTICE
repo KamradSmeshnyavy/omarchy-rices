@@ -5,7 +5,7 @@ Colours and looks ported from (palettes and forms re-made here; their own files 
   Vitreus      — github.com/natepayn3/Vitreus (MIT)
   glyph-rice   — github.com/Nebelung-cloud/glyph-rice (GPL-3.0)
   yami         — github.com/Trendorin/yami (MIT)
-  Bruteon      — github.com/Darkkal44/Bruteon (GPL-3.0), from its screenshots
+  Bruteon      — github.com/Darkkal44/Bruteon (GPL-3.0), colour engine ported in bruteon/engine.py
   Unit-3       — github.com/samyns/Unit-3 (MIT)
   Space        — github.com/elifouts/Dotfiles (GPL-3.0), Space style: its palettes; wallpaper stills rendered
                  from its landscape shader

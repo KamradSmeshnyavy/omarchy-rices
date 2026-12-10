@@ -2,28 +2,40 @@
 
 [🇷🇺 Русский](README.ru.md)
 
-An Omarchy theme after [Bruteon](https://github.com/Darkkal44/Bruteon) by Darkkal44 — a neo-brutalism rice. Its repository
-only has three screenshots so far, so everything is taken from them (colours sampled from the pictures); the code is own.
+Omarchy themes from [Bruteon](https://github.com/Darkkal44/Bruteon) by Darkkal44 (GPL-3.0), a neo-brutalism rice that
+"looks like a sticker book". Colours come from **his own engine** (`engine.py` holds his scripts nearly verbatim):
+matugen on the wallpaper (dark tonal-spot scheme) → his `wall_accents.py` (peach / mint / lavender / yellow pastels from
+the wallpaper's hues) → light or dark mode, as in his `Theme.qml`.
 
-`bruteon-light` — warm paper: cream cards `#f5ebe6` on `#efe0d6`, a thick dark outline `#161110` and a hard shadow without
-blur, pastel accents (peach, salmon, green, pink, lavender, blue). It is **one-colour** by default (syntax, the 16 terminal
-colours and btop in shades of brown and peach); `bruteon-light-color` keeps the pastel rainbow of its terminal.
+`bruteon-light` uses his `main.jpg`: cream cards, dark ink, a `#161110` outline and hard shadow, peach pastels, and the
+terminal on "soft paper" (the card colour mixed with white).
 
-`bruteon-dark` (+ `-color`) is our own dark take in its spirit, the original has none: warm charcoal `#1d1816`, cards a shade
-lighter, the outline and the hard shadow in light ink `#f3e6dc`, the same pastel tiles with dark text, a dusk wallpaper.
+`bruteon-dark` is his "charcoal" on his default wallpaper (the moon in a field): the primary hue at 0.22 saturation for
+windows (lightness 0.11), cards (0.145) and title bars (0.188), a `#04060a` outline and buttons, a `#050403` shadow, and
+brighter pastels (his `pop`).
 
-- fastfetch — like its own: «ARCH LINUX» and «HYPRLAND» pills, «icon key › value» rows, pastel pills at the bottom, no logo.
-- Windows — a 3 px border in the outline colour and a hard 6 × 6 shadow (`decoration.shadow.sharp`), titlebars like on its
-  screenshots: a bar in the card colour with a bold title and pink ✕ / green maximize tiles (hyprbars plugin,
-  `just hypr-plugins`; double click maximizes).
-- Wallpapers — drawn here: a soft sunset from a blue sky to peach and cream, like on its screenshots (`1-sunset`), or plain
-  paper (`2-paper`).
+The themes are **one-colour** by default (syntax and the 16 terminal colours in shades of the accent, errors in his
+rose); `-color` keeps his colourful terminal and nvim syntax as they are (`nvim/lua/brutal/theme.lua`: rose keywords,
+peach functions, mint strings, lavender types, yellow numbers).
+
+- fastfetch is his (`wall_accents.py`): «ARCH LINUX» and «HYPRLAND» pills, «icon key › value» rows, six pastel pills at
+  the bottom, no logo.
+- Windows follow his `hyprland.lua`: a 2 px border in the outline colour (transparent when inactive), rounding 12, a hard
+  5 × 5 shadow; hyprbars title bars are 38 px with a bold centred title and a 󰅖 button (`just hypr-plugins`; double
+  click maximizes).
+- Wallpapers are his: the variant's main one (`0-original`) and the rest of his `Pictures/Wallpapers` (`0r-*`). They are
+  not in git: `build.py` takes them from a clone (`~/src/rice-refs/bruteon` or `BRUTEON_SRC`) or downloads them. Only
+  `2-paper` (plain card colour) is ours.
 
 ```sh
 python3 build.py          # all
 python3 build.py dark     # only these
 ```
 
+Needs `matugen` and `magick` (palettes are cached in `.palette-cache.json`).
+
 ## Dynamic
 
-`dynamic-<rice>` from the wallpaper (`../scripts/omarchy-rice-dynamic`, rice engine, `build.py` → `dynamic()`): cream or charcoal cards, ink and brown, and pastels made from the wallpaper's hues (mixed with white); the pastels stay when the palette is turned over. Details: `../README.md`, Customizer → Dynamic.
+`dynamic-<rice>` from the wallpaper (`../scripts/omarchy-rice-dynamic`, rice engine, `build.py` → `dynamic()`) works
+like his `apply_wallpaper.sh`: the same engine on the chosen picture, with the mode from the dynamic theme settings. The
+`accent` scheme keeps the variant's palette and swaps only primary / peach. Details: `../README.md`, Customizer → Dynamic.

@@ -1,5 +1,5 @@
 # Bruteon Dark — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
---color=bg:#1d1816,bg+:#4a372c,fg:#c79b7f,fg+:#f3e6dc
---color=hl:#ffb77a,hl+:#ffb77a,info:#947460,prompt:#ffb77a
---color=pointer:#ffb77a,marker:#dba57d,spinner:#f2d4bb,header:#f3e6dc
---color=border:#524c48,label:#f3e6dc,query:#f3e6dc,selected-bg:#6c5039
+--color=bg:#161e22,bg+:#313435,fg:#858a8e,fg+:#dfe3e7
+--color=hl:#9ad5ee,hl+:#9ad5ee,info:#858a8e,prompt:#9ad5ee
+--color=pointer:#9ad5ee,marker:#aec9d5,spinner:#bcdfee,header:#dfe3e7
+--color=border:#42494d,label:#dfe3e7,query:#dfe3e7,selected-bg:#3b515b

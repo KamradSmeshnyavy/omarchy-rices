@@ -2,7 +2,7 @@
 	"document": {
 		"block_prefix": "\n",
 		"block_suffix": "\n",
-		"color": "#f3e6dc",
+		"color": "#dfe3e7",
 		"margin": 2
 	},
 	"block_quote": {
@@ -15,35 +15,35 @@
 	},
 	"heading": {
 		"block_suffix": "\n",
-		"color": "#f0c39a",
+		"color": "#9ad5ee",
 		"bold": true
 	},
 	"h1": {
 		"prefix": " ",
 		"suffix": " ",
-		"color": "#1d1816",
-		"background_color": "#f0c39a",
+		"color": "#161e22",
+		"background_color": "#9ad5ee",
 		"bold": true
 	},
 	"h2": {
 		"prefix": "## ",
-		"color": "#ffb77a"
+		"color": "#9ad5ee"
 	},
 	"h3": {
 		"prefix": "### ",
-		"color": "#f2d4bb"
+		"color": "#bcdfee"
 	},
 	"h4": {
 		"prefix": "#### ",
-		"color": "#f2d4bb"
+		"color": "#bcdfee"
 	},
 	"h5": {
 		"prefix": "##### ",
-		"color": "#c79b7f"
+		"color": "#bbccd3"
 	},
 	"h6": {
 		"prefix": "###### ",
-		"color": "#c79b7f",
+		"color": "#bbccd3",
 		"bold": false
 	},
 	"text": {},
@@ -57,7 +57,7 @@
 		"bold": true
 	},
 	"hr": {
-		"color": "#524c48",
+		"color": "#42494d",
 		"format": "\n--------\n"
 	},
 	"item": {
@@ -71,123 +71,123 @@
 		"unticked": "[ ] "
 	},
 	"link": {
-		"color": "#f2d4bb",
+		"color": "#bcdfee",
 		"underline": true
 	},
 	"link_text": {
-		"color": "#f0c39a",
+		"color": "#9ad5ee",
 		"bold": true
 	},
 	"image": {
-		"color": "#ff8a80",
+		"color": "#f7a197",
 		"underline": true
 	},
 	"image_text": {
-		"color": "#947460",
+		"color": "#858a8e",
 		"format": "Image: {{.text}} →"
 	},
 	"code": {
 		"prefix": " ",
 		"suffix": " ",
-		"color": "#ff8a80",
-		"background_color": "#4a372c"
+		"color": "#f7a197",
+		"background_color": "#313435"
 	},
 	"code_block": {
-		"color": "#f3e6dc",
+		"color": "#dfe3e7",
 		"margin": 2,
 		"chroma": {
 			"text": {
-				"color": "#f3e6dc"
+				"color": "#dfe3e7"
 			},
 			"error": {
-				"color": "#ff8a80",
-				"background_color": "#4a372c"
+				"color": "#f7a197",
+				"background_color": "#313435"
 			},
 			"comment": {
-				"color": "#947460"
+				"color": "#858a8e"
 			},
 			"comment_preproc": {
-				"color": "#ff8a80"
+				"color": "#f7a197"
 			},
 			"keyword": {
-				"color": "#f0c39a"
+				"color": "#9ad5ee"
 			},
 			"keyword_reserved": {
-				"color": "#ff8a80"
+				"color": "#f7a197"
 			},
 			"keyword_namespace": {
-				"color": "#ffb77a"
+				"color": "#a4d9ef"
 			},
 			"keyword_type": {
-				"color": "#f3e6dc"
+				"color": "#dfe3e7"
 			},
 			"operator": {
-				"color": "#c79b7f"
+				"color": "#bbccd3"
 			},
 			"punctuation": {
-				"color": "#c79b7f"
+				"color": "#858a8e"
 			},
 			"name": {
-				"color": "#f3e6dc"
+				"color": "#dfe3e7"
 			},
 			"name_builtin": {
-				"color": "#ffb77a"
+				"color": "#a4d9ef"
 			},
 			"name_tag": {
-				"color": "#f0c39a"
+				"color": "#9ad5ee"
 			},
 			"name_attribute": {
-				"color": "#f2d4bb"
+				"color": "#bcdfee"
 			},
 			"name_class": {
-				"color": "#f3e6dc",
+				"color": "#dfe3e7",
 				"underline": true,
 				"bold": true
 			},
 			"name_constant": {
-				"color": "#ffb77a"
+				"color": "#a4d9ef"
 			},
 			"name_exception": {
-				"color": "#ff8a80"
+				"color": "#f7a197"
 			},
 			"name_function": {
-				"color": "#f2d4bb"
+				"color": "#bcdfee"
 			},
 			"name_other": {
-				"color": "#f3e6dc"
+				"color": "#dfe3e7"
 			},
 			"literal": {
-				"color": "#c79b7f"
+				"color": "#bbccd3"
 			},
 			"literal_number": {
-				"color": "#ffb77a"
+				"color": "#a4d9ef"
 			},
 			"literal_date": {
-				"color": "#c79b7f"
+				"color": "#bbccd3"
 			},
 			"literal_string": {
-				"color": "#dba57d"
+				"color": "#aec9d5"
 			},
 			"literal_string_escape": {
-				"color": "#ff8a80"
+				"color": "#f7a197"
 			},
 			"generic_deleted": {
-				"color": "#ff8a80"
+				"color": "#f7a197"
 			},
 			"generic_emph": {
 				"italic": true
 			},
 			"generic_inserted": {
-				"color": "#dba57d"
+				"color": "#aec9d5"
 			},
 			"generic_strong": {
 				"bold": true
 			},
 			"generic_subheading": {
-				"color": "#c79b7f"
+				"color": "#858a8e"
 			},
 			"background": {
-				"background_color": "#2a2320"
+				"background_color": "#1f272b"
 			}
 		}
 	},

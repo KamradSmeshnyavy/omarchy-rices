@@ -21,3 +21,5 @@ fantasy/*/backgrounds/1-scene.png
 # Mono: недокачанные / неперекодированные видео (build.py держит их рядом до перекодирования в ч/б)
 */*/backgrounds/.*.mp4
 */*/backgrounds/*.part
+# Bruteon: палитры его движком по его обоям (matugen + magick) — кэш build.py
+bruteon/.palette-cache.json

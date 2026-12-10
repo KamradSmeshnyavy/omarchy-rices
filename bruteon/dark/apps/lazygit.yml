@@ -1,17 +1,17 @@
 # Bruteon Dark — lazygit
 gui:
   theme:
-    activeBorderColor: ["#ffb77a", bold]
-    inactiveBorderColor: ["#524c48"]
-    searchingActiveBorderColor: ["#f3e6dc", bold]
-    optionsTextColor: ["#f2d4bb"]
-    selectedLineBgColor: ["#4a372c"]
-    inactiveViewSelectedLineBgColor: ["#2a2320"]
-    cherryPickedCommitFgColor: ["#ff8a80"]
-    cherryPickedCommitBgColor: ["#4a372c"]
-    markedBaseCommitFgColor: ["#f2d4bb"]
-    markedBaseCommitBgColor: ["#4a372c"]
-    unstagedChangesColor: ["#ff8a80"]
-    defaultFgColor: ["#f3e6dc"]
+    activeBorderColor: ["#9ad5ee", bold]
+    inactiveBorderColor: ["#42494d"]
+    searchingActiveBorderColor: ["#dfe3e7", bold]
+    optionsTextColor: ["#bcdfee"]
+    selectedLineBgColor: ["#313435"]
+    inactiveViewSelectedLineBgColor: ["#1f272b"]
+    cherryPickedCommitFgColor: ["#f7a197"]
+    cherryPickedCommitBgColor: ["#313435"]
+    markedBaseCommitFgColor: ["#bcdfee"]
+    markedBaseCommitBgColor: ["#313435"]
+    unstagedChangesColor: ["#f7a197"]
+    defaultFgColor: ["#dfe3e7"]
   authorColors:
-    "*": "#c79b7f"
+    "*": "#bbccd3"

@@ -2,7 +2,7 @@
 	"document": {
 		"block_prefix": "\n",
 		"block_suffix": "\n",
-		"color": "#161110",
+		"color": "#19120c",
 		"margin": 2
 	},
 	"block_quote": {
@@ -15,35 +15,35 @@
 	},
 	"heading": {
 		"block_suffix": "\n",
-		"color": "#6b3b05",
+		"color": "#8c522c",
 		"bold": true
 	},
 	"h1": {
 		"prefix": " ",
 		"suffix": " ",
-		"color": "#efe0d6",
-		"background_color": "#6b3b05",
+		"color": "#f8f1ed",
+		"background_color": "#8c522c",
 		"bold": true
 	},
 	"h2": {
 		"prefix": "## ",
-		"color": "#ffb77a"
+		"color": "#e6bda2"
 	},
 	"h3": {
 		"prefix": "### ",
-		"color": "#40260a"
+		"color": "#744425"
 	},
 	"h4": {
 		"prefix": "#### ",
-		"color": "#40260a"
+		"color": "#744425"
 	},
 	"h5": {
 		"prefix": "##### ",
-		"color": "#885643"
+		"color": "#7c6150"
 	},
 	"h6": {
 		"prefix": "###### ",
-		"color": "#885643",
+		"color": "#7c6150",
 		"bold": false
 	},
 	"text": {},
@@ -57,7 +57,7 @@
 		"bold": true
 	},
 	"hr": {
-		"color": "#b9aca4",
+		"color": "#c7c0bc",
 		"format": "\n--------\n"
 	},
 	"item": {
@@ -71,123 +71,123 @@
 		"unticked": "[ ] "
 	},
 	"link": {
-		"color": "#40260a",
+		"color": "#744425",
 		"underline": true
 	},
 	"link_text": {
-		"color": "#6b3b05",
+		"color": "#8c522c",
 		"bold": true
 	},
 	"image": {
-		"color": "#a93f34",
+		"color": "#8f382d",
 		"underline": true
 	},
 	"image_text": {
-		"color": "#9d7768",
+		"color": "#7d7671",
 		"format": "Image: {{.text}} →"
 	},
 	"code": {
 		"prefix": " ",
 		"suffix": " ",
-		"color": "#a93f34",
-		"background_color": "#e3c0a5"
+		"color": "#8f382d",
+		"background_color": "#e0cfc3"
 	},
 	"code_block": {
-		"color": "#161110",
+		"color": "#19120c",
 		"margin": 2,
 		"chroma": {
 			"text": {
-				"color": "#161110"
+				"color": "#19120c"
 			},
 			"error": {
-				"color": "#a93f34",
-				"background_color": "#e3c0a5"
+				"color": "#8f382d",
+				"background_color": "#e0cfc3"
 			},
 			"comment": {
-				"color": "#9d7768"
+				"color": "#7d7671"
 			},
 			"comment_preproc": {
-				"color": "#a93f34"
+				"color": "#8f382d"
 			},
 			"keyword": {
-				"color": "#6b3b05"
+				"color": "#8c522c"
 			},
 			"keyword_reserved": {
-				"color": "#a93f34"
+				"color": "#8f382d"
 			},
 			"keyword_namespace": {
-				"color": "#815c3e"
+				"color": "#a5531d"
 			},
 			"keyword_type": {
-				"color": "#161110"
+				"color": "#19120c"
 			},
 			"operator": {
-				"color": "#885643"
+				"color": "#7c6150"
 			},
 			"punctuation": {
-				"color": "#885643"
+				"color": "#6f6864"
 			},
 			"name": {
-				"color": "#161110"
+				"color": "#19120c"
 			},
 			"name_builtin": {
-				"color": "#815c3e"
+				"color": "#a5531d"
 			},
 			"name_tag": {
-				"color": "#6b3b05"
+				"color": "#8c522c"
 			},
 			"name_attribute": {
-				"color": "#40260a"
+				"color": "#744425"
 			},
 			"name_class": {
-				"color": "#161110",
+				"color": "#19120c",
 				"underline": true,
 				"bold": true
 			},
 			"name_constant": {
-				"color": "#815c3e"
+				"color": "#a5531d"
 			},
 			"name_exception": {
-				"color": "#a93f34"
+				"color": "#8f382d"
 			},
 			"name_function": {
-				"color": "#40260a"
+				"color": "#744425"
 			},
 			"name_other": {
-				"color": "#161110"
+				"color": "#19120c"
 			},
 			"literal": {
-				"color": "#885643"
+				"color": "#7c6150"
 			},
 			"literal_number": {
-				"color": "#815c3e"
+				"color": "#a5531d"
 			},
 			"literal_date": {
-				"color": "#885643"
+				"color": "#7c6150"
 			},
 			"literal_string": {
-				"color": "#83583f"
+				"color": "#8b6347"
 			},
 			"literal_string_escape": {
-				"color": "#a93f34"
+				"color": "#8f382d"
 			},
 			"generic_deleted": {
-				"color": "#a93f34"
+				"color": "#8f382d"
 			},
 			"generic_emph": {
 				"italic": true
 			},
 			"generic_inserted": {
-				"color": "#83583f"
+				"color": "#8b6347"
 			},
 			"generic_strong": {
 				"bold": true
 			},
 			"generic_subheading": {
-				"color": "#885643"
+				"color": "#6f6864"
 			},
 			"background": {
-				"background_color": "#f5ebe6"
+				"background_color": "#efe0d6"
 			}
 		}
 	},
