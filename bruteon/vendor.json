@@ -81,6 +81,13 @@
     "services/Settings.qml",
     "bar/DynamicOsd.qml"
    ]
+  ],
+  [
+   "^    function performSeek\\(target\\) \\{\\n        if \\(!activePlayer\\) return;\\n",
+   "\\g<0>        // omarchy: playerctl в Omarchy нет — перемотка через MPRIS самой Quickshell: SetPosition (абсолютно) или Seek\n        if (activePlayer.canSeek) {\n            if (!activePlayer.positionSupported) { root.sendSeek(target, -1); return; }  // его относительный Seek\n            activePlayer.position = target;\n            root.sentTarget = target;\n            root.sentTime = Date.now();\n            root.seekAt = Date.now();\n            return;\n        }\n",
+   [
+    "services/MediaService.qml"
+   ]
   ]
  ]
 }

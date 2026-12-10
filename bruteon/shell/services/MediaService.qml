@@ -432,6 +432,15 @@ Singleton {
 
     function performSeek(target) {
         if (!activePlayer) return;
+        // omarchy: playerctl в Omarchy нет — перемотка через MPRIS самой Quickshell: SetPosition (абсолютно) или Seek
+        if (activePlayer.canSeek) {
+            if (!activePlayer.positionSupported) { root.sendSeek(target, -1); return; }  // его относительный Seek
+            activePlayer.position = target;
+            root.sentTarget = target;
+            root.sentTime = Date.now();
+            root.seekAt = Date.now();
+            return;
+        }
         var name = activePlayer.dbusName ? activePlayer.dbusName.replace("org.mpris.MediaPlayer2.", "") : "";
         if (name !== "" && name.indexOf("mpd") !== 0) {
             // Absolute seek
