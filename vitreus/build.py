@@ -373,7 +373,9 @@ FLIP_ROLES = {"tint": "surface", "panel": "surface", "off": "surface", "ink": "t
 GLASS_BG = 0.28      # фон терминала — ровно тон бара (glass.json tint)
 GLASS_PANEL = 0.45   # фон панелей TUI (nvim cursorline / float, полосы zellij) — чуть плотнее
 GLASS_RAISED = 0.55
-GLASS_DIM = 0.85     # яркие места обоев под окном приглушены (blur brightness / contrast) — светлый текст на неоне читается
+# яркие места обоев под окном приглушены (blur brightness / contrast) — светлый текст на неоне читается
+GLASS_BRIGHT = 0.75
+GLASS_CONTRAST = 0.8
 # ободок бара (liquidglass.frag: rim — белый блик поверх тона) — на его рамке выходит тон темы + ~0.4 белого
 GLASS_RIM = 105      # прибавка к каналам тона у активного окна
 GLASS_RIM_OFF = 55   # у неактивного
@@ -409,7 +411,7 @@ hl.config({{
 	general = {{ col = {{ active_border = glass_active, inactive_border = glass_inactive }} }},
 	group = {{ col = {{ border_active = glass_active, border_inactive = glass_inactive }} }},
 	-- обои мягко размыты (пресет размытия vitreus-glass Customizer), яркие места приглушены, без лишней насыщенности
-	decoration = {{ blur = {{ xray = true, brightness = {GLASS_DIM}, contrast = {GLASS_DIM}, vibrancy = 0.0, noise = 0.0 }} }},
+	decoration = {{ blur = {{ xray = true, brightness = {GLASS_BRIGHT}, contrast = {GLASS_CONTRAST}, vibrancy = 0.0, noise = 0.0 }} }},
 }})
 hl.window_rule({{
 	match = {{ tag = "terminal" }},
