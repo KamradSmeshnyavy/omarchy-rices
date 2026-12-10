@@ -1,7 +1,8 @@
 #!/usr/bin/python3 -I
-"""omarchy-mono-crt — ЭЛТ-шейдер терминала (kitty) райса Mono, как его cool-retro-term «Monochrome».
+"""omarchy-mono-crt — ЭЛТ-шейдер терминала (kitty и ghostty) райса Mono, как его cool-retro-term «Monochrome».
 
-Варианты (конвейеры kitty/mono-crt-<вариант>.pipeline рядом со скриптом):
+Варианты (kitty — конвейеры kitty/mono-crt-<вариант>.pipeline рядом со скриптом; ghostty — цепочка ghostty/*.glsl, у него
+нет выгорания, а частоту кадров задаёт custom-shader-animation):
   max     — выгорание, зерно, мерцание, дрожание ~30 к/с, пока окно в фокусе и есть активность; в простое — только
             статичный слой (свечение, контраст), без лишних кадров (по умолчанию);
   medium  — без выгорания, анимация ~10 к/с только 2.5 с после ввода, затем статичный слой (для ноутбука);
@@ -9,9 +10,10 @@
   always  — как max, но анимация идёт всё время, пока окно открыто;
   off     — без шейдера.
 
-Выбор хранится в ~/.config/omarchy/mono.json ("crt"). Шейдер подключается файлом ~/.config/kitty/shader.conf
-(в kitty.conf — `globinclude shader.conf`), и только пока активна тема Mono (mono-*, dynamic-mono); у других тем файл
-пустой. После записи kitty перечитывает настройки (SIGUSR1).
+Выбор хранится в ~/.config/omarchy/mono.json ("crt"). Шейдер подключается файлами ~/.config/kitty/shader.conf
+(в kitty.conf — `globinclude shader.conf`) и ~/.config/ghostty/shader.conf (в config — `config-file = ?shader.conf`), и только
+пока активна тема Mono (mono-*, dynamic-mono); у других тем файлы пустые. После записи терминалы перечитывают настройки
+(kitty — SIGUSR1, ghostty — SIGUSR2).
 
   omarchy-mono-crt                 текущий вариант
   omarchy-mono-crt <вариант>       выбрать и применить
@@ -27,8 +29,17 @@ from pathlib import Path
 HERE = Path(os.path.realpath(__file__)).parent
 STATE = Path.home() / ".config/omarchy/mono.json"
 OUT = Path.home() / ".config/kitty/shader.conf"
+GHOSTTY_OUT = Path.home() / ".config/ghostty/shader.conf"
 THEME_NAME = Path.home() / ".local/state/omarchy/current/theme.name"
 VARIANTS = ("max", "medium", "eco", "always", "off")
+# ghostty: (шейдеры по порядку, custom-shader-animation). medium — анимация без своего цикла кадров: сбои и мерцание
+# видны, только когда терминал перерисовывается (ввод, вывод), в простое — статичный слой
+GHOSTTY = {
+    "max": (("mono-crt-anim", "mono-crt-glow"), "true"),
+    "medium": (("mono-crt-anim", "mono-crt-glow"), "false"),
+    "eco": (("mono-crt-glow",), "false"),
+    "always": (("mono-crt-anim", "mono-crt-glow"), "always"),
+}
 
 
 def chosen():
@@ -47,17 +58,28 @@ def active():
     return name.startswith("mono-") or name == "dynamic-mono"
 
 
+def write(path, body, signal, proc):
+    """Записать файл, если он изменился, и попросить терминал перечитать настройки."""
+    old = path.read_text() if path.is_file() else None
+    if old != body and path.parent.is_dir():
+        path.write_text(body)
+        subprocess.run(["pkill", signal, "-x", proc], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def sync():
     v = chosen()
-    if active() and v != "off":
-        body = f"# omarchy-mono-crt: вариант {v}\ncustom_shaders {HERE / 'kitty' / f'mono-crt-{v}.pipeline'}\n"
+    on = active() and v != "off"
+    off = "# omarchy-mono-crt: без шейдера (" + ("выключен" if active() else "тема не Mono") + ")\n"
+    if on:
+        kitty = f"# omarchy-mono-crt: вариант {v}\ncustom_shaders {HERE / 'kitty' / f'mono-crt-{v}.pipeline'}\n"
+        shaders, anim = GHOSTTY[v]
+        ghostty = (f"# omarchy-mono-crt: вариант {v}\n"
+                   + "".join(f"custom-shader = {HERE / 'ghostty' / f'{n}.glsl'}\n" for n in shaders)
+                   + f"custom-shader-animation = {anim}\n")
     else:
-        body = "# omarchy-mono-crt: без шейдера (" + ("выключен" if active() else "тема не Mono") + ")\n"
-    old = OUT.read_text() if OUT.is_file() else None
-    if old != body:
-        OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(body)
-        subprocess.run(["pkill", "-USR1", "-x", "kitty"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        kitty = ghostty = off
+    write(OUT, kitty, "-USR1", "kitty")
+    write(GHOSTTY_OUT, ghostty, "-USR2", "ghostty")
 
 
 def main(argv):

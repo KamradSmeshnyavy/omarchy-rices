@@ -14,8 +14,10 @@
 
   python3 build.py              тема
 """
+import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -203,12 +205,33 @@ def make(v, out=None, name=None):
     with open(os.path.join(out, "stylus.json"), "w") as f:
         json.dump({"roles": STYLUS_ROLES}, f, indent=2)
         f.write("\n")
-    # терминал как его cool-retro-term: прозрачный фон; CRT-шейдер подключает omarchy-mono-crt (~/.config/kitty/shader.conf)
+    # терминал как его cool-retro-term: прозрачный фон; CRT-шейдер подключает omarchy-mono-crt (~/.config/{kitty,ghostty}/shader.conf)
     with open(os.path.join(out, "kitty.conf"), "a") as f:
         # как его cool-retro-term на видео (замер по кадрам: терминал ≈ 0.19 × обои + 22): тёмный фон 0.8 поверх
         # НЕразмытых обоев (размытие у него только у Zen), отступ текста ~1.6% ширины экрана
         f.write("\n# Mono: как его cool-retro-term на видео; CRT-шейдер — omarchy-mono-crt (rices/mono/crt.py)\n"
                 "background_opacity 0.8\nbackground_blur 0\nwindow_padding_width 16\n")
+    transparent_nvim(out)
+    # ghostty — то же; CRT-шейдер — ~/.config/ghostty/shader.conf
+    with open(os.path.join(out, "ghostty.conf"), "a") as f:
+        f.write("\n# Mono: как его cool-retro-term на видео; CRT-шейдер — omarchy-mono-crt (rices/mono/crt.py)\n"
+                "background-opacity = 0.8\nwindow-padding-x = 16\nwindow-padding-y = 16\n")
+
+
+def transparent_nvim(out):
+    """nvim без своего фона: группы с фоном Normal рисуются фоном терминала по умолчанию. kitty гасит и ячейки, явно
+    залитые цветом фона темы, а ghostty — только фон по умолчанию (background-opacity-cells гасит все заливки и
+    накладывает их прозрачность на прозрачность окна — выходит темнее), поэтому без этого nvim в ghostty непрозрачный."""
+    for f in glob.glob(os.path.join(out, "nvim", "colors", "*.lua")):
+        src = open(f).read()
+        m = re.search(r'set\(0, "Normal", \{[^}]*bg = "(#[0-9a-fA-F]{6})"', src)
+        if not m:
+            continue
+        bg = re.escape(m.group(1))
+        src = re.sub(rf', bg = "{bg}"', "", src)
+        src = re.sub(rf'bg = "{bg}", ', "", src)
+        src = re.sub(rf'\{{ bg = "{bg}" \}}', "{}", src)
+        open(f, "w").write(src)
 
 
 # omarchy-rice-dynamic
