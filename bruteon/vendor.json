@@ -166,6 +166,27 @@
    [
     "applets/Search.qml"
    ]
+  ],
+  [
+   "    // Server\\n    NotificationServer \\{(?:.*\\n)*?(?=    Shortcut \\{\\n)",
+   "    // omarchy: свой сервер уведомлений не поднимаем — он у Omarchy; его всплывашки рисует kamradsmeshnyavy.notifications\n    // его карточкой (BruteCard.qml), а боковая панель показывает историю Omarchy (~/.local/state/omarchy/notifications/history)\n    Process {\n        id: omHistory\n        command: [\"sh\", \"-c\", \"for f in \\\\\"$HOME\\\\\"/.local/state/omarchy/notifications/history/*.json; do [ -f \\\\\"$f\\\\\" ] && cat \\\\\"$f\\\\\" && echo; done\"]\n        stdout: StdioCollector {\n            onStreamFinished: {\n                var rows = text.split(\"\\\\n\").filter(function(l) { return l.trim() !== \"\"; }).map(function(l) {\n                    try { return JSON.parse(l); } catch (e) { return null; }\n                }).filter(function(x) { return x; });\n                rows.sort(function(a, b) { return (b.timestamp || 0) - (a.timestamp || 0); });\n                historyModel.clear();\n                rows.slice(0, 50).forEach(function(n) {\n                    historyModel.append({ \"appName\": n.app || \"System\", \"summary\": n.summary || \"\", \"body\": n.body || \"\",\n                        \"icon\": n.appIcon || \"\", \"image\": n.image || \"\", \"uid\": -1, \"urgency\": n.urgency !== undefined ? n.urgency : 1,\n                        \"time\": Qt.formatDateTime(new Date(n.timestamp || 0), Settings.timeFmt(false)) });\n                });\n            }\n        }\n    }\n    Connections {\n        target: AppState\n        function onNotificationsOpenChanged() { if (AppState.notificationsOpen) omHistory.running = true; }\n    }\n\n",
+   [
+    "applets/Notifications.qml"
+   ]
+  ],
+  [
+   "(    function clearHistory\\(\\) \\{\\n)",
+   "\\1        Quickshell.execDetached([\"omarchy-shell\", \"notifications\", \"clear\"]);  // omarchy: и историю Omarchy\n",
+   [
+    "applets/Notifications.qml"
+   ]
+  ],
+  [
+   "        path: Quickshell\\.env\\(\"HOME\"\\) \\+ \"/\\.config/omarchy/bruteon/notification_history\\.json\"\\n",
+   "        path: \"\"  // omarchy: история — Omarchy (omHistory)\n",
+   [
+    "applets/Notifications.qml"
+   ]
   ]
  ]
 }

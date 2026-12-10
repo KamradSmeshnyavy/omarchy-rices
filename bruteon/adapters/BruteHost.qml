@@ -8,8 +8,7 @@ import "./services"
 // пока стиль райса bruteon, из ~/.local/share/omarchy-bruteon/shell (один путь на все плагины: его синглтоны
 // AppState / Theme / Settings общие). Его апплеты — как есть (его shell.qml), флаги открытия — его AppState.
 // Его бар — модулями kamradsmeshnyavy.bar (bar/BarPart.qml), чтобы он настраивался в Customizer. Нет здесь:
-// блокировка (kamradsmeshnyavy.lock),
-// уведомления (свой сервер — у Omarchy он уже есть).
+// блокировка (kamradsmeshnyavy.lock); всплывашки уведомлений — kamradsmeshnyavy.notifications его карточкой.
 //
 // IPC bruteon: toggle | open | close <имя> — dashboard settings wifi bluetooth power tasks clipboard search
 // wallpaper clock nowplaying switcher notifications
@@ -55,7 +54,8 @@ Scope {
         }
     }
 
-    // уведомления — Omarchy: его колокольчик показывает её историю, его «Не беспокоить» (AppState.dnd) — её режим
+    // уведомления — Omarchy: его «Не беспокоить» (AppState.dnd) — её режим; его центр уведомлений (Notifications.qml
+    // без своего сервера) показывает её историю
     property bool dndSynced: false
     Process {
         id: dndProbe
@@ -72,14 +72,10 @@ Scope {
             if (host.dndSynced)
                 Quickshell.execDetached(["omarchy-shell", "notifications", "setDnd", AppState.dnd ? "on" : "off"]);
         }
-        function onNotificationsOpenChanged() {
-            if (!AppState.notificationsOpen) return;
-            AppState.notificationsOpen = false;
-            Quickshell.execDetached(["omarchy-shell", "notifications", "showHistory"]);
-        }
     }
 
-    // его апплеты (shell.qml), кроме Lockscreen и Notifications
+    // его апплеты (shell.qml), кроме Lockscreen
+    Notifications {}
     Bluetooth {}
     Wifi {}
     Powermenu {}
