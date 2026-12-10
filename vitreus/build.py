@@ -367,57 +367,15 @@ FLIP_ROLES = {"tint": "surface", "panel": "surface", "off": "surface", "ink": "t
               "deep": "auto", "alert": "color"}
 
 
-# Окна облика Glass — как его бар: на стекле обои, сверху доля цвета панели (у бара tint 0.28, glass.json), светлый
-# ободок. Терминалам прозрачен только фон (текст чёткий); прочие окна гасит пресет прозрачности vitreus-glass Customizer,
-# размытие — его же пресет vitreus-glass (мягкое: мелкие детали обоев не спорят с текстом).
-GLASS_BG = 0.28      # фон терминала — ровно тон бара (glass.json tint)
-GLASS_PANEL = 0.45   # фон панелей TUI (nvim cursorline / float, полосы zellij) — чуть плотнее
-GLASS_RAISED = 0.55
-# яркие места обоев под окном приглушены (blur brightness / contrast) — светлый текст на неоне читается
-GLASS_BRIGHT = 0.75
-GLASS_CONTRAST = 0.8
-# ободок бара (liquidglass.frag: rim — белый блик поверх тона) — на его рамке выходит тон темы + ~0.4 белого
-GLASS_RIM = 105      # прибавка к каналам тона у активного окна
-GLASS_RIM_OFF = 55   # у неактивного
-
-
-def rim(c, add):
-    return "rgb(" + "".join(f"{min(255, int(c[i:i + 2], 16) + add):02x}" for i in (1, 3, 5)) + ")"
-
-
+# Окна облика Glass — как его бар (glass.py: уровни читаемости, блоки для kitty / ghostty / alacritty / foot / hyprland).
 def add_glass_windows(out, v="dynamic"):
-    """Дописать в собранную тему стекло окон: прозрачный фон терминалов, ободок и размытие только обоев (xray)."""
+    """Вписать в собранную тему стекло окон на выбранном уровне (~/.config/omarchy/vitreus-glass.json)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("vitreus_glass", os.path.join(HERE, "glass.py"))
+    glass = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(glass)
     p = palette(v)
-
-    def add(f, text):
-        path = os.path.join(out, f)
-        if os.path.isfile(path):
-            with open(path, "a") as fh:
-                fh.write(text)
-
-    # kitty: фон по умолчанию и те же цвета, когда их явно красит TUI (nvim, zellij, btop), — стеклом
-    add("kitty.conf", "\n# Glass: окно как бар — прозрачен только фон, размывает Hyprland\n"
-        f"background_opacity {GLASS_BG}\nbackground_blur 0\n"
-        f"transparent_background_colors {p['bg']}@{GLASS_BG} {p['panel']}@{GLASS_PANEL} {p['raised']}@{GLASS_RAISED}\n")
-    add("ghostty.conf", f"\n# Glass: окно как бар\nbackground-opacity = {GLASS_BG}\nbackground-opacity-cells = true\n")
-    add("alacritty.toml", f"\n# Glass: окно как бар\n[window]\nopacity = {GLASS_BG}\n")
-    add("foot.ini", f"\n# Glass: окно как бар\n[colors]\nalpha={GLASS_BG}\n")
-    add("hyprland.lua", f"""
--- Glass: окна как бар — ободок цвета рамки бара, размытие только обоев (xray), терминал целиком не гасится
--- (прозрачен его фон, см. kitty.conf), прочие окна — пресет прозрачности vitreus-glass Customizer.
-local glass_active = "{rim(p['bg'], GLASS_RIM)}"
-local glass_inactive = "{rim(p['bg'], GLASS_RIM_OFF)}"
-hl.config({{
-	general = {{ col = {{ active_border = glass_active, inactive_border = glass_inactive }} }},
-	group = {{ col = {{ border_active = glass_active, border_inactive = glass_inactive }} }},
-	-- обои мягко размыты (пресет размытия vitreus-glass Customizer), яркие места приглушены, без лишней насыщенности
-	decoration = {{ blur = {{ xray = true, brightness = {GLASS_BRIGHT}, contrast = {GLASS_CONTRAST}, vibrancy = 0.0, noise = 0.0 }} }},
-}})
-hl.window_rule({{
-	match = {{ tag = "terminal" }},
-	opacity = "1.0 override 1.0 override",
-}})
-""")
+    glass.write(out, {"bg": p["bg"], "panel": p["panel"], "raised": p["raised"]})
 
 
 def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="tonal-spot", flip=False, glass_windows=False):

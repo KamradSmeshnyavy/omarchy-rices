@@ -80,6 +80,7 @@ while IFS=$'\t' read -r name path; do
 done < <(list)
 link "$here/scripts/omarchy-rice-dynamic" "$bin/omarchy-rice-dynamic"
 link "$here/scripts/omarchy-rice-accent" "$bin/omarchy-rice-accent"
+link "$here/vitreus/glass.py" "$bin/omarchy-vitreus-glass"
 link "$here/space/world.py" "$bin/omarchy-space-world"
 link "$here/mono/crt.py" "$bin/omarchy-mono-crt"
 link "$here/crt/filter.py" "$bin/omarchy-crt-filter"
