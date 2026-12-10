@@ -369,10 +369,18 @@ FLIP_ROLES = {"tint": "surface", "panel": "surface", "off": "surface", "ink": "t
 
 # Окна облика Glass — как его бар: на стекле обои, сверху доля цвета панели (у бара tint 0.28, glass.json), светлый
 # ободок. Терминалам прозрачен только фон (текст чёткий); прочие окна гасит пресет прозрачности vitreus-glass Customizer,
-# размытие — его же пресет vitreus-glass (слабое, как frost бара).
+# размытие — его же пресет vitreus-glass (мягкое: мелкие детали обоев не спорят с текстом).
 GLASS_BG = 0.28      # фон терминала — ровно тон бара (glass.json tint)
 GLASS_PANEL = 0.45   # фон панелей TUI (nvim cursorline / float, полосы zellij) — чуть плотнее
 GLASS_RAISED = 0.55
+GLASS_DIM = 0.85     # яркие места обоев под окном приглушены (blur brightness / contrast) — светлый текст на неоне читается
+# ободок бара (liquidglass.frag: rim — белый блик поверх тона) — на его рамке выходит тон темы + ~0.4 белого
+GLASS_RIM = 105      # прибавка к каналам тона у активного окна
+GLASS_RIM_OFF = 55   # у неактивного
+
+
+def rim(c, add):
+    return "rgb(" + "".join(f"{min(255, int(c[i:i + 2], 16) + add):02x}" for i in (1, 3, 5)) + ")"
 
 
 def add_glass_windows(out, v="dynamic"):
@@ -392,22 +400,21 @@ def add_glass_windows(out, v="dynamic"):
     add("ghostty.conf", f"\n# Glass: окно как бар\nbackground-opacity = {GLASS_BG}\nbackground-opacity-cells = true\n")
     add("alacritty.toml", f"\n# Glass: окно как бар\n[window]\nopacity = {GLASS_BG}\n")
     add("foot.ini", f"\n# Glass: окно как бар\n[colors]\nalpha={GLASS_BG}\n")
-    add("hyprland.lua", """
--- Glass: окна как бар — светлый стеклянный ободок, размытие только обоев (xray), терминал целиком не гасится
+    add("hyprland.lua", f"""
+-- Glass: окна как бар — ободок цвета рамки бара, размытие только обоев (xray), терминал целиком не гасится
 -- (прозрачен его фон, см. kitty.conf), прочие окна — пресет прозрачности vitreus-glass Customizer.
-local glass_active = { colors = { "rgba(ffffff59)", "rgba(ffffff14)" }, angle = 45 }
-local glass_inactive = "rgba(ffffff1f)"
-hl.config({
-	general = { col = { active_border = glass_active, inactive_border = glass_inactive } },
-	group = { col = { border_active = glass_active, border_inactive = glass_inactive } },
-	-- как стекло бара: обои почти не размыты (frost 0.15 — пресет размытия vitreus-glass Customizer), без притемнения
-	-- и приглушения Hyprland (по умолчанию brightness 0.82, contrast 0.89) и без лишней насыщенности
-	decoration = { blur = { xray = true, brightness = 1.0, contrast = 1.0, vibrancy = 0.0, noise = 0.0 } },
-})
-hl.window_rule({
-	match = { tag = "terminal" },
+local glass_active = "{rim(p['bg'], GLASS_RIM)}"
+local glass_inactive = "{rim(p['bg'], GLASS_RIM_OFF)}"
+hl.config({{
+	general = {{ col = {{ active_border = glass_active, inactive_border = glass_inactive }} }},
+	group = {{ col = {{ border_active = glass_active, border_inactive = glass_inactive }} }},
+	-- обои мягко размыты (пресет размытия vitreus-glass Customizer), яркие места приглушены, без лишней насыщенности
+	decoration = {{ blur = {{ xray = true, brightness = {GLASS_DIM}, contrast = {GLASS_DIM}, vibrancy = 0.0, noise = 0.0 }} }},
+}})
+hl.window_rule({{
+	match = {{ tag = "terminal" }},
 	opacity = "1.0 override 1.0 override",
-})
+}})
 """)
 
 
