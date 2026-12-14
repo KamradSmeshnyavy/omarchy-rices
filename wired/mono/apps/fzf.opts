@@ -1,0 +1,5 @@
+# Wired Mono — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#141414,bg+:#242424,fg:#8a8a8a,fg+:#d8d8d8
+--color=hl:#e6e6e6,hl+:#e6e6e6,info:#666666,prompt:#e6e6e6
+--color=pointer:#e6e6e6,marker:#a8a8a8,spinner:#ffffff,header:#c8c8c8
+--color=border:#353535,label:#d8d8d8,query:#d8d8d8,selected-bg:#353535

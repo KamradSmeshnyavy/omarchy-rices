@@ -78,6 +78,14 @@ PALETTES = {
         "ansi": "1a1b26 ff7a93 9ece6a e0af68 7aa2f7 c099ff 7dcfff c8d3f5 24283b ff92b5 b5e07a f1fa8c 8db2ff cba6f7 8be9fd eaeaf5",
         "border2": "c099ff",
     },
+    # монохром (своё): только ступени серого, «акцент» — светлый серый; терминал — ступени серого
+    "mono": {
+        "title": "Mono",
+        "roles": "141414 c8c8c8 7c7c7c dadada a8a8a8 9a9a9a e6e6e6 d8d8d8 5c5c5c 1b1b1b 242424 353535 474747 b4b4b4 8a8a8a f2f2f2",
+        "term": "141414",
+        "ansi": "242424 a0a0a0 8c8c8c c8c8c8 b4b4b4 989898 d2d2d2 d8d8d8 5c5c5c bcbcbc a8a8a8 e0e0e0 c8c8c8 b0b0b0 e6e6e6 f2f2f2",
+        "border2": "8a8a8a",
+    },
 }
 
 
@@ -96,6 +104,9 @@ SYNTAX = {
                  property="#d8dee9", special="#81a1c1", constant="#b48ead"),
     "tokyo-night": dict(keyword="#bb9af7", function="#7aa2f7", string="#9ece6a", number="#ff9e64", type="#2ac3de",
                         property="#73daca", special="#89ddff", constant="#ff9e64"),
+    # монохром: роль — светлотой, как у Mono
+    "mono": dict(keyword="#f2f2f2", function="#ffffff", string="#a8a8a8", number="#dadada", type="#c8c8c8",
+                 property="#9a9a9a", special="#e6e6e6", constant="#dadada"),
     "tokyo-dracula": dict(keyword="#c099ff", function="#82aaff", string="#c3e88d", number="#ff966c", type="#65bcff",
                           property="#4fd6be", special="#86e1fc", constant="#ff966c"),
 }
@@ -271,6 +282,11 @@ NVIM = {
 
 
 def neovim_lua(v):
+    if v not in NVIM:   # своя палитра без официальной схемы (mono) — только сгенерированная
+        return (f"-- Wired {PALETTES[v]['title']}: своя схема wired-{v} (omarchy-themes/rices/wired/build.py)\n"
+                f"return {{\n\t{{\n\t\tdir = vim.fn.expand(\"~/.local/state/omarchy/current/theme/nvim\"),\n"
+                f"\t\tname = \"wired-{v}\",\n\t\tlazy = false,\n\t\tpriority = 1000,\n\t}},\n"
+                f"\t{{\n\t\t\"LazyVim/LazyVim\",\n\t\topts = {{ colorscheme = \"wired-{v}\" }},\n\t}},\n}}\n")
     """Обе схемы ставятся всегда (сравнивать через :colorscheme); по умолчанию грузится та, что в
     ~/.config/omarchy/wired-nvim: «gen» — своя wired-<палитра> из каталога темы, иначе официальная."""
     plugin, scheme = NVIM[v]
@@ -307,6 +323,10 @@ def make(v):
     open(f, "w").write("\n".join(lines))
     open(os.path.join(out, "hyprland.lua"), "w").write(hypr_lua(v))
     open(os.path.join(out, "neovim.lua"), "w").write(neovim_lua(v))
+    r = roles(v)
+    with open(os.path.join(out, "apps", "tmux.conf"), "a") as f:
+        f.write("\n# Wired: вкладки — текущая светлая и жирная, соседние серые (tui/tmux/tmux.conf: @om_win_cur / @om_win_fg)\n"
+                f'set -g @om_win_cur "{r["text_bright"]}"\nset -g @om_win_fg "{r["muted"]}"\n')
     open(os.path.join(out, "apps", "fastfetch.jsonc"), "w").write(FASTFETCH)
     face = os.path.join(HERE, "art", "out", v, "face.png")  # лицо для fastfetch (cells.py); копия — current/theme копируется
     if os.path.isfile(face):

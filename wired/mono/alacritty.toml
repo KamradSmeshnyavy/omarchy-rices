@@ -1,0 +1,44 @@
+# Wired Mono — alacritty
+[colors.primary]
+background = "#141414"
+foreground = "#d8d8d8"
+
+[colors.cursor]
+text = "#141414"
+cursor = "#e6e6e6"
+
+[colors.vi_mode_cursor]
+text = "#141414"
+cursor = "#ffffff"
+
+[colors.search.matches]
+foreground = "#141414"
+background = "#c8c8c8"
+
+[colors.search.focused_match]
+foreground = "#141414"
+background = "#e6e6e6"
+
+[colors.selection]
+text = "#d8d8d8"
+background = "#353535"
+
+[colors.normal]
+black = "#242424"
+red = "#a0a0a0"
+green = "#8c8c8c"
+yellow = "#c8c8c8"
+blue = "#b4b4b4"
+magenta = "#989898"
+cyan = "#d2d2d2"
+white = "#d8d8d8"
+
+[colors.bright]
+black = "#5c5c5c"
+red = "#bcbcbc"
+green = "#a8a8a8"
+yellow = "#e0e0e0"
+blue = "#c8c8c8"
+magenta = "#b0b0b0"
+cyan = "#e6e6e6"
+white = "#f2f2f2"

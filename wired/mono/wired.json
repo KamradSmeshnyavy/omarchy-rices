@@ -1,0 +1,40 @@
+{
+  "palette": "mono",
+  "roles": {
+    "base": "#141414",
+    "love": "#c8c8c8",
+    "pine": "#7c7c7c",
+    "gold": "#dadada",
+    "foam": "#a8a8a8",
+    "iris": "#9a9a9a",
+    "rose": "#e6e6e6",
+    "text": "#d8d8d8",
+    "muted": "#5c5c5c",
+    "surface": "#1b1b1b",
+    "overlay": "#242424",
+    "highlight_med": "#353535",
+    "highlight_high": "#474747",
+    "iris_bright": "#b4b4b4",
+    "subtle": "#8a8a8a",
+    "text_bright": "#f2f2f2"
+  },
+  "order": [
+    "base",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "muted",
+    "surface",
+    "overlay",
+    "highlight_med",
+    "highlight_high",
+    "iris_bright",
+    "subtle",
+    "text_bright"
+  ],
+  "terminal": "#141414"
+}

@@ -1,0 +1,12 @@
+# Wired Mono — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#e6e6e6"
+magenta = "#e6e6e6"
+red = "#c8c8c8"
+yellow = "#c8c8c8"
+green = "#a8a8a8"
+cyan = "#9a9a9a"
+blue = "#ffffff"
+foreground = "#d8d8d8"
+background = "#141414"
+dark_background = "#1b1b1b"
+lighter_background = "#242424"

@@ -1,0 +1,17 @@
+# Wired Mono — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#e6e6e6", bold]
+    inactiveBorderColor: ["#353535"]
+    searchingActiveBorderColor: ["#c8c8c8", bold]
+    optionsTextColor: ["#ffffff"]
+    selectedLineBgColor: ["#242424"]
+    inactiveViewSelectedLineBgColor: ["#1b1b1b"]
+    cherryPickedCommitFgColor: ["#e6e6e6"]
+    cherryPickedCommitBgColor: ["#242424"]
+    markedBaseCommitFgColor: ["#ffffff"]
+    markedBaseCommitBgColor: ["#242424"]
+    unstagedChangesColor: ["#c8c8c8"]
+    defaultFgColor: ["#d8d8d8"]
+  authorColors:
+    "*": "#9a9a9a"

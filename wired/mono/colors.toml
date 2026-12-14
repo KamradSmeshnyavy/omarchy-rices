@@ -1,0 +1,39 @@
+# Wired Mono — omarchy-themes/rices/wired (по мотивам erdajt/hyprdots, код и арт свои; палитра Mono, MIT).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#e6e6e6"
+cursor = "#e6e6e6"
+selection = "#353535"
+selection_foreground = "#d8d8d8"
+selection_background = "#353535"
+muted = "#666666"
+
+background = "#141414"
+dark_background = "#1b1b1b"
+darker_background = "#141414"
+lighter_background = "#242424"
+
+foreground = "#d8d8d8"
+dark_foreground = "#666666"
+light_foreground = "#8a8a8a"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#e6e6e6"
+hyprland_inactive_border = "#353535"
+
+red = "#a0a0a0"
+yellow = "#c8c8c8"
+orange = "#dadada"
+green = "#8c8c8c"
+cyan = "#d2d2d2"
+blue = "#b4b4b4"
+magenta = "#989898"
+brown = "#818181"
+
+bright_red = "#bcbcbc"
+bright_yellow = "#e0e0e0"
+bright_green = "#a8a8a8"
+bright_cyan = "#e6e6e6"
+bright_blue = "#c8c8c8"
+bright_magenta = "#b0b0b0"
