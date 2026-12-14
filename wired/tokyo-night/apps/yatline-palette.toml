@@ -1,0 +1,12 @@
+# Wired Tokyo Night — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#7aa2f7"
+magenta = "#89ddff"
+red = "#f7768e"
+yellow = "#2ac3de"
+green = "#9ece6a"
+cyan = "#73daca"
+blue = "#7aa2f7"
+foreground = "#c0caf5"
+background = "#1a1b26"
+dark_background = "#1f2335"
+lighter_background = "#24283b"

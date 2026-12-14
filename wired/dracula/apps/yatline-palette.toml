@@ -1,0 +1,12 @@
+# Wired Dracula — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ff79c6"
+magenta = "#ff79c6"
+red = "#ff5555"
+yellow = "#8be9fd"
+green = "#f1fa8c"
+cyan = "#f8f8f2"
+blue = "#50fa7b"
+foreground = "#f8f8f2"
+background = "#282a36"
+dark_background = "#2d2f3d"
+lighter_background = "#343746"

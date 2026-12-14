@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <!-- Оператор — свой персонаж райса Wired: длинные волосы в низком хвосте через плечо, круглые очки, большие
+       наушники, худи. Лицо подсвечено монитором снизу-спереди. Только оттенки серого: cells.py переводит яркость
+       в глифы и роли палитры. {EYES} — открытые / закрытые глаза (кадр моргания), {GLOW} — сила свечения экрана. -->
+  <defs>
+    <radialGradient id="screen" cx="50%" cy="78%" r="60%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="{GLOW}"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a9a9a"/>
+      <stop offset="0.55" stop-color="#d4d4d4"/>
+      <stop offset="1" stop-color="#bdbdbd"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a4a4a"/>
+      <stop offset="1" stop-color="#2c2c2c"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#1c1c1c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1200" fill="#050505"/>
+
+  <!-- волосы за головой: длинные, ниже плеч -->
+  <path d="M360 430 C 340 250, 470 150, 600 150 C 735 150, 865 250, 842 440 C 860 640, 880 800, 870 960
+           L 330 960 C 322 800, 342 640, 360 430 Z" fill="url(#hair)"/>
+
+  <!-- худи: плечи и капюшон, лежащий за шеей -->
+  <path d="M120 1200 C 150 1000, 300 905, 450 880 C 520 940, 680 940, 750 880 C 900 905, 1050 1000, 1080 1200 Z"
+        fill="url(#hood)"/>
+  <path d="M380 880 C 420 820, 500 800, 600 800 C 700 800, 780 820, 820 880 C 760 930, 650 950, 600 950
+           C 550 950, 440 930, 380 880 Z" fill="#2c2c2c"/>
+  <!-- шнурки капюшона -->
+  <path d="M545 950 L 535 1110" stroke="#8a8a8a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M655 950 L 668 1090" stroke="#8a8a8a" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="535" cy="1118" r="11" fill="#a8a8a8"/>
+  <circle cx="668" cy="1098" r="11" fill="#a8a8a8"/>
+
+  <!-- шея -->
+  <path d="M535 760 L 535 880 C 570 905, 630 905, 665 880 L 665 760 Z" fill="#8f8f8f"/>
+
+  <!-- лицо -->
+  <path d="M440 480 C 440 360, 520 300, 600 300 C 680 300, 760 360, 760 480 C 760 610, 700 760, 600 790
+           C 500 760, 440 610, 440 480 Z" fill="url(#face)"/>
+
+  <!-- чёлка: прямой пробор посередине, пряди по бокам лица -->
+  <path d="M432 520 C 420 370, 500 268, 600 268 C 700 268, 780 370, 768 520 C 752 455, 715 418, 660 410
+           C 630 400, 612 370, 600 330 C 588 370, 570 400, 540 410 C 485 418, 448 455, 432 520 Z" fill="url(#hair)"/>
+  <path d="M440 470 C 430 560, 445 650, 470 720 L 452 730 C 420 640, 415 550, 425 470 Z" fill="#333333"/>
+  <path d="M760 470 C 770 560, 755 650, 730 720 L 748 730 C 780 640, 785 550, 775 470 Z" fill="#333333"/>
+
+  <!-- низкий хвост через правое (для зрителя — левое) плечо, с резинкой -->
+  <path d="M470 760 C 420 820, 395 900, 410 1010 C 420 1080, 400 1140, 380 1190 L 450 1190
+           C 470 1120, 480 1050, 470 980 C 462 900, 480 830, 520 790 Z" fill="url(#hair)"/>
+  <rect x="452" y="770" width="58" height="22" rx="8" transform="rotate(-38 481 781)" fill="#6a6a6a"/>
+
+  <!-- наушники: дуга над головой и большие амбушюры -->
+  <path d="M392 470 C 380 260, 470 175, 600 175 C 730 175, 820 260, 808 470" fill="none" stroke="#4a4a4a"
+        stroke-width="34" stroke-linecap="round"/>
+  <path d="M392 470 C 380 260, 470 175, 600 175 C 730 175, 820 260, 808 470" fill="none" stroke="#6e6e6e"
+        stroke-width="10" stroke-linecap="round"/>
+  <rect x="352" y="430" width="96" height="170" rx="44" fill="#3c3c3c"/>
+  <rect x="372" y="452" width="56" height="126" rx="28" fill="#5a5a5a"/>
+  <rect x="752" y="430" width="96" height="170" rx="44" fill="#3c3c3c"/>
+  <rect x="772" y="452" width="56" height="126" rx="28" fill="#5a5a5a"/>
+  <!-- провод наушников вниз, в худи -->
+  <path d="M400 600 C 390 700, 430 780, 470 860" fill="none" stroke="#5c5c5c" stroke-width="8"/>
+
+  <!-- брови -->
+  <path d="M500 470 C 525 455, 555 455, 575 465" stroke="#262626" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M625 465 C 645 455, 675 455, 700 470" stroke="#262626" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  {EYES}
+
+  <!-- круглые очки: тонкая оправа, перемычка, блик экрана полосами -->
+  <circle cx="540" cy="525" r="58" fill="#ffffff" fill-opacity="0.06" stroke="#2e2e2e" stroke-width="7"/>
+  <circle cx="660" cy="525" r="58" fill="#ffffff" fill-opacity="0.06" stroke="#2e2e2e" stroke-width="7"/>
+  <path d="M598 520 C 592 510, 608 510, 602 520" stroke="#2e2e2e" stroke-width="7" fill="none"/>
+  <path d="M482 520 L 445 505 M 718 520 L 755 505" stroke="#2e2e2e" stroke-width="6"/>
+  <g stroke="#f2f2f2" stroke-opacity="0.55" stroke-width="5">
+    <path d="M505 560 L 528 545"/><path d="M515 572 L 548 550"/>
+    <path d="M625 560 L 648 545"/><path d="M635 572 L 668 550"/>
+  </g>
+
+  <!-- нос и рот -->
+  <path d="M600 560 C 596 600, 590 625, 604 632" stroke="#7a7a7a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M572 690 C 590 698, 612 698, 630 690" stroke="#5a5a5a" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+  <!-- свет экрана снизу-спереди -->
+  <rect width="1200" height="1200" fill="url(#screen)"/>
+</svg>

@@ -1,0 +1,40 @@
+{
+  "palette": "everforest",
+  "roles": {
+    "base": "#2d353b",
+    "love": "#e67e80",
+    "pine": "#7fbbb3",
+    "gold": "#dbbc7f",
+    "foam": "#83c092",
+    "iris": "#d699b6",
+    "rose": "#a7c080",
+    "text": "#d3c6aa",
+    "muted": "#7a8478",
+    "surface": "#343f44",
+    "overlay": "#3d484d",
+    "highlight_med": "#475258",
+    "highlight_high": "#56635f",
+    "iris_bright": "#d699b6",
+    "subtle": "#9da9a0",
+    "text_bright": "#d3c6aa"
+  },
+  "order": [
+    "base",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "muted",
+    "surface",
+    "overlay",
+    "highlight_med",
+    "highlight_high",
+    "iris_bright",
+    "subtle",
+    "text_bright"
+  ],
+  "terminal": "#2b3339"
+}

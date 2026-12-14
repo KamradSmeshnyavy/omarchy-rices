@@ -1,0 +1,5 @@
+# Wired Everforest — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#2d353b,bg+:#3d484d,fg:#9da9a0,fg+:#d3c6aa
+--color=hl:#a7c080,hl+:#a7c080,info:#7a8478,prompt:#a7c080
+--color=pointer:#a7c080,marker:#83c092,spinner:#a7c080,header:#dbbc7f
+--color=border:#475258,label:#d3c6aa,query:#d3c6aa,selected-bg:#475258

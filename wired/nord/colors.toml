@@ -1,0 +1,39 @@
+# Wired Nord — omarchy-themes/rices/wired (по мотивам erdajt/hyprdots, код и арт свои; палитра Nord, MIT).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#88c0d0"
+cursor = "#88c0d0"
+selection = "#4c566a"
+selection_foreground = "#e5e9f0"
+selection_background = "#4c566a"
+muted = "#7b88a1"
+
+background = "#2e3440"
+dark_background = "#3b4252"
+darker_background = "#2e3440"
+lighter_background = "#434c5e"
+
+foreground = "#e5e9f0"
+dark_foreground = "#7b88a1"
+light_foreground = "#a5afc0"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#88c0d0"
+hyprland_inactive_border = "#4c566a"
+
+red = "#bf616a"
+yellow = "#ebcb8b"
+orange = "#b895b2"
+green = "#a3be8c"
+cyan = "#88c0d0"
+blue = "#81a1c1"
+magenta = "#b48ead"
+brown = "#7a697f"
+
+bright_red = "#bf616a"
+bright_yellow = "#ebcb8b"
+bright_green = "#a3be8c"
+bright_cyan = "#8fbcbb"
+bright_blue = "#81a1c1"
+bright_magenta = "#b48ead"

@@ -1,0 +1,17 @@
+# Wired Tokyo Dracula — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#7aa2f7", bold]
+    inactiveBorderColor: ["#292e42"]
+    searchingActiveBorderColor: ["#65bcff", bold]
+    optionsTextColor: ["#82aaff"]
+    selectedLineBgColor: ["#24283b"]
+    inactiveViewSelectedLineBgColor: ["#1f2335"]
+    cherryPickedCommitFgColor: ["#86e1fc"]
+    cherryPickedCommitBgColor: ["#24283b"]
+    markedBaseCommitFgColor: ["#82aaff"]
+    markedBaseCommitBgColor: ["#24283b"]
+    unstagedChangesColor: ["#ff7a93"]
+    defaultFgColor: ["#c8d3f5"]
+  authorColors:
+    "*": "#4fd6be"

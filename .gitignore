@@ -23,3 +23,7 @@ fantasy/*/backgrounds/1-scene.png
 */*/backgrounds/*.part
 # Bruteon: палитры его движком по его обоям (matugen + magick) — кэш build.py
 bruteon/.palette-cache.json
+# Wired: ASCII-ячейки и превью своих сцен — собирает wired/cells.py
+wired/art/out/
+wired/*/wired/face.png
+wired/*/backgrounds/1-*

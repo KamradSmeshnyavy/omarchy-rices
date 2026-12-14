@@ -32,6 +32,10 @@ Colours and looks ported from (palettes and forms re-made here; their own files 
                  only KDE plugin settings and a screenshot; everything here is written from scratch). Its palette
                  comes from github.com/pwyde/monochrome-kde (GPL-3.0). His wallpapers (desktophut.com: Synthwave
                  Dreamwave Girl, Digital Gaze) are downloaded and desaturated at build time, not in git.
+  Wired        — github.com/erdajt/hyprdots (look only: the repository has no licence; no code or art of his is used —
+                 the operator character, her room, the ASCII pipeline and every shell part are own work). The palettes
+                 are Rosé Pine, Catppuccin, Dracula, Everforest, Nord and Tokyo Night (MIT). Some of his landscape
+                 wallpapers are downloaded at build time, not redistributed. Globe land mask: Natural Earth (public domain).
 
 Own rices (no upstream): Quest, Cozy Room, Handheld, Fantasy (pixel/kit.py, sprites, scenes and the shell parts are
 own work). Their four-tone (handheld/build.py) and sixteen-colour (fantasy/build.py) palettes come from Lospec

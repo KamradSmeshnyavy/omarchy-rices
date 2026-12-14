@@ -1,0 +1,5 @@
+# Wired Tokyo Dracula — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1a1b26,bg+:#24283b,fg:#7b82a8,fg+:#c8d3f5
+--color=hl:#7aa2f7,hl+:#7aa2f7,info:#606990,prompt:#7aa2f7
+--color=pointer:#7aa2f7,marker:#c3e88d,spinner:#82aaff,header:#65bcff
+--color=border:#292e42,label:#c8d3f5,query:#c8d3f5,selected-bg:#292e42

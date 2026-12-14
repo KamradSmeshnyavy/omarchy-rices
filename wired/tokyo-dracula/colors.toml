@@ -1,0 +1,39 @@
+# Wired Tokyo Dracula — omarchy-themes/rices/wired (по мотивам erdajt/hyprdots, код и арт свои; палитра Tokyo Dracula, MIT).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#7aa2f7"
+cursor = "#7aa2f7"
+selection = "#292e42"
+selection_foreground = "#c8d3f5"
+selection_background = "#292e42"
+muted = "#606990"
+
+background = "#1a1b26"
+dark_background = "#1f2335"
+darker_background = "#1a1b26"
+lighter_background = "#24283b"
+
+foreground = "#c8d3f5"
+dark_foreground = "#606990"
+light_foreground = "#7b82a8"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#7aa2f7"
+hyprland_inactive_border = "#292e42"
+
+red = "#ff7a93"
+yellow = "#e0af68"
+orange = "#ff966c"
+green = "#9ece6a"
+cyan = "#7dcfff"
+blue = "#7aa2f7"
+magenta = "#c099ff"
+brown = "#985f4c"
+
+bright_red = "#ff92b5"
+bright_yellow = "#f1fa8c"
+bright_green = "#b5e07a"
+bright_cyan = "#8be9fd"
+bright_blue = "#8db2ff"
+bright_magenta = "#cba6f7"

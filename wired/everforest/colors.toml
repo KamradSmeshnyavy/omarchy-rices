@@ -1,0 +1,39 @@
+# Wired Everforest — omarchy-themes/rices/wired (по мотивам erdajt/hyprdots, код и арт свои; палитра Everforest, MIT).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#a7c080"
+cursor = "#a7c080"
+selection = "#475258"
+selection_foreground = "#d3c6aa"
+selection_background = "#475258"
+muted = "#7a8478"
+
+background = "#2d353b"
+dark_background = "#343f44"
+darker_background = "#2d353b"
+lighter_background = "#3d484d"
+
+foreground = "#d3c6aa"
+dark_foreground = "#7a8478"
+light_foreground = "#9da9a0"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#a7c080"
+hyprland_inactive_border = "#475258"
+
+red = "#e67e80"
+yellow = "#dbbc7f"
+orange = "#d699b6"
+green = "#a7c080"
+cyan = "#83c092"
+blue = "#7fbbb3"
+magenta = "#d699b6"
+brown = "#8a6c7f"
+
+bright_red = "#f85552"
+bright_yellow = "#dfa000"
+bright_green = "#8da101"
+bright_cyan = "#35a77c"
+bright_blue = "#3a94c5"
+bright_magenta = "#df69ba"

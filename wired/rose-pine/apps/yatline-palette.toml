@@ -1,0 +1,12 @@
+# Wired Rosé Pine — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ebbcba"
+magenta = "#908caa"
+red = "#eb6f92"
+yellow = "#9ccfd8"
+green = "#f6c177"
+cyan = "#c4a7e7"
+blue = "#ebbcba"
+foreground = "#e0def4"
+background = "#191724"
+dark_background = "#1f1d2e"
+lighter_background = "#26233a"

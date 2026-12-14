@@ -1,0 +1,17 @@
+# Wired Catppuccin Mocha — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#89b4fa", bold]
+    inactiveBorderColor: ["#45475a"]
+    searchingActiveBorderColor: ["#f9e2af", bold]
+    optionsTextColor: ["#89b4fa"]
+    selectedLineBgColor: ["#313244"]
+    inactiveViewSelectedLineBgColor: ["#232334"]
+    cherryPickedCommitFgColor: ["#89dceb"]
+    cherryPickedCommitBgColor: ["#313244"]
+    markedBaseCommitFgColor: ["#89b4fa"]
+    markedBaseCommitBgColor: ["#313244"]
+    unstagedChangesColor: ["#f38ba8"]
+    defaultFgColor: ["#cdd6f4"]
+  authorColors:
+    "*": "#b4befe"

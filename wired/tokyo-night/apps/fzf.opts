@@ -1,0 +1,5 @@
+# Wired Tokyo Night — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1a1b26,bg+:#24283b,fg:#7b82a8,fg+:#c0caf5
+--color=hl:#7aa2f7,hl+:#7aa2f7,info:#606990,prompt:#7aa2f7
+--color=pointer:#7aa2f7,marker:#9ece6a,spinner:#7aa2f7,header:#2ac3de
+--color=border:#292e42,label:#c0caf5,query:#c0caf5,selected-bg:#292e42

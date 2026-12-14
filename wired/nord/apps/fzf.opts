@@ -1,0 +1,5 @@
+# Wired Nord — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#2e3440,bg+:#434c5e,fg:#a5afc0,fg+:#e5e9f0
+--color=hl:#88c0d0,hl+:#88c0d0,info:#7b88a1,prompt:#88c0d0
+--color=pointer:#88c0d0,marker:#a3be8c,spinner:#88c0d0,header:#8fbcbb
+--color=border:#4c566a,label:#e5e9f0,query:#e5e9f0,selected-bg:#4c566a

@@ -1,0 +1,5 @@
+# Wired Dracula — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#282a36,bg+:#343746,fg:#9da5c9,fg+:#f8f8f2
+--color=hl:#ff79c6,hl+:#ff79c6,info:#6272a4,prompt:#ff79c6
+--color=pointer:#ff79c6,marker:#f1fa8c,spinner:#50fa7b,header:#8be9fd
+--color=border:#44475a,label:#f8f8f2,query:#f8f8f2,selected-bg:#44475a

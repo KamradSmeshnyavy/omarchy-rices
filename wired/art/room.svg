@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <!-- Комната оператора — своя сцена райса Wired: тёмная комната, стол с большим CRT-монитором, провода с потолка
+       и по полу, стойка с огоньками справа; оператор сидит спиной вполоборота (хвост, наушники, худи).
+       Только серое: cells.py переводит яркость в глифы и роли палитры.
+       {GLOW} — свечение экрана, {LEDS} — огоньки стойки (кадры анимации), {SCREEN} — строки на экране. -->
+  <defs>
+    <radialGradient id="glow" cx="40%" cy="46%" r="42%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="{GLOW}"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8d8d8"/>
+      <stop offset="1" stop-color="#a8a8a8"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4a4a"/>
+      <stop offset="1" stop-color="#2c2c2c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#060606"/>
+  <!-- задняя стена и пол -->
+  <rect y="0" width="1920" height="760" fill="#0c0c0c"/>
+  <path d="M0 760 L 1920 760 L 1920 1080 L 0 1080 Z" fill="#101010"/>
+
+  <!-- провода с потолка: провисающие дуги -->
+  <g fill="none" stroke="#2a2a2a" stroke-width="7">
+    <path d="M0 60 C 300 260, 520 40, 820 180"/>
+    <path d="M220 0 C 260 220, 420 300, 640 120"/>
+    <path d="M1000 0 C 1050 160, 1250 210, 1400 60"/>
+    <path d="M1300 0 C 1380 300, 1620 180, 1920 90"/>
+    <path d="M90 0 C 120 380, 60 520, 140 760"/>
+  </g>
+  <g fill="none" stroke="#3a3a3a" stroke-width="4">
+    <path d="M520 0 C 540 240, 700 260, 760 330"/>
+    <path d="M1720 0 C 1700 260, 1760 420, 1700 620"/>
+  </g>
+
+  <!-- стойка справа с огоньками -->
+  <rect x="1520" y="230" width="300" height="560" rx="6" fill="#1a1a1a" stroke="#2e2e2e" stroke-width="6"/>
+  <g fill="#262626">
+    <rect x="1545" y="260" width="250" height="60"/><rect x="1545" y="340" width="250" height="60"/>
+    <rect x="1545" y="420" width="250" height="60"/><rect x="1545" y="500" width="250" height="60"/>
+    <rect x="1545" y="580" width="250" height="60"/><rect x="1545" y="660" width="250" height="60"/>
+  </g>
+  {LEDS}
+
+  <!-- стол -->
+  <rect x="160" y="640" width="1260" height="34" fill="#2a2a2a"/>
+  <rect x="200" y="674" width="40" height="300" fill="#1c1c1c"/>
+  <rect x="1340" y="674" width="40" height="300" fill="#1c1c1c"/>
+
+  <!-- большой CRT: корпус, кинескоп, строки на экране -->
+  <path d="M400 250 L 900 250 L 930 600 L 370 600 Z" fill="#2c2c2c"/>
+  <rect x="430" y="285" width="440" height="280" rx="28" fill="url(#crt)"/>
+  <g fill="#3a3a3a">{SCREEN}</g>
+  <rect x="560" y="600" width="180" height="40" fill="#242424"/>
+  <!-- клавиатура и кружка -->
+  <rect x="470" y="618" width="300" height="20" rx="4" fill="#3c3c3c"/>
+  <rect x="1060" y="586" width="56" height="54" rx="6" fill="#303030"/>
+  <path d="M1116 598 C 1140 598, 1140 626, 1116 626" fill="none" stroke="#303030" stroke-width="8"/>
+  <!-- провода со стола на пол -->
+  <g fill="none" stroke="#262626" stroke-width="8">
+    <path d="M900 600 C 980 700, 900 860, 1100 1000 C 1250 1080, 1500 1020, 1600 790"/>
+    <path d="M420 600 C 330 760, 420 900, 260 1080"/>
+  </g>
+
+  <!-- оператор спиной вполоборота: стул, худи, хвост, наушники -->
+  <path d="M1000 1080 L 1000 760 C 1000 720, 1240 720, 1240 760 L 1240 1080 Z" fill="#161616"/>
+  <path d="M960 1080 C 960 880, 1010 760, 1120 740 C 1230 760, 1280 880, 1280 1080 Z" fill="#303030"/>
+  <path d="M1040 770 C 1070 730, 1170 730, 1200 770 C 1180 800, 1060 800, 1040 770 Z" fill="#262626"/>
+  <ellipse cx="1120" cy="640" rx="88" ry="104" fill="url(#hair)"/>
+  <!-- хвост вниз по спине -->
+  <path d="M1110 720 C 1090 800, 1100 880, 1130 960 L 1160 955 C 1135 880, 1130 800, 1140 722 Z" fill="url(#hair)"/>
+  <rect x="1106" y="726" width="40" height="16" rx="6" fill="#6a6a6a"/>
+  <!-- наушники -->
+  <path d="M1036 640 C 1030 540, 1080 520, 1120 520 C 1160 520, 1210 540, 1204 640" fill="none" stroke="#5a5a5a"
+        stroke-width="16" stroke-linecap="round"/>
+  <rect x="1012" y="610" width="40" height="80" rx="18" fill="#4a4a4a"/>
+  <rect x="1188" y="610" width="40" height="80" rx="18" fill="#4a4a4a"/>
+  <!-- контровой свет экрана на волосах слева -->
+  <path d="M1040 600 C 1044 560, 1070 540, 1094 536" fill="none" stroke="#9a9a9a" stroke-width="6"
+        stroke-linecap="round"/>
+
+  <!-- свечение монитора на комнату -->
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+</svg>

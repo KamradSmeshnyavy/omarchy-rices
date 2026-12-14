@@ -1,0 +1,44 @@
+# Wired Catppuccin Mocha — alacritty
+[colors.primary]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+
+[colors.cursor]
+text = "#1e1e2e"
+cursor = "#89b4fa"
+
+[colors.vi_mode_cursor]
+text = "#1e1e2e"
+cursor = "#89b4fa"
+
+[colors.search.matches]
+foreground = "#1e1e2e"
+background = "#f9e2af"
+
+[colors.search.focused_match]
+foreground = "#1e1e2e"
+background = "#89b4fa"
+
+[colors.selection]
+text = "#cdd6f4"
+background = "#45475a"
+
+[colors.normal]
+black = "#45475a"
+red = "#f38ba8"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+blue = "#89b4fa"
+magenta = "#cba6f7"
+cyan = "#94e2d5"
+white = "#bac2de"
+
+[colors.bright]
+black = "#585b70"
+red = "#f28fad"
+green = "#b5e8b0"
+yellow = "#fae3b0"
+blue = "#b4befe"
+magenta = "#d0a9ff"
+cyan = "#a6e9d5"
+white = "#f2f2f2"

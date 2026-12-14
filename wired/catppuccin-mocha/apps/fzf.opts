@@ -1,0 +1,5 @@
+# Wired Catppuccin Mocha — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1e1e2e,bg+:#313244,fg:#9399b2,fg+:#cdd6f4
+--color=hl:#89b4fa,hl+:#89b4fa,info:#6c7086,prompt:#89b4fa
+--color=pointer:#89b4fa,marker:#a6e3a1,spinner:#89b4fa,header:#f9e2af
+--color=border:#45475a,label:#cdd6f4,query:#cdd6f4,selected-bg:#45475a

@@ -1,0 +1,12 @@
+# Wired Nord — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#88c0d0"
+magenta = "#81a1c1"
+red = "#d08a91"
+yellow = "#8fbcbb"
+green = "#a3be8c"
+cyan = "#d8dee9"
+blue = "#88c0d0"
+foreground = "#e5e9f0"
+background = "#2e3440"
+dark_background = "#3b4252"
+lighter_background = "#434c5e"

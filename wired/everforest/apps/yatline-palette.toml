@@ -1,0 +1,12 @@
+# Wired Everforest — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#a7c080"
+magenta = "#e69875"
+red = "#e67e80"
+yellow = "#dbbc7f"
+green = "#83c092"
+cyan = "#7fbbb3"
+blue = "#a7c080"
+foreground = "#d3c6aa"
+background = "#2d353b"
+dark_background = "#343f44"
+lighter_background = "#3d484d"

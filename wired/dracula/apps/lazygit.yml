@@ -1,0 +1,17 @@
+# Wired Dracula — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ff79c6", bold]
+    inactiveBorderColor: ["#44475a"]
+    searchingActiveBorderColor: ["#8be9fd", bold]
+    optionsTextColor: ["#50fa7b"]
+    selectedLineBgColor: ["#343746"]
+    inactiveViewSelectedLineBgColor: ["#2d2f3d"]
+    cherryPickedCommitFgColor: ["#ff79c6"]
+    cherryPickedCommitBgColor: ["#343746"]
+    markedBaseCommitFgColor: ["#50fa7b"]
+    markedBaseCommitBgColor: ["#343746"]
+    unstagedChangesColor: ["#ff5555"]
+    defaultFgColor: ["#f8f8f2"]
+  authorColors:
+    "*": "#f8f8f2"

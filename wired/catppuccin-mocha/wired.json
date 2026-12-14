@@ -1,0 +1,40 @@
+{
+  "palette": "catppuccin-mocha",
+  "roles": {
+    "base": "#1e1e2e",
+    "love": "#f38ba8",
+    "pine": "#74c7ec",
+    "gold": "#f9e2af",
+    "foam": "#94e2d5",
+    "iris": "#cba6f7",
+    "rose": "#89b4fa",
+    "text": "#cdd6f4",
+    "muted": "#6c7086",
+    "surface": "#232334",
+    "overlay": "#313244",
+    "highlight_med": "#45475a",
+    "highlight_high": "#585b70",
+    "iris_bright": "#cba6f7",
+    "subtle": "#9399b2",
+    "text_bright": "#cdd6f4"
+  },
+  "order": [
+    "base",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "muted",
+    "surface",
+    "overlay",
+    "highlight_med",
+    "highlight_high",
+    "iris_bright",
+    "subtle",
+    "text_bright"
+  ],
+  "terminal": "#1e1e2e"
+}

@@ -26,6 +26,7 @@
 | **Fantasy** ([пиксельный](fantasy/README.ru.md)) | 12 палитр Lospec на 16 цветов + свои 16 цветов | свой (палитры: авторы Lospec) |
 | **AngelOS** ([на его коде](angelos/README.ru.md)) | Overdose, Angel + девять кругов Ада | [MixaDoDs/AngelOS-Dotfiles](https://github.com/MixaDoDs/AngelOS-Dotfiles) (MIT) |
 | **Mono** ([облик KDE](mono/README.ru.md)) | Dark (профили Mono, Размытие, Кадр) | [agridyne/dotfiles-dt](https://github.com/agridyne/dotfiles-dt) (только облик, без лицензии) |
+| **Wired** ([стол из ASCII](wired/README.ru.md)) | Rosé Pine, Catppuccin Mocha, Dracula, Everforest, Nord, Tokyo Night, Tokyo Dracula | [erdajt/hyprdots](https://github.com/erdajt/hyprdots) (только облик, без лицензии; код и персонаж свои) |
 
 Палитры и формы сделаны здесь заново, каждую тему генерирует `build.py` её райса поверх `nothing/build.py`.
 Оригинальных обоев райсов в репозитории **нет**: `install.sh` скачивает их из исходных репо, и они остаются на условиях

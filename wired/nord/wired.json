@@ -1,0 +1,40 @@
+{
+  "palette": "nord",
+  "roles": {
+    "base": "#2e3440",
+    "love": "#bf616a",
+    "pine": "#5e81ac",
+    "gold": "#ebcb8b",
+    "foam": "#8fbcbb",
+    "iris": "#b48ead",
+    "rose": "#88c0d0",
+    "text": "#e5e9f0",
+    "muted": "#7b88a1",
+    "surface": "#3b4252",
+    "overlay": "#434c5e",
+    "highlight_med": "#4c566a",
+    "highlight_high": "#616e88",
+    "iris_bright": "#b48ead",
+    "subtle": "#a5afc0",
+    "text_bright": "#eceff4"
+  },
+  "order": [
+    "base",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "muted",
+    "surface",
+    "overlay",
+    "highlight_med",
+    "highlight_high",
+    "iris_bright",
+    "subtle",
+    "text_bright"
+  ],
+  "terminal": "#2e3440"
+}

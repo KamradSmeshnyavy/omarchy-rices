@@ -1,0 +1,40 @@
+{
+  "palette": "dracula",
+  "roles": {
+    "base": "#282a36",
+    "love": "#ff5555",
+    "pine": "#50fa7b",
+    "gold": "#f1fa8c",
+    "foam": "#8be9fd",
+    "iris": "#bd93f9",
+    "rose": "#ff79c6",
+    "text": "#f8f8f2",
+    "muted": "#6272a4",
+    "surface": "#2d2f3d",
+    "overlay": "#343746",
+    "highlight_med": "#44475a",
+    "highlight_high": "#545772",
+    "iris_bright": "#bd93f9",
+    "subtle": "#9da5c9",
+    "text_bright": "#f8f8f2"
+  },
+  "order": [
+    "base",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "muted",
+    "surface",
+    "overlay",
+    "highlight_med",
+    "highlight_high",
+    "iris_bright",
+    "subtle",
+    "text_bright"
+  ],
+  "terminal": "#282a36"
+}

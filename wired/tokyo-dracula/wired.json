@@ -1,0 +1,40 @@
+{
+  "palette": "tokyo-dracula",
+  "roles": {
+    "base": "#1a1b26",
+    "love": "#ff7a93",
+    "pine": "#9ece6a",
+    "gold": "#e0af68",
+    "foam": "#7dcfff",
+    "iris": "#c099ff",
+    "rose": "#7aa2f7",
+    "text": "#c8d3f5",
+    "muted": "#565f89",
+    "surface": "#1f2335",
+    "overlay": "#24283b",
+    "highlight_med": "#292e42",
+    "highlight_high": "#3b4261",
+    "iris_bright": "#c099ff",
+    "subtle": "#737aa2",
+    "text_bright": "#eaeaf5"
+  },
+  "order": [
+    "base",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "muted",
+    "surface",
+    "overlay",
+    "highlight_med",
+    "highlight_high",
+    "iris_bright",
+    "subtle",
+    "text_bright"
+  ],
+  "terminal": "#1a1b26"
+}
