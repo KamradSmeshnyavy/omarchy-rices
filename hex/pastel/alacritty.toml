@@ -1,0 +1,44 @@
+# HEX Pastel — alacritty
+[colors.primary]
+background = "#0d0e1a"
+foreground = "#dcd7e6"
+
+[colors.cursor]
+text = "#0d0e1a"
+cursor = "#7dcea0"
+
+[colors.vi_mode_cursor]
+text = "#0d0e1a"
+cursor = "#f6f3fb"
+
+[colors.search.matches]
+foreground = "#0d0e1a"
+background = "#9ad1b5"
+
+[colors.search.focused_match]
+foreground = "#0d0e1a"
+background = "#7dcea0"
+
+[colors.selection]
+text = "#dcd7e6"
+background = "#2c4440"
+
+[colors.normal]
+black = "#2a2d48"
+red = "#f1948a"
+green = "#a9dc9a"
+yellow = "#f5cba7"
+blue = "#7dcea0"
+magenta = "#c9a0dc"
+cyan = "#b3dfc9"
+white = "#dcd7e6"
+
+[colors.bright]
+black = "#7f7c9c"
+red = "#f4aca4"
+green = "#bce4b0"
+yellow = "#f7d6ba"
+blue = "#9ad9b5"
+magenta = "#d5b5e4"
+cyan = "#c4e6d5"
+white = "#f6f3fb"

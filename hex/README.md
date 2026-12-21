@@ -1,0 +1,30 @@
+# hex-* themes
+
+[🇷🇺 Русский](README.ru.md)
+
+**HEX** is an original hacker rice: an operator's workstation in the spirit of tmux, msfconsole, nmap and hexdump.
+
+| Theme | Look |
+|---|---|
+| `hex-pastel` | mint on ink, after the hand-made `pastel-hacker` |
+| `hex-blackarch`, `hex-blackarch-pastel` | black with blue, after `black-arch-my-vision` and `black-arch-pastel` |
+| `hex-crt`, `hex-amber` | green and amber phosphor |
+| `hex-mono` | white on black, red only for alerts |
+| `hex-matrix` | green, digit rain as the first wallpaper |
+| `hex-redteam`, `hex-blueteam` | red / blue |
+| `hex-netrunner`, `hex-synthwave`, `hex-ice` | yellow + cyan, pink + cyan, cold blue |
+| `hex-paper` | light, a printed listing |
+
+A profile is eleven roles (`bg panel line dim fg bright accent accent2 alert warn ok`). Code is drawn in shades of the
+accent and grey; `--color` also builds a colourful twin, `hex-<profile>-color`. Every theme carries `hex.json` (roles and
+the look of the profile) for the shell parts, its own `starship.toml` prompt and a fastfetch logo.
+
+```sh
+python3 build.py                  # all profiles
+python3 build.py crt --color      # one profile and its colourful twin
+omarchy-hex-colors set '#0b0c10' '#ff9d00' '#ff4d4d' --apply   # your own palette: background, accent, alert
+omarchy-hex-colors from ice --apply                            # start from a profile
+```
+
+The wallpapers (network map, hexdump, logo, circuit board, digit rain) are drawn by `hexart.py` at build time and are not
+kept in git. Hosts and addresses on them are made up.

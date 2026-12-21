@@ -1,0 +1,23 @@
+(
+    selected_tab: Some("#3d8bff"),
+    command_fg: Some("#d6e5f5"),
+    selection_bg: Some("#12253d"),
+    selection_fg: Some("#d6e5f5"),
+    cmdbar_bg: Some("#0a1422"),
+    cmdbar_extra_lines_bg: Some("#0a1422"),
+    disabled_fg: Some("#61809f"),
+    diff_line_add: Some("#48d89a"),
+    diff_line_delete: Some("#ff5f6d"),
+    diff_file_added: Some("#48d89a"),
+    diff_file_removed: Some("#ff5f6d"),
+    diff_file_moved: Some("#4a87dd"),
+    diff_file_modified: Some("#e7f0fb"),
+    commit_hash: Some("#4a87dd"),
+    commit_time: Some("#f3f8ff"),
+    commit_author: Some("#b3c7db"),
+    danger_fg: Some("#ff5f6d"),
+    push_gauge_bg: Some("#3d8bff"),
+    push_gauge_fg: Some("#040a12"),
+    tag_fg: Some("#6ba6fc"),
+    branch_fg: Some("#91bcfa")
+)

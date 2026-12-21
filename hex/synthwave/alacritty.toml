@@ -1,0 +1,44 @@
+# HEX Synthwave — alacritty
+[colors.primary]
+background = "#100a1c"
+foreground = "#f1e6ff"
+
+[colors.cursor]
+text = "#100a1c"
+cursor = "#ff3ea5"
+
+[colors.vi_mode_cursor]
+text = "#100a1c"
+cursor = "#ffffff"
+
+[colors.search.matches]
+foreground = "#100a1c"
+background = "#fb70c0"
+
+[colors.search.focused_match]
+foreground = "#100a1c"
+background = "#ff3ea5"
+
+[colors.selection]
+text = "#f1e6ff"
+background = "#531942"
+
+[colors.normal]
+black = "#33215a"
+red = "#ff5a5a"
+green = "#7dffb2"
+yellow = "#ffd166"
+blue = "#ff3ea5"
+magenta = "#36e2ff"
+cyan = "#ff95ce"
+white = "#f1e6ff"
+
+[colors.bright]
+black = "#8c78b4"
+red = "#ff7e7e"
+green = "#9affc3"
+yellow = "#ffdb88"
+blue = "#ff68b9"
+magenta = "#62e8ff"
+cyan = "#ffacd9"
+white = "#ffffff"

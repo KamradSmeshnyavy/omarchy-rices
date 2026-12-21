@@ -27,3 +27,6 @@ bruteon/.palette-cache.json
 wired/art/out/
 wired/*/wired/face.png
 wired/*/backgrounds/1-*
+# HEX: обои рисует hex/hexart.py при сборке; цветные двойники (--color) — по желанию
+hex/*/backgrounds/
+hex/*-color/

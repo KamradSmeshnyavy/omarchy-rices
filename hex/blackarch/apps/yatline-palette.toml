@@ -1,0 +1,12 @@
+# HEX BlackArch — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#36a3d9"
+magenta = "#4a93b9"
+red = "#f07178"
+yellow = "#6bb6d6"
+green = "#97c5d4"
+cyan = "#c2c1b7"
+blue = "#ffffff"
+foreground = "#e6e1cf"
+background = "#000000"
+dark_background = "#0a0c0f"
+lighter_background = "#15191f"

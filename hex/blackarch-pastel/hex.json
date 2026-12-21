@@ -1,0 +1,26 @@
+{
+  "profile": "blackarch-pastel",
+  "title": "BlackArch Pastel",
+  "roles": {
+    "bg": "#14161a",
+    "panel": "#1b1e23",
+    "line": "#2c3038",
+    "dim": "#81868f",
+    "fg": "#dcd7cf",
+    "bright": "#f2efe8",
+    "accent": "#6bb8e0",
+    "accent2": "#b8cc80",
+    "alert": "#e8a0a0",
+    "warn": "#e8c890",
+    "ok": "#b8cc80"
+  },
+  "look": {
+    "font": "Terminess Nerd Font",
+    "shader": "",
+    "rounding": 4,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}

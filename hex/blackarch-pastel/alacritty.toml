@@ -1,0 +1,44 @@
+# HEX BlackArch Pastel — alacritty
+[colors.primary]
+background = "#14161a"
+foreground = "#dcd7cf"
+
+[colors.cursor]
+text = "#14161a"
+cursor = "#6bb8e0"
+
+[colors.vi_mode_cursor]
+text = "#14161a"
+cursor = "#f2efe8"
+
+[colors.search.matches]
+foreground = "#14161a"
+background = "#8dc1db"
+
+[colors.search.focused_match]
+foreground = "#14161a"
+background = "#6bb8e0"
+
+[colors.selection]
+text = "#dcd7cf"
+background = "#2c4351"
+
+[colors.normal]
+black = "#2c3038"
+red = "#e8a0a0"
+green = "#b8cc80"
+yellow = "#e8c890"
+blue = "#6bb8e0"
+magenta = "#b8cc80"
+cyan = "#a8d1e4"
+white = "#dcd7cf"
+
+[colors.bright]
+black = "#81868f"
+red = "#edb5b5"
+green = "#c8d79c"
+yellow = "#edd4a8"
+blue = "#8cc8e7"
+magenta = "#c8d79c"
+cyan = "#bbdbea"
+white = "#f2efe8"

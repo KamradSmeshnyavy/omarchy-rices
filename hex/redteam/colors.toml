@@ -1,0 +1,39 @@
+# HEX Red Team — omarchy-themes/rices/hex, свой райс (сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ff3434"
+cursor = "#ff3434"
+selection = "#4f1212"
+selection_foreground = "#f2dcdc"
+selection_background = "#4f1212"
+muted = "#8f6464"
+
+background = "#0b0505"
+dark_background = "#150909"
+darker_background = "#0b0505"
+lighter_background = "#2c1111"
+
+foreground = "#f2dcdc"
+dark_foreground = "#8f6464"
+light_foreground = "#9a7373"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ff3434"
+hyprland_inactive_border = "#3b1616"
+
+red = "#ffcf3f"
+yellow = "#ff8a3d"
+orange = "#faeaea"
+green = "#8fd18a"
+cyan = "#ff8a8a"
+blue = "#ff3434"
+magenta = "#ff8a3d"
+brown = "#8e8383"
+
+bright_red = "#ffda69"
+bright_yellow = "#ffa468"
+bright_green = "#a8dba4"
+bright_cyan = "#ffa4a4"
+bright_blue = "#ff6161"
+bright_magenta = "#ffa468"

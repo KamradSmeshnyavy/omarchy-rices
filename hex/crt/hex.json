@@ -1,0 +1,26 @@
+{
+  "profile": "crt",
+  "title": "CRT",
+  "roles": {
+    "bg": "#030a04",
+    "panel": "#071209",
+    "line": "#123a1a",
+    "dim": "#2f8a45",
+    "fg": "#7dfc9b",
+    "bright": "#d4ffe0",
+    "accent": "#33ff66",
+    "accent2": "#a8ff3e",
+    "alert": "#ff5a4e",
+    "warn": "#e8ff6a",
+    "ok": "#33ff66"
+  },
+  "look": {
+    "font": "VT323",
+    "shader": "crt",
+    "rounding": 0,
+    "glow": 0.55,
+    "scan": 0.28,
+    "grey": false,
+    "rain": false
+  }
+}

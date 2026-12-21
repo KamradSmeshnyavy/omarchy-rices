@@ -1,0 +1,17 @@
+# HEX Synthwave — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ff3ea5", bold]
+    inactiveBorderColor: ["#33215a"]
+    searchingActiveBorderColor: ["#fb70c0", bold]
+    optionsTextColor: ["#ffffff"]
+    selectedLineBgColor: ["#291b49"]
+    inactiveViewSelectedLineBgColor: ["#1a1130"]
+    cherryPickedCommitFgColor: ["#d752aa"]
+    cherryPickedCommitBgColor: ["#291b49"]
+    markedBaseCommitFgColor: ["#ffffff"]
+    markedBaseCommitBgColor: ["#291b49"]
+    unstagedChangesColor: ["#ff5a5a"]
+    defaultFgColor: ["#f1e6ff"]
+  authorColors:
+    "*": "#d3c5e8"

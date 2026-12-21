@@ -1,0 +1,5 @@
+# HEX BlackArch Pastel — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#14161a,bg+:#252930,fg:#81868f,fg+:#dcd7cf
+--color=hl:#6bb8e0,hl+:#6bb8e0,info:#81868f,prompt:#6bb8e0
+--color=pointer:#6bb8e0,marker:#a9c9d7,spinner:#f2efe8,header:#8dc1db
+--color=border:#2c3038,label:#dcd7cf,query:#dcd7cf,selected-bg:#2c4351

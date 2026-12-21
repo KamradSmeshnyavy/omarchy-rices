@@ -1,0 +1,17 @@
+# HEX Blue Team — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#3d8bff", bold]
+    inactiveBorderColor: ["#17304f"]
+    searchingActiveBorderColor: ["#6ba6fc", bold]
+    optionsTextColor: ["#f3f8ff"]
+    selectedLineBgColor: ["#12253d"]
+    inactiveViewSelectedLineBgColor: ["#0a1422"]
+    cherryPickedCommitFgColor: ["#4a87dd"]
+    cherryPickedCommitBgColor: ["#12253d"]
+    markedBaseCommitFgColor: ["#f3f8ff"]
+    markedBaseCommitBgColor: ["#12253d"]
+    unstagedChangesColor: ["#ff5f6d"]
+    defaultFgColor: ["#d6e5f5"]
+  authorColors:
+    "*": "#b3c7db"

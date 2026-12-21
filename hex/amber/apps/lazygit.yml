@@ -1,0 +1,17 @@
+# HEX Amber — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ffb000", bold]
+    inactiveBorderColor: ["#3a2608"]
+    searchingActiveBorderColor: ["#ffb620", bold]
+    optionsTextColor: ["#ffe6b8"]
+    selectedLineBgColor: ["#2b1c06"]
+    inactiveViewSelectedLineBgColor: ["#150d02"]
+    cherryPickedCommitFgColor: ["#d9960a"]
+    cherryPickedCommitBgColor: ["#2b1c06"]
+    markedBaseCommitFgColor: ["#ffe6b8"]
+    markedBaseCommitBgColor: ["#2b1c06"]
+    unstagedChangesColor: ["#ff4f3a"]
+    defaultFgColor: ["#ffc56a"]
+  authorColors:
+    "*": "#dfa853"

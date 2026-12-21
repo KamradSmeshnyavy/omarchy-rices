@@ -1,0 +1,26 @@
+{
+  "profile": "mono",
+  "title": "Mono",
+  "roles": {
+    "bg": "#000000",
+    "panel": "#0d0d0d",
+    "line": "#262626",
+    "dim": "#707070",
+    "fg": "#e4e4e4",
+    "bright": "#ffffff",
+    "accent": "#ffffff",
+    "accent2": "#b0b0b0",
+    "alert": "#ff3b3b",
+    "warn": "#d0d0d0",
+    "ok": "#e4e4e4"
+  },
+  "look": {
+    "font": "Share Tech Mono",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": true,
+    "rain": false
+  }
+}

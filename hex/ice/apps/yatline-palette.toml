@@ -1,0 +1,12 @@
+# HEX Ice — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#7fe7ff"
+magenta = "#74c3d8"
+red = "#ff7a90"
+yellow = "#9ceafe"
+green = "#b4edfd"
+cyan = "#b9d0db"
+blue = "#ffffff"
+foreground = "#dff2fb"
+background = "#060a0d"
+dark_background = "#0c1419"
+lighter_background = "#15232c"

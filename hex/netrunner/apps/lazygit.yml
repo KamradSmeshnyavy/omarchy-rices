@@ -1,0 +1,17 @@
+# HEX Netrunner — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#fcee0a", bold]
+    inactiveBorderColor: ["#262636"]
+    searchingActiveBorderColor: ["#f5ef4f", bold]
+    optionsTextColor: ["#ffffff"]
+    selectedLineBgColor: ["#1e1e2b"]
+    inactiveViewSelectedLineBgColor: ["#11111a"]
+    cherryPickedCommitFgColor: ["#cbc335"]
+    cherryPickedCommitBgColor: ["#1e1e2b"]
+    markedBaseCommitFgColor: ["#ffffff"]
+    markedBaseCommitBgColor: ["#1e1e2b"]
+    unstagedChangesColor: ["#ff2a55"]
+    defaultFgColor: ["#e6f1f1"]
+  authorColors:
+    "*": "#c2cbd1"

@@ -1,0 +1,39 @@
+# HEX BlackArch Pastel — omarchy-themes/rices/hex, свой райс (сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#6bb8e0"
+cursor = "#6bb8e0"
+selection = "#2c4351"
+selection_foreground = "#dcd7cf"
+selection_background = "#2c4351"
+muted = "#81868f"
+
+background = "#14161a"
+dark_background = "#1b1e23"
+darker_background = "#14161a"
+lighter_background = "#252930"
+
+foreground = "#dcd7cf"
+dark_foreground = "#81868f"
+light_foreground = "#81868f"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#6bb8e0"
+hyprland_inactive_border = "#2c3038"
+
+red = "#e8a0a0"
+yellow = "#e8c890"
+orange = "#e9e5de"
+green = "#b8cc80"
+cyan = "#a8d1e4"
+blue = "#6bb8e0"
+magenta = "#b8cc80"
+brown = "#898886"
+
+bright_red = "#edb5b5"
+bright_yellow = "#edd4a8"
+bright_green = "#c8d79c"
+bright_cyan = "#bbdbea"
+bright_blue = "#8cc8e7"
+bright_magenta = "#c8d79c"

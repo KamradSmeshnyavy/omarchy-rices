@@ -1,0 +1,44 @@
+# HEX Matrix — alacritty
+[colors.primary]
+background = "#000802"
+foreground = "#9effb4"
+
+[colors.cursor]
+text = "#000802"
+cursor = "#00ff41"
+
+[colors.vi_mode_cursor]
+text = "#000802"
+cursor = "#e6ffec"
+
+[colors.search.matches]
+foreground = "#000802"
+background = "#2fff64"
+
+[colors.search.focused_match]
+foreground = "#000802"
+background = "#00ff41"
+
+[colors.selection]
+text = "#9effb4"
+background = "#004d14"
+
+[colors.normal]
+black = "#0a3014"
+red = "#ff3b30"
+green = "#00ff41"
+yellow = "#c8ff00"
+blue = "#00ff41"
+magenta = "#00c832"
+cyan = "#68ff8e"
+white = "#9effb4"
+
+[colors.bright]
+black = "#1f8a3a"
+red = "#ff665e"
+green = "#38ff6b"
+yellow = "#d4ff38"
+blue = "#38ff6b"
+magenta = "#38d45f"
+cyan = "#89ffa7"
+white = "#e6ffec"

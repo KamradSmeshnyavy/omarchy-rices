@@ -1,0 +1,44 @@
+# HEX Mono — alacritty
+[colors.primary]
+background = "#000000"
+foreground = "#e4e4e4"
+
+[colors.cursor]
+text = "#000000"
+cursor = "#ffffff"
+
+[colors.vi_mode_cursor]
+text = "#000000"
+cursor = "#ffffff"
+
+[colors.search.matches]
+foreground = "#000000"
+background = "#f7f7f7"
+
+[colors.search.focused_match]
+foreground = "#000000"
+background = "#ffffff"
+
+[colors.selection]
+text = "#e4e4e4"
+background = "#474747"
+
+[colors.normal]
+black = "#262626"
+red = "#ff3b3b"
+green = "#e4e4e4"
+yellow = "#d0d0d0"
+blue = "#ffffff"
+magenta = "#b0b0b0"
+cyan = "#ffffff"
+white = "#e4e4e4"
+
+[colors.bright]
+black = "#777777"
+red = "#ff6666"
+green = "#eaeaea"
+yellow = "#dadada"
+blue = "#ffffff"
+magenta = "#c1c1c1"
+cyan = "#ffffff"
+white = "#ffffff"

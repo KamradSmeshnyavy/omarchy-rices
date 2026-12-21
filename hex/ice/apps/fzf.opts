@@ -1,0 +1,5 @@
+# HEX Ice — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#060a0d,bg+:#15232c,fg:#5f7f8f,fg+:#dff2fb
+--color=hl:#7fe7ff,hl+:#7fe7ff,info:#5f7f8f,prompt:#7fe7ff
+--color=pointer:#7fe7ff,marker:#b4edfd,spinner:#ffffff,header:#9ceafe
+--color=border:#1b2d38,label:#dff2fb,query:#dff2fb,selected-bg:#284851

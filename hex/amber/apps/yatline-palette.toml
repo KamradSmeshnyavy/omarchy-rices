@@ -1,0 +1,12 @@
+# HEX Amber — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ffb000"
+magenta = "#d9960a"
+red = "#ff4f3a"
+yellow = "#ffb620"
+green = "#ffbc3a"
+cyan = "#dfa853"
+blue = "#ffe6b8"
+foreground = "#ffc56a"
+background = "#0b0700"
+dark_background = "#150d02"
+lighter_background = "#2b1c06"

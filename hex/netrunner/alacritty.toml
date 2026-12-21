@@ -1,0 +1,44 @@
+# HEX Netrunner — alacritty
+[colors.primary]
+background = "#08080d"
+foreground = "#e6f1f1"
+
+[colors.cursor]
+text = "#08080d"
+cursor = "#fcee0a"
+
+[colors.vi_mode_cursor]
+text = "#08080d"
+cursor = "#ffffff"
+
+[colors.search.matches]
+foreground = "#08080d"
+background = "#f5ef4f"
+
+[colors.search.focused_match]
+foreground = "#08080d"
+background = "#fcee0a"
+
+[colors.selection]
+text = "#e6f1f1"
+background = "#4c480c"
+
+[colors.normal]
+black = "#262636"
+red = "#ff2a55"
+green = "#3dff9a"
+yellow = "#ff9f1c"
+blue = "#fcee0a"
+magenta = "#00f0ff"
+cyan = "#fdf678"
+white = "#e6f1f1"
+
+[colors.bright]
+black = "#767a8b"
+red = "#ff597a"
+green = "#68ffb0"
+yellow = "#ffb44e"
+blue = "#fdf240"
+magenta = "#38f3ff"
+cyan = "#fdf896"
+white = "#ffffff"

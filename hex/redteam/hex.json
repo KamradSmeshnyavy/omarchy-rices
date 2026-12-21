@@ -1,0 +1,26 @@
+{
+  "profile": "redteam",
+  "title": "Red Team",
+  "roles": {
+    "bg": "#0b0505",
+    "panel": "#150909",
+    "line": "#3b1616",
+    "dim": "#8f6464",
+    "fg": "#f2dcdc",
+    "bright": "#fff3f3",
+    "accent": "#ff3434",
+    "accent2": "#ff8a3d",
+    "alert": "#ffcf3f",
+    "warn": "#ff8a3d",
+    "ok": "#8fd18a"
+  },
+  "look": {
+    "font": "Terminess Nerd Font",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}

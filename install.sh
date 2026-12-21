@@ -25,7 +25,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 themes="$HOME/.config/omarchy/themes"
 bin="$HOME/.local/bin"
-rices=(vitreus unit3 space crt modern quest room handheld fantasy angelos mono wired yami bruteon cozytile rumda surface nothing)
+rices=(vitreus unit3 space crt modern quest room handheld fantasy angelos mono wired hex yami bruteon cozytile rumda surface nothing)
 
 list() {
   [[ -f $here/dot-matrix/colors.toml ]] && printf 'dot-matrix\t%s\n' "$here/dot-matrix"
@@ -90,6 +90,7 @@ link "$here/crt/colors.py" "$bin/omarchy-crt-colors"
 link "$here/modern/colors.py" "$bin/omarchy-modern-colors"
 link "$here/handheld/colors.py" "$bin/omarchy-handheld-colors"
 link "$here/fantasy/colors.py" "$bin/omarchy-fantasy-colors"
+link "$here/hex/colors.py" "$bin/omarchy-hex-colors"
 link "$here/angelos/scripts/omarchy-angelos" "$bin/omarchy-angelos"
 mkdir -p "$HOME/.local/share/omarchy-angelos"
 link "$here/angelos/shell" "$HOME/.local/share/omarchy-angelos/shell"

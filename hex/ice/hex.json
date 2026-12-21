@@ -1,0 +1,26 @@
+{
+  "profile": "ice",
+  "title": "Ice",
+  "roles": {
+    "bg": "#060a0d",
+    "panel": "#0c1419",
+    "line": "#1b2d38",
+    "dim": "#5f7f8f",
+    "fg": "#dff2fb",
+    "bright": "#ffffff",
+    "accent": "#7fe7ff",
+    "accent2": "#b4c8ff",
+    "alert": "#ff7a90",
+    "warn": "#ffe08a",
+    "ok": "#8fffd0"
+  },
+  "look": {
+    "font": "Terminess Nerd Font",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}

@@ -1,0 +1,39 @@
+# HEX Paper — omarchy-themes/rices/hex, свой райс (сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#17703a"
+cursor = "#17703a"
+selection = "#b5cbb4"
+selection_foreground = "#1c1b17"
+selection_background = "#b5cbb4"
+muted = "#6d6858"
+
+background = "#f3efe4"
+dark_background = "#e9e3d3"
+darker_background = "#e9e3d3"
+lighter_background = "#d8d0bc"
+
+foreground = "#1c1b17"
+dark_foreground = "#6d6858"
+light_foreground = "#6d6858"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#17703a"
+hyprland_inactive_border = "#cdc4ad"
+
+red = "#b3261e"
+yellow = "#8a5a00"
+orange = "#0b0b09"
+green = "#17703a"
+cyan = "#0d3e20"
+blue = "#17703a"
+magenta = "#1f4fa8"
+brown = "#73726c"
+
+bright_red = "#8c1e17"
+bright_yellow = "#6c4600"
+bright_green = "#12572d"
+bright_cyan = "#0a3019"
+bright_blue = "#12572d"
+bright_magenta = "#183e83"

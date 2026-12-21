@@ -1,0 +1,5 @@
+# HEX CRT — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#030a04,bg+:#0e2a13,fg:#2f8a45,fg+:#7dfc9b
+--color=hl:#33ff66,hl+:#33ff66,info:#2f8a45,prompt:#33ff66
+--color=pointer:#33ff66,marker:#5cfd83,spinner:#d4ffe0,header:#49fe76
+--color=border:#123a1a,label:#7dfc9b,query:#7dfc9b,selected-bg:#104f1f

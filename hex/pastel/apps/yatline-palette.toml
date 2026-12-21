@@ -1,0 +1,12 @@
+# HEX Pastel — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#7dcea0"
+magenta = "#7eb19f"
+red = "#f1948a"
+yellow = "#9ad1b5"
+green = "#b1d3c6"
+cyan = "#c0bcd0"
+blue = "#f6f3fb"
+foreground = "#dcd7e6"
+background = "#0d0e1a"
+dark_background = "#15172a"
+lighter_background = "#22243c"

@@ -1,0 +1,17 @@
+# HEX BlackArch — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#36a3d9", bold]
+    inactiveBorderColor: ["#1d2229"]
+    searchingActiveBorderColor: ["#6bb6d6", bold]
+    optionsTextColor: ["#ffffff"]
+    selectedLineBgColor: ["#15191f"]
+    inactiveViewSelectedLineBgColor: ["#0a0c0f"]
+    cherryPickedCommitFgColor: ["#4a93b9"]
+    cherryPickedCommitBgColor: ["#15191f"]
+    markedBaseCommitFgColor: ["#ffffff"]
+    markedBaseCommitBgColor: ["#15191f"]
+    unstagedChangesColor: ["#f07178"]
+    defaultFgColor: ["#e6e1cf"]
+  authorColors:
+    "*": "#c2c1b7"

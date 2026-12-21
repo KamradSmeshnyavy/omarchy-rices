@@ -1,0 +1,26 @@
+{
+  "profile": "blackarch",
+  "title": "BlackArch",
+  "roles": {
+    "bg": "#000000",
+    "panel": "#0a0c0f",
+    "line": "#1d2229",
+    "dim": "#6e757e",
+    "fg": "#e6e1cf",
+    "bright": "#ffffff",
+    "accent": "#36a3d9",
+    "accent2": "#b8cc52",
+    "alert": "#f07178",
+    "warn": "#e6b673",
+    "ok": "#b8cc52"
+  },
+  "look": {
+    "font": "Terminess Nerd Font",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}

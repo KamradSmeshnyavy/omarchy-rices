@@ -1,0 +1,44 @@
+# HEX Paper — alacritty
+[colors.primary]
+background = "#f3efe4"
+foreground = "#1c1b17"
+
+[colors.cursor]
+text = "#f3efe4"
+cursor = "#17703a"
+
+[colors.vi_mode_cursor]
+text = "#f3efe4"
+cursor = "#000000"
+
+[colors.search.matches]
+foreground = "#f3efe4"
+background = "#185630"
+
+[colors.search.focused_match]
+foreground = "#f3efe4"
+background = "#17703a"
+
+[colors.selection]
+text = "#1c1b17"
+background = "#b5cbb4"
+
+[colors.normal]
+black = "#cdc4ad"
+red = "#b3261e"
+green = "#17703a"
+yellow = "#8a5a00"
+blue = "#17703a"
+magenta = "#1f4fa8"
+cyan = "#0d3e20"
+white = "#1c1b17"
+
+[colors.bright]
+black = "#6d6858"
+red = "#8c1e17"
+green = "#12572d"
+yellow = "#6c4600"
+blue = "#12572d"
+magenta = "#183e83"
+cyan = "#0a3019"
+white = "#000000"

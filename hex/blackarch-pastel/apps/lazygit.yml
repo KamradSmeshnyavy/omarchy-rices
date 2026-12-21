@@ -1,0 +1,17 @@
+# HEX BlackArch Pastel — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#6bb8e0", bold]
+    inactiveBorderColor: ["#2c3038"]
+    searchingActiveBorderColor: ["#8dc1db", bold]
+    optionsTextColor: ["#f2efe8"]
+    selectedLineBgColor: ["#252930"]
+    inactiveViewSelectedLineBgColor: ["#1b1e23"]
+    cherryPickedCommitFgColor: ["#73a6c4"]
+    cherryPickedCommitBgColor: ["#252930"]
+    markedBaseCommitFgColor: ["#f2efe8"]
+    markedBaseCommitBgColor: ["#252930"]
+    unstagedChangesColor: ["#e8a0a0"]
+    defaultFgColor: ["#dcd7cf"]
+  authorColors:
+    "*": "#c1bfbc"

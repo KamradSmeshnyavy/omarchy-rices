@@ -1,0 +1,26 @@
+{
+  "profile": "paper",
+  "title": "Paper",
+  "roles": {
+    "bg": "#f3efe4",
+    "panel": "#e9e3d3",
+    "line": "#cdc4ad",
+    "dim": "#6d6858",
+    "fg": "#1c1b17",
+    "bright": "#000000",
+    "accent": "#17703a",
+    "accent2": "#1f4fa8",
+    "alert": "#b3261e",
+    "warn": "#8a5a00",
+    "ok": "#17703a"
+  },
+  "look": {
+    "font": "Terminess Nerd Font",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}

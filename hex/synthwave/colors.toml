@@ -1,0 +1,39 @@
+# HEX Synthwave — omarchy-themes/rices/hex, свой райс (сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#ff3ea5"
+cursor = "#ff3ea5"
+selection = "#531942"
+selection_foreground = "#f1e6ff"
+selection_background = "#531942"
+muted = "#8c78b4"
+
+background = "#100a1c"
+dark_background = "#1a1130"
+darker_background = "#100a1c"
+lighter_background = "#291b49"
+
+foreground = "#f1e6ff"
+dark_foreground = "#8c78b4"
+light_foreground = "#8c78b4"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#ff3ea5"
+hyprland_inactive_border = "#33215a"
+
+red = "#ff5a5a"
+yellow = "#ffd166"
+orange = "#f9f5ff"
+green = "#7dffb2"
+cyan = "#ff95ce"
+blue = "#ff3ea5"
+magenta = "#36e2ff"
+brown = "#908b99"
+
+bright_red = "#ff7e7e"
+bright_yellow = "#ffdb88"
+bright_green = "#9affc3"
+bright_cyan = "#ffacd9"
+bright_blue = "#ff68b9"
+bright_magenta = "#62e8ff"

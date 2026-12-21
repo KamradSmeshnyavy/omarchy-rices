@@ -1,0 +1,12 @@
+# HEX Mono — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ffffff"
+magenta = "#cdcdcd"
+red = "#ff3b3b"
+yellow = "#f7f7f7"
+green = "#f0f0f0"
+cyan = "#c1c1c1"
+blue = "#ffffff"
+foreground = "#e4e4e4"
+background = "#000000"
+dark_background = "#0d0d0d"
+lighter_background = "#1c1c1c"

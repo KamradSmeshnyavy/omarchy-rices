@@ -1,0 +1,26 @@
+{
+  "profile": "synthwave",
+  "title": "Synthwave",
+  "roles": {
+    "bg": "#100a1c",
+    "panel": "#1a1130",
+    "line": "#33215a",
+    "dim": "#8c78b4",
+    "fg": "#f1e6ff",
+    "bright": "#ffffff",
+    "accent": "#ff3ea5",
+    "accent2": "#36e2ff",
+    "alert": "#ff5a5a",
+    "warn": "#ffd166",
+    "ok": "#7dffb2"
+  },
+  "look": {
+    "font": "Departure Mono",
+    "shader": "",
+    "rounding": 4,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}

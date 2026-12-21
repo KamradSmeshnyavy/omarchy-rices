@@ -1,0 +1,26 @@
+{
+  "profile": "amber",
+  "title": "Amber",
+  "roles": {
+    "bg": "#0b0700",
+    "panel": "#150d02",
+    "line": "#3a2608",
+    "dim": "#93651c",
+    "fg": "#ffc56a",
+    "bright": "#ffe6b8",
+    "accent": "#ffb000",
+    "accent2": "#ff8a00",
+    "alert": "#ff4f3a",
+    "warn": "#ffd25a",
+    "ok": "#d8c25a"
+  },
+  "look": {
+    "font": "VT323",
+    "shader": "crt",
+    "rounding": 0,
+    "glow": 0.5,
+    "scan": 0.28,
+    "grey": false,
+    "rain": false
+  }
+}

@@ -1,0 +1,44 @@
+# HEX Red Team — alacritty
+[colors.primary]
+background = "#0b0505"
+foreground = "#f2dcdc"
+
+[colors.cursor]
+text = "#0b0505"
+cursor = "#ff3434"
+
+[colors.vi_mode_cursor]
+text = "#0b0505"
+cursor = "#fff3f3"
+
+[colors.search.matches]
+foreground = "#0b0505"
+background = "#fb6666"
+
+[colors.search.focused_match]
+foreground = "#0b0505"
+background = "#ff3434"
+
+[colors.selection]
+text = "#f2dcdc"
+background = "#4f1212"
+
+[colors.normal]
+black = "#3b1616"
+red = "#ffcf3f"
+green = "#8fd18a"
+yellow = "#ff8a3d"
+blue = "#ff3434"
+magenta = "#ff8a3d"
+cyan = "#ff8a8a"
+white = "#f2dcdc"
+
+[colors.bright]
+black = "#9a7373"
+red = "#ffda69"
+green = "#a8dba4"
+yellow = "#ffa468"
+blue = "#ff6161"
+magenta = "#ffa468"
+cyan = "#ffa4a4"
+white = "#fff3f3"

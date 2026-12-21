@@ -1,0 +1,26 @@
+{
+  "profile": "matrix",
+  "title": "Matrix",
+  "roles": {
+    "bg": "#000802",
+    "panel": "#021006",
+    "line": "#0a3014",
+    "dim": "#1f8a3a",
+    "fg": "#9effb4",
+    "bright": "#e6ffec",
+    "accent": "#00ff41",
+    "accent2": "#00c832",
+    "alert": "#ff3b30",
+    "warn": "#c8ff00",
+    "ok": "#00ff41"
+  },
+  "look": {
+    "font": "Share Tech Mono",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.35,
+    "scan": 0.0,
+    "grey": false,
+    "rain": true
+  }
+}

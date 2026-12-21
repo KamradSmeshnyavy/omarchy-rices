@@ -1,0 +1,12 @@
+# HEX Red Team — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ff3434"
+magenta = "#d84545"
+red = "#ffcf3f"
+yellow = "#fb6666"
+green = "#f89090"
+cyan = "#d4b8b8"
+blue = "#fff3f3"
+foreground = "#f2dcdc"
+background = "#0b0505"
+dark_background = "#150909"
+lighter_background = "#2c1111"

@@ -1,0 +1,202 @@
+{
+	"document": {
+		"block_prefix": "\n",
+		"block_suffix": "\n",
+		"color": "#ffc56a",
+		"margin": 2
+	},
+	"block_quote": {
+		"indent": 1,
+		"indent_token": "│ "
+	},
+	"paragraph": {},
+	"list": {
+		"level_indent": 2
+	},
+	"heading": {
+		"block_suffix": "\n",
+		"color": "#ffb000",
+		"bold": true
+	},
+	"h1": {
+		"prefix": " ",
+		"suffix": " ",
+		"color": "#0b0700",
+		"background_color": "#ffb000",
+		"bold": true
+	},
+	"h2": {
+		"prefix": "## ",
+		"color": "#ffb000"
+	},
+	"h3": {
+		"prefix": "### ",
+		"color": "#ffe6b8"
+	},
+	"h4": {
+		"prefix": "#### ",
+		"color": "#ffe6b8"
+	},
+	"h5": {
+		"prefix": "##### ",
+		"color": "#dfa853"
+	},
+	"h6": {
+		"prefix": "###### ",
+		"color": "#dfa853",
+		"bold": false
+	},
+	"text": {},
+	"strikethrough": {
+		"crossed_out": true
+	},
+	"emph": {
+		"italic": true
+	},
+	"strong": {
+		"bold": true
+	},
+	"hr": {
+		"color": "#3a2608",
+		"format": "\n--------\n"
+	},
+	"item": {
+		"block_prefix": "• "
+	},
+	"enumeration": {
+		"block_prefix": ". "
+	},
+	"task": {
+		"ticked": "[✓] ",
+		"unticked": "[ ] "
+	},
+	"link": {
+		"color": "#ffe6b8",
+		"underline": true
+	},
+	"link_text": {
+		"color": "#ffb000",
+		"bold": true
+	},
+	"image": {
+		"color": "#d9960a",
+		"underline": true
+	},
+	"image_text": {
+		"color": "#93651c",
+		"format": "Image: {{.text}} →"
+	},
+	"code": {
+		"prefix": " ",
+		"suffix": " ",
+		"color": "#d9960a",
+		"background_color": "#2b1c06"
+	},
+	"code_block": {
+		"color": "#ffc56a",
+		"margin": 2,
+		"chroma": {
+			"text": {
+				"color": "#ffc56a"
+			},
+			"error": {
+				"color": "#ff4f3a",
+				"background_color": "#2b1c06"
+			},
+			"comment": {
+				"color": "#93651c"
+			},
+			"comment_preproc": {
+				"color": "#d9960a"
+			},
+			"keyword": {
+				"color": "#ffb000"
+			},
+			"keyword_reserved": {
+				"color": "#ff4f3a"
+			},
+			"keyword_namespace": {
+				"color": "#ffd999"
+			},
+			"keyword_type": {
+				"color": "#ffb620"
+			},
+			"operator": {
+				"color": "#dfa853"
+			},
+			"punctuation": {
+				"color": "#9d7432"
+			},
+			"name": {
+				"color": "#ffc56a"
+			},
+			"name_builtin": {
+				"color": "#ffd999"
+			},
+			"name_tag": {
+				"color": "#ffb000"
+			},
+			"name_attribute": {
+				"color": "#ffe6b8"
+			},
+			"name_class": {
+				"color": "#ffb620",
+				"underline": true,
+				"bold": true
+			},
+			"name_constant": {
+				"color": "#ffd999"
+			},
+			"name_exception": {
+				"color": "#ff4f3a"
+			},
+			"name_function": {
+				"color": "#ffe6b8"
+			},
+			"name_other": {
+				"color": "#ffc56a"
+			},
+			"literal": {
+				"color": "#dfa853"
+			},
+			"literal_number": {
+				"color": "#ffd999"
+			},
+			"literal_date": {
+				"color": "#dfa853"
+			},
+			"literal_string": {
+				"color": "#ffbc3a"
+			},
+			"literal_string_escape": {
+				"color": "#d9960a"
+			},
+			"generic_deleted": {
+				"color": "#ff4f3a"
+			},
+			"generic_emph": {
+				"italic": true
+			},
+			"generic_inserted": {
+				"color": "#ffbc3a"
+			},
+			"generic_strong": {
+				"bold": true
+			},
+			"generic_subheading": {
+				"color": "#9d7432"
+			},
+			"background": {
+				"background_color": "#150d02"
+			}
+		}
+	},
+	"table": {},
+	"definition_list": {},
+	"definition_term": {},
+	"definition_description": {
+		"block_prefix": "\n🠶 "
+	},
+	"html_block": {},
+	"html_span": {}
+}

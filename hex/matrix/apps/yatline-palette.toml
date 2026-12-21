@@ -1,0 +1,12 @@
+# HEX Matrix — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#00ff41"
+magenta = "#0bd63f"
+red = "#ff3b30"
+yellow = "#2fff64"
+green = "#57ff80"
+cyan = "#78dc8f"
+blue = "#e6ffec"
+foreground = "#9effb4"
+background = "#000802"
+dark_background = "#021006"
+lighter_background = "#07230e"

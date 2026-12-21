@@ -1,0 +1,44 @@
+# HEX Ice — alacritty
+[colors.primary]
+background = "#060a0d"
+foreground = "#dff2fb"
+
+[colors.cursor]
+text = "#060a0d"
+cursor = "#7fe7ff"
+
+[colors.vi_mode_cursor]
+text = "#060a0d"
+cursor = "#ffffff"
+
+[colors.search.matches]
+foreground = "#060a0d"
+background = "#9ceafe"
+
+[colors.search.focused_match]
+foreground = "#060a0d"
+background = "#7fe7ff"
+
+[colors.selection]
+text = "#dff2fb"
+background = "#284851"
+
+[colors.normal]
+black = "#1b2d38"
+red = "#ff7a90"
+green = "#8fffd0"
+yellow = "#ffe08a"
+blue = "#7fe7ff"
+magenta = "#b4c8ff"
+cyan = "#b9f2ff"
+white = "#dff2fb"
+
+[colors.bright]
+black = "#5f7f8f"
+red = "#ff97a8"
+green = "#a8ffda"
+yellow = "#ffe7a4"
+blue = "#9becff"
+magenta = "#c4d4ff"
+cyan = "#c8f5ff"
+white = "#ffffff"

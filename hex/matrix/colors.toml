@@ -1,0 +1,39 @@
+# HEX Matrix — omarchy-themes/rices/hex, свой райс (сборка: build.py поверх ../nothing/build.py).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#00ff41"
+cursor = "#00ff41"
+selection = "#004d14"
+selection_foreground = "#9effb4"
+selection_background = "#004d14"
+muted = "#1f8a3a"
+
+background = "#000802"
+dark_background = "#021006"
+darker_background = "#000802"
+lighter_background = "#07230e"
+
+foreground = "#9effb4"
+dark_foreground = "#1f8a3a"
+light_foreground = "#1f8a3a"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#00ff41"
+hyprland_inactive_border = "#0a3014"
+
+red = "#ff3b30"
+yellow = "#c8ff00"
+orange = "#c9ffd6"
+green = "#00ff41"
+cyan = "#68ff8e"
+blue = "#00ff41"
+magenta = "#00c832"
+brown = "#6f9077"
+
+bright_red = "#ff665e"
+bright_yellow = "#d4ff38"
+bright_green = "#38ff6b"
+bright_cyan = "#89ffa7"
+bright_blue = "#38ff6b"
+bright_magenta = "#38d45f"

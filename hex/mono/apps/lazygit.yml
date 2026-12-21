@@ -1,0 +1,17 @@
+# HEX Mono — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#ffffff", bold]
+    inactiveBorderColor: ["#262626"]
+    searchingActiveBorderColor: ["#f7f7f7", bold]
+    optionsTextColor: ["#ffffff"]
+    selectedLineBgColor: ["#1c1c1c"]
+    inactiveViewSelectedLineBgColor: ["#0d0d0d"]
+    cherryPickedCommitFgColor: ["#cdcdcd"]
+    cherryPickedCommitBgColor: ["#1c1c1c"]
+    markedBaseCommitFgColor: ["#ffffff"]
+    markedBaseCommitBgColor: ["#1c1c1c"]
+    unstagedChangesColor: ["#ff3b3b"]
+    defaultFgColor: ["#e4e4e4"]
+  authorColors:
+    "*": "#c1c1c1"

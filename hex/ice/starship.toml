@@ -1,0 +1,55 @@
+# Приглашение HEX (omarchy-themes/rices/hex/build.py): ┌──(user㉿host)-[каталог] и └─$, при ошибке $ краснеет
+palette = "hex"
+add_newline = true
+format = """
+[┌──\\(](accent)$username[㉿](accent)$hostname[\\)-\\[](accent)$directory[\\]](accent)$git_branch$git_status$cmd_duration$status
+[└─](accent)$character"""
+
+[palettes.hex]
+accent = "#7fe7ff"
+bright = "#ffffff"
+text = "#dff2fb"
+faint = "#5f7f8f"
+alert = "#ff7a90"
+warn = "#ffe08a"
+
+[username]
+show_always = true
+format = "[$user]($style)"
+style_user = "bold bright"
+style_root = "bold alert"
+
+[hostname]
+ssh_only = false
+format = "[$hostname]($style)"
+style = "bold bright"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)"
+style = "bold text"
+read_only = " ro"
+read_only_style = "alert"
+truncation_length = 4
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[-\\(](accent)[$branch]($style)[\\)](accent)"
+style = "text"
+
+[git_status]
+format = "([ $all_status$ahead_behind]($style))"
+style = "warn"
+
+[cmd_duration]
+format = "[ $duration]($style)"
+style = "faint"
+
+[status]
+disabled = false
+format = "[ exit $status]($style)"
+style = "alert"
+
+[character]
+success_symbol = "[\\$](bold accent)"
+error_symbol = "[\\$](bold alert)"
+vimcmd_symbol = "[:](bold warn)"

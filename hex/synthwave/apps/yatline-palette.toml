@@ -1,0 +1,12 @@
+# HEX Synthwave — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#ff3ea5"
+magenta = "#d752aa"
+red = "#ff5a5a"
+yellow = "#fb70c0"
+green = "#f79ad6"
+cyan = "#d3c5e8"
+blue = "#ffffff"
+foreground = "#f1e6ff"
+background = "#100a1c"
+dark_background = "#1a1130"
+lighter_background = "#291b49"

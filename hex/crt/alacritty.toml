@@ -1,0 +1,44 @@
+# HEX CRT — alacritty
+[colors.primary]
+background = "#030a04"
+foreground = "#7dfc9b"
+
+[colors.cursor]
+text = "#030a04"
+cursor = "#33ff66"
+
+[colors.vi_mode_cursor]
+text = "#030a04"
+cursor = "#d4ffe0"
+
+[colors.search.matches]
+foreground = "#030a04"
+background = "#49fe76"
+
+[colors.search.focused_match]
+foreground = "#030a04"
+background = "#33ff66"
+
+[colors.selection]
+text = "#7dfc9b"
+background = "#104f1f"
+
+[colors.normal]
+black = "#123a1a"
+red = "#ff5a4e"
+green = "#33ff66"
+yellow = "#e8ff6a"
+blue = "#33ff66"
+magenta = "#a8ff3e"
+cyan = "#7bff9d"
+white = "#7dfc9b"
+
+[colors.bright]
+black = "#2f8a45"
+red = "#ff7e75"
+green = "#60ff88"
+yellow = "#edff8b"
+blue = "#60ff88"
+magenta = "#bbff68"
+cyan = "#98ffb3"
+white = "#d4ffe0"

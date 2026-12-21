@@ -1,0 +1,12 @@
+# HEX Paper — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#17703a"
+magenta = "#356d44"
+red = "#b3261e"
+yellow = "#185630"
+green = "#1a4127"
+cyan = "#34322a"
+blue = "#000000"
+foreground = "#1c1b17"
+background = "#f3efe4"
+dark_background = "#e9e3d3"
+lighter_background = "#d8d0bc"

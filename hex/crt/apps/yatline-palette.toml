@@ -1,0 +1,12 @@
+# HEX CRT — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#33ff66"
+magenta = "#32d65a"
+red = "#ff5a4e"
+yellow = "#49fe76"
+green = "#5cfd83"
+cyan = "#66da81"
+blue = "#d4ffe0"
+foreground = "#7dfc9b"
+background = "#030a04"
+dark_background = "#071209"
+lighter_background = "#0e2a13"

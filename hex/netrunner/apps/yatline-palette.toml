@@ -1,0 +1,12 @@
+# HEX Netrunner — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#fcee0a"
+magenta = "#cbc335"
+red = "#ff2a55"
+yellow = "#f5ef4f"
+green = "#f0f089"
+cyan = "#c2cbd1"
+blue = "#ffffff"
+foreground = "#e6f1f1"
+background = "#08080d"
+dark_background = "#11111a"
+lighter_background = "#1e1e2b"

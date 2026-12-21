@@ -1,0 +1,26 @@
+{
+  "profile": "netrunner",
+  "title": "Netrunner",
+  "roles": {
+    "bg": "#08080d",
+    "panel": "#11111a",
+    "line": "#262636",
+    "dim": "#6f7385",
+    "fg": "#e6f1f1",
+    "bright": "#ffffff",
+    "accent": "#fcee0a",
+    "accent2": "#00f0ff",
+    "alert": "#ff2a55",
+    "warn": "#ff9f1c",
+    "ok": "#3dff9a"
+  },
+  "look": {
+    "font": "Share Tech Mono",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}

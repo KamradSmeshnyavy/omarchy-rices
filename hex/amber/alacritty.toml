@@ -1,0 +1,44 @@
+# HEX Amber — alacritty
+[colors.primary]
+background = "#0b0700"
+foreground = "#ffc56a"
+
+[colors.cursor]
+text = "#0b0700"
+cursor = "#ffb000"
+
+[colors.vi_mode_cursor]
+text = "#0b0700"
+cursor = "#ffe6b8"
+
+[colors.search.matches]
+foreground = "#0b0700"
+background = "#ffb620"
+
+[colors.search.focused_match]
+foreground = "#0b0700"
+background = "#ffb000"
+
+[colors.selection]
+text = "#ffc56a"
+background = "#4f3600"
+
+[colors.normal]
+black = "#3a2608"
+red = "#ff4f3a"
+green = "#d8c25a"
+yellow = "#ffd25a"
+blue = "#ffb000"
+magenta = "#ff8a00"
+cyan = "#ffc853"
+white = "#ffc56a"
+
+[colors.bright]
+black = "#9d7432"
+red = "#ff7665"
+green = "#e1cf7e"
+yellow = "#ffdc7e"
+blue = "#ffc138"
+magenta = "#ffa438"
+cyan = "#ffd479"
+white = "#ffe6b8"

@@ -1,0 +1,17 @@
+# HEX Matrix — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#00ff41", bold]
+    inactiveBorderColor: ["#0a3014"]
+    searchingActiveBorderColor: ["#2fff64", bold]
+    optionsTextColor: ["#e6ffec"]
+    selectedLineBgColor: ["#07230e"]
+    inactiveViewSelectedLineBgColor: ["#021006"]
+    cherryPickedCommitFgColor: ["#0bd63f"]
+    cherryPickedCommitBgColor: ["#07230e"]
+    markedBaseCommitFgColor: ["#e6ffec"]
+    markedBaseCommitBgColor: ["#07230e"]
+    unstagedChangesColor: ["#ff3b30"]
+    defaultFgColor: ["#9effb4"]
+  authorColors:
+    "*": "#78dc8f"

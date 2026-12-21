@@ -1,0 +1,26 @@
+{
+  "profile": "blueteam",
+  "title": "Blue Team",
+  "roles": {
+    "bg": "#040a12",
+    "panel": "#0a1422",
+    "line": "#17304f",
+    "dim": "#61809f",
+    "fg": "#d6e5f5",
+    "bright": "#f3f8ff",
+    "accent": "#3d8bff",
+    "accent2": "#3ddcff",
+    "alert": "#ff5f6d",
+    "warn": "#ffc14d",
+    "ok": "#48d89a"
+  },
+  "look": {
+    "font": "Terminess Nerd Font",
+    "shader": "",
+    "rounding": 0,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false
+  }
+}
