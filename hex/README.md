@@ -48,3 +48,29 @@ only on an empty workspace; under windows they stand still and cost nothing. Opt
 PID, CPU, memory, processes and threads, open ports and connections; for a terminal — the program in the foreground and its
 folder, also through tmux. The layer takes neither mouse nor keyboard. Works with any rice; the command is
 `omarchy-shell widgets xray toggle 0`.
+
+The `pwr` line is power in watts. On battery it shows the draw of the whole laptop. For a figure per window run
+`./install-watts.sh` (sudo, Intel only, `--undo` reverts it): it lets the `power` group read the CPU energy counters. No
+hardware measures a single program, so the window's figure is an estimate, marked `~`: the energy of the cores split by
+CPU time plus the energy of the graphics split by GPU cycles. The screen, Wi-Fi and disk are not in it. The kernel closed
+these counters because precise energy readings can leak what other programs compute (PLATYPUS), hence the opt-in.
+
+**Command line** (`HxCmd.qml`, same plugin): Super+Shift+; opens a `:` line at the bottom of the screen, as in vim.
+
+| | |
+|---|---|
+| Windows | `:ws 3` `:ws +1` `:move 4` `:go firefox` `:close` `:kill firefox` `:float` `:full` |
+| System | `:vol 40` `:vol +5` `:vol mute` `:mic` `:bright 60` `:wifi off` `:wifi <saved network>` `:bt <device>` `:dnd on` `:night` `:awake` |
+| Look | `:profile crt` `:theme <name>` `:wall` `:wall <file>` |
+| Panels | `:dash` `:menu` `:set` `:set wifi` `:player` `:overview` `:xray` `:shot` `:clip` `:log` `:power` `:lock` |
+| Other | `:run <app>` `:timer 25` `:alarm 7:30` `:reload` `:=0xff*2` (calculator, Enter copies) `:!htop` (shell, in a terminal) |
+
+Tab completes, Down walks the list, Up brings back history (`~/.local/state/omarchy/hex-history`), Esc closes. Names can be
+shortened while they stay unambiguous, and a forgotten Russian layout is understood. Input never reaches a shell, except
+after `!`. Own commands go to `~/.config/omarchy/hexcmd.json`; `{}` becomes the argument, `args` are its suggestions:
+
+```json
+[{ "name": "notes", "help": "open a note", "args": ["todo", "ideas"], "run": ["kitty", "-e", "nvim", "/home/me/notes/{}.md"] }]
+```
+
+If the file did not exist when the shell started, run `:reload` once after creating it.
