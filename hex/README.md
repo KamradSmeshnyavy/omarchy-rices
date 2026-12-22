@@ -24,7 +24,8 @@ the look of the profile) for the shell parts, its own `starship.toml` prompt and
 In the [Customizer](https://github.com/KamradSmeshnyavy/omarchy-customizer) (Rices → HEX) a profile also brings its font
 (DotMatrix Term, Share Tech Mono, Departure Mono or VT323 HEX), corner rounding and, for CRT and Amber, scanlines on the screen
 and a glow in the terminal (`omarchy-mono-crt eco|medium|max|always|off`). The bar is a tmux status line
-(`hex` skin and layout of kamradsmeshnyavy.bar). The menus, lock screen and launcher are borrowed from Retro CRT for now.
+(`hex` skin and layout of kamradsmeshnyavy.bar). A map of the parts, keys and files:
+[docs](https://github.com/KamradSmeshnyavy/dotfiles/blob/main/docs/apps/omarchy-shell-hex.md).
 
 ```sh
 python3 build.py                  # all profiles
