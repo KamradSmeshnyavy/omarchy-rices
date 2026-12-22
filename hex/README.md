@@ -35,3 +35,11 @@ omarchy-hex-colors from ice --apply                            # start from a pr
 
 The wallpapers (network map, hexdump, logo, circuit board, digit rain) are drawn by `hexart.py` at build time and are not
 kept in git. Hosts and addresses on them are made up.
+
+**Live wallpapers** (the `kamradsmeshnyavy.background` plugin). `N-netmap.png` is covered by a map of the real network: this
+computer, the gateway and neighbours (workspaces 1–3), the VPN tunnel and remote addresses (4–6), the programs talking to
+them (7–9). The pulses are actual traffic: no bytes, no pulses. The data comes from `omarchy-hex-recon`, which only reads what the system
+already knows (`ip neigh`, `ss`, `tailscale status`) and scans nothing. `N-rain.png` becomes falling digits. Both move
+only on an empty workspace; under windows they stand still and cost nothing. Options in `~/.config/omarchy/hex.json`:
+`"wall"`: `empty` (default), `always`, `ac`, `empty-ac`, `off`; `"mask"`: `false` shows remote addresses in full
+(`142.250.x.x` by default); `"view"`: `1`–`3` pins one view of the map.
