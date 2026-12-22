@@ -9,11 +9,11 @@ cursor = "#3d8bff"
 
 [colors.vi_mode_cursor]
 text = "#040a12"
-cursor = "#6aa8ff"
+cursor = "#3d8bff"
 
 [colors.search.matches]
 foreground = "#040a12"
-background = "#ffd580"
+background = "#3ddcff"
 
 [colors.search.focused_match]
 foreground = "#040a12"
@@ -30,7 +30,7 @@ green = "#48d89a"
 yellow = "#ffc14d"
 blue = "#3d8bff"
 magenta = "#c792ea"
-cyan = "#5fd4e8"
+cyan = "#3ddcff"
 white = "#d6e5f5"
 
 [colors.bright]
@@ -40,5 +40,5 @@ green = "#70e1b0"
 yellow = "#ffcf74"
 blue = "#68a5ff"
 magenta = "#d3aaef"
-cyan = "#82dded"
+cyan = "#68e4ff"
 white = "#f3f8ff"

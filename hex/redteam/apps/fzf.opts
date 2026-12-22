@@ -1,5 +1,5 @@
 # HEX Red Team — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#0b0505,bg+:#2c1111,fg:#9a7373,fg+:#f2dcdc
 --color=hl:#ff3434,hl+:#ff3434,info:#8f6464,prompt:#ff3434
---color=pointer:#ff3434,marker:#b5cf7c,spinner:#ffb86b,header:#7fc4d8
+--color=pointer:#ff3434,marker:#8fd18a,spinner:#ff8a3d,header:#7fc4d8
 --color=border:#3b1616,label:#f2dcdc,query:#f2dcdc,selected-bg:#4f1212

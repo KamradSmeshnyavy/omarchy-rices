@@ -18,10 +18,10 @@
     "keyword": "#8a2f86",
     "function": "#1f4fa8",
     "string": "#17703a",
-    "number": "#a34a00",
-    "type": "#7a5c00",
+    "number": "#8a5a00",
+    "type": "#0b6a78",
     "property": "#0b6a78",
-    "special": "#b02a5a",
+    "special": "#b0307a",
     "param": "#5e4c3a",
     "builtin": "#b3261e"
   },

@@ -13,7 +13,7 @@ cursor = "#8fb8f0"
 
 [colors.search.matches]
 foreground = "#0d0e1a"
-background = "#f3dca0"
+background = "#8dd4cc"
 
 [colors.search.focused_match]
 foreground = "#0d0e1a"

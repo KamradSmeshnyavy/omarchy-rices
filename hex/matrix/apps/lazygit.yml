@@ -3,11 +3,11 @@ gui:
   theme:
     activeBorderColor: ["#00ff41", bold]
     inactiveBorderColor: ["#0a3014"]
-    searchingActiveBorderColor: ["#7fb0ff", bold]
+    searchingActiveBorderColor: ["#4fd6b0", bold]
     optionsTextColor: ["#5fe8ff"]
     selectedLineBgColor: ["#07230e"]
     inactiveViewSelectedLineBgColor: ["#021006"]
-    cherryPickedCommitFgColor: ["#ff8ac4"]
+    cherryPickedCommitFgColor: ["#ffb84d"]
     cherryPickedCommitBgColor: ["#07230e"]
     markedBaseCommitFgColor: ["#5fe8ff"]
     markedBaseCommitBgColor: ["#07230e"]

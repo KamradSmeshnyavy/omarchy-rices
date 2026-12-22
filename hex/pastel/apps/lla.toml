@@ -113,7 +113,7 @@ archive = ["zip", "tar", "gz", "bz2", "xz", "7z", "rar", "iso", "dmg"]
 [extensions.colors]
 rust = "#f1948a"
 python = "#7dcea0"
-javascript = "#f3dca0"
+javascript = "#8dd4cc"
 typescript = "#8dd4cc"
 java = "#f1948a"
 csharp = "#7dcea0"
@@ -134,18 +134,18 @@ script = "#8fb8f0"
 
 doc = "#dcd7e6"
 
-image = "#f5b78f"
-video = "#f5b78f"
-audio = "#f5b78f"
+image = "#f5cba7"
+video = "#f5cba7"
+audio = "#f5cba7"
 
 data = "#8fb8f0"
 archive = "#f1948a"
 
 rs = "#f1948a"
 py = "#7dcea0"
-js = "#f3dca0"
+js = "#8dd4cc"
 ts = "#8dd4cc"
-jsx = "#f3dca0"
+jsx = "#8dd4cc"
 tsx = "#8dd4cc"
 vue = "#7dcea0"
 css = "#7dcea0"

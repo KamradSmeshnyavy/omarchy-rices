@@ -17,13 +17,13 @@
   "syntax": {
     "keyword": "#00ff41",
     "function": "#5fe8ff",
-    "string": "#d6f25a",
+    "string": "#c8ff00",
     "number": "#ffb84d",
-    "type": "#7fb0ff",
+    "type": "#4fd6b0",
     "property": "#4fd6b0",
-    "special": "#ff8ac4",
-    "param": "#cfeecb",
-    "builtin": "#ff6b5e"
+    "special": "#ffb84d",
+    "param": "#e6ffec",
+    "builtin": "#ff3b30"
   },
   "look": {
     "font": "Share Tech Mono",

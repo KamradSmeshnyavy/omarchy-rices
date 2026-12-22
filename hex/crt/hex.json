@@ -15,15 +15,15 @@
     "ok": "#33ff66"
   },
   "syntax": {
-    "keyword": "#ffb347",
+    "keyword": "#33ff66",
     "function": "#62e6ff",
-    "string": "#d2f04a",
-    "number": "#ff8f6b",
-    "type": "#8fb8ff",
+    "string": "#e8ff6a",
+    "number": "#ffb347",
+    "type": "#5fe0c0",
     "property": "#5fe0c0",
-    "special": "#ff9ecb",
-    "param": "#d0f0c4",
-    "builtin": "#ff6f61"
+    "special": "#ffb347",
+    "param": "#d4ffe0",
+    "builtin": "#ff5a4e"
   },
   "look": {
     "font": "VT323",

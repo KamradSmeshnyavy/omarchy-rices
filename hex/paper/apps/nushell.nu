@@ -1,13 +1,13 @@
 # Credits: https://github.com/nik-rev/catppuccin-nushell
 let theme = {
-  rosewater: "#a34a00"
-  flamingo: "#a34a00"
-  pink: "#b02a5a"
+  rosewater: "#8a5a00"
+  flamingo: "#8a5a00"
+  pink: "#b0307a"
   mauve: "#8a2f86"
   red: "#b3261e"
   maroon: "#8a2f86"
-  peach: "#a34a00"
-  yellow: "#7a5c00"
+  peach: "#8a5a00"
+  yellow: "#0b6a78"
   green: "#17703a"
   teal: "#0b6a78"
   sky: "#0b6a78"

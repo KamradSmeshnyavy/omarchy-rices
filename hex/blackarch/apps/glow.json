@@ -31,19 +31,19 @@
 	},
 	"h3": {
 		"prefix": "### ",
-		"color": "#ffcb6b"
+		"color": "#e6b673"
 	},
 	"h4": {
 		"prefix": "#### ",
-		"color": "#ffcb6b"
+		"color": "#e6b673"
 	},
 	"h5": {
 		"prefix": "##### ",
-		"color": "#8fd0c8"
+		"color": "#95e6cb"
 	},
 	"h6": {
 		"prefix": "###### ",
-		"color": "#8fd0c8",
+		"color": "#95e6cb",
 		"bold": false
 	},
 	"text": {},
@@ -71,7 +71,7 @@
 		"unticked": "[ ] "
 	},
 	"link": {
-		"color": "#ffcb6b",
+		"color": "#e6b673",
 		"underline": true
 	},
 	"link_text": {
@@ -79,7 +79,7 @@
 		"bold": true
 	},
 	"image": {
-		"color": "#f07178",
+		"color": "#95e6cb",
 		"underline": true
 	},
 	"image_text": {
@@ -89,7 +89,7 @@
 	"code": {
 		"prefix": " ",
 		"suffix": " ",
-		"color": "#f07178",
+		"color": "#95e6cb",
 		"background_color": "#15191f"
 	},
 	"code_block": {
@@ -107,7 +107,7 @@
 				"color": "#6e757e"
 			},
 			"comment_preproc": {
-				"color": "#f07178"
+				"color": "#95e6cb"
 			},
 			"keyword": {
 				"color": "#ff8f40"
@@ -119,10 +119,10 @@
 				"color": "#d2a6ff"
 			},
 			"keyword_type": {
-				"color": "#4fb4e6"
+				"color": "#36a3d9"
 			},
 			"operator": {
-				"color": "#8fd0c8"
+				"color": "#95e6cb"
 			},
 			"punctuation": {
 				"color": "#6e757e"
@@ -137,10 +137,10 @@
 				"color": "#ff8f40"
 			},
 			"name_attribute": {
-				"color": "#ffcb6b"
+				"color": "#e6b673"
 			},
 			"name_class": {
-				"color": "#4fb4e6",
+				"color": "#36a3d9",
 				"underline": true,
 				"bold": true
 			},
@@ -151,25 +151,25 @@
 				"color": "#f07178"
 			},
 			"name_function": {
-				"color": "#ffcb6b"
+				"color": "#e6b673"
 			},
 			"name_other": {
 				"color": "#e6e1cf"
 			},
 			"literal": {
-				"color": "#8fd0c8"
+				"color": "#95e6cb"
 			},
 			"literal_number": {
 				"color": "#d2a6ff"
 			},
 			"literal_date": {
-				"color": "#8fd0c8"
+				"color": "#95e6cb"
 			},
 			"literal_string": {
 				"color": "#b8cc52"
 			},
 			"literal_string_escape": {
-				"color": "#f07178"
+				"color": "#95e6cb"
 			},
 			"generic_deleted": {
 				"color": "#f07178"

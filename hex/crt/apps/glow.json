@@ -15,14 +15,14 @@
 	},
 	"heading": {
 		"block_suffix": "\n",
-		"color": "#ffb347",
+		"color": "#33ff66",
 		"bold": true
 	},
 	"h1": {
 		"prefix": " ",
 		"suffix": " ",
 		"color": "#030a04",
-		"background_color": "#ffb347",
+		"background_color": "#33ff66",
 		"bold": true
 	},
 	"h2": {
@@ -75,11 +75,11 @@
 		"underline": true
 	},
 	"link_text": {
-		"color": "#ffb347",
+		"color": "#33ff66",
 		"bold": true
 	},
 	"image": {
-		"color": "#ff9ecb",
+		"color": "#ffb347",
 		"underline": true
 	},
 	"image_text": {
@@ -89,7 +89,7 @@
 	"code": {
 		"prefix": " ",
 		"suffix": " ",
-		"color": "#ff9ecb",
+		"color": "#ffb347",
 		"background_color": "#0e2a13"
 	},
 	"code_block": {
@@ -107,19 +107,19 @@
 				"color": "#2f8a45"
 			},
 			"comment_preproc": {
-				"color": "#ff9ecb"
+				"color": "#ffb347"
 			},
 			"keyword": {
-				"color": "#ffb347"
+				"color": "#33ff66"
 			},
 			"keyword_reserved": {
 				"color": "#ff5a4e"
 			},
 			"keyword_namespace": {
-				"color": "#ff8f6b"
+				"color": "#ffb347"
 			},
 			"keyword_type": {
-				"color": "#8fb8ff"
+				"color": "#5fe0c0"
 			},
 			"operator": {
 				"color": "#5fe0c0"
@@ -131,21 +131,21 @@
 				"color": "#7dfc9b"
 			},
 			"name_builtin": {
-				"color": "#ff8f6b"
+				"color": "#ffb347"
 			},
 			"name_tag": {
-				"color": "#ffb347"
+				"color": "#33ff66"
 			},
 			"name_attribute": {
 				"color": "#62e6ff"
 			},
 			"name_class": {
-				"color": "#8fb8ff",
+				"color": "#5fe0c0",
 				"underline": true,
 				"bold": true
 			},
 			"name_constant": {
-				"color": "#ff8f6b"
+				"color": "#ffb347"
 			},
 			"name_exception": {
 				"color": "#ff5a4e"
@@ -160,16 +160,16 @@
 				"color": "#5fe0c0"
 			},
 			"literal_number": {
-				"color": "#ff8f6b"
+				"color": "#ffb347"
 			},
 			"literal_date": {
 				"color": "#5fe0c0"
 			},
 			"literal_string": {
-				"color": "#d2f04a"
+				"color": "#e8ff6a"
 			},
 			"literal_string_escape": {
-				"color": "#ff9ecb"
+				"color": "#ffb347"
 			},
 			"generic_deleted": {
 				"color": "#ff5a4e"
@@ -178,7 +178,7 @@
 				"italic": true
 			},
 			"generic_inserted": {
-				"color": "#d2f04a"
+				"color": "#e8ff6a"
 			},
 			"generic_strong": {
 				"bold": true

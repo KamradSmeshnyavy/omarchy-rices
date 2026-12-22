@@ -10,14 +10,14 @@
     diff_line_delete: Some("#ff7a90"),
     diff_file_added: Some("#8fffd0"),
     diff_file_removed: Some("#ff7a90"),
-    diff_file_moved: Some("#e8b0e0"),
-    diff_file_modified: Some("#f5c2a0"),
-    commit_hash: Some("#e8b0e0"),
+    diff_file_moved: Some("#f5b0d8"),
+    diff_file_modified: Some("#ffe08a"),
+    commit_hash: Some("#f5b0d8"),
     commit_time: Some("#7fe7ff"),
-    commit_author: Some("#74c5b8"),
+    commit_author: Some("#c9a8f5"),
     danger_fg: Some("#ff7a90"),
     push_gauge_bg: Some("#7fe7ff"),
     push_gauge_fg: Some("#060a0d"),
-    tag_fg: Some("#f0e0a8"),
-    branch_fg: Some("#a5e8bf")
+    tag_fg: Some("#c9a8f5"),
+    branch_fg: Some("#8fffd0")
 )

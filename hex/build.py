@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 """Темы hex-<профиль> — свой райс HEX, «рабочее место оператора» (tmux, msfconsole, nmap, hexdump на живых данных).
 
-Палитра профиля — одиннадцать ролей оболочки (ROLES) и девять цветов кода (SYNTAX): код многоцветный, как в обычных
-темах, цвета подобраны под фон профиля и различимы между собой (check_syntax). Исключение — Mono: там роли различаются
+Палитра профиля — одиннадцать ролей оболочки (ROLES) и раскладка кода (SYNTAX): код многоцветный, в основе
+цвета самой темы плюс несколько добавленных; главные роли различимы между собой (check_syntax). Исключение — Mono: там роли различаются
 яркостью и начертанием. Pastel и оба BlackArch — по мотивам ручных тем pastel-hacker и black-arch-* из dotfiles.
 
 Каждая тема несёт hex.json — роли и вид профиля (шрифт, шейдер, скругление), его читают части оболочки.
@@ -54,22 +54,24 @@ PALETTES = {
 }
 
 # цвета кода: ключевые слова, функции, строки, числа и константы, типы, поля и ключи, спецсимволы (escape, декораторы,
-# макросы), параметры, self / this
+# макросы), параметры, self / this. Имя роли — цвет самой темы, hex — добавленный только для кода: своих цветов у профиля
+# 3–5, на код не хватает. Раскладка как в Catppuccin / Rosé Pine: переменные — цвет текста, self — тревога, числа и
+# константы — одним цветом, поля делят цвет с типами
 SYN_ROLES = ["keyword", "function", "string", "number", "type", "property", "special", "param", "builtin"]
 SYNTAX = {
-    "pastel": "c9a0dc 8fb8f0 7dcea0 f5b78f f3dca0 8dd4cc f0a6ca d9c0c8 f1948a",
-    "blackarch": "ff8f40 ffcb6b b8cc52 d2a6ff 4fb4e6 8fd0c8 f07178 dcc0a0 f07178",
-    "blackarch-pastel": "e8a27c ebcf95 b8cc80 c9b0e6 7cc0e6 96ccc4 e8a0a0 d0bca4 e8a0a0",
-    "crt": "ffb347 62e6ff d2f04a ff8f6b 8fb8ff 5fe0c0 ff9ecb d0f0c4 ff6f61",
-    "amber": "ff7a45 ffe9a8 a9d66b d9a6ff 7fc8d8 9fd0b0 e59bd0 e0c8a0 ff8fa0",
+    "pastel": "accent2 8fb8f0 accent warn 8dd4cc 8dd4cc f0a6ca e2bcc4 alert",
+    "blackarch": "ff8f40 warn ok d2a6ff accent 95e6cb 95e6cb dcc0a0 alert",
+    "blackarch-pastel": "e8a27c warn ok c9b0e6 accent 9fd8c8 9fd8c8 d0bca4 alert",
+    "crt": "accent 62e6ff warn ffb347 5fe0c0 5fe0c0 ffb347 bright alert",
+    "amber": "accent2 warn a9d66b e0a0c8 7fc8b8 7fc8b8 e0a0c8 bright alert",
     "mono": "ffffff f0f0f0 a8a8a8 d0d0d0 dcdcdc b8b8b8 c4c4c4 cccccc ffffff",
-    "matrix": "00ff41 5fe8ff d6f25a ffb84d 7fb0ff 4fd6b0 ff8ac4 cfeecb ff6b5e",
-    "redteam": "ff5c5c ffb86b b5cf7c d8a6f0 7fc4d8 8fd0b8 ff9ec4 dcbcac ff8f6b",
-    "blueteam": "c792ea 6aa8ff 7fdca0 ffb074 ffd580 5fd4e8 ff8fb3 b4c4e0 ff7a85",
-    "netrunner": "ff4f7b 4deeff b6f06a ff9f45 fcee0a 8fb8ff d58cff c0cad8 ff8a9f",
-    "synthwave": "ff62b8 4fe0ff 8ef0b4 ffa066 ffdf7a b9a2ff ff8f8f dcc0e8 ff7a8a",
-    "ice": "9db4ff 7fe7ff a5e8bf f5c2a0 f0e0a8 74c5b8 e8b0e0 bccbdc ff9aab",
-    "paper": "8a2f86 1f4fa8 17703a a34a00 7a5c00 0b6a78 b02a5a 5e4c3a b3261e",
+    "matrix": "accent 5fe8ff warn ffb84d 4fd6b0 4fd6b0 ffb84d bright alert",
+    "redteam": "accent accent2 ok d8a6f0 7fc4d8 7fc4d8 d8a6f0 e0c0ac alert",
+    "blueteam": "c792ea accent ok warn accent2 accent2 ff8fb3 b4c4e0 alert",
+    "netrunner": "accent accent2 ok warn b48cff b48cff ff6ad5 c0cad8 alert",
+    "synthwave": "accent accent2 ok warn b9a2ff b9a2ff ff9e64 dcc0e8 alert",
+    "ice": "accent2 accent ok warn c9a8f5 c9a8f5 f5b0d8 bccbdc alert",
+    "paper": "8a2f86 accent2 ok warn 0b6a78 0b6a78 b0307a 5e4c3a alert",
 }
 
 mix = nb.mix
@@ -77,8 +79,9 @@ mix = nb.mix
 
 def profile(v):
     title, colors, look = PALETTES[v]
-    return {"id": v, "title": title, "roles": dict(zip(ROLES, ("#" + c for c in colors.split()))),
-            "syntax": dict(zip(SYN_ROLES, ("#" + c for c in SYNTAX[v].split()))), "look": {**LOOK, **look}}
+    roles = dict(zip(ROLES, ("#" + c for c in colors.split())))
+    return {"id": v, "title": title, "roles": roles,
+            "syntax": {k: roles.get(c, "#" + c) for k, c in zip(SYN_ROLES, SYNTAX[v].split())}, "look": {**LOOK, **look}}
 
 
 def ensure(c, bg, need):
@@ -111,15 +114,11 @@ def derive_syntax(bg, accent):
 
 
 def check_syntax(prof):
-    """Соседние роли кода должны различаться на глаз и между собой, и с обычным текстом (ΔE Lab)."""
-    syn, bad = prof["syntax"], []
-    roles = {**{k: syn[k] for k in SYN_ROLES if k != "builtin"}, "fg": prof["roles"]["fg"]}
-    names = list(roles)
-    for i, a in enumerate(names):
-        bad += [f"{a}/{b} ΔE {d:.0f}" for b in names[i + 1:]
-                if (d := delta_e(roles[a], roles[b])) < (10 if "param" in (a, b) else 18)]
-    bad += [f"{k} контраст {c:.1f}" for k in syn if (c := contrast(syn[k], prof["roles"]["bg"])) < 4.5]
-    return bad
+    """Пять главных ролей кода должны различаться на глаз (ΔE Lab), все — читаться на фоне."""
+    syn = prof["syntax"]
+    main = SYN_ROLES[:5]
+    bad = [f"{a}/{b} ΔE {d:.0f}" for i, a in enumerate(main) for b in main[i + 1:] if (d := delta_e(syn[a], syn[b])) < 18]
+    return bad + [f"{k} контраст {c:.1f}" for k in syn if (c := contrast(syn[k], prof["roles"]["bg"])) < 4.5]
 
 
 def by_hue(syn, hue, alt):

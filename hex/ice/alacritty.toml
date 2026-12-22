@@ -13,7 +13,7 @@ cursor = "#7fe7ff"
 
 [colors.search.matches]
 foreground = "#060a0d"
-background = "#f0e0a8"
+background = "#c9a8f5"
 
 [colors.search.focused_match]
 foreground = "#060a0d"
@@ -29,8 +29,8 @@ red = "#ff7a90"
 green = "#8fffd0"
 yellow = "#ffe08a"
 blue = "#7fe7ff"
-magenta = "#e8b0e0"
-cyan = "#74c5b8"
+magenta = "#c9a8f5"
+cyan = "#7fe7ff"
 white = "#dff2fb"
 
 [colors.bright]
@@ -39,6 +39,6 @@ red = "#ff97a8"
 green = "#a8ffda"
 yellow = "#ffe7a4"
 blue = "#9becff"
-magenta = "#edc1e7"
-cyan = "#93d2c8"
+magenta = "#d5bbf7"
+cyan = "#9becff"
 white = "#ffffff"

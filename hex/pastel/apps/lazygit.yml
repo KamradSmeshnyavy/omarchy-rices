@@ -3,7 +3,7 @@ gui:
   theme:
     activeBorderColor: ["#7dcea0", bold]
     inactiveBorderColor: ["#2a2d48"]
-    searchingActiveBorderColor: ["#f3dca0", bold]
+    searchingActiveBorderColor: ["#8dd4cc", bold]
     optionsTextColor: ["#8fb8f0"]
     selectedLineBgColor: ["#22243c"]
     inactiveViewSelectedLineBgColor: ["#15172a"]

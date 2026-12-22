@@ -1,9 +1,9 @@
 # HEX Matrix — палитра yatline (scripts/omarchy-yatline-theme)
 accent = "#00ff41"
-magenta = "#ff8ac4"
+magenta = "#ffb84d"
 red = "#ff3b30"
-yellow = "#7fb0ff"
-green = "#d6f25a"
+yellow = "#4fd6b0"
+green = "#c8ff00"
 cyan = "#4fd6b0"
 blue = "#5fe8ff"
 foreground = "#9effb4"

@@ -4,14 +4,14 @@ gui:
     activeBorderColor: ["#ff3434", bold]
     inactiveBorderColor: ["#3b1616"]
     searchingActiveBorderColor: ["#7fc4d8", bold]
-    optionsTextColor: ["#ffb86b"]
+    optionsTextColor: ["#ff8a3d"]
     selectedLineBgColor: ["#2c1111"]
     inactiveViewSelectedLineBgColor: ["#150909"]
-    cherryPickedCommitFgColor: ["#ff9ec4"]
+    cherryPickedCommitFgColor: ["#d8a6f0"]
     cherryPickedCommitBgColor: ["#2c1111"]
-    markedBaseCommitFgColor: ["#ffb86b"]
+    markedBaseCommitFgColor: ["#ff8a3d"]
     markedBaseCommitBgColor: ["#2c1111"]
     unstagedChangesColor: ["#ffcf3f"]
     defaultFgColor: ["#f2dcdc"]
   authorColors:
-    "*": "#8fd0b8"
+    "*": "#7fc4d8"

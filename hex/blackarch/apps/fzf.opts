@@ -1,5 +1,5 @@
 # HEX BlackArch — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#000000,bg+:#15191f,fg:#6e757e,fg+:#e6e1cf
 --color=hl:#36a3d9,hl+:#36a3d9,info:#6e757e,prompt:#36a3d9
---color=pointer:#36a3d9,marker:#b8cc52,spinner:#ffcb6b,header:#4fb4e6
+--color=pointer:#36a3d9,marker:#b8cc52,spinner:#e6b673,header:#36a3d9
 --color=border:#1d2229,label:#e6e1cf,query:#e6e1cf,selected-bg:#0f2e3d

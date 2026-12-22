@@ -16,14 +16,14 @@
   },
   "syntax": {
     "keyword": "#c792ea",
-    "function": "#6aa8ff",
-    "string": "#7fdca0",
-    "number": "#ffb074",
-    "type": "#ffd580",
-    "property": "#5fd4e8",
+    "function": "#3d8bff",
+    "string": "#48d89a",
+    "number": "#ffc14d",
+    "type": "#3ddcff",
+    "property": "#3ddcff",
     "special": "#ff8fb3",
     "param": "#b4c4e0",
-    "builtin": "#ff7a85"
+    "builtin": "#ff5f6d"
   },
   "look": {
     "font": "Terminess Nerd Font",

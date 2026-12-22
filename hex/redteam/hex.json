@@ -15,15 +15,15 @@
     "ok": "#8fd18a"
   },
   "syntax": {
-    "keyword": "#ff5c5c",
-    "function": "#ffb86b",
-    "string": "#b5cf7c",
+    "keyword": "#ff3434",
+    "function": "#ff8a3d",
+    "string": "#8fd18a",
     "number": "#d8a6f0",
     "type": "#7fc4d8",
-    "property": "#8fd0b8",
-    "special": "#ff9ec4",
-    "param": "#dcbcac",
-    "builtin": "#ff8f6b"
+    "property": "#7fc4d8",
+    "special": "#d8a6f0",
+    "param": "#e0c0ac",
+    "builtin": "#ffcf3f"
   },
   "look": {
     "font": "Terminess Nerd Font",

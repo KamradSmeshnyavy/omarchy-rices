@@ -16,12 +16,12 @@
   },
   "syntax": {
     "keyword": "#ff8f40",
-    "function": "#ffcb6b",
+    "function": "#e6b673",
     "string": "#b8cc52",
     "number": "#d2a6ff",
-    "type": "#4fb4e6",
-    "property": "#8fd0c8",
-    "special": "#f07178",
+    "type": "#36a3d9",
+    "property": "#95e6cb",
+    "special": "#95e6cb",
     "param": "#dcc0a0",
     "builtin": "#f07178"
   },

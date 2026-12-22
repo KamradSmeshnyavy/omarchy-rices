@@ -116,10 +116,10 @@
 				"color": "#f1948a"
 			},
 			"keyword_namespace": {
-				"color": "#f5b78f"
+				"color": "#f5cba7"
 			},
 			"keyword_type": {
-				"color": "#f3dca0"
+				"color": "#8dd4cc"
 			},
 			"operator": {
 				"color": "#8dd4cc"
@@ -131,7 +131,7 @@
 				"color": "#dcd7e6"
 			},
 			"name_builtin": {
-				"color": "#f5b78f"
+				"color": "#f5cba7"
 			},
 			"name_tag": {
 				"color": "#c9a0dc"
@@ -140,12 +140,12 @@
 				"color": "#8fb8f0"
 			},
 			"name_class": {
-				"color": "#f3dca0",
+				"color": "#8dd4cc",
 				"underline": true,
 				"bold": true
 			},
 			"name_constant": {
-				"color": "#f5b78f"
+				"color": "#f5cba7"
 			},
 			"name_exception": {
 				"color": "#f1948a"
@@ -160,7 +160,7 @@
 				"color": "#8dd4cc"
 			},
 			"literal_number": {
-				"color": "#f5b78f"
+				"color": "#f5cba7"
 			},
 			"literal_date": {
 				"color": "#8dd4cc"
