@@ -124,6 +124,11 @@ selected workspace or window, or the text of the tmux window.
 
 With the mouse: a double click goes to the row, a window can be dragged onto another workspace, the middle button closes.
 
+**Boot** (`BootHx.qml`, same plugin): once per login the log of this very boot runs over the screen — kernel lines and
+`[  OK  ] Started …` of systemd with their real times — then HEX made of hex digits with the boot time, and it all scatters into
+digits over the desktop. About 3.5 s; it takes neither clicks nor the keyboard. Replay: `omarchy-shell widgets bootIntro`; off:
+`"bootIntro": false` in `~/.config/omarchy/widgets.json` (Customizer → Widgets).
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
