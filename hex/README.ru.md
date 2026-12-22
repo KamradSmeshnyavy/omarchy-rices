@@ -153,6 +153,18 @@ y/n. Esc закрывает. Данные дают `omarchy-hex-recon board` и 
 `r` — вернуть по умолчанию, `s` — сохранить профиль. «HEX options» правит `hex.json`; «Palette editor» собирает `hex-custom` из трёх
 цветов с живым образцом (`omarchy-hex-colors preview` печатает выведенные роли, ничего не сохраняя).
 
+**Загрузка и вход** — в цветах и шрифте текущего профиля (сменили профиль — запустите ещё раз):
+
+| Часть | Поставить | Вернуть |
+|---|---|---|
+| Меню Limine: окно «BOOT LOADER» вокруг настоящего меню | `./install-limine.sh` | `./install-limine.sh --undo` |
+| Plymouth: логотип расшифровывается по ходу загрузки, журнал юнитов, пароль диска | `./install-plymouth.sh` | `./install-plymouth.sh --undo` |
+| SDDM: терминал с экрана блокировки и выбор сеанса (`sddm-themes/hex` в dotfiles) | `omarchy-lock-themes sddm hex` | `omarchy-lock-themes sddm reset` |
+
+Всем трём нужен sudo. `install-limine.sh --dry` и `install-plymouth.sh --build` только собирают, `omarchy-lock-themes sddm-test hex`
+показывает экран входа в окне. Скрипт Limine меняет только вид, пункты загрузки остаются слово в слово. Plymouth пересобирает initramfs.
+Картинки рисует `boot/boot.py`.
+
 **Расшифровка** (`HxDecode.qml`, `HxBreach.qml`): надписи проступают слева направо через шестнадцатеричные цифры —
 заголовок окна, текущий стол, панели под баром, рентген, — а новое окно открывается из сетки цифр. Мелкая смена текста
 (спиннер в заголовке, счётчик) показывается сразу. Режим — `:decode off | text | windows | windows++ | all`, хранится как `"decode"` в

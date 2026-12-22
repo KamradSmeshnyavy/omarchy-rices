@@ -152,6 +152,18 @@ kernel. Arrows or j/k choose a line, left/right change its value, Enter opens a 
 the line, `r` resets it, `s` saves a profile. "HEX options" edits `hex.json`; "Palette editor" builds `hex-custom` from three colors with
 a live sample (`omarchy-hex-colors preview` prints the derived roles without saving).
 
+**Boot and login**, in the colours and font of the current profile (run them again after changing it):
+
+| Part | Install | Undo |
+|---|---|---|
+| Limine menu: a "BOOT LOADER" window around the real menu | `./install-limine.sh` | `./install-limine.sh --undo` |
+| Plymouth: the logo is decoded as the boot goes on, the unit log, the disk passphrase | `./install-plymouth.sh` | `./install-plymouth.sh --undo` |
+| SDDM: the lock screen's terminal with a session choice (`sddm-themes/hex` in dotfiles) | `omarchy-lock-themes sddm hex` | `omarchy-lock-themes sddm reset` |
+
+All three need sudo. `install-limine.sh --dry` and `install-plymouth.sh --build` only build, `omarchy-lock-themes sddm-test hex` shows the
+login screen in a window. The Limine script changes only the look, the boot entries stay word for word. Plymouth rebuilds the initramfs.
+The pictures are drawn by `boot/boot.py`.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as

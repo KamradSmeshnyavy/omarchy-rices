@@ -1,0 +1,11 @@
+[Plymouth Theme]
+Name=HEX
+Description=HEX rice: the logo is decoded as the boot goes on, the real unit log and a disk passphrase prompt.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/hex
+ScriptFile=/usr/share/plymouth/themes/hex/hex.script
+ConsoleLogBackgroundColor=0x@BGHEX@
+MonospaceFont=Terminess Nerd Font Mono 12
+Font=Terminess Nerd Font Mono 12

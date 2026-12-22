@@ -1,0 +1,188 @@
+// Plymouth: заставка райса HEX (omarchy-themes/rices/hex/boot; своё). Логотип HEX из пар цифр расшифровывается по мере
+// загрузки (настоящий прогресс Plymouth), под ним полоса [####----] и журнал: имена юнитов, которые сообщает systemd.
+// Диск зашифрован — вместо журнала окно «DISK LOCKED» с приглашением пароля. При выключении логотип рассыпается обратно.
+// Все постоянные надписи — картинки (boot.py), от шрифтов в initramfs зависит только журнал и чужие сообщения.
+// @…@ подставляет boot.py. Язык: «? :» нет, внутри функций глобальные переменные — через global.
+
+W = Window.GetWidth(); H = Window.GetHeight();
+Window.SetBackgroundTopColor(@BG@);
+Window.SetBackgroundBottomColor(@BG@);
+
+// картинки готовы в двух размерах и не масштабируются — пиксельный шрифт остаётся чётким
+if (H >= 1400) { set = "2-"; cw = @CW2@; rh = @RH2@; pt = " 20"; }
+else { set = "1-"; cw = @CW1@; rh = @RH1@; pt = " 10"; }
+fun pic(name) { return Image(global.set + name + ".png"); }
+
+back = Image("bg.png");
+if (back.GetWidth() != W || back.GetHeight() != H) back = back.Scale(W, H);
+bg = Sprite(back); bg.SetZ(0);
+
+// ── логотип ──
+steps = @STEPS@;
+for (i = 0; i < steps; i++) {
+  frames[i][0] = pic("logo-" + i + "-0");
+  if (i < steps - 1) frames[i][1] = pic("logo-" + i + "-1");
+  else frames[i][1] = frames[i][0];
+}
+logo = Sprite(frames[0][0]);
+logo_y = Math.Int(H * 0.27);
+logo.SetPosition(Math.Int(W / 2 - frames[0][0].GetWidth() / 2), logo_y, 5);
+top = logo_y + frames[0][0].GetHeight() + rh;
+
+// ── полоса ──
+cells = 48;
+bar_x = Math.Int(W / 2 - (cells + 2) * cw / 2);
+img_on = pic("on"); img_off = pic("off");
+bar_open = Sprite(pic("open")); bar_open.SetPosition(bar_x, top, 5);
+bar_close = Sprite(pic("close")); bar_close.SetPosition(bar_x + (cells + 1) * cw, top, 5);
+for (i = 0; i < cells; i++) {
+  bar[i] = Sprite(img_off);
+  bar[i].SetPosition(bar_x + (i + 1) * cw, top, 5);
+}
+filled = 0;
+fun fill(n) {
+  while (global.filled < n && global.filled < global.cells) { global.bar[global.filled].SetImage(global.img_on); global.filled++; }
+}
+fun show_bar(on) {
+  global.bar_open.SetOpacity(on); global.bar_close.SetOpacity(on);
+  for (i = 0; i < global.cells; i++) global.bar[i].SetOpacity(on);
+}
+
+// ── журнал ──
+rows = 9;
+for (i = 0; i < rows; i++) {
+  log[i] = Sprite();
+  log[i].SetPosition(bar_x, top + rh * (2 + i), 5);
+}
+used = 0; last = ""; quiet = 0;
+fun write_log(text) {
+  if (text == global.last || text == "") return;
+  global.last = text;
+  open_disk();
+  if (global.used == global.rows) {
+    for (i = 0; i < global.rows - 1; i++) global.log[i].SetImage(global.log[i + 1].GetImage());
+    global.used--;
+  }
+  global.log[global.used].SetImage(Image.Text("[*] " + text, @DIM@, 1, "Terminess Nerd Font Mono" + global.pt));
+  global.used++;
+}
+fun open_disk() { if (global.checking > 0) { global.checking = 0; show_gate(0); } }
+fun show_log(on) { for (i = 0; i < global.rows; i++) global.log[i].SetOpacity(on); }
+
+// ── пароль диска ──
+gate_ok = pic("gate"); gate_no = pic("gate-denied");
+gate = Sprite(gate_ok);
+gate_x = Math.Int(W / 2 - gate_ok.GetWidth() / 2); gate_y = top + rh;
+gate.SetPosition(gate_x, gate_y, 10);
+pass_x = gate_x + cw * 15; pass_y = Math.Int(gate_y + rh * 3.2);
+star = pic("star"); room = 44;
+cursor = Sprite(pic("cursor"));
+hint_wait = pic("wait"); hint_denied = pic("denied"); hint_check = pic("check");
+hint = Sprite(hint_wait); hint.SetPosition(gate_x + cw * 3, gate_y + rh * 5.2, 11);
+caps_img = pic("caps");
+caps = Sprite(caps_img); caps.SetPosition(gate_x + gate_ok.GetWidth() - caps_img.GetWidth() - cw * 3, gate_y + rh * 5.2, 11);
+asks = 0;        // окно открыто
+typed = 0;       // набрано знаков
+tries = 0;       // сколько раз пароль уже отправляли
+checking = 0;    // тактов ожидания после отправки пароля
+denied = 0;      // тактов до конца красной рамки
+drawn = 0;
+fun stars(n) {
+  if (n > global.room) n = global.room;
+  for (i = global.drawn; i < n; i++) {
+    if (!global.mask[i]) { global.mask[i] = Sprite(global.star); global.mask[i].SetPosition(global.pass_x + i * global.cw, global.pass_y, 11); }
+    global.mask[i].SetOpacity(1);
+  }
+  for (i = n; i < global.drawn; i++) global.mask[i].SetOpacity(0);
+  global.drawn = n;
+  global.cursor.SetPosition(global.pass_x + n * global.cw, global.pass_y, 11);
+}
+fun show_gate(on) {
+  global.gate.SetOpacity(on); global.hint.SetOpacity(on); global.cursor.SetOpacity(on);
+  global.caps.SetOpacity(0);
+  if (!on) stars(0);
+  show_bar(1 - on); show_log(1 - on);
+}
+fun on_password(prompt, bullets) {
+  if (!global.asks) {
+    global.asks = 1; global.checking = 0;
+    stars(0); show_gate(1);
+    global.hint.SetImage(global.hint_wait);
+    if (global.tries > 0) { global.gate.SetImage(global.gate_no); global.hint.SetImage(global.hint_denied); global.denied = 120; }
+  }
+  if (bullets > 0) { global.gate.SetImage(global.gate_ok); global.hint.SetImage(global.hint_wait); global.denied = 0; }
+  global.typed = bullets;
+  stars(bullets);
+}
+fun on_normal() {
+  if (global.asks) {
+    global.asks = 0;
+    if (global.typed > 0) {
+      // пароль отправлен: окно остаётся с «verifying...», пока диск открывается, — до журнала, отказа или 6 секунд
+      global.tries++; global.checking = 300;
+      global.hint.SetImage(global.hint_check); global.cursor.SetOpacity(0); global.caps.SetOpacity(0);
+    }
+    else show_gate(0);
+    global.typed = 0;
+  }
+}
+// прочие вопросы (имя тома, код) — текстом на месте журнала
+question = Sprite(); question.SetPosition(bar_x, top + rh * 2, 12);
+fun on_question(prompt, entry) {
+  show_log(0);
+  global.question.SetImage(Image.Text(prompt + ": " + entry + "_", @FG@, 1, "Terminess Nerd Font Mono" + global.pt));
+}
+
+// ── сообщения (проверка диска, обновления) ──
+note = Sprite(); note.SetPosition(bar_x, top + rh * (rows + 3), 12);
+fun on_message(text) { global.note.SetImage(Image.Text(text, @FG@, 1, "Terminess Nerd Font Mono" + global.pt)); }
+fun off_message(text) { global.note.SetImage(Image()); }
+
+// ── ход ──
+mode = Plymouth.GetMode();
+leaving = 0;
+if (mode == "shutdown" || mode == "reboot") leaving = 1;
+at = 0; tick = 0; flip = 0;
+if (leaving) {
+  at = steps - 1;
+  if (mode == "reboot") bye = Sprite(pic("again")); else bye = Sprite(pic("down"));
+  bye.SetPosition(bar_x, top, 6);
+  show_bar(0);
+}
+fun advance(p) {
+  if (global.leaving) return;
+  if (p > 1) p = 1;
+  n = Math.Int(p * (global.steps - 1));
+  if (n > global.at) global.at = n;
+  fill(Math.Int(p * global.cells));
+}
+fun on_progress(duration, progress) { if (!global.asks) advance(progress); }
+fun on_update(percent) { advance(percent / 100); }
+fun on_quit() { open_disk(); if (!global.leaving) { advance(1); global.logo.SetImage(global.frames[global.at][0]); } }
+
+fun refresh() {
+  global.tick++;
+  if (global.tick % 6 == 0) {
+    global.flip = 1 - global.flip;
+    if (global.leaving && global.tick % 12 == 0 && global.at > 0) global.at--;
+    global.logo.SetImage(global.frames[global.at][global.flip]);
+  }
+  if (global.checking > 0) { global.checking--; if (global.checking == 0) show_gate(0); }
+  if (global.asks) {
+    if (global.denied > 0) { global.denied--; if (global.denied == 0) global.gate.SetImage(global.gate_ok); }
+    if (global.tick % 50 < 27) global.cursor.SetOpacity(1); else global.cursor.SetOpacity(0);
+    if (global.tick % 10 == 0) { if (Plymouth.GetCapslockState()) global.caps.SetOpacity(1); else global.caps.SetOpacity(0); }
+  }
+}
+show_gate(0);
+if (leaving) show_bar(0);
+Plymouth.SetRefreshFunction(refresh);
+Plymouth.SetBootProgressFunction(on_progress);
+Plymouth.SetUpdateStatusFunction(write_log);
+Plymouth.SetDisplayPasswordFunction(on_password);
+Plymouth.SetDisplayNormalFunction(on_normal);
+Plymouth.SetDisplayQuestionFunction(on_question);
+Plymouth.SetDisplayMessageFunction(on_message);
+Plymouth.SetHideMessageFunction(off_message);
+Plymouth.SetSystemUpdateFunction(on_update);
+Plymouth.SetQuitFunction(on_quit);
