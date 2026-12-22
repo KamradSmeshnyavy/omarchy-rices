@@ -1,5 +1,5 @@
 # HEX Amber — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#0b0700,bg+:#2b1c06,fg:#9d7432,fg+:#ffc56a
 --color=hl:#ffb000,hl+:#ffb000,info:#93651c,prompt:#ffb000
---color=pointer:#ffb000,marker:#ffbc3a,spinner:#ffe6b8,header:#ffb620
+--color=pointer:#ffb000,marker:#a9d66b,spinner:#ffe9a8,header:#7fc8d8
 --color=border:#3a2608,label:#ffc56a,query:#ffc56a,selected-bg:#4f3600

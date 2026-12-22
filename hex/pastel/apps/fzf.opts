@@ -1,5 +1,5 @@
 # HEX Pastel — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#0d0e1a,bg+:#22243c,fg:#7f7c9c,fg+:#dcd7e6
 --color=hl:#7dcea0,hl+:#7dcea0,info:#7f7c9c,prompt:#7dcea0
---color=pointer:#7dcea0,marker:#b1d3c6,spinner:#f6f3fb,header:#9ad1b5
+--color=pointer:#7dcea0,marker:#7dcea0,spinner:#8fb8f0,header:#f3dca0
 --color=border:#2a2d48,label:#dcd7e6,query:#dcd7e6,selected-bg:#2c4440

@@ -14,6 +14,17 @@
     "warn": "#ffd166",
     "ok": "#7dffb2"
   },
+  "syntax": {
+    "keyword": "#ff62b8",
+    "function": "#4fe0ff",
+    "string": "#8ef0b4",
+    "number": "#ffa066",
+    "type": "#ffdf7a",
+    "property": "#b9a2ff",
+    "special": "#ff8f8f",
+    "param": "#dcc0e8",
+    "builtin": "#ff7a8a"
+  },
   "look": {
     "font": "Departure Mono",
     "shader": "",

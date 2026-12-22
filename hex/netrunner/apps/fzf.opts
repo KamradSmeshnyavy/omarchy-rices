@@ -1,5 +1,5 @@
 # HEX Netrunner — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#08080d,bg+:#1e1e2b,fg:#767a8b,fg+:#e6f1f1
 --color=hl:#fcee0a,hl+:#fcee0a,info:#6f7385,prompt:#fcee0a
---color=pointer:#fcee0a,marker:#f0f089,spinner:#ffffff,header:#f5ef4f
+--color=pointer:#fcee0a,marker:#b6f06a,spinner:#4deeff,header:#fcee0a
 --color=border:#262636,label:#e6f1f1,query:#e6f1f1,selected-bg:#4c480c

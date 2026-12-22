@@ -1,5 +1,5 @@
 # HEX Mono — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#000000,bg+:#1c1c1c,fg:#777777,fg+:#e4e4e4
 --color=hl:#ffffff,hl+:#ffffff,info:#707070,prompt:#ffffff
---color=pointer:#ffffff,marker:#f0f0f0,spinner:#ffffff,header:#f7f7f7
+--color=pointer:#ffffff,marker:#a8a8a8,spinner:#f0f0f0,header:#dcdcdc
 --color=border:#262626,label:#e4e4e4,query:#e4e4e4,selected-bg:#474747

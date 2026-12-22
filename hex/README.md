@@ -15,13 +15,14 @@
 | `hex-netrunner`, `hex-synthwave`, `hex-ice` | yellow + cyan, pink + cyan, cold blue |
 | `hex-paper` | light, a printed listing |
 
-A profile is eleven roles (`bg panel line dim fg bright accent accent2 alert warn ok`). Code is drawn in shades of the
-accent and grey; `--color` also builds a colourful twin, `hex-<profile>-color`. Every theme carries `hex.json` (roles and
+A profile is eleven roles (`bg panel line dim fg bright accent accent2 alert warn ok`). Code has its own
+nine colours per profile (keywords, functions, strings, numbers and constants, types, fields, escapes and decorators,
+parameters, `self`), checked for contrast and for being distinct; only Mono tells them apart by brightness and style. Every theme carries `hex.json` (roles and
 the look of the profile) for the shell parts, its own `starship.toml` prompt and a fastfetch logo.
 
 ```sh
 python3 build.py                  # all profiles
-python3 build.py crt --color      # one profile and its colourful twin
+python3 build.py crt mono         # only these
 omarchy-hex-colors set '#0b0c10' '#ff9d00' '#ff4d4d' --apply   # your own palette: background, accent, alert
 omarchy-hex-colors from ice --apply                            # start from a profile
 ```

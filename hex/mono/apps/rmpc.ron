@@ -17,7 +17,7 @@
         active_style: (fg: "#000000", bg: "#ffffff", modifiers: "Bold"),
         inactive_style: (fg: "#e4e4e4", bg: "#000000", modifiers: ""),
     ),
-    highlighted_item_style: (fg: "#f4f4f4", modifiers: "Italic"),
+    highlighted_item_style: (fg: "#d0d0d0", modifiers: "Italic"),
     current_item_style: (fg: "#000000", bg: "#ffffff", modifiers: "Bold"),
     borders_style: (fg: "#ffffff", modifiers: "Bold"),
     highlight_border_style: (fg: "#ffffff"),

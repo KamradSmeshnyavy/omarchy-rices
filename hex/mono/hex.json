@@ -14,6 +14,17 @@
     "warn": "#d0d0d0",
     "ok": "#e4e4e4"
   },
+  "syntax": {
+    "keyword": "#ffffff",
+    "function": "#f0f0f0",
+    "string": "#a8a8a8",
+    "number": "#d0d0d0",
+    "type": "#dcdcdc",
+    "property": "#b8b8b8",
+    "special": "#c4c4c4",
+    "param": "#cccccc",
+    "builtin": "#ffffff"
+  },
   "look": {
     "font": "Share Tech Mono",
     "shader": "",

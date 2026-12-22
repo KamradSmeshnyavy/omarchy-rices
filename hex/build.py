@@ -1,18 +1,18 @@
 #!/usr/bin/python3
 """Темы hex-<профиль> — свой райс HEX, «рабочее место оператора» (tmux, msfconsole, nmap, hexdump на живых данных).
 
-Палитра профиля — одиннадцать ролей (ROLES). По умолчанию тема одноцветная: код и интерфейс — оттенки акцента и
-серого, а красный / жёлтый / зелёный только у статусов и терминала. С --color собирается и цветной двойник
-hex-<профиль>-color. Pastel и оба BlackArch — по мотивам ручных тем pastel-hacker и black-arch-* из dotfiles.
+Палитра профиля — одиннадцать ролей оболочки (ROLES) и девять цветов кода (SYNTAX): код многоцветный, как в обычных
+темах, цвета подобраны под фон профиля и различимы между собой (check_syntax). Исключение — Mono: там роли различаются
+яркостью и начертанием. Pastel и оба BlackArch — по мотивам ручных тем pastel-hacker и black-arch-* из dotfiles.
 
 Каждая тема несёт hex.json — роли и вид профиля (шрифт, шейдер, скругление), его читают части оболочки.
 Обои рисует hexart.py; своя палитра — colors.py (omarchy-hex-colors).
 
   python3 build.py                 все профили
   python3 build.py crt mono        выбранные
-  python3 build.py --color crt     и цветной двойник
 """
 import json
+import math
 import os
 import sys
 
@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "nothing"))
 import build as nb  # noqa: E402
 import hexart  # noqa: E402
-from palettes import contrast, luminance  # noqa: E402
+from palettes import contrast, delta_e, lab, luminance  # noqa: E402
 
 ROLES = ["bg", "panel", "line", "dim", "fg", "bright", "accent", "accent2", "alert", "warn", "ok"]
 
@@ -53,12 +53,32 @@ PALETTES = {
     "paper": ("Paper", "f3efe4 e9e3d3 cdc4ad 6d6858 1c1b17 000000 17703a 1f4fa8 b3261e 8a5a00 17703a", {}),
 }
 
+# цвета кода: ключевые слова, функции, строки, числа и константы, типы, поля и ключи, спецсимволы (escape, декораторы,
+# макросы), параметры, self / this
+SYN_ROLES = ["keyword", "function", "string", "number", "type", "property", "special", "param", "builtin"]
+SYNTAX = {
+    "pastel": "c9a0dc 8fb8f0 7dcea0 f5b78f f3dca0 8dd4cc f0a6ca d9c0c8 f1948a",
+    "blackarch": "ff8f40 ffcb6b b8cc52 d2a6ff 4fb4e6 8fd0c8 f07178 dcc0a0 f07178",
+    "blackarch-pastel": "e8a27c ebcf95 b8cc80 c9b0e6 7cc0e6 96ccc4 e8a0a0 d0bca4 e8a0a0",
+    "crt": "ffb347 62e6ff d2f04a ff8f6b 8fb8ff 5fe0c0 ff9ecb d0f0c4 ff6f61",
+    "amber": "ff7a45 ffe9a8 a9d66b d9a6ff 7fc8d8 9fd0b0 e59bd0 e0c8a0 ff8fa0",
+    "mono": "ffffff f0f0f0 a8a8a8 d0d0d0 dcdcdc b8b8b8 c4c4c4 cccccc ffffff",
+    "matrix": "00ff41 5fe8ff d6f25a ffb84d 7fb0ff 4fd6b0 ff8ac4 cfeecb ff6b5e",
+    "redteam": "ff5c5c ffb86b b5cf7c d8a6f0 7fc4d8 8fd0b8 ff9ec4 dcbcac ff8f6b",
+    "blueteam": "c792ea 6aa8ff 7fdca0 ffb074 ffd580 5fd4e8 ff8fb3 b4c4e0 ff7a85",
+    "netrunner": "ff4f7b 4deeff b6f06a ff9f45 fcee0a 8fb8ff d58cff c0cad8 ff8a9f",
+    "synthwave": "ff62b8 4fe0ff 8ef0b4 ffa066 ffdf7a b9a2ff ff8f8f dcc0e8 ff7a8a",
+    "ice": "9db4ff 7fe7ff a5e8bf f5c2a0 f0e0a8 74c5b8 e8b0e0 bccbdc ff9aab",
+    "paper": "8a2f86 1f4fa8 17703a a34a00 7a5c00 0b6a78 b02a5a 5e4c3a b3261e",
+}
+
 mix = nb.mix
 
 
 def profile(v):
     title, colors, look = PALETTES[v]
-    return {"id": v, "title": title, "roles": dict(zip(ROLES, ("#" + c for c in colors.split()))), "look": {**LOOK, **look}}
+    return {"id": v, "title": title, "roles": dict(zip(ROLES, ("#" + c for c in colors.split()))),
+            "syntax": dict(zip(SYN_ROLES, ("#" + c for c in SYNTAX[v].split()))), "look": {**LOOK, **look}}
 
 
 def ensure(c, bg, need):
@@ -84,18 +104,41 @@ def derive(bg, accent, alert, accent2=None):
             "ok": ensure("#17703a" if light else "#7fd88f", bg, 4.5)}
 
 
-def palette(prof, out, name, color=False):
+def derive_syntax(bg, accent):
+    """Цвета кода для своей палитры и темы из обоев: набор под светлый или тёмный фон, чуть сдвинутый к акценту."""
+    base = profile("paper" if luminance(bg) > 0.4 else "pastel")["syntax"]
+    return {k: ensure(mix(c, accent, 0.12), bg, 4.5) for k, c in base.items()}
+
+
+def check_syntax(prof):
+    """Соседние роли кода должны различаться на глаз и между собой, и с обычным текстом (ΔE Lab)."""
+    syn, bad = prof["syntax"], []
+    roles = {**{k: syn[k] for k in SYN_ROLES if k != "builtin"}, "fg": prof["roles"]["fg"]}
+    names = list(roles)
+    for i, a in enumerate(names):
+        bad += [f"{a}/{b} ΔE {d:.0f}" for b in names[i + 1:]
+                if (d := delta_e(roles[a], roles[b])) < (10 if "param" in (a, b) else 18)]
+    bad += [f"{k} контраст {c:.1f}" for k in syn if (c := contrast(syn[k], prof["roles"]["bg"])) < 4.5]
+    return bad
+
+
+def by_hue(syn, hue, alt):
+    """Цвет кода, ближайший к оттенку hue (градусы Lab), для слотов терминала; нет близкого — alt."""
+    def off(c):
+        _, a, b = lab(c)
+        return abs((math.degrees(math.atan2(b, a)) - hue + 180) % 360 - 180) if math.hypot(a, b) > 8 else 999
+    c = min(syn.values(), key=off)
+    return c if off(c) < 45 else alt
+
+
+def palette(prof, out, name):
     """Роли профиля → формат общего генератора (nothing/build.py)."""
     r = prof["roles"]
     bg, fg, acc = r["bg"], r["fg"], r["accent"]
     light = luminance(bg) > 0.4
-    if color:
-        syn = {"keyword": acc, "function": r["bright"], "string": r["ok"], "number": r["warn"], "type": r["accent2"],
-               "property": mix(acc, fg, .6), "special": r["alert"], "constant": r["warn"]}
-    else:
-        syn = {"keyword": acc, "function": r["bright"], "string": mix(acc, fg, .55), "number": mix(fg, r["bright"], .6),
-               "type": mix(acc, fg, .3), "property": mix(fg, r["dim"], .3), "special": mix(acc, r["dim"], .35),
-               "constant": mix(fg, acc, .2)}
+    code = prof["syntax"]
+    syn = {k: code[k] for k in SYN_ROLES[:7]}
+    syn["constant"] = code["number"]
     p = {"mode": "light" if light else "dark", "light_mode_file": light, "title": f"HEX {prof['title']}", "name": name,
          "out": out, "bg": bg, "panel": r["panel"], "raised": mix(r["panel"], r["line"], .6), "line": r["line"],
          "fg": fg, "dim": ensure(r["dim"], bg, 4.5), "comment": ensure(r["dim"], bg, 3.4), "accent": acc,
@@ -104,10 +147,12 @@ def palette(prof, out, name, color=False):
          "diff_change": mix(bg, r["warn"], .13), "min_de": 0, "error": ensure(r["alert"], bg, 4.5),
          "warn": ensure(r["warn"], bg, 4.5), "info": acc, "ok": r["ok"], "ansi_yellow": r["warn"]}
     p["hint"] = p["dim"]
+    p.update(builtin=code["builtin"], param=code["param"], operator=ensure(mix(code["property"], fg, .4), bg, 4.5),
+             tonal=prof["look"]["grey"])
     p.update({k: ensure(c, bg, 4.5) for k, c in syn.items()})
     up = "#000000" if light else "#ffffff"
-    cyan = mix(acc, r["bright"], .45)
-    six = [r["alert"], r["ok"], r["warn"], acc, r["accent2"], cyan]
+    # слоты терминала: синий — акцент, пурпурный и бирюзовый — настоящие, из цветов кода
+    six = [r["alert"], r["ok"], r["warn"], acc, by_hue(code, 325, r["accent2"]), by_hue(code, 200, mix(acc, r["bright"], .45))]
     p["ansi16"] = [r["line"], *six, fg, p["dim"], *(mix(c, up, .22) for c in six), r["bright"]]
     p["wallpapers"] = lambda _p, d: walls(prof, d)
     return p
@@ -211,10 +256,67 @@ vimcmd_symbol = "[:](bold warn)"
 '''
 
 
-def make(prof, out, name, color=False):
+def code_details(p, out, name):
+    """Точнее общего генератора: параметры, self, операторы — своим цветом; const-переменные — не константы."""
+    par, own, op, fg, dim = p["param"], p["builtin"], p["operator"], p["fg"], p["dim"]
+    groups = {
+        "@variable.parameter": {"fg": par}, "@lsp.type.parameter": {"fg": par}, "@variable.parameter.builtin": {"fg": own},
+        "@variable.builtin": {"fg": own, "italic": True}, "@lsp.type.selfParameter": {"fg": own, "italic": True},
+        "@lsp.type.clsParameter": {"fg": own, "italic": True}, "@lsp.type.selfKeyword": {"fg": own, "italic": True},
+        "Operator": {"fg": op}, "@operator": {"fg": op}, "@lsp.type.operator": {},
+        # семантика LSP не перебивает разбор treesitter: ИМЯ заглавными — константа, обычная const-переменная — нет
+        "@lsp.type.variable": {}, "@lsp.typemod.variable.readonly": {}, "@lsp.type.keyword": {}, "@lsp.type.string": {},
+        "@lsp.type.comment": {}, "@lsp.type.number": {}, "@lsp.type.builtinType": {"fg": p["type"], "italic": True},
+        "@string.documentation": {"fg": mix(p["string"], p["comment"], .45), "italic": True},
+        "@keyword.directive": {"fg": p["special"]}, "@tag.builtin": {"fg": p["keyword"]},
+        "@variable.member": {"fg": p["property"]}, "@punctuation.special": {"fg": p["special"]},
+    }
+    with open(os.path.join(out, "nvim", "colors", name + ".lua"), "a") as f:
+        f.write("-- HEX: уточнения (hex/build.py, code_details)\n")
+        for g, spec in groups.items():
+            f.write(f'set(0, "{g}", {{ ' + ", ".join(
+                f"{k} = {'true' if v is True else json.dumps(v)}" for k, v in spec.items()) + " })\n")
+
+    path = os.path.join(out, "vscode-theme.json")
+    t = json.load(open(path))
+    for rule in t["tokenColors"]:
+        if "variable.other.constant" in rule["scope"]:
+            rule["scope"].remove("variable.other.constant")
+        if "punctuation" in rule["scope"]:
+            rule["scope"].remove("keyword.operator")
+
+    def tok(scope, c, style=""):
+        t["tokenColors"].append({"scope": scope, "settings": {"foreground": c, "fontStyle": style}})
+    tok(["variable.other.constant"], fg)
+    tok(["constant.other.caps", "variable.other.constant.property"], p["constant"])
+    tok(["variable.parameter", "meta.parameter"], par)
+    tok(["variable.language", "variable.language.this", "variable.language.self", "variable.language.special.self",
+         "variable.parameter.function.language.special.self"], own, "italic")
+    tok(["keyword.operator"], op)
+    tok(["keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python", "keyword.operator.wordlike"],
+        p["keyword"])
+    tok(["punctuation.definition.string"], p["string"])
+    tok(["punctuation.section.embedded", "punctuation.definition.template-expression"], p["special"])
+    sem = t["semanticTokenColors"]
+    sem.pop("variable.readonly", None)
+    sem.pop("variable", None)
+    sem.update({"parameter": par, "operator": op, "selfParameter": {"foreground": own, "fontStyle": "italic"},
+                "clsParameter": {"foreground": own, "fontStyle": "italic"}})
+    nb.write(path, json.dumps(t, indent=2, ensure_ascii=False) + "\n")
+
+    path = os.path.join(out, "helix.toml")
+    h = open(path).read()
+    for k, c in (("variable.parameter", par), ("operator", op)):
+        old = next(ln for ln in h.split("\n") if ln.startswith(f'"{k}" = '))
+        h = h.replace(old, f'"{k}" = "{c}"')
+    nb.write(path, h)
+
+
+def make(prof, out, name):
     key = "hex:" + name  # свой ключ: имена профилей (mono…) не должны попасть в таблицы общего генератора
-    nb.PALETTES[key] = palette(prof, out, name, color)
+    p = nb.PALETTES[key] = palette(prof, out, name)
     nb.build(key)
+    code_details(p, out, name)
     r = prof["roles"]
     f = os.path.join(out, "colors.toml")
     lines = open(f).read().split("\n")
@@ -226,7 +328,7 @@ def make(prof, out, name, color=False):
     logo = [("$2   " if i < 4 else "$20x ") + "$1" + row for i, row in enumerate(hexart.LOGO)]
     nb.write(os.path.join(out, "hex", "logo.txt"), "\n".join(logo) + "\n")
     nb.write(os.path.join(out, "hex.json"), json.dumps(
-        {"profile": prof["id"], "title": prof["title"], "roles": r, "look": prof["look"]}, indent=2, ensure_ascii=False) + "\n")
+        {"profile": prof["id"], "title": prof["title"], "roles": r, "syntax": prof["syntax"], "look": prof["look"]}, indent=2, ensure_ascii=False) + "\n")
     with open(os.path.join(out, "apps", "tmux.conf"), "a") as t:
         t.write("\n# HEX: текущая вкладка яркая, соседние тусклые (tui/tmux/tmux.conf)\n"
                 f'set -g @om_win_cur "{r["bright"]}"\nset -g @om_win_fg "{r["dim"]}"\n')
@@ -250,23 +352,25 @@ def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False):
         prof["roles"] = {**r, "accent": ensure(s["accent"], r["bg"], 4.5)}
     else:
         prof["roles"] = derive(s["bg"], s["accent"], s["alert"])
+    if scheme != "accent" or flip:
+        prof["syntax"] = derive_syntax(prof["roles"]["bg"], prof["roles"]["accent"])
+        prof["look"] = {**prof["look"], "grey": False}
     prof.update(id="dynamic", title="Dynamic")
     make(prof, out, name)
 
 
-def job(a):
-    v, color = a
-    make(profile(v), os.path.join(HERE, v + ("-color" if color else "")), f"hex-{v}" + ("-color" if color else ""), color)
+def job(v):
+    make(profile(v), os.path.join(HERE, v), f"hex-{v}")
 
 
 if __name__ == "__main__":
     from multiprocessing import get_context
-    args = sys.argv[1:]
-    names = [a for a in args if not a.startswith("--")] or list(PALETTES)
+    names = sys.argv[1:] or list(PALETTES)
     if bad := [v for v in names if v not in PALETTES]:
         sys.exit(f"нет профиля {', '.join(bad)}; есть: {', '.join(PALETTES)}")
-    jobs = [(v, c) for v in names for c in ([False, True] if "--color" in args else [False])]
+    if bad := {v: b for v in names if not PALETTES[v][2].get("grey") and (b := check_syntax(profile(v)))}:
+        sys.exit("\n".join(f"{v}: {'; '.join(b)}" for v, b in bad.items()))
     for n in hexart.SCENES:  # маски рисуются один раз, процессы получают их готовыми (fork)
         hexart.scene(n)
-    with get_context("fork").Pool(min(4, len(jobs))) as pool:
-        pool.map(job, jobs, chunksize=1)
+    with get_context("fork").Pool(min(4, len(names))) as pool:
+        pool.map(job, names, chunksize=1)

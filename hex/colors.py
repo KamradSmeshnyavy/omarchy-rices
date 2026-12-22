@@ -37,13 +37,13 @@ def from_profile(v):
     if v not in hb.PALETTES:
         sys.exit("профили: " + ", ".join(hb.PALETTES))
     p = hb.profile(v)
-    return {"from": v, "roles": p["roles"], "look": p["look"]}
+    return {"from": v, "roles": p["roles"], "syntax": p["syntax"], "look": p["look"]}
 
 
 def load():
     try:
         d = json.load(open(CFG))
-        if set(d["roles"]) == set(hb.ROLES):
+        if set(d["roles"]) == set(hb.ROLES) and set(d["syntax"]) == set(hb.SYN_ROLES):
             return d
     except (OSError, ValueError, KeyError, TypeError):
         pass
@@ -66,7 +66,9 @@ def main():
         print(json.dumps({"custom": load(), "profiles": [hb.profile(v) for v in hb.PALETTES]}, ensure_ascii=False))
         return
     if a[0] == "set" and len(a) in (4, 5):
-        d = {"from": "", "roles": hb.derive(*map(norm, a[1:])), "look": load()["look"]}
+        r = hb.derive(*map(norm, a[1:]))
+        d = {"from": "", "roles": r, "syntax": hb.derive_syntax(r["bg"], r["accent"]),
+             "look": {**load()["look"], "grey": False}}
     elif a[0] == "from" and len(a) == 2:
         d = from_profile(a[1])
     elif a[0] == "apply":
@@ -76,7 +78,7 @@ def main():
     if os.path.islink(OUT):
         sys.exit(f"{OUT} — ссылка, не трогаю")
     hb.nb.write(CFG, json.dumps(d, indent=1, ensure_ascii=False) + "\n")
-    hb.make({"id": "custom", "title": "Custom", "roles": d["roles"], "look": d["look"]}, OUT, NAME)
+    hb.make({"id": "custom", "title": "Custom", "roles": d["roles"], "syntax": d["syntax"], "look": d["look"]}, OUT, NAME)
     if on:
         apply()
     print(OUT)

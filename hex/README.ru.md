@@ -15,13 +15,14 @@
 | `hex-netrunner`, `hex-synthwave`, `hex-ice` | жёлтый с циан, розовый с голубым, холодный голубой |
 | `hex-paper` | светлый, распечатка листинга |
 
-Профиль — это одиннадцать ролей (`bg panel line dim fg bright accent accent2 alert warn ok`). Код раскрашен оттенками
-акцента и серого; `--color` собирает ещё и цветной двойник `hex-<профиль>-color`. В каждой теме есть `hex.json` (роли и вид
+Профиль — это одиннадцать ролей (`bg panel line dim fg bright accent accent2 alert warn ok`). У кода в каждом
+профиле свои девять цветов (ключевые слова, функции, строки, числа и константы, типы, поля, escape и декораторы, параметры,
+`self`): проверены контраст и различимость; только Mono различает их яркостью и начертанием. В каждой теме есть `hex.json` (роли и вид
 профиля) для частей оболочки, своё приглашение `starship.toml` и логотип для fastfetch.
 
 ```sh
 python3 build.py                  # все профили
-python3 build.py crt --color      # один профиль и его цветной двойник
+python3 build.py crt mono         # только эти
 omarchy-hex-colors set '#0b0c10' '#ff9d00' '#ff4d4d' --apply   # своя палитра: фон, акцент, тревога
 omarchy-hex-colors from ice --apply                            # взять профиль за основу
 ```

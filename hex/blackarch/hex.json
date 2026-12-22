@@ -14,6 +14,17 @@
     "warn": "#e6b673",
     "ok": "#b8cc52"
   },
+  "syntax": {
+    "keyword": "#ff8f40",
+    "function": "#ffcb6b",
+    "string": "#b8cc52",
+    "number": "#d2a6ff",
+    "type": "#4fb4e6",
+    "property": "#8fd0c8",
+    "special": "#f07178",
+    "param": "#dcc0a0",
+    "builtin": "#f07178"
+  },
   "look": {
     "font": "Terminess Nerd Font",
     "shader": "",

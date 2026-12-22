@@ -14,6 +14,17 @@
     "warn": "#ffd25a",
     "ok": "#d8c25a"
   },
+  "syntax": {
+    "keyword": "#ff7a45",
+    "function": "#ffe9a8",
+    "string": "#a9d66b",
+    "number": "#d9a6ff",
+    "type": "#7fc8d8",
+    "property": "#9fd0b0",
+    "special": "#e59bd0",
+    "param": "#e0c8a0",
+    "builtin": "#ff8fa0"
+  },
   "look": {
     "font": "VT323",
     "shader": "crt",

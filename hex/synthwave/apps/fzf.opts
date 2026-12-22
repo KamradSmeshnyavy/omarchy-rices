@@ -1,5 +1,5 @@
 # HEX Synthwave — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#100a1c,bg+:#291b49,fg:#8c78b4,fg+:#f1e6ff
 --color=hl:#ff3ea5,hl+:#ff3ea5,info:#8c78b4,prompt:#ff3ea5
---color=pointer:#ff3ea5,marker:#f79ad6,spinner:#ffffff,header:#fb70c0
+--color=pointer:#ff3ea5,marker:#8ef0b4,spinner:#4fe0ff,header:#ffdf7a
 --color=border:#33215a,label:#f1e6ff,query:#f1e6ff,selected-bg:#531942

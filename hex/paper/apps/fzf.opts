@@ -1,5 +1,5 @@
 # HEX Paper — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#f3efe4,bg+:#d8d0bc,fg:#6d6858,fg+:#1c1b17
 --color=hl:#17703a,hl+:#17703a,info:#6d6858,prompt:#17703a
---color=pointer:#17703a,marker:#1a4127,spinner:#000000,header:#185630
+--color=pointer:#17703a,marker:#17703a,spinner:#1f4fa8,header:#7a5c00
 --color=border:#cdc4ad,label:#1c1b17,query:#1c1b17,selected-bg:#b5cbb4

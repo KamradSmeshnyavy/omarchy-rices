@@ -12,12 +12,12 @@
     header_background_color: "#14161a",
     modal_background_color: "#14161a",
     preview_label_style: (fg: "#e8a0a0"),
-    preview_metadata_group_style: (fg: "#6bb8e0"),
+    preview_metadata_group_style: (fg: "#e8a27c"),
     tab_bar: (
         active_style: (fg: "#14161a", bg: "#6bb8e0", modifiers: "Bold"),
         inactive_style: (fg: "#dcd7cf", bg: "#14161a", modifiers: ""),
     ),
-    highlighted_item_style: (fg: "#e9e5de", modifiers: "Italic"),
+    highlighted_item_style: (fg: "#c9b0e6", modifiers: "Italic"),
     current_item_style: (fg: "#14161a", bg: "#6bb8e0", modifiers: "Bold"),
     borders_style: (fg: "#6bb8e0", modifiers: "Bold"),
     highlight_border_style: (fg: "#6bb8e0"),
@@ -59,7 +59,7 @@
             width: "20%",
         ),
         (
-            prop: (kind: Property(Title), style: (fg: "#6bb8e0"),
+            prop: (kind: Property(Title), style: (fg: "#e8a27c"),
                 highlighted_item_style: (fg: "#dcd7cf", modifiers: "Bold"),
                 default: (kind: Property(Filename), style: (fg: "#dcd7cf"),)
             ),
@@ -72,7 +72,7 @@
             width: "30%",
         ),
         (
-            prop: (kind: Property(Duration), style: (fg: "#6bb8e0"),
+            prop: (kind: Property(Duration), style: (fg: "#e8a27c"),
                 default: (kind: Text("-"))
             ),
             width: "15%",
@@ -160,8 +160,8 @@
                     (kind: Text("]"),style: (fg: "#6bb8e0", modifiers: "Bold"))
                 ],
                 center: [
-                    (kind: Property(Song(Artist)), style: (fg: "#6bb8e0", modifiers: "Bold"),
-                        default: (kind: Text("Unknown Artist"), style: (fg: "#6bb8e0", modifiers: "Bold"))
+                    (kind: Property(Song(Artist)), style: (fg: "#e8a27c", modifiers: "Bold"),
+                        default: (kind: Text("Unknown Artist"), style: (fg: "#e8a27c", modifiers: "Bold"))
                     ),
                     (kind: Text(" - ")),
                     (kind: Property(Song(Album)),style: (fg: "#6bb8e0" ),

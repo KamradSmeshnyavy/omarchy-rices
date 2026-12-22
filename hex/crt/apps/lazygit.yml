@@ -3,15 +3,15 @@ gui:
   theme:
     activeBorderColor: ["#33ff66", bold]
     inactiveBorderColor: ["#123a1a"]
-    searchingActiveBorderColor: ["#49fe76", bold]
-    optionsTextColor: ["#d4ffe0"]
+    searchingActiveBorderColor: ["#8fb8ff", bold]
+    optionsTextColor: ["#62e6ff"]
     selectedLineBgColor: ["#0e2a13"]
     inactiveViewSelectedLineBgColor: ["#071209"]
-    cherryPickedCommitFgColor: ["#32d65a"]
+    cherryPickedCommitFgColor: ["#ff9ecb"]
     cherryPickedCommitBgColor: ["#0e2a13"]
-    markedBaseCommitFgColor: ["#d4ffe0"]
+    markedBaseCommitFgColor: ["#62e6ff"]
     markedBaseCommitBgColor: ["#0e2a13"]
     unstagedChangesColor: ["#ff5a4e"]
     defaultFgColor: ["#7dfc9b"]
   authorColors:
-    "*": "#66da81"
+    "*": "#5fe0c0"

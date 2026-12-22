@@ -9,11 +9,11 @@ cursor = "#ffffff"
 
 [colors.vi_mode_cursor]
 text = "#000000"
-cursor = "#ffffff"
+cursor = "#f0f0f0"
 
 [colors.search.matches]
 foreground = "#000000"
-background = "#f7f7f7"
+background = "#dcdcdc"
 
 [colors.search.focused_match]
 foreground = "#000000"

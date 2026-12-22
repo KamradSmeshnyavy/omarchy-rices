@@ -1,5 +1,5 @@
 # HEX Matrix — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
 --color=bg:#000802,bg+:#07230e,fg:#1f8a3a,fg+:#9effb4
 --color=hl:#00ff41,hl+:#00ff41,info:#1f8a3a,prompt:#00ff41
---color=pointer:#00ff41,marker:#57ff80,spinner:#e6ffec,header:#2fff64
+--color=pointer:#00ff41,marker:#d6f25a,spinner:#5fe8ff,header:#7fb0ff
 --color=border:#0a3014,label:#9effb4,query:#9effb4,selected-bg:#004d14
