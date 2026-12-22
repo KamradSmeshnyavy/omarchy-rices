@@ -28,7 +28,7 @@
   "look": {
     "font": "JetBrainsMono Nerd Font",
     "shader": "",
-    "rounding": 6,
+    "rounding": 0,
     "glow": 0.0,
     "scan": 0.0,
     "grey": false,

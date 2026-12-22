@@ -34,7 +34,7 @@ PALETTES = {
                {"font": "Departure Mono", "rounding": 8}),
     # спокойный вид райса: цвета BlackArch Pastel, один обычный шрифт; variant читают части оболочки (бар — HxCalm)
     "minimal": ("Minimal", "14161a 1b1e23 2c3038 81868f dcd7cf f2efe8 6bb8e0 b8cc80 e8a0a0 e8c890 b8cc80",
-                {"font": "JetBrainsMono Nerd Font", "rounding": 6, "variant": "minimal"}),
+                {"font": "JetBrainsMono Nerd Font", "rounding": 0, "variant": "minimal"}),
     "blackarch": ("BlackArch", "000000 0a0c0f 1d2229 6e757e e6e1cf ffffff 36a3d9 b8cc52 f07178 e6b673 b8cc52", {}),
     "blackarch-pastel": ("BlackArch Pastel",
                          "14161a 1b1e23 2c3038 81868f dcd7cf f2efe8 6bb8e0 b8cc80 e8a0a0 e8c890 b8cc80", {"rounding": 4}),
