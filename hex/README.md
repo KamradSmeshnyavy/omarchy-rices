@@ -61,7 +61,7 @@ these counters because precise energy readings can leak what other programs comp
 |---|---|
 | Windows | `:ws 3` `:ws +1` `:move 4` `:go firefox` `:close` `:kill firefox` `:float` `:full` |
 | System | `:vol 40` `:vol +5` `:vol mute` `:mic` `:bright 60` `:wifi off` `:wifi <saved network>` `:bt <device>` `:dnd on` `:night` `:awake` |
-| Look | `:profile crt` `:theme <name>` `:wall` `:wall <file>` |
+| Look | `:decode all` `:profile crt` `:theme <name>` `:wall` `:wall <file>` |
 | Panels | `:dash` `:menu` `:set` `:set wifi` `:player` `:overview` `:xray` `:shot` `:clip` `:log` `:power` `:lock` |
 | Other | `:run <app>` `:timer 25` `:alarm 7:30` `:reload` `:=0xff*2` (calculator, Enter copies) `:!htop` (shell, in a terminal) |
 
@@ -73,4 +73,8 @@ after `!`. Own commands go to `~/.config/omarchy/hexcmd.json`; `{}` becomes the 
 [{ "name": "notes", "help": "open a note", "args": ["todo", "ideas"], "run": ["kitty", "-e", "nvim", "/home/me/notes/{}.md"] }]
 ```
 
-If the file did not exist when the shell started, run `:reload` once after creating it.
+**Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
+current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
+spinner in the title, a counter) are shown at once. `:decode off | text | windows | all` picks the mode, stored as
+`"decode"` in `~/.config/omarchy/hex.json`: `text` — labels only, `windows` — also new windows (the default), `all` — also
+the windows of the workspace you switch to.
