@@ -135,6 +135,11 @@ digits over the desktop. About 3.5 s; it takes neither clicks nor the keyboard. 
 **Notifications** (`HxCard.qml` in `kamradsmeshnyavy.notifications`, `notifyCards: "hex"`): log entries stacked without gaps, newest on
 top — `[+] 23:41 telegram: …`, `[!]` for urgent, `[*]` for quiet ones. Click opens, `[x]` under the pointer dismisses.
 
+**Lock** (`designs/Hex.qml` in `kamradsmeshnyavy.lock`, design `hex`): ACCESS TERMINAL — a rain of hex digits, a status line with the
+keyboard layout, Caps Lock and battery, and a terminal with a clock of hex digits that decrypts every minute and a getty prompt. A
+wrong password breaks the clock into DENIED and prints `Login incorrect` with the count. The rain stops after a minute without input.
+Look at it without locking: `omarchy-shell lock previewDesign hex`, close: `omarchy-shell lock hidePreview`.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
