@@ -26,6 +26,7 @@ python3 build.py                  # все профили
 python3 build.py crt mono         # только эти
 omarchy-hex-colors set '#0b0c10' '#ff9d00' '#ff4d4d' --apply   # своя палитра: фон, акцент, тревога
 omarchy-hex-colors from ice --apply                            # взять профиль за основу
+omarchy-hex-colors try b    # код только из цветов темы, на текущем профиле; try c, try off (вернуть)
 ```
 
 В [Customizer](https://github.com/KamradSmeshnyavy/omarchy-customizer) (Райсы → HEX) профиль приносит и свой шрифт

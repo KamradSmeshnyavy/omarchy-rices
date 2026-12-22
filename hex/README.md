@@ -32,6 +32,7 @@ python3 build.py                  # all profiles
 python3 build.py crt mono         # only these
 omarchy-hex-colors set '#0b0c10' '#ff9d00' '#ff4d4d' --apply   # your own palette: background, accent, alert
 omarchy-hex-colors from ice --apply                            # start from a profile
+omarchy-hex-colors try b    # code in the theme's own colours only, on the current profile; try c, try off (back)
 ```
 
 The wallpapers (network map, hexdump, logo, circuit board, digit rain) are drawn by `hexart.py` at build time and are not

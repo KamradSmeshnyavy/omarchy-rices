@@ -74,7 +74,19 @@ SYNTAX = {
     "paper": "8a2f86 accent2 ok warn 0b6a78 0b6a78 b0307a 5e4c3a alert",
 }
 
+# вариант «только цвета темы» (omarchy-hex-colors try b): буква — роль, добавленных цветов нет
+THEME_ROLES = dict(a="accent", b="accent2", r="alert", w="warn", g="ok", f="fg", t="bright")
+SYNTAX_THEME = {
+    "pastel": "bawrgfrfr", "blackarch": "rwgwafrfr", "blackarch-pastel": "rwgwafrfr", "crt": "atwrbfrfr",
+    "amber": "bwgrafrfr", "matrix": "atwrbfrfr", "redteam": "abgrrfrfr", "blueteam": "abgwwfrfr",
+    "netrunner": "rbgwafwfr", "synthwave": "abgwwfrfr", "ice": "bagwwfrfr", "paper": "rbgwwfrfr",
+}
+
 mix = nb.mix
+
+
+def theme_syntax(roles, letters):
+    return {k: roles[THEME_ROLES[c]] for k, c in zip(SYN_ROLES, letters)}
 
 
 def profile(v):
@@ -121,12 +133,12 @@ def check_syntax(prof):
     return bad + [f"{k} контраст {c:.1f}" for k in syn if (c := contrast(syn[k], prof["roles"]["bg"])) < 4.5]
 
 
-def by_hue(syn, hue, alt):
-    """Цвет кода, ближайший к оттенку hue (градусы Lab), для слотов терминала; нет близкого — alt."""
+def by_hue(syn, hue, alt, skip=()):
+    """Цвет кода, ближайший к оттенку hue (градусы Lab), для слотов терминала; нет близкого — alt, skip не берём."""
     def off(c):
         _, a, b = lab(c)
         return abs((math.degrees(math.atan2(b, a)) - hue + 180) % 360 - 180) if math.hypot(a, b) > 8 else 999
-    c = min(syn.values(), key=off)
+    c = min((x for x in syn.values() if x not in skip), key=off)
     return c if off(c) < 45 else alt
 
 
@@ -150,8 +162,9 @@ def palette(prof, out, name):
              tonal=prof["look"]["grey"])
     p.update({k: ensure(c, bg, 4.5) for k, c in syn.items()})
     up = "#000000" if light else "#ffffff"
+    ink = (fg, r["bright"])
     # слоты терминала: синий — акцент, пурпурный и бирюзовый — настоящие, из цветов кода
-    six = [r["alert"], r["ok"], r["warn"], acc, by_hue(code, 325, r["accent2"]), by_hue(code, 200, mix(acc, r["bright"], .45))]
+    six = [r["alert"], r["ok"], r["warn"], acc, by_hue(code, 325, r["accent2"], ink), by_hue(code, 200, mix(acc, r["bright"], .45), ink)]
     p["ansi16"] = [r["line"], *six, fg, p["dim"], *(mix(c, up, .22) for c in six), r["bright"]]
     p["wallpapers"] = lambda _p, d: walls(prof, d)
     return p

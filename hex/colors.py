@@ -7,6 +7,8 @@
   omarchy-hex-colors set ФОН АКЦЕНТ ТРЕВОГА [АКЦЕНТ2] [--apply]   сохранить и собрать; --apply — включить тему
   omarchy-hex-colors preview ФОН АКЦЕНТ ТРЕВОГА [АКЦЕНТ2]  выведенные роли и цвета кода (JSON), ничего не сохраняя
   omarchy-hex-colors from <профиль> [--apply]              взять профиль за основу (роли как есть)
+  omarchy-hex-colors try b|c [профиль]                     примерить код только из цветов темы (b) или с добавленными (c)
+  omarchy-hex-colors try off                               вернуть тему, что была до примерки
   omarchy-hex-colors apply                                 собрать из сохранённых и включить
 """
 import importlib.util
@@ -24,6 +26,12 @@ spec.loader.exec_module(hb)
 CFG = os.path.expanduser("~/.config/omarchy/hex-custom.json")
 NAME = "hex-custom"
 OUT = os.path.expanduser(f"~/.config/omarchy/themes/{NAME}")
+# примерка: одна тема hex-try, сами темы профилей не меняются; палитры-черновики — в hex-try.json
+TRY = "hex-try"
+TRY_OUT = os.path.expanduser(f"~/.config/omarchy/themes/{TRY}")
+DRAFTS = os.path.expanduser("~/.config/omarchy/hex-try.json")
+BEFORE = os.path.expanduser("~/.local/state/omarchy-hex/before-try")
+CURRENT = os.path.expanduser("~/.local/state/omarchy/current")
 
 
 def norm(c):
@@ -51,10 +59,65 @@ def load():
     return from_profile("blackarch")
 
 
-def apply():
-    subprocess.run(["omarchy", "theme", "set", NAME], check=False)
+def read(path):
+    try:
+        return open(path).read().strip()
+    except OSError:
+        return ""
+
+
+def apply(name=NAME, keep_wall=False):
+    env = {**os.environ, "OMARCHY_THEME_SKIP_BACKGROUND": "1"} if keep_wall else None
+    subprocess.run(["omarchy", "theme", "set", name], check=False, env=env)
     # путь обоев прежний — плагин показывает перерисованные мимо кэша
     subprocess.run(["omarchy-shell", "background", "reload"], capture_output=True, check=False)
+
+
+def drafts():
+    return json.loads(read(DRAFTS) or "{}")
+
+
+def try_profile(v, code):
+    """Профиль или черновик: b — код только из ролей темы, c — с добавленными цветами."""
+    d = drafts()
+    if v in d:
+        x = d[v]
+        roles = dict(zip(hb.ROLES, ("#" + c for c in x["roles"].split())))
+        syn = {k: roles.get(c, "#" + c) for k, c in zip(hb.SYN_ROLES, x["code"].split())}
+        p, letters = {"id": v, "title": x["title"], "roles": roles, "syntax": syn, "look": hb.profile(x["base"])["look"]}, x["theme"]
+    elif v in hb.PALETTES:
+        p, letters = hb.profile(v), hb.SYNTAX_THEME.get(v)
+    else:
+        sys.exit("профили: " + ", ".join([*hb.PALETTES, *d]))
+    if code == "b" and letters:  # Mono серый в обоих вариантах
+        p["syntax"] = hb.theme_syntax(p["roles"], letters)
+    return p
+
+
+def try_theme(a):
+    now = read(os.path.join(CURRENT, "theme.name"))
+    if a == ["off"]:
+        old = read(BEFORE)
+        if now != TRY or not old:
+            sys.exit("примерка не включена")
+        apply(old, keep_wall=True)
+        print(old)
+        return
+    if len(a) not in (1, 2) or a[0] not in ("b", "c"):
+        sys.exit(__doc__)
+    cur = json.loads(read(os.path.join(CURRENT, "theme", "hex.json")) or "{}").get("profile", "")
+    v = a[1] if len(a) == 2 else cur
+    if not v:
+        sys.exit("сейчас не тема HEX — назовите профиль: omarchy-hex-colors try b crt")
+    p = try_profile(v, a[0])
+    if os.path.islink(TRY_OUT):
+        sys.exit(f"{TRY_OUT} — ссылка, не трогаю")
+    if now != TRY:
+        hb.nb.write(BEFORE, now + "\n")
+    hb.make(p, TRY_OUT, TRY)
+    wall = os.path.basename(os.path.realpath(os.path.join(CURRENT, "background")))
+    apply(TRY, keep_wall=os.path.exists(os.path.join(TRY_OUT, "backgrounds", wall)))
+    print(f"{p['title']}, вариант {a[0].upper()}. Вернуть: omarchy-hex-colors try off")
 
 
 def main():
@@ -65,6 +128,9 @@ def main():
         return
     if a[0] == "list":
         print(json.dumps({"custom": load(), "profiles": [hb.profile(v) for v in hb.PALETTES]}, ensure_ascii=False))
+        return
+    if a[0] == "try":
+        try_theme(a[1:])
         return
     if a[0] == "preview" and len(a) in (4, 5):
         r = hb.derive(*map(norm, a[1:]))
