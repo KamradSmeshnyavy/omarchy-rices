@@ -88,6 +88,23 @@ command: `use wifi`, `set volume 40`, `set dnd on`, `run`, `back`, `search sound
 shortened, Tab completes, Up brings back history. With TLP the power module shows its mode and charge limit instead of a
 profile switch, which would do nothing.
 
+**Dashboard** (`DashHex.qml`, same plugin), the «recon board»: a tmux window with six panes of live data and a hexdump about
+the system below them.
+
+| | |
+|---|---|
+| `0:clock` | time made of hex digits, weather, calendar |
+| `1:hosts` | this computer, gateway, VPN exit, neighbours on the network, Tailscale nodes |
+| `2:traffic` | received and sent over the last minutes, each half with its own scale |
+| `3:sockets` | which program talks to which address |
+| `4:top` | cores, memory, disk, the busiest programs |
+| `5:auth` | sudo, ssh logins, UFW blocks and errors; repeats fold into one line with a counter |
+
+`0`…`5`, Tab or ← → choose a pane, ↑ ↓ a row (a month in `clock`), `z` zooms the pane. Enter copies the address or goes to the
+program's window, `y` copies, `s` sorts `top` by CPU or memory, `x` ends a program after a y/n question. Esc closes. The data comes
+from `omarchy-hex-recon board` and `log`, which run only while the board is open. Nothing is scanned, outside addresses are
+masked, and of a sudo command only the program name is shown.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
