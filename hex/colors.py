@@ -5,6 +5,7 @@
   omarchy-hex-colors                                       текущие свои цвета (JSON)
   omarchy-hex-colors list                                  все профили с ролями (JSON)
   omarchy-hex-colors set ФОН АКЦЕНТ ТРЕВОГА [АКЦЕНТ2] [--apply]   сохранить и собрать; --apply — включить тему
+  omarchy-hex-colors preview ФОН АКЦЕНТ ТРЕВОГА [АКЦЕНТ2]  выведенные роли и цвета кода (JSON), ничего не сохраняя
   omarchy-hex-colors from <профиль> [--apply]              взять профиль за основу (роли как есть)
   omarchy-hex-colors apply                                 собрать из сохранённых и включить
 """
@@ -64,6 +65,10 @@ def main():
         return
     if a[0] == "list":
         print(json.dumps({"custom": load(), "profiles": [hb.profile(v) for v in hb.PALETTES]}, ensure_ascii=False))
+        return
+    if a[0] == "preview" and len(a) in (4, 5):
+        r = hb.derive(*map(norm, a[1:]))
+        print(json.dumps({"roles": r, "syntax": hb.derive_syntax(r["bg"], r["accent"])}))
         return
     if a[0] == "set" and len(a) in (4, 5):
         r = hb.derive(*map(norm, a[1:]))

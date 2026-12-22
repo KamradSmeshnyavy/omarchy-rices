@@ -147,6 +147,11 @@ preview of the selected `.desktop` with the workspaces its windows are already o
 date, and a preview that turns from a two-colour dither into the real picture; under it — `file` for a wallpaper or the colours of a
 theme. j/k or arrows move, `/` filters (`| grep …`; themes filter as you type), Enter applies.
 
+**Settings sheet** (Super+Alt+I, `sheet/SheetHx.qml` in `kamradsmeshnyavy.widgets`, `settingsSkin: hex`): the `menuconfig` of the Linux
+kernel. Arrows or j/k choose a line, left/right change its value, Enter opens a menu or a dialog, `/` searches all options, `?` explains
+the line, `r` resets it, `s` saves a profile. "HEX options" edits `hex.json`; "Palette editor" builds `hex-custom` from three colors with
+a live sample (`omarchy-hex-colors preview` prints the derived roles without saving).
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
