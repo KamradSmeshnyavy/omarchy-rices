@@ -73,6 +73,21 @@ after `!`. Own commands go to `~/.config/omarchy/hexcmd.json`; `{}` becomes the 
 [{ "name": "notes", "help": "open a note", "args": ["todo", "ideas"], "run": ["kitty", "-e", "nvim", "/home/me/notes/{}.md"] }]
 ```
 
+**Console** (`menus/MenuHx.qml`, same plugin): Super+M, after msfconsole. On the left a tree of modules with their live state,
+on the right the options of the selected one, at the bottom a log and a prompt.
+
+| | |
+|---|---|
+| `auxiliary/network/…` | `wifi`, `bluetooth` (lists, passwords, DNS), `vpn` (exit point, Tailscale) |
+| `encoder/…` | `audio/mixer`, `video/display` (brightness, night light, reading mode) |
+| `payload/hex/profile` | profile, decode, activity sounds, live wallpaper, address mask |
+| `post/session/…` | `alerts`, `clock` (timer, alarm), `tray`, `power` (battery, never sleep, lock, power menu) |
+
+Arrows or h j k l move, Enter opens a module or changes an option, ← → adjust it, Esc goes back. Any other letter starts a
+command: `use wifi`, `set volume 40`, `set dnd on`, `run`, `back`, `search sound`, `help`, `exit`. `set` works from anywhere, names can be
+shortened, Tab completes, Up brings back history. With TLP the power module shows its mode and charge limit instead of a
+profile switch, which would do nothing.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
@@ -84,4 +99,8 @@ window comes from the `window.close` hook in `hypr/windows.lua`.
 commands, `net` — relay clicks that follow the traffic like a Geiger counter, `keys` — a click per key press, `all` —
 everything, `off` — silence; `:sound 40` sets the volume. The sounds are synthesized, there are no files, and the audio
 stream is open only while something sounds. `keys` needs the `input` group; it reacts to the fact of a press, the key code
-only filters out mouse buttons and is neither stored nor sent anywhere. The locked screen is silent.
+only filters out mouse buttons and is neither stored nor sent anywhere. The locked screen is silent. The same settings are in
+the Customizer (Sounds → Activity) and in `hex.json` as `activity` and `activityVolume`.
+
+**Sound pack** `hex` (Customizer → Sounds): relay clicks, dial tones and a modem carrier for notifications, volume, lock and
+power. While its window sounds are on, the activity sounds leave windows and workspaces to it.
