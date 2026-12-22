@@ -129,6 +129,12 @@ With the mouse: a double click goes to the row, a window can be dragged onto ano
 digits over the desktop. About 3.5 s; it takes neither clicks nor the keyboard. Replay: `omarchy-shell widgets bootIntro`; off:
 `"bootIntro": false` in `~/.config/omarchy/widgets.json` (Customizer → Widgets).
 
+**OSD** (`HxOsd.qml` in `kamradsmeshnyavy.osd`, `osdStyle: "hex"`): a terminal message line flush with the bottom edge —
+`vol [##########------] 50%`, `muted` in the alert colour, anything else as `[*] message`.
+
+**Notifications** (`HxCard.qml` in `kamradsmeshnyavy.notifications`, `notifyCards: "hex"`): log entries stacked without gaps, newest on
+top — `[+] 23:41 telegram: …`, `[!]` for urgent, `[*]` for quiet ones. Click opens, `[x]` under the pointer dismisses.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
