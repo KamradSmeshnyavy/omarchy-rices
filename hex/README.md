@@ -109,6 +109,21 @@ masked, and of a sudo command only the program name is shown.
 (hover shows the picture), next to it the track and what played before it since the shell started; below, a dotted spectrum
 and a `[=====>----]` bar: click or drag to seek. Buttons: previous, pause, next, lyrics, full screen.
 
+**Workspace overview** (`OverviewHx.qml`, same plugin): Super+` , after `choose-tree` of tmux. Above is a tree: workspaces, their
+windows, and inside a terminal the windows of its tmux session; detached sessions are at the end. Below is a live preview of the
+selected workspace or window, or the text of the tmux window.
+
+| | |
+|---|---|
+| ↑ ↓, ← → | choose a row, fold or unfold |
+| Enter, `1`…`9` | go there (a detached session opens in a terminal), go to a workspace |
+| `/` | search by program, title, folder |
+| `t`, `m` + digit | tag, move the tagged windows (or the selected one) to a workspace |
+| `x` | close a window, tmux window or session after a y/n question |
+| `v` | preview: half, large, none |
+
+With the mouse: a double click goes to the row, a window can be dragged onto another workspace, the middle button closes.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
