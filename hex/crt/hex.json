@@ -26,7 +26,7 @@
     "builtin": "#ff5a4e"
   },
   "look": {
-    "font": "VT323",
+    "font": "VT323 HEX",
     "shader": "crt",
     "rounding": 0,
     "glow": 0.55,

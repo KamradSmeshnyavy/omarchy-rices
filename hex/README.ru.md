@@ -28,5 +28,9 @@ omarchy-hex-colors set '#0b0c10' '#ff9d00' '#ff4d4d' --apply   # своя пал
 omarchy-hex-colors from ice --apply                            # взять профиль за основу
 ```
 
+В [Customizer](https://github.com/KamradSmeshnyavy/omarchy-customizer) (Райсы → HEX) профиль приносит и свой шрифт
+(Terminess, Share Tech Mono, Departure Mono или VT323 HEX), скругление, а CRT и Amber — ещё строки развёртки на экране и
+свечение в терминале (`omarchy-mono-crt eco|medium|max|always|off`). Бар, меню, блокировка и лаунчер пока взяты у Retro CRT.
+
 Обои (карта сети, hexdump, логотип, плата, дождь цифр) рисует `hexart.py` при сборке, в git их нет. Узлы и адреса на них
 вымышленные.

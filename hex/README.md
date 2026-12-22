@@ -21,6 +21,11 @@ the profile's own colours plus a few added ones, laid out as in Catppuccin and R
 types are checked for being distinct; only Mono tells them apart by brightness and style. Every theme carries `hex.json` (roles and
 the look of the profile) for the shell parts, its own `starship.toml` prompt and a fastfetch logo.
 
+In the [Customizer](https://github.com/KamradSmeshnyavy/omarchy-customizer) (Rices → HEX) a profile also brings its font
+(Terminess, Share Tech Mono, Departure Mono or VT323 HEX), corner rounding and, for CRT and Amber, scanlines on the screen
+and a glow in the terminal (`omarchy-mono-crt eco|medium|max|always|off`). The bar, menus, lock screen and launcher are
+borrowed from Retro CRT for now.
+
 ```sh
 python3 build.py                  # all profiles
 python3 build.py crt mono         # only these

@@ -10,9 +10,12 @@
   always  — как max, но анимация идёт всё время, пока окно открыто;
   off     — без шейдера.
 
-Выбор хранится в ~/.config/omarchy/mono.json ("crt"). Шейдер подключается файлами ~/.config/kitty/shader.conf
+У ЭЛТ-профилей HEX (в hex.json темы look.shader = "crt": CRT, Amber, своя палитра на их основе) — тот же шейдер, по
+умолчанию eco: строки развёртки там рисует экранный шейдер hex-crt, терминалу остаётся свечение.
+
+Выбор хранится в ~/.config/omarchy/mono.json ("crt"), у HEX — в ~/.config/omarchy/hex-term.json. Шейдер подключается файлами ~/.config/kitty/shader.conf
 (в kitty.conf — `globinclude shader.conf`) и ~/.config/ghostty/shader.conf (в config — `config-file = ?shader.conf`), и только
-пока активна тема Mono (mono-*, dynamic-mono); у других тем файлы пустые. После записи терминалы перечитывают настройки
+пока активна тема Mono (mono-*, dynamic-mono) или ЭЛТ-профиль HEX; у других тем файлы пустые. После записи терминалы перечитывают настройки
 (kitty — SIGUSR1, ghostty — SIGUSR2).
 
   omarchy-mono-crt                 текущий вариант
@@ -31,6 +34,8 @@ STATE = Path.home() / ".config/omarchy/mono.json"
 OUT = Path.home() / ".config/kitty/shader.conf"
 GHOSTTY_OUT = Path.home() / ".config/ghostty/shader.conf"
 THEME_NAME = Path.home() / ".local/state/omarchy/current/theme.name"
+HEX_STATE = Path.home() / ".config/omarchy/hex-term.json"
+HEX_THEME = Path.home() / ".local/state/omarchy/current/theme/hex.json"
 VARIANTS = ("max", "medium", "eco", "always", "off")
 # ghostty: (шейдеры по порядку, custom-shader-animation). medium — анимация без своего цикла кадров: сбои и мерцание
 # видны, только когда терминал перерисовывается (ввод, вывод), в простое — статичный слой
@@ -42,20 +47,36 @@ GHOSTTY = {
 }
 
 
-def chosen():
-    try:
-        v = json.loads(STATE.read_text()).get("crt")
-    except (OSError, ValueError):
-        v = None
-    return v if v in VARIANTS else "max"
-
-
-def active():
+def rice():
+    """Чья тема активна: mono, hex (только ЭЛТ-профили) или "" — шейдер не нужен."""
     try:
         name = THEME_NAME.read_text().strip()
     except OSError:
-        return False
-    return name.startswith("mono-") or name == "dynamic-mono"
+        return ""
+    if name.startswith("mono-") or name == "dynamic-mono":
+        return "mono"
+    if name.startswith("hex-") or name == "dynamic-hex":
+        try:
+            return "hex" if json.loads(HEX_THEME.read_text())["look"]["shader"] == "crt" else ""
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return ""
+
+
+def state_file():
+    return HEX_STATE if rice() == "hex" else STATE
+
+
+def chosen():
+    try:
+        v = json.loads(state_file().read_text()).get("crt")
+    except (OSError, ValueError, AttributeError):
+        v = None
+    return v if v in VARIANTS else "eco" if rice() == "hex" else "max"
+
+
+def active():
+    return rice() != ""
 
 
 def write(path, body, signal, proc):
@@ -69,7 +90,7 @@ def write(path, body, signal, proc):
 def sync():
     v = chosen()
     on = active() and v != "off"
-    off = "# omarchy-mono-crt: без шейдера (" + ("выключен" if active() else "тема не Mono") + ")\n"
+    off = "# omarchy-mono-crt: без шейдера (" + ("выключен" if active() else "тема не ЭЛТ") + ")\n"
     if on:
         kitty = f"# omarchy-mono-crt: вариант {v}\ncustom_shaders {HERE / 'kitty' / f'mono-crt-{v}.pipeline'}\n"
         shaders, anim = GHOSTTY[v]
@@ -92,11 +113,11 @@ def main(argv):
         sync()
     elif cmd in VARIANTS:
         try:
-            d = json.loads(STATE.read_text())
+            d = json.loads(state_file().read_text())
         except (OSError, ValueError):
             d = {}
         d["crt"] = cmd
-        STATE.write_text(json.dumps(d, indent=2) + "\n")
+        state_file().write_text(json.dumps(d, indent=2) + "\n")
         sync()
     else:
         print(__doc__.strip(), file=sys.stderr)
