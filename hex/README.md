@@ -43,3 +43,8 @@ already knows (`ip neigh`, `ss`, `tailscale status`) and scans nothing. `N-rain.
 only on an empty workspace; under windows they stand still and cost nothing. Options in `~/.config/omarchy/hex.json`:
 `"wall"`: `empty` (default), `always`, `ac`, `empty-ac`, `off`; `"mask"`: `false` shows remote addresses in full
 (`142.250.x.x` by default); `"view"`: `1`–`3` pins one view of the map.
+
+**X-ray** (`HxXray.qml` in the `kamradsmeshnyavy.widgets` plugin): while Super+Alt+X is held, every visible window shows its
+PID, CPU, memory, processes and threads, open ports and connections; for a terminal — the program in the foreground and its
+folder, also through tmux. The layer takes neither mouse nor keyboard. Works with any rice; the command is
+`omarchy-shell widgets xray toggle 0`.
