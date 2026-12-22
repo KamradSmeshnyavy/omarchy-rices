@@ -143,6 +143,10 @@ Look at it without locking: `omarchy-shell lock previewDesign hex`, close: `omar
 **Launcher** (`HxView.qml` in `kamradsmeshnyavy.menu`, skin `hex`): fzf — `$ exec fire█`, the matched letters lit, and on the right a
 preview of the selected `.desktop` with the workspaces its windows are already on; menu entries show what they run. Tab — shell commands.
 
+**Wallpaper and theme picker** (`HexFiles.qml` in `kamradsmeshnyavy.image-picker`, style `hex`): `ls -la` with permissions, size and
+date, and a preview that turns from a two-colour dither into the real picture; under it — `file` for a wallpaper or the colours of a
+theme. j/k or arrows move, `/` filters (`| grep …`; themes filter as you type), Enter applies.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
