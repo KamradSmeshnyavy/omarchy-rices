@@ -61,7 +61,7 @@ these counters because precise energy readings can leak what other programs comp
 |---|---|
 | Windows | `:ws 3` `:ws +1` `:move 4` `:go firefox` `:close` `:kill firefox` `:float` `:full` |
 | System | `:vol 40` `:vol +5` `:vol mute` `:mic` `:bright 60` `:wifi off` `:wifi <saved network>` `:bt <device>` `:dnd on` `:night` `:awake` |
-| Look | `:decode all` `:profile crt` `:theme <name>` `:wall` `:wall <file>` |
+| Look | `:decode all` `:sound net` `:profile crt` `:theme <name>` `:wall` `:wall <file>` |
 | Panels | `:dash` `:menu` `:set` `:set wifi` `:player` `:overview` `:xray` `:shot` `:clip` `:log` `:power` `:lock` |
 | Other | `:run <app>` `:timer 25` `:alarm 7:30` `:reload` `:=0xff*2` (calculator, Enter copies) `:!htop` (shell, in a terminal) |
 
@@ -75,6 +75,13 @@ after `!`. Own commands go to `~/.config/omarchy/hexcmd.json`; `{}` becomes the 
 
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
-spinner in the title, a counter) are shown at once. `:decode off | text | windows | all` picks the mode, stored as
-`"decode"` in `~/.config/omarchy/hex.json`: `text` — labels only, `windows` — also new windows (the default), `all` — also
-the windows of the workspace you switch to.
+spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
+`"decode"` in `~/.config/omarchy/hex.json`: `text` — labels only, `windows` — also new windows (the default), `windows++` —
+also closed windows, whose digits scatter, `all` — also the windows of the workspace you switch to. The place of a closed
+window comes from the `window.close` hook in `hypr/windows.lua`.
+
+**Activity sounds** (`HxSound.qml`, `omarchy-hex-sound`), off by default: `:sound events` — windows, workspaces and
+commands, `net` — relay clicks that follow the traffic like a Geiger counter, `keys` — a click per key press, `all` —
+everything, `off` — silence; `:sound 40` sets the volume. The sounds are synthesized, there are no files, and the audio
+stream is open only while something sounds. `keys` needs the `input` group; it reacts to the fact of a press, the key code
+only filters out mouse buttons and is neither stored nor sent anywhere. The locked screen is silent.
