@@ -26,7 +26,7 @@ from palettes import contrast, delta_e, lab, luminance  # noqa: E402
 ROLES = ["bg", "panel", "line", "dim", "fg", "bright", "accent", "accent2", "alert", "warn", "ok"]
 
 # вид профиля по умолчанию; у профилей ниже — только отличия
-LOOK = {"font": "Terminess Nerd Font", "shader": "", "rounding": 0, "glow": 0.0, "scan": 0.0, "grey": False,
+LOOK = {"font": "DotMatrix Term", "shader": "", "rounding": 0, "glow": 0.0, "scan": 0.0, "grey": False,
         "rain": False}
 
 PALETTES = {

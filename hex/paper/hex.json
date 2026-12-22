@@ -26,7 +26,7 @@
     "builtin": "#b3261e"
   },
   "look": {
-    "font": "Terminess Nerd Font",
+    "font": "DotMatrix Term",
     "shader": "",
     "rounding": 0,
     "glow": 0.0,
