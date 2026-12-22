@@ -105,6 +105,10 @@ program's window, `y` copies, `s` sorts `top` by CPU or memory, `x` ends a progr
 from `omarchy-hex-recon board` and `log`, which run only while the board is open. Nothing is scanned, outside addresses are
 masked, and of a sudo command only the program name is shown.
 
+**Player** (`players/PlayerHx.qml`, same plugin): Super+Alt+M, after ncmpcpp. The cover is drawn with hex digits in its own colours
+(hover shows the picture), next to it the track and what played before it since the shell started; below, a dotted spectrum
+and a `[=====>----]` bar: click or drag to seek. Buttons: previous, pause, next, lyrics, full screen.
+
 **Decode** (`HxDecode.qml`, `HxBreach.qml`): labels come through hex digits from left to right — the window title, the
 current workspace, the panels under the bar, the x-ray — and a new window opens out of a grid of digits. Small changes (a
 spinner in the title, a counter) are shown at once. `:decode off | text | windows | windows++ | all` picks the mode, stored as
