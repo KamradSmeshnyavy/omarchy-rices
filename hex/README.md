@@ -14,6 +14,7 @@
 | `hex-redteam`, `hex-blueteam` | red / blue |
 | `hex-netrunner`, `hex-synthwave`, `hex-ice` | yellow + cyan, pink + cyan, cold blue |
 | `hex-paper` | light, a printed listing |
+| `hex-minimal` | the calm HEX: JetBrains Mono everywhere, a bar of a few icons, colours of BlackArch Pastel |
 
 A profile is eleven roles (`bg panel line dim fg bright accent accent2 alert warn ok`). Code is built on
 the profile's own colours plus a few added ones, laid out as in Catppuccin and Rosé Pine: variables in the text colour,

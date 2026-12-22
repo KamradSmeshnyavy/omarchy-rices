@@ -1,0 +1,38 @@
+{
+  "profile": "minimal",
+  "title": "Minimal",
+  "roles": {
+    "bg": "#14161a",
+    "panel": "#1b1e23",
+    "line": "#2c3038",
+    "dim": "#81868f",
+    "fg": "#dcd7cf",
+    "bright": "#f2efe8",
+    "accent": "#6bb8e0",
+    "accent2": "#b8cc80",
+    "alert": "#e8a0a0",
+    "warn": "#e8c890",
+    "ok": "#b8cc80"
+  },
+  "syntax": {
+    "keyword": "#e8a27c",
+    "function": "#e8c890",
+    "string": "#b8cc80",
+    "number": "#c9b0e6",
+    "type": "#6bb8e0",
+    "property": "#9fd8c8",
+    "special": "#9fd8c8",
+    "param": "#d0bca4",
+    "builtin": "#e8a0a0"
+  },
+  "look": {
+    "font": "JetBrainsMono Nerd Font",
+    "shader": "",
+    "rounding": 6,
+    "glow": 0.0,
+    "scan": 0.0,
+    "grey": false,
+    "rain": false,
+    "variant": "minimal"
+  }
+}

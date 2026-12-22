@@ -32,6 +32,9 @@ LOOK = {"font": "DotMatrix Term", "shader": "", "rounding": 0, "glow": 0.0, "sca
 PALETTES = {
     "pastel": ("Pastel", "0d0e1a 15172a 2a2d48 7f7c9c dcd7e6 f6f3fb 7dcea0 c9a0dc f1948a f5cba7 a9dc9a",
                {"font": "Departure Mono", "rounding": 8}),
+    # спокойный вид райса: цвета BlackArch Pastel, один обычный шрифт; variant читают части оболочки (бар — HxCalm)
+    "minimal": ("Minimal", "14161a 1b1e23 2c3038 81868f dcd7cf f2efe8 6bb8e0 b8cc80 e8a0a0 e8c890 b8cc80",
+                {"font": "JetBrainsMono Nerd Font", "rounding": 6, "variant": "minimal"}),
     "blackarch": ("BlackArch", "000000 0a0c0f 1d2229 6e757e e6e1cf ffffff 36a3d9 b8cc52 f07178 e6b673 b8cc52", {}),
     "blackarch-pastel": ("BlackArch Pastel",
                          "14161a 1b1e23 2c3038 81868f dcd7cf f2efe8 6bb8e0 b8cc80 e8a0a0 e8c890 b8cc80", {"rounding": 4}),
@@ -61,6 +64,7 @@ SYN_ROLES = ["keyword", "function", "string", "number", "type", "property", "spe
 SYNTAX = {
     "pastel": "accent2 8fb8f0 accent warn 8dd4cc 8dd4cc f0a6ca e2bcc4 alert",
     "blackarch": "ff8f40 warn ok d2a6ff accent 95e6cb 95e6cb dcc0a0 alert",
+    "minimal": "e8a27c warn ok c9b0e6 accent 9fd8c8 9fd8c8 d0bca4 alert",
     "blackarch-pastel": "e8a27c warn ok c9b0e6 accent 9fd8c8 9fd8c8 d0bca4 alert",
     "crt": "accent 62e6ff warn ffb347 5fe0c0 5fe0c0 ffb347 bright alert",
     "amber": "accent2 warn a9d66b e0a0c8 7fc8b8 7fc8b8 e0a0c8 bright alert",
@@ -77,7 +81,7 @@ SYNTAX = {
 # вариант «только цвета темы» (omarchy-hex-colors try b): буква — роль, добавленных цветов нет
 THEME_ROLES = dict(a="accent", b="accent2", r="alert", w="warn", g="ok", f="fg", t="bright")
 SYNTAX_THEME = {
-    "pastel": "bawrgfrfr", "blackarch": "rwgwafrfr", "blackarch-pastel": "rwgwafrfr", "crt": "atwrbfrfr",
+    "pastel": "bawrgfrfr", "blackarch": "rwgwafrfr", "blackarch-pastel": "rwgwafrfr", "minimal": "rwgwafrfr", "crt": "atwrbfrfr",
     "amber": "bwgrafrfr", "matrix": "atwrbfrfr", "redteam": "abgrrfrfr", "blueteam": "abgwwfrfr",
     "netrunner": "rbgwafwfr", "synthwave": "abgwwfrfr", "ice": "bagwwfrfr", "paper": "rbgwwfrfr",
 }

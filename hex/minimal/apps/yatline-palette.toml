@@ -1,0 +1,12 @@
+# HEX Minimal — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#6bb8e0"
+magenta = "#9fd8c8"
+red = "#e8a0a0"
+yellow = "#6bb8e0"
+green = "#b8cc80"
+cyan = "#9fd8c8"
+blue = "#e8c890"
+foreground = "#dcd7cf"
+background = "#14161a"
+dark_background = "#1b1e23"
+lighter_background = "#252930"

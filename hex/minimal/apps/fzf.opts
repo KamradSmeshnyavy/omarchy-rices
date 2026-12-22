@@ -1,0 +1,5 @@
+# HEX Minimal — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#14161a,bg+:#252930,fg:#81868f,fg+:#dcd7cf
+--color=hl:#6bb8e0,hl+:#6bb8e0,info:#81868f,prompt:#6bb8e0
+--color=pointer:#6bb8e0,marker:#b8cc80,spinner:#e8c890,header:#6bb8e0
+--color=border:#2c3038,label:#dcd7cf,query:#dcd7cf,selected-bg:#2c4351

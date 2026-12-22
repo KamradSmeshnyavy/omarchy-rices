@@ -1,0 +1,17 @@
+# HEX Minimal — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#6bb8e0", bold]
+    inactiveBorderColor: ["#2c3038"]
+    searchingActiveBorderColor: ["#6bb8e0", bold]
+    optionsTextColor: ["#e8c890"]
+    selectedLineBgColor: ["#252930"]
+    inactiveViewSelectedLineBgColor: ["#1b1e23"]
+    cherryPickedCommitFgColor: ["#9fd8c8"]
+    cherryPickedCommitBgColor: ["#252930"]
+    markedBaseCommitFgColor: ["#e8c890"]
+    markedBaseCommitBgColor: ["#252930"]
+    unstagedChangesColor: ["#e8a0a0"]
+    defaultFgColor: ["#dcd7cf"]
+  authorColors:
+    "*": "#9fd8c8"

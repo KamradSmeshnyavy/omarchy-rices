@@ -14,6 +14,7 @@
 | `hex-redteam`, `hex-blueteam` | красный / синий |
 | `hex-netrunner`, `hex-synthwave`, `hex-ice` | жёлтый с циан, розовый с голубым, холодный голубой |
 | `hex-paper` | светлый, распечатка листинга |
+| `hex-minimal` | спокойный HEX: везде JetBrains Mono, бар из нескольких значков, цвета BlackArch Pastel |
 
 Профиль — это одиннадцать ролей (`bg panel line dim fg bright accent accent2 alert warn ok`). Код построен на
 цветах самого профиля плюс несколько добавленных, раскладка — как в Catppuccin и Rosé Pine: переменные цветом текста,
