@@ -109,12 +109,21 @@ QtObject {
   // включить, выбрать схему и светлую / тёмную. themeBefore — куда вернуться.
   readonly property bool dynamic: theme === "dynamic-caelestia"
   property string dynScheme: "wallpaper"
+  property string dynLead: "bright"     // главный цвет: самый заметный на обоях | second — следующий
+  property string dynPanels: "dark"     // фон панелей: почти чёрный | colour — цвет самих обоев
   property FileView dynFile: FileView {
     path: Quickshell.env("HOME") + "/.config/omarchy/dynamic.json"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
-    onLoaded: { try { root.dynScheme = (JSON.parse(text()).caelestia || {}).scheme || "wallpaper" } catch (e) {} }
+    onLoaded: {
+      try {
+        const d = JSON.parse(text()).caelestia || {}
+        root.dynScheme = d.scheme || "wallpaper"
+        root.dynLead = d.lead || "bright"
+        root.dynPanels = d.panels || "dark"
+      } catch (e) {}
+    }
   }
   property Process dynRun: Process {
     onExited: code => { root.failed = code === 0 ? "" : "dynamic"; if (root.busy === "dynamic") root.busy = "" }
@@ -136,6 +145,8 @@ QtObject {
     dynCall(["build", "caelestia"].concat(Wallpapers.currentWall ? [Wallpapers.currentWall] : []))
   }
   function setDynScheme(id) { if (id !== dynScheme) { dynScheme = id; dynCall(["set", "caelestia", "--scheme", id]) } }
+  function setDynLead(id) { if (id !== dynLead) { dynLead = id; dynCall(["set", "caelestia", "--lead", id]) } }
+  function setDynPanels(id) { if (id !== dynPanels) { dynPanels = id; dynCall(["set", "caelestia", "--panels", id]) } }
   function setMode(id) {
     if (dynamic) dynCall(["set", "caelestia", "--mode", id])
     else if (themeNow && themeNow.mode !== id) setTheme(themePair)

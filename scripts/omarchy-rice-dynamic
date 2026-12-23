@@ -7,6 +7,8 @@
   omarchy-rice-dynamic add РАЙС ФАЙЛ… (--local | --repo)
   omarchy-rice-dynamic list [РАЙС]            пул обоев райса (без РАЙСА — райсы и их настройки)
   omarchy-rice-dynamic set РАЙС [--engine …] [--scheme …] [--mode …] [--base …]   запомнить настройки и пересобрать
+                                         [--lead bright|second] [--panels dark|colour]   какой цвет обоев главный и фон панелей
+                                         (райсам, чей build.py это умеет: caelestia)
   omarchy-rice-dynamic on-wallpaper ОБОИ      хук смены обоев: пересобрать текущую dynamic-* под них
   omarchy-rice-dynamic wallhaven search РАЙС ЗАПРОС [--page N]   миниатюры с wallhaven.cc (SFW) в кэш, печатает каталог
   omarchy-rice-dynamic wallhaven get РАЙС ID… [--local | --repo]  скачать выбранные в пул (по умолчанию локально)
@@ -67,7 +69,7 @@ def is_dynamic(theme):
 
 # id райса (rices.json Customizer) → каталог в omarchy-themes, где он не совпадает
 DIRS = {"glyph": "nothing", "dotmatrix": "dot-matrix"}
-DEFAULTS = {"engine": "rice", "scheme": "wallpaper", "mode": None, "base": None, "look": None}
+DEFAULTS = {"engine": "rice", "scheme": "wallpaper", "mode": None, "base": None, "look": None, "lead": None, "panels": None}
 # look — пресет варианта райса (Customizer presets/<look>.json), в облике которого стоит dynamic: Retro в цветах обоев
 # остаётся Retro, как в Vitreus. Применяет облик Customizer; здесь из него берётся основа (base) для режима accent.
 def _customizer():
@@ -327,6 +329,9 @@ def build(rice, image=None, apply=True, **over):
             # облик Glass (пресет с base glass): окна стеклом, как бар — если build.py райса это умеет
             if preset.get("base") == "glass" and "glass_windows" in inspect.signature(gen.dynamic).parameters:
                 kw["glass_windows"] = True
+            for k in ("lead", "panels"):
+                if s.get(k) and k in inspect.signature(gen.dynamic).parameters:
+                    kw[k] = s[k]
             gen.dynamic(seed, str(tmp), name, base=base, scheme=s["scheme"], **kw)
         elif variant_colors:
             text, acc = dm.colors_from_variant(variant_colors[0], variant_colors[1], seed, image, mode)
@@ -560,6 +565,8 @@ def main():
         p.add_argument("--scheme", choices=dm.SCHEMES + list(dm.ALIASES))
         p.add_argument("--mode", choices=["dark", "light", "auto"], help="auto — режим варианта, на который опирается тема")
         p.add_argument("--base")
+        p.add_argument("--lead", choices=["bright", "second"], help="главный цвет: самый заметный на обоях или следующий")
+        p.add_argument("--panels", choices=["dark", "colour"], help="фон панелей: почти чёрный или цвет самих обоев")
         p.add_argument("--look", help="пресет варианта райса, в облике которого dynamic (Liquid-Retro, …)")
 
     b = sub.add_parser("build")

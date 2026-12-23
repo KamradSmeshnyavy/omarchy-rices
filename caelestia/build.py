@@ -205,7 +205,18 @@ def away(a, b):
     return abs((a - b + 180) % 360 - 180)
 
 
-def seen(picture, mode, scheme):
+# Какой цвет обоев главный (lead) и какой фон у панелей (panels) — отдельно от режима. Идеи: «второй» — Noctalia
+# (dysfunctional), фон в цвет обоев — Iris, HyDE и Noctalia. Код свой.
+def common(colours, but, dark):
+    """Чего на картинке больше всего, кроме почти чёрного (белого) и цвета but: близкие оттенки складываются."""
+    pool = [x for x in colours if (x[2] > 14 if dark else x[2] < 92) and (x[1] < 9 or away(x[0], but[0]) > 34)] or colours
+    like = lambda x, y: (x[1] < 9 and y[1] < 9) or (min(x[1], y[1]) >= 9 and away(x[0], y[0]) < 34)  # noqa: E731
+    best = max(pool, key=lambda x: sum(y[3] for y in pool if like(x, y)) + x[3] * 0.01)
+    # лицо семьи — насыщенный и не слишком редкий её цвет, а не средняя муть
+    return max((y for y in pool if like(best, y)), key=lambda y: (y[1] + 4) * y[3] ** 0.35)
+
+
+def seen(picture, mode, scheme, lead="bright", panels="dark"):
     """Тема из цветов, которые видны на картинке (eye.py): акценты — её самые заметные цвета с их насыщенностью и
     светлотой (в пределах читаемого), панели — оттенка её же тёмных или светлых мест. Цвета
     терминала — тоже только её (terminal)."""
@@ -214,9 +225,13 @@ def seen(picture, mode, scheme):
     got = eye.look(picture)
     ground = got["dark" if dark else "light"]
     found = got["accents"] or [(ground[0], ground[1], 60, 0)]
+    if lead == "second":
+        found = [found[1], found[0], *found[2:]] if len(found) > 1 else [common(got["colours"], found[0], dark), *found]
     if scheme == "mono":
         found = found[:1]
     lo, hi = on_dark if dark else on_light
+    if panels == "colour":  # панели светлее обычных (или темнее — в светлой теме): акценту нужен запас
+        lo, hi = (max(lo, 62), max(hi, 82)) if dark else (lo, min(hi, 42))
 
     def fit(x):
         # у почти серых картинок насыщенность не выдумываем: пол — не выше полутора своих
@@ -230,6 +245,13 @@ def seen(picture, mode, scheme):
     t = acc[2] if len(acc) > 2 else body if len(acc) > 1 else (p[0], p[1] * 0.75, min(hi, p[2] + 6))
     n = min(ground_most, ground[1] * ground_gain) * (1 if dark else 0.6)
     c = spread({"P": p, "S": s, "T": t, "N": (ground[0], n), "V": (ground[0], n * 1.5), "E": (25, 84)}, mode)
+    if panels == "colour":
+        # фон — цвет самих обоев: тот же тон, живая насыщенность, светлота на ступень ближе к картинке
+        rich = min(34 if dark else 16, max(ground[1] * 1.15, 0)) * (gain if scheme in ("soft", "grey") else 1)
+        for role, spec in ROLES.items():
+            k, a, b = spec.split()
+            if k in "NV" and (float(a) < 35 if dark else float(b) > 78):
+                c[role] = hct.to_hex(ground[0], rich, 7 + float(a) * 0.95 if dark else float(b) - 4)
     for w, x in (("primary", p), ("secondary", s), ("tertiary", t)):
         up = w.capitalize()
         c[w] = hct.to_hex(*x)
@@ -248,7 +270,7 @@ def terminal(found, acc, c, lo, hi, gain, scheme, dark):
     """Палитра терминала из цветов картинки, чужих нет. Слоту достаётся цвет, похожий по тону; если такого нет — другой
     цвет картинки, в том числе серый: пусть «зелёный» будет серебром машины, а не зеленью, которой на обоях нет.
     Исключение — красный: если его на картинке нет, остаётся приглушённый, иначе не увидеть ошибок."""
-    lo, hi = (max(lo, 58), max(hi, 88)) if dark else (lo, hi)
+    lo, hi = (max(lo, 60), max(hi, 88)) if dark else (lo, hi)
     if scheme == "mono":
         found = [x for x in found if away(x[0], acc[0][0]) < 34 or x[1] < 8]
     pool = [(x[0], x[1], x[2]) for x in acc]
@@ -261,7 +283,7 @@ def terminal(found, acc, c, lo, hi, gain, scheme, dark):
     step = 0
     while len(pool) < 7:
         h, ch, t = pool[step % len(pool)]
-        t2 = t + 14 if t + 14 <= (92 if dark else 47) else t - 14
+        t2 = t + 14 if t + 14 <= (92 if dark else hi) else t - 14
         pool.append((h, ch * 0.8, max(lo, t2)))
         step += 1
     got, free = {}, list(pool)
@@ -288,13 +310,13 @@ def terminal(found, acc, c, lo, hi, gain, scheme, dark):
     return out
 
 
-def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False):
+def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False, lead="bright", panels="dark"):
     mode = s["mode"]
     dark = mode == "dark"
     every = {n.removeprefix("caelestia-"): x for n, x in schemes().items()}
     with tempfile.TemporaryDirectory() as tmp:
         picture = wc.still(s["image"], tmp)
-        c = seen(picture, mode, scheme)
+        c = seen(picture, mode, scheme, lead, panels)
         if scheme == "accent":
             # палитра схемы облика, с обоев — только три акцентных семейства; в другом режиме — та же схема, если она в нём есть
             src = every.get(base, every[DYNAMIC_BASE])

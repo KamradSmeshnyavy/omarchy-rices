@@ -508,6 +508,20 @@ QtObject {
         current: ControlService.dynScheme
         onPicked: id => ControlService.setDynScheme(id)
       }
+      ControlSegments {
+        visible: ControlService.dynamic
+        disabled: ControlService.busy === "dynamic"
+        model: [{ id: "bright", name: "Main colour first" }, { id: "second", name: "Second colour first" }]
+        current: ControlService.dynLead
+        onPicked: id => ControlService.setDynLead(id)
+      }
+      ControlSegments {
+        visible: ControlService.dynamic
+        disabled: ControlService.busy === "dynamic"
+        model: [{ id: "dark", name: "Neutral panels" }, { id: "colour", name: "Panels in wallpaper colour" }]
+        current: ControlService.dynPanels
+        onPicked: id => ControlService.setDynPanels(id)
+      }
       ControlHead { text: "Variant" }
       ControlSegments {
         model: [{ id: "classic", name: "Classic" }, { id: "glass", name: "Glass" }, { id: "notch", name: "Notch" }, { id: "zen", name: "Zen" }, { id: "slate", name: "Slate" }]
