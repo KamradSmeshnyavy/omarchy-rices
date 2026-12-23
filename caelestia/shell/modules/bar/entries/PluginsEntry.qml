@@ -108,7 +108,7 @@ Item {
     // Drawn as long as its Loader is unfolded; the placeholder keeps the full size.
     width: bar.vertical ? implicitWidth : implicitWidth * pluginsEntry.fold
     height: bar.vertical ? implicitHeight * pluginsEntry.fold : implicitHeight
-    radius: (bar.vertical ? width : height) / 2
+    radius: Tk.pill(bar.vertical ? width : height)
     color: pluginsEntry.joinBefore || pluginsEntry.joinAfter ? "transparent" : Colours.m3surfaceContainer
     clip: true
 

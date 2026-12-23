@@ -25,10 +25,10 @@ Row {
       height: Tk.px(44)
       color: on ? Colours.m3primary : Colours.m3surfaceContainerHighest
       opacity: root.disabled && !on ? 0.45 : 1
-      topLeftRadius: index === 0 ? height / 2 : inner
-      bottomLeftRadius: index === 0 ? height / 2 : inner
-      topRightRadius: index === root.model.length - 1 ? height / 2 : inner
-      bottomRightRadius: index === root.model.length - 1 ? height / 2 : inner
+      topLeftRadius: index === 0 ? Tk.pill(height) : inner
+      bottomLeftRadius: index === 0 ? Tk.pill(height) : inner
+      topRightRadius: index === root.model.length - 1 ? Tk.pill(height) : inner
+      bottomRightRadius: index === root.model.length - 1 ? Tk.pill(height) : inner
       Behavior on color { CAnim {} }
       Behavior on topLeftRadius { Anim { type: "fastSpatial" } }
       Behavior on topRightRadius { Anim { type: "fastSpatial" } }

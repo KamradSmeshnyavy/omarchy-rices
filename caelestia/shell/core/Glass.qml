@@ -15,7 +15,11 @@ QtObject {
 
   readonly property QtObject cfg: Config.o.glass
   readonly property bool enabled: cfg.enabled
-  readonly property real opacity: Math.max(0.3, Math.min(1, cfg.opacity))
+  // caelestia: в светлой схеме стекло плотнее — тёмный текст должен читаться и поверх тёмных обоев
+  readonly property real opacity: {
+    const o = Math.max(0.3, Math.min(1, cfg.opacity))
+    return Colours.light ? o + (1 - o) * 0.64 : o
+  }
   // Frosted ("milk") is the default: Vitreus's glass reads lighter than what
   // is behind it (measured in its screenshots, 20-40 levels over the
   // wallpaper beside it), which only a lift towards white gives over a blur

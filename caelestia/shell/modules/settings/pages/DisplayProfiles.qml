@@ -125,7 +125,7 @@ ColumnLayout {
       Rectangle {
         Layout.fillWidth: true
         implicitHeight: Tk.px(36)
-        radius: height / 2
+        radius: Tk.pill(height)
         color: Colours.m3surfaceContainerHighest
         border.width: nameField.activeFocus ? 2 : 0
         border.color: Colours.m3primary

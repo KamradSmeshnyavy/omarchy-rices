@@ -39,7 +39,7 @@ ConnectedRect {
         height: chev.height
         width: textRow.implicitWidth + Tk.padding.medium * 2
         color: Colours.m3secondaryContainer
-        topLeftRadius: height / 2; bottomLeftRadius: height / 2
+        topLeftRadius: Tk.pill(height); bottomLeftRadius: Tk.pill(height)
         topRightRadius: Tk.rounding.medium / 2; bottomRightRadius: Tk.rounding.medium / 2
         StateLayer { color: Colours.m3onSecondaryContainer; onClicked: split.toggle() }
         RowLayout {
@@ -66,7 +66,7 @@ ConnectedRect {
         height: expandIcon.implicitHeight + split.vPad * 2
         width: height
         color: Colours.m3secondaryContainer
-        topRightRadius: height / 2; bottomRightRadius: height / 2
+        topRightRadius: Tk.pill(height); bottomRightRadius: Tk.pill(height)
         topLeftRadius: rad; bottomLeftRadius: rad
         Behavior on rad { Anim {} }
         StateLayer { color: Colours.m3onSecondaryContainer; onClicked: split.toggle() }

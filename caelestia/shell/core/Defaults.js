@@ -3,6 +3,7 @@
 // Every Omacale setting and its default. Config.qml builds its JSON adapter
 // from these values, and "reset" writes them back.
 var values = {
+  look: { variant: "classic" },   // caelestia: classic | glass | notch | zen | slate
   appearance: {
     palette: "material",     // material (M3 scheme from the seed) | omarchy (the theme's own colours)
     mode: "auto",            // auto | dark | light
@@ -26,6 +27,7 @@ var values = {
   border: { thickness: 10, rounding: 25, smoothing: 20 },
   bar: {
     position: "left",
+    size: 40,   // caelestia: пилюли бара поперёк, до масштаба
     excludedScreens: [], screenPositions: [],   // per screen (core/Screens.js)
     persistent: true,
     showOnHover: true,

@@ -89,7 +89,7 @@ Rectangle {
 
   implicitWidth: vertical ? Tk.barInner : list.implicitWidth + Tk.padding.extraSmall * 2
   implicitHeight: vertical ? list.implicitHeight + Tk.padding.extraSmall * 2 : Tk.barInner
-  radius: (vertical ? width : height) / 2
+  radius: Tk.pill(vertical ? width : height)
   color: Colours.m3surfaceContainer
   Behavior on implicitHeight { enabled: root.vertical; Anim {} }
   Behavior on implicitWidth { enabled: !root.vertical; Anim {} }
@@ -280,7 +280,7 @@ Rectangle {
         y: (root.vertical ? (a ? list.y + a.y : 0) : list.y) - 1
         width: (root.vertical ? list.width : a && b ? b.x + b.width - a.x : 0) + 2
         height: (root.vertical ? (a && b ? b.y + b.height - a.y : 0) : list.height) + 2
-        radius: Math.min(width, height) / 2
+        radius: Tk.pill(Math.min(width, height))
         color: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
         z: -1
       }
@@ -321,7 +321,7 @@ Rectangle {
     sourceComponent: Item {
       Rectangle {
         anchors.fill: parent
-        radius: Math.min(width, height) / 2
+        radius: Tk.pill(Math.min(width, height))
         color: Qt.alpha(Colours.m3scrim, Colours.light ? 0 : 0.2)
       }
 

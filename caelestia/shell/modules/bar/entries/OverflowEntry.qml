@@ -47,7 +47,7 @@ Item {
   Rectangle {
     anchors.fill: parent
     visible: !entry.joined
-    radius: (entry.bar.vertical ? width : height) / 2
+    radius: Tk.pill(entry.bar.vertical ? width : height)
     color: Colours.m3surfaceContainer
   }
   MIcon {

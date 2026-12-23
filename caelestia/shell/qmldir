@@ -2,6 +2,8 @@ singleton CaeBus 1.0 services/CaeBus.qml
 singleton Tr 1.0 services/Tr.qml
 CaeBridge 1.0 CaeBridge.qml
 singleton ControlService 1.0 services/ControlService.qml
+ZenScene 1.0 modules/background/ZenScene.qml
+Island 1.0 modules/island/Island.qml
 ControlDrawer 1.0 modules/control/ControlDrawer.qml
 ControlHead 1.0 modules/control/ControlHead.qml
 ControlPage 1.0 modules/control/ControlPage.qml

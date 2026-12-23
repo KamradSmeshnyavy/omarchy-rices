@@ -30,7 +30,7 @@ ConnectedRect {
           : Tr.t("Custom ") + root.seed.toUpperCase() + (from && from !== Colours.themeName ? Tr.t(", picked under ") + from : !from ? Tr.t(", from before this theme") : "")
       }
       Rectangle {
-        width: Tk.px(132); height: Tk.px(36); radius: height / 2
+        width: Tk.px(132); height: Tk.px(36); radius: Tk.pill(height)
         color: Colours.m3surfaceContainerHighest
         border.width: hex.activeFocus ? 2 : 0
         border.color: Colours.m3primary
@@ -83,9 +83,9 @@ ConnectedRect {
           Layout.fillWidth: true
           implicitHeight: Tk.px(44)
           color: modelData.c
-          topLeftRadius: index === 0 ? height / 2 : Tk.rounding.extraSmall
+          topLeftRadius: index === 0 ? Tk.pill(height) : Tk.rounding.extraSmall
           bottomLeftRadius: topLeftRadius
-          topRightRadius: index === 5 ? height / 2 : Tk.rounding.extraSmall
+          topRightRadius: index === 5 ? Tk.pill(height) : Tk.rounding.extraSmall
           bottomRightRadius: topRightRadius
           Behavior on color { CAnim {} }
           MText { anchors.centerIn: parent; text: parent.modelData.n; color: parent.modelData.on; font.pointSize: Tk.label.small; weight: Font.Medium }

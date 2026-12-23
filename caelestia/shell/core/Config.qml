@@ -72,6 +72,10 @@ QtObject {
     onAdapterUpdated: if (root.loaded && Date.now() - root.lastLoad > 300) root.saveTimer.restart()
 
     JsonAdapter {
+      // caelestia: вариант райса — classic | glass | notch | zen | slate
+      property JsonObject look: JsonObject {
+        property string variant: "classic"
+      }
       property JsonObject appearance: JsonObject {
         property string palette: "material"
         property string mode: "auto"
@@ -107,6 +111,8 @@ QtObject {
         // left | right | top | bottom, or "omarchy" to follow Omarchy's own
         // bar position (shell.json, `omarchy bar position`).
         property string position: "left"
+        // caelestia: пилюли бара поперёк, до масштаба
+        property int size: 40
         // Caelestia bar.excludedScreens: screens (connector names) with no bar.
         property list<string> excludedScreens: []
         // A screen's own edge, as "screen=edge" (core/Screens.js); else `position`.

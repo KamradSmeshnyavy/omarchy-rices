@@ -32,9 +32,9 @@ ConnectedRect {
         height: { const h = ic.implicitHeight + Tk.padding.extraSmall * 2; return h % 2 ? h + 1 : h }
         width: height
         color: disabled ? Qt.alpha(Colours.m3surfaceContainerHighest, 0.4) : Colours.m3surfaceContainerHighest
-        topLeftRadius: leftSide ? height / 2 : (st.pressed ? Tk.rounding.small : Tk.rounding.extraSmall)
+        topLeftRadius: leftSide ? Tk.pill(height) : (st.pressed ? Tk.rounding.small : Tk.rounding.extraSmall)
         bottomLeftRadius: topLeftRadius
-        topRightRadius: leftSide ? (st.pressed ? Tk.rounding.small : Tk.rounding.extraSmall) : height / 2
+        topRightRadius: leftSide ? (st.pressed ? Tk.rounding.small : Tk.rounding.extraSmall) : Tk.pill(height)
         bottomRightRadius: topRightRadius
         Behavior on topLeftRadius { Anim { type: "effects" } }
         Behavior on topRightRadius { Anim { type: "effects" } }

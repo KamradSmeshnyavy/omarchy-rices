@@ -529,7 +529,7 @@ Rectangle {
           visible: actions.hasOpen
           implicitWidth: openLabel.implicitWidth + Tk.padding.medium * 2
           implicitHeight: openLabel.implicitHeight + Tk.padding.small * 2
-          radius: openState.pressed ? Tk.rounding.small : height / 2
+          radius: openState.pressed ? Tk.rounding.small : Tk.pill(height)
           color: actions.face
           Behavior on radius { Anim { type: "effects" } }
           Behavior on color { CAnim {} }

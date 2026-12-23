@@ -107,6 +107,8 @@ Item {
       if (naturalHeight <= logicalBreadth + 0.5 && naturalWidth <= logicalBreadth * maxRotatedSpan) return "rotated"
       return "proxy"
     }
+    // caelestia: ряд индикаторов — всегда icon, как в вертикальном баре: иначе, раскрывшись, он не может свернуться
+    if (indicatorHost && naturalHeight <= logicalBreadth + 0.5) return "icon"
     if (naturalHeight <= logicalBreadth + 0.5 && naturalWidth <= logicalBreadth + 0.5) return "icon"
     if (naturalHeight <= logicalBreadth + 0.5 && naturalWidth <= logicalBreadth * maxRotatedSpan) return "label"
     return "proxy"

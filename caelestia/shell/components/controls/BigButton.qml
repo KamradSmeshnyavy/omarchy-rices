@@ -16,7 +16,7 @@ Rectangle {
   Layout.fillWidth: true
   implicitWidth: col.implicitWidth + Tk.padding.extraLarge * 2
   implicitHeight: col.implicitHeight + Tk.padding.medium * 2
-  radius: st.pressed ? Tk.rounding.medium : height / 2
+  radius: st.pressed ? Tk.rounding.medium : Tk.pill(height)
   color: bg
   opacity: disabled ? 0.5 : 1
   Behavior on radius { Anim { type: "fastSpatial" } }

@@ -27,7 +27,7 @@ ColumnLayout {
     Rectangle {
       implicitWidth: implicitHeight
       implicitHeight: headIcon.implicitHeight + Tk.padding.medium * 2
-      radius: height / 2
+      radius: Tk.pill(height)
       color: root.connected ? Colours.m3primary : Colours.m3secondaryContainer
       MIcon {
         id: headIcon

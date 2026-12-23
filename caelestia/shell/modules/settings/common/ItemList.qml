@@ -38,7 +38,7 @@ ConnectedRect {
       id: sweep
       width: parent.width * 0.35
       height: parent.height
-      radius: height / 2
+      radius: Tk.pill(height)
       color: Colours.m3primary
       NumberAnimation on x {
         running: root.scanning

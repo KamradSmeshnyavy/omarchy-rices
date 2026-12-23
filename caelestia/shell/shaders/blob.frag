@@ -586,6 +586,9 @@ void main() {
         // towards the surface colour, the more where it is bright.
         float tint = clamp(glassA.y * 0.6 * (0.7 + 0.6 * rawGray), 0.0, 1.0);
         vec3 glassCol = vivid * mix(vec3(1.0), tone, tint);
+        // caelestia: светлый тон умножением не осветлить — тёмный текст терялся на тёмных обоях
+        float pale = smoothstep(0.5, 0.85, dot(tone, vec3(0.299, 0.587, 0.114)));
+        glassCol = mix(glassCol, tone, pale * glassA.y * 0.85);
         glassCol = mix(glassCol, tone, max(bright * 0.45, detail * 0.6) * (1.0 - 0.45 * frost));
 
         // The light on it: a hairline right on the edge and a wider glow,

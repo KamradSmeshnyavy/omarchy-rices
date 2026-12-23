@@ -13,7 +13,7 @@ Item {
   Rectangle {
     id: body
     anchors.fill: parent
-    radius: state.pressed ? Tk.rounding.small : root.on ? Tk.rounding.large : height / 2
+    radius: state.pressed ? Tk.rounding.small : root.on ? Tk.rounding.large : Tk.pill(height)
     color: root.on ? Colours.m3primary : root.current ? Colours.m3surfaceContainerHighest : Colours.m3surfaceContainer
     Behavior on radius { Anim { type: "fastSpatial" } }
     Behavior on color { CAnim {} }

@@ -186,7 +186,7 @@ ColumnLayout {
             required property real modelData
             width: parent.width * modelData
             height: Math.max(3, card.dh * 0.14)
-            radius: height / 2
+            radius: Tk.pill(height)
             color: Colours.m3surfaceContainerHigh
           }
         }

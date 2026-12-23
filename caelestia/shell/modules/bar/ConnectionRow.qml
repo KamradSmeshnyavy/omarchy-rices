@@ -36,7 +36,7 @@ Rectangle {
     Rectangle {
       implicitHeight: iconLabel.implicitHeight + Tk.padding.small * 2
       implicitWidth: implicitHeight
-      radius: height / 2
+      radius: Tk.pill(height)
       color: root.active ? Colours.m3primary : Colours.m3surfaceContainerHighest
       Behavior on color { CAnim {} }
 

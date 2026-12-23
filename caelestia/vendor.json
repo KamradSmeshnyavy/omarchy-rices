@@ -784,6 +784,252 @@
    "why": "темы: список ещё читается",
    "find": "(?=: \"Try searching for something else\"\\n)",
    "with": ": root.animState === \"themes\" && Wallpapers.themesLoading && !Wallpapers.themes.length ? \"Omarchy is refreshing its list of themes\" "
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): имя варианта — по нему включаются части, которых нет в настройках",
+   "find": "^var values = \\{\\n",
+   "with": "var values = {\n  look: { variant: \"classic\" },   // caelestia: classic | glass | notch | zen | slate\n"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): имя варианта",
+   "find": "^    JsonAdapter \\{\\n",
+   "with": "    JsonAdapter {\n      // caelestia: вариант райса — classic | glass | notch | zen | slate\n      property JsonObject look: JsonObject {\n        property string variant: \"classic\"\n      }\n"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): толщина бара (Slate плотнее)",
+   "find": "^    position: \\\"left\\\",\\n    excludedScreens",
+   "with": "    position: \"left\",\n    size: 40,   // caelestia: пилюли бара поперёк, до масштаба\n    excludedScreens"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): толщина бара (Slate плотнее)",
+   "find": "^        property string position: \\\"left\\\"\\n(?=        // Caelestia bar\\.excludedScreens)",
+   "with": "        property string position: \"left\"\n        // caelestia: пилюли бара поперёк, до масштаба\n        property int size: 40\n"
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): толщина бара (Slate плотнее)",
+   "find": "readonly property int barInner: px\\(40\\)",
+   "with": "readonly property int barInner: px(clamp(Config.o.bar.size, 24, 64))"
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): прямые углы: полное скругление и пилюли слушаются масштаба скругления",
+   "find": "^    readonly property int full: 1000\\n",
+   "with": "    readonly property int full: tk.scaleCfg.rounding > 0 ? 1000 : 0\n"
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): прямые углы: полное скругление и пилюли слушаются масштаба скругления",
+   "find": "^  function font\\(n\\)",
+   "with": "  // caelestia: радиус пилюли высотой h — половина высоты, а при скруглении меньше 1 меньше (Slate: прямые углы)\n  function pill(h) { return h / 2 * Math.min(1, clamp(scaleCfg.rounding, 0, 4)) }\n  function font(n)"
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): скругление панели, концентричное карточкам в ней; при прямых углах — 0",
+   "find": "^  function font\\(n\\)",
+   "with": "  function concentric(r, pad) { return r > 0 ? r + pad : 0 }\n  function font(n)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): попаут при прямых углах — прямой",
+   "find": "readonly property real pRound: Tk\\.rounding\\.extraLarge \\+ (.*?)\\n",
+   "with": "readonly property real pRound: Tk.concentric(Tk.rounding.extraLarge, @1)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "стекло включили на ходу: слой рамки держит поля прежней тени (MultiEffect, 15 px) и сжимает рамку — пересоздать",
+   "find": "layer\\.enabled: \\(scope\\.cfg\\.appearance\\.shadow && !Glass\\.enabled\\) \\|\\| Glass\\.nested\\n",
+   "with": "layer.enabled: !relayer && ((scope.cfg.appearance.shadow && !Glass.enabled) || Glass.nested)\n      // caelestia: сменили стекло на ходу — слой пересоздаётся: иначе он держит поля прежней тени и сжимает рамку\n      property bool relayer: false\n      Connections {\n        target: Glass\n        function onEnabledChanged() { glassBody.relayer = true; relayerDone.restart() }\n      }\n      Timer { id: relayerDone; interval: 32; onTriggered: { glassBody.layer.sourceRect = Qt.rect(0, 0, 0, 0); glassBody.relayer = false } }\n"
+  },
+  {
+   "file": "qmldir",
+   "why": "вариант Notch (остров и док): новый тип",
+   "find": "^ControlDrawer 1\\.0 ",
+   "with": "Island 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "вариант Notch (остров и док): признак варианта",
+   "find": "^  // Frame / bar \\(user-configurable\\)\\n",
+   "with": "  // caelestia: варианты, у которых свои части (остальные — только настройки)\n  readonly property bool notch: Config.o.look.variant === \"notch\"\n  readonly property bool zen: Config.o.look.variant === \"zen\"\n  // Frame / bar (user-configurable)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): остров держит место сверху",
+   "find": "return edge === barPos \\&\\& cfg\\.bar\\.persistent \\&\\& !barOff \\? Tk\\.barWidth : Tk\\.border",
+   "with": "return edge === barPos && cfg.bar.persistent && !barOff ? Tk.barWidth : edge === \"top\" && Tk.notch ? island.restHeight : Tk.border"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): тосты показывает остров; поверх полного экрана — обычные",
+   "find": "visible: NotifService\\.popupsEnabled \\&\\& scope\\.toastsHere\\n",
+   "with": "visible: NotifService.popupsEnabled && scope.toastsHere && (!Tk.notch || scope.hasFullscreen)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): громкость и яркость показывает остров",
+   "find": "readonly property bool osdOpen: scope\\.osd \\&\\&",
+   "with": "readonly property bool osdOpen: !Tk.notch && scope.osd &&"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): наведение на правый край не нужно",
+   "find": "if \\(scope\\.cfg\\.osd\\.enabled \\&\\& win\\.sbOff >= 1\\) \\{",
+   "with": "if (!Tk.notch && scope.cfg.osd.enabled && win.sbOff >= 1) {"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): дашборд растёт из острова, а не выезжает",
+   "find": "readonly property real dy: ay \\+ \\(\\-dh \\- 5\\) \\* dS\\n",
+   "with": "readonly property real dy: ay + (Tk.notch ? 0 : (-dh - 5) * dS)\n    // caelestia: остров (вариант Notch) и док. Дашборд — тот же остров, развёрнутый: прямоугольник идёт от одного к другому.\n    property real isleW: island.implicitWidth\n    property real isleH: island.implicitHeight\n    Behavior on isleW { Anim { type: \"fastSpatial\" } }\n    Behavior on isleH { Anim { type: \"fastSpatial\" } }\n    readonly property real isleOpen: Math.max(0, 1 - dOff)\n    readonly property var isleRect: {\n      if (!Tk.notch || fs >= 1) return null\n      const p = dVis && dh > 0 ? isleOpen : 0, w = isleW + (dw - isleW) * p, h = isleH + (dh - isleH) * p\n      return [ax + (aw - w) / 2, ay - (h + 5) * fs, w, h]\n    }\n    readonly property bool dock: Tk.notch && scope.barPos === \"bottom\"\n    readonly property var dockRect: dock && bw > 0.5 ? [bar.dockLeft, height - bw, bar.dockLen, bw] : null\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): форма: остров вместо дашборда",
+   "find": "readonly property var dRect: dVis \\?",
+   "with": "readonly property var dRect: Tk.notch ? isleRect : dVis ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): форма: док на месте OSD",
+   "find": "readonly property var osdRect: osdVis \\?",
+   "with": "readonly property var osdRect: Tk.notch ? dockRect : osdVis ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): форма: у дока нет рамки",
+   "find": "hole: Qt\\.rect\\(win\\.ax, win\\.ay, win\\.aw, win\\.ah\\)\\n",
+   "with": "hole: win.dock ? Qt.rect(0, 0, win.width, win.height) : Qt.rect(win.ax, win.ay, win.aw, win.ah)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): форма: углы острова без капли",
+   "find": "corners: \\[dLiq\\.corner\\(win\\.dRect, radius\\),",
+   "with": "corners: [Tk.notch ? -1 : dLiq.corner(win.dRect, radius),"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): мышь: остров",
+   "find": "Region \\{ intersection: Intersection\\.Subtract; x: win\\.dx; y: win\\.ay; width: win\\.dVis \\&\\& !win\\.modal \\? win\\.dw : 0; height: win\\.dVis \\? Math\\.max\\(0, win\\.dy \\+ win\\.dh \\- win\\.ay\\) : 0 \\}\\n",
+   "with": "Region { intersection: Intersection.Subtract; x: win.dx; y: win.ay; width: win.dVis && !Tk.notch && !win.modal ? win.dw : 0; height: win.dVis ? Math.max(0, win.dy + win.dh - win.ay) : 0 }\n      Region { intersection: Intersection.Subtract; x: win.isleRect ? win.isleRect[0] : 0; y: 0; width: win.isleRect && !win.modal ? win.isleRect[2] : 0; height: win.isleRect ? Math.max(0, win.isleRect[1] + win.isleRect[3]) : 0 }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): стекло: остров и док — не открытая панель",
+   "find": "readonly property bool anyDrawer: !!\\(dRect \\|\\|",
+   "with": "readonly property bool anyDrawer: Tk.notch ? !!(dVis || lRect || sRect || pRect || nRect || uRect || sbRect || oRect || cpRect || controlDrawer.colRect) : !!(dRect ||"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): дашборд открывают щелчком по острову",
+   "find": "const showDash = scope\\.cfg\\.dashboard\\.showOnHover \\&\\& inTopDash\\(x, y\\)\\n",
+   "with": "const showDash = (Tk.notch ? scope.dashboard : scope.cfg.dashboard.showOnHover) && inTopDash(x, y)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): дашборд проявляется в растущем острове",
+   "find": "\\(1 \\- win\\.dOff\\) \\* dMorph\\.fade \\* morphSw\\.gate\\(\"dashboard\"\\)",
+   "with": "(Tk.notch ? Math.max(0, Math.min(1, (win.isleOpen - 0.45) / 0.5)) : 1 - win.dOff) * dMorph.fade * morphSw.gate(\"dashboard\")"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): дашборд проявляется в растущем острове",
+   "find": "xScale: dLiq\\.contentScale\\[0\\]; yScale: dLiq\\.contentScale\\[1\\] \\},\\n            Scale \\{ origin\\.x: win\\.dw / 2; origin\\.y: win\\.dh / 2;",
+   "with": "xScale: Tk.notch ? 0.8 + 0.2 * Math.min(1, win.isleOpen) : dLiq.contentScale[0]; yScale: Tk.notch ? xScale : dLiq.contentScale[1] },\n            Scale { origin.x: win.dw / 2; origin.y: win.dh / 2;"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): содержимое острова",
+   "find": "      // \\-\\-\\-\\- dashboard\\n      Loader \\{\\n        id: dashLoader\\n",
+   "with": "      // ---- caelestia: остров варианта Notch\n      Island {\n        id: island\n        visible: Tk.notch && opacity > 0\n        enabled: visible && !covered\n        opacity: Math.max(0, 1 - win.isleOpen * 3) * (1 - win.fs)\n        x: win.isleRect ? win.isleRect[0] : 0\n        y: win.isleRect ? win.isleRect[1] : 0\n        width: win.isleRect ? win.isleRect[2] : implicitWidth\n        height: win.isleRect ? win.isleRect[3] : implicitHeight\n        clip: true\n        scope: screenScope\n        covered: scope.dashboard || win.isleOpen > 0.3\n        HoverHandler { onHoveredChanged: island.hovered = hovered }\n      }\n\n      // ---- dashboard\n      Loader {\n        id: dashLoader\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Notch (остров и док): док: длина по содержимому",
+   "find": "  readonly property real gap: Tk\\.spacing\\.medium\\n",
+   "with": "  readonly property real gap: Tk.spacing.medium\n  // caelestia: док (вариант Notch) — бар снизу длиной в своё содержимое; координаты остаются экранными, сужается колонка\n  readonly property bool dock: Tk.notch && edge === \"bottom\"\n  readonly property real dockPad: Tk.padding.extraLarge\n  readonly property int dockBoxes: [startBox, centerBox, endBox].filter(b => b.visible).length\n  readonly property real dockLen: Math.min(width, 2 * Math.round((sNat + cNat + eNat + dockGap * Math.max(0, dockBoxes - 1)) / 2 + dockPad))\n  readonly property real dockGap: Tk.spacing.extraLarge\n  // Под курсором док растёт только вправо: иначе раскрывшийся виджет уезжает из-под курсора, закрывается, и так по кругу\n  property bool dockHeld: false\n  readonly property real dockWant: Math.round((width - dockLen) / 2)\n  property real dockLeft: 0\n  onDockWantChanged: if (!dockHeld || dockLeft + dockLen > width) dockLeft = dockWant\n  onDockHeldChanged: if (!dockHeld) dockLeft = dockWant\n  Behavior on dockLeft { enabled: root.dock && !root.dockHeld; Anim { type: \"fastSpatial\" } }\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Notch (остров и док): док: поля колонки",
+   "find": "anchors\\.leftMargin: root\\.vertical \\? 0 : root\\.vPadding\\n    anchors\\.rightMargin: root\\.vertical \\? 0 : root\\.vPadding\\n",
+   "with": "anchors.leftMargin: root.vertical ? 0 : root.dock ? root.dockLeft + root.dockPad : root.vPadding\n    anchors.rightMargin: root.vertical ? 0 : root.dock ? root.width - root.dockLeft - root.dockLen + root.dockPad : root.vPadding\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Notch (остров и док): док: место считаем по всему краю",
+   "find": "readonly property real flexRoom: alen\\(col\\) \\- fixedLen \\- titleMin",
+   "with": "readonly property real flexRoom: (dock ? width * 0.86 : alen(col)) - fixedLen - titleMin"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Notch (остров и док): док: приложения посередине, заголовка окна нет (раскладку пользователя не меняем)",
+   "find": "  readonly property var shownLayout: \\{\\n    const hid = Array\\.from\\(cfg\\.layout\\.hidden \\|\\| \\[\\]\\)\\n    if \\(!hid\\.length\\) return layout\\n    const keep = list => list\\.filter\\(id => hid\\.indexOf\\(id\\) < 0\\)\\n",
+   "with": "  readonly property var shownLayout: {\n    const hid = Array.from(cfg.layout.hidden || [])\n    if (dock) {\n      const rest = list => list.filter(id => hid.indexOf(id) < 0 && id !== \"apps\" && id !== \"activeWindow\")\n      return Object.assign({}, layout, { start: rest(layout.start), center: rest(layout.center).concat([\"apps\"]), end: rest(layout.end), drawer: rest(layout.drawer) })\n    }\n    if (!hid.length) return layout\n    const keep = list => list.filter(id => hid.indexOf(id) < 0)\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Notch (остров и док): док: заголовка окна нет",
+   "find": "readonly property string titleIn: BarLayout\\.flexSection\\(layout, cfg\\.activeWindow\\.enabled\\)",
+   "with": "readonly property string titleIn: dock ? \"\" : BarLayout.flexSection(layout, cfg.activeWindow.enabled)"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Notch (остров и док): док: курсор над ним",
+   "find": "^  function hoverAt\\(a, onBar\\) \\{\\n",
+   "with": "  function hoverAt(a, onBar) {\n    dockHeld = dock && onBar && a >= dockLeft && a <= dockLeft + dockLen\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Notch (остров и док): док: курсор ушёл за край поверхности",
+   "find": "        interval: 350\\n        repeat: true\\n        running: bar\\.groupsExpanded\\n",
+   "with": "        interval: bar.groupsExpanded ? 350 : 1000\n        repeat: true\n        running: bar.groupsExpanded || bar.dockHeld\n"
+  },
+  {
+   "file": "qmldir",
+   "why": "вариант Zen (стол): новый тип",
+   "find": "^Island 1\\.0 ",
+   "with": "ZenScene 1.0 modules/background/ZenScene.qml\nIsland 1.0 "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Zen (стол): часы за объектом обоев и строка песни",
+   "find": "^  // The lock card drawn above the session lock",
+   "with": "  // caelestia: стол варианта Zen\n  LazyLoader {\n    active: Tk.zen && scope.desktopHere\n    ZenScene { screen: scope.screen }\n  }\n\n  // The lock card drawn above the session lock"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Notch, Zen): углы экрана не скругляем, пока бар спрятан",
+   "find": "frameRadius: Tk\\.borderRounding \\* \\(1 - win\\.fs\\)\\n",
+   "with": "frameRadius: Tk.borderRounding * (1 - win.fs) * (win.dock ? 0 : Tk.border > 0 ? 1 : win.barProg)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "рамка тоньше 2 px (Notch, Zen, Slate): по краям остаётся полоска 2 px для наведения — выезжающий бар, дашборд, OSD",
+   "find": "      x: win\\.fs >= 1 \\|\\| win\\.modal \\? 0 : win\\.ax\\n      y: win\\.fs >= 1 \\|\\| win\\.modal \\? 0 : win\\.ay\\n      width: win\\.fs >= 1 \\|\\| win\\.modal \\? win\\.width : win\\.aw\\n      height: win\\.fs >= 1 \\|\\| win\\.modal \\? win\\.height : win\\.ah\\n",
+   "with": "      // caelestia: рамка тоньше 2 px — край всё равно ловит наведение\n      readonly property int l: Math.max(2, win.ax)\n      readonly property int t: Tk.notch ? win.ay : Math.max(2, win.ay)\n      x: win.fs >= 1 || win.modal ? 0 : l\n      y: win.fs >= 1 || win.modal ? 0 : t\n      width: win.fs >= 1 || win.modal ? win.width : Math.min(win.width - 2, win.ax + win.aw) - l\n      height: win.fs >= 1 || win.modal ? win.height : Math.min(win.height - 2, win.ay + win.ah) - t\n"
+  },
+  {
+   "file": "core/Glass.qml",
+   "why": "светлая схема: тёмный текст на стекле поверх тёмных обоев не читался — тело плотнее и молочнее",
+   "find": "^  readonly property real opacity: Math\\.max\\(0\\.3, Math\\.min\\(1, cfg\\.opacity\\)\\)\\n",
+   "with": "  // caelestia: в светлой схеме стекло плотнее — тёмный текст должен читаться и поверх тёмных обоев\n  readonly property real opacity: {\n    const o = Math.max(0.3, Math.min(1, cfg.opacity))\n    return Colours.light ? o + (1 - o) * 0.64 : o\n  }\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "светлая схема: тонировка умножением светлее фон не делает — светлое стекло кладём поверх",
+   "find": "^        vec3 glassCol = vivid \\* mix\\(vec3\\(1\\.0\\), tone, tint\\);\\n",
+   "with": "        vec3 glassCol = vivid * mix(vec3(1.0), tone, tint);\n        // caelestia: светлый тон умножением не осветлить — тёмный текст терялся на тёмных обоях\n        float pale = smoothstep(0.5, 0.85, dot(tone, vec3(0.299, 0.587, 0.114)));\n        glassCol = mix(glassCol, tone, pale * glassA.y * 0.85);\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "горизонтальный бар: раскрытые индикаторы шире бара становились label, длина «свёрнуто» не считалась, и слот без конца раскрывался и сворачивался (GPU 40–99 % в покое)",
+   "find": "^    if \\(naturalHeight <= logicalBreadth \\+ 0\\.5 && naturalWidth <= logicalBreadth \\+ 0\\.5\\) return \\\"icon\\\"\\n",
+   "with": "    // caelestia: ряд индикаторов — всегда icon, как в вертикальном баре: иначе, раскрывшись, он не может свернуться\n    if (indicatorHost && naturalHeight <= logicalBreadth + 0.5) return \"icon\"\n    if (naturalHeight <= logicalBreadth + 0.5 && naturalWidth <= logicalBreadth + 0.5) return \"icon\"\n"
   }
  ],
  "i18n": {
@@ -823,7 +1069,8 @@
   }
  },
  "qsb": [
-  "shaders/blob.frag"
+  "shaders/blob.frag",
+  "shaders/zenclock.frag"
  ],
  "everywhere": [
   {
@@ -835,6 +1082,44 @@
    "find": "(?m)(?<![.\\w])(color: [^\\n]*?)Colours\\.m3outline\\b",
    "with": "\\1Colours.m3subtext",
    "min": 40
+  },
+  {
+   "in": [
+    "modules/",
+    "components/"
+   ],
+   "find": "(radius: |Radius: | : )height / 2(?=;|\\n)",
+   "with": "\\1Tk.pill(height)",
+   "min": 40,
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): пилюли — Tk.pill"
+  },
+  {
+   "in": [
+    "modules/bar/"
+   ],
+   "find": "\\bradius: \\(((?:\\w+\\.)*vertical \\? (?:list\\.)?width : (?:list\\.)?height)\\) / 2",
+   "with": "radius: Tk.pill(\\1)",
+   "min": 7,
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): пилюли бара — Tk.pill"
+  },
+  {
+   "in": [
+    "modules/bar/"
+   ],
+   "find": "\\bradius: (Math\\.min\\(width, height\\)|Tk\\.barInner) / 2",
+   "with": "radius: Tk.pill(\\1)",
+   "min": 6,
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): пилюли бара — Tk.pill"
+  },
+  {
+   "in": [
+    "modules/",
+    "components/"
+   ],
+   "find": "((?:Radius: (?:\\w+ (?:=== [^?\\n]+)?\\? )?))(root\\.)?height / 2\\b(?! [*-])",
+   "with": "\\1Tk.pill(\\2height)",
+   "min": 8,
+   "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): пилюли — Tk.pill"
   }
  ]
 }

@@ -145,7 +145,7 @@ Item {
       clip: true
       Behavior on x { Anim {} }
       Behavior on width { Anim {} }
-      Rectangle { width: parent.width; height: parent.height * 2; radius: height / 2; color: Colours.m3primary }
+      Rectangle { width: parent.width; height: parent.height * 2; radius: Tk.pill(height); color: Colours.m3primary }
     }
     Rectangle {
       y: indicator.y + indicator.height
@@ -479,7 +479,7 @@ Item {
         StateLayer {
           id: monthState
           color: Colours.m3primary
-          radius: pressed ? Tk.rounding.small : height / 2
+          radius: pressed ? Tk.rounding.small : Tk.pill(height)
           disabled: calRoot.isCurrent
           onClicked: calRoot.shown = new Date(clock.date.getFullYear(), clock.date.getMonth(), 1)
           Behavior on radius { Anim { type: "effects" } }

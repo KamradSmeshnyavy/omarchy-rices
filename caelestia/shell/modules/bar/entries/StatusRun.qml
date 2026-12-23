@@ -44,7 +44,7 @@ Rectangle {
   Behavior on padEnd { Anim {} }
   implicitWidth: bar.vertical ? Tk.barInner : statusCol.implicitWidth + padStart + padEnd
   implicitHeight: bar.vertical ? statusCol.implicitHeight + padStart + padEnd : Tk.barInner
-  radius: (bar.vertical ? width : height) / 2
+  radius: Tk.pill(bar.vertical ? width : height)
   color: joinBefore || joinAfter ? "transparent" : Colours.m3surfaceContainer
   clip: true
   Behavior on implicitHeight { enabled: bar.vertical; Anim {} }

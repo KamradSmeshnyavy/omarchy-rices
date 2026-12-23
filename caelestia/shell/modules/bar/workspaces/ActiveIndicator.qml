@@ -49,7 +49,7 @@ Rectangle {
   y: vertical ? list.y + start : list.y
   width: vertical ? list.width : Math.max(0, end - start)
   height: vertical ? Math.max(0, end - start) : list.height
-  radius: (vertical ? list.width : list.height) / 2
+  radius: Tk.pill(vertical ? list.width : list.height)
   color: Colours.m3primary
   clip: true
 

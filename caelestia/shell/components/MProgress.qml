@@ -18,7 +18,7 @@ Item {
     id: fill
     width: Math.max(height, (root.width - Tk.spacing.extraSmall) * root.shown)
     height: root.height
-    radius: height / 2
+    radius: Tk.pill(height)
     color: root.fgColour
   }
   Rectangle {
@@ -26,7 +26,7 @@ Item {
     anchors.leftMargin: Tk.spacing.extraSmall
     anchors.right: parent.right
     height: root.height
-    radius: height / 2
+    radius: Tk.pill(height)
     color: root.bgColour
     visible: width > height
   }

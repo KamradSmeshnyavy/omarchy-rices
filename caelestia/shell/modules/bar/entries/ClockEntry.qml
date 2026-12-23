@@ -19,7 +19,7 @@ Rectangle {
   readonly property real pad: bar.cfg.clock.background ? Tk.padding.medium : Tk.padding.extraSmall
   implicitWidth: bar.vertical ? Tk.barInner : clockRow.implicitWidth + pad * 2
   implicitHeight: bar.vertical ? clockCol.implicitHeight + pad * 2 : Tk.barInner
-  radius: (bar.vertical ? width : height) / 2
+  radius: Tk.pill(bar.vertical ? width : height)
   color: bar.cfg.clock.background ? Colours.m3surfaceContainer : "transparent"
   readonly property bool h12: Sys.h12
   MouseArea {

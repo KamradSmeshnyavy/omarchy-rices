@@ -104,6 +104,15 @@ QtObject {
   }
   function setTheme(id) { if (id && id !== theme) Wallpapers.setTheme(id) }
 
+  // ------------------------------------------------------------ вариант
+  // Пресет варианта применяет Customizer: и оболочка, и отступы окон; тема, обои и шрифты остаются.
+  readonly property string variant: Config.o.look.variant
+  readonly property string customizer: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.customizer/backend/run.py"
+  function setVariant(id) {
+    if (id === variant) return
+    Quickshell.execDetached(["/usr/bin/python3", "-I", customizer, "apply", "variant", "Caelestia" + (id === "classic" ? "" : "-" + id[0].toUpperCase() + id.slice(1))])
+  }
+
   // ------------------------------------------------------- режим чтения
   readonly property string readingScript: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.customizer/scripts/reading-mode.sh"
   property Process readingRead: Process {

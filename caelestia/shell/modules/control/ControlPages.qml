@@ -489,6 +489,12 @@ QtObject {
         current: ControlService.themeNow ? ControlService.themeNow.mode : Colours.light ? "light" : "dark"
         onPicked: id => { if (id !== current) ControlService.setTheme(ControlService.themePair) }
       }
+      ControlHead { text: Tr.t("Variant", "ControlPages") }
+      ControlSegments {
+        model: [{ id: "classic", name: Tr.t("Classic", "ControlPages") }, { id: "glass", name: Tr.t("Glass", "ControlPages") }, { id: "notch", name: "Notch" }, { id: "zen", name: "Zen" }, { id: "slate", name: "Slate" }]
+        current: ControlService.variant
+        onPicked: id => ControlService.setVariant(id)
+      }
       ControlHead {
         text: Tr.t("Theme") + " · " + (lk.hoverName || (ControlService.themeNow ? ControlService.themeNow.name : ControlService.theme))
       }
@@ -508,7 +514,7 @@ QtObject {
             property string navKey: modelData.id
             width: grid.cell
             height: grid.cell
-            radius: now ? Tk.rounding.medium : height / 2
+            radius: now ? Tk.rounding.medium : Tk.pill(height)
             color: modelData.bg
             border.width: now ? 3 : 1
             border.color: now ? Colours.m3primary : Colours.m3outlineVariant

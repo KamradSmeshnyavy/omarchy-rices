@@ -56,7 +56,7 @@ Rectangle {
       visible: root.icon !== ""
       implicitWidth: Tk.px(36)
       implicitHeight: implicitWidth
-      radius: root.active || (root.toggle && root.checked) ? Tk.rounding.medium : height / 2
+      radius: root.active || (root.toggle && root.checked) ? Tk.rounding.medium : Tk.pill(height)
       color: root.active || (root.toggle && root.checked) ? Colours.m3primary : Colours.m3surfaceContainerHighest
       Behavior on radius { Anim { type: "fastSpatial" } }
       Behavior on color { CAnim {} }

@@ -149,7 +149,7 @@ ColumnLayout {
             Rectangle { x: 30 * card.u; anchors.verticalCenter: parent.verticalCenter; width: 60 * card.u; height: width; radius: width / 2; color: Colours.m3secondary } }
           Rectangle { width: 340 * card.u; height: 120 * card.u; radius: 28 * card.u; color: Colours.m3surfaceContainer
             Rectangle { x: 20 * card.u; y: 16 * card.u; width: 46 * card.u; height: width; radius: 12 * card.u; color: Colours.m3primaryContainer }
-            Rectangle { x: 90 * card.u; y: 20 * card.u; width: 120 * card.u; height: 32 * card.u; radius: height / 2; color: Colours.m3secondaryContainer } }
+            Rectangle { x: 90 * card.u; y: 20 * card.u; width: 120 * card.u; height: 32 * card.u; radius: Tk.pill(height); color: Colours.m3secondaryContainer } }
           Rectangle { width: 170 * card.u; height: 250 * card.u; radius: 56 * card.u; color: Colours.m3surfaceContainer
             Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 20 * card.u; width: 120 * card.u; height: width; radius: width / 2; color: Colours.m3surfaceContainerHigh; border.width: 5 * card.u; border.color: Colours.m3primary } }
         }

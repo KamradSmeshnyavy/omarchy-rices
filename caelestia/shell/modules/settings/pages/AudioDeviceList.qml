@@ -43,7 +43,7 @@ ItemList {
       Rectangle {
         implicitWidth: implicitHeight
         implicitHeight: devIcon.implicitHeight + Tk.padding.small * 2
-        radius: height / 2
+        radius: Tk.pill(height)
         color: device.active ? Colours.m3primary : Colours.m3secondaryContainer
         Behavior on color { CAnim {} }
         MIcon {

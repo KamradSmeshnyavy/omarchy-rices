@@ -66,7 +66,7 @@ PanelWindow {
       Rectangle {
         Layout.fillWidth: true
         implicitHeight: Tk.px(4)
-        radius: height / 2
+        radius: Tk.pill(height)
         color: Colours.m3surfaceContainerHighest
         Rectangle {
           width: parent.width * Math.min(1, DisplayService.seconds / 30)

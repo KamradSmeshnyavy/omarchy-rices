@@ -232,7 +232,7 @@ ColumnLayout {
     function focusInput() { input.forceActiveFocus() }
 
     implicitHeight: Tk.px(40)
-    radius: height / 2
+    radius: Tk.pill(height)
     color: Colours.m3surfaceContainerHighest
     border.width: input.activeFocus ? 2 : 0
     border.color: Colours.m3primary
@@ -273,7 +273,7 @@ ColumnLayout {
     signal clicked()
     implicitWidth: tbLabel.implicitWidth + Tk.padding.large * 2
     implicitHeight: tbLabel.implicitHeight + Tk.padding.small * 2
-    radius: height / 2
+    radius: Tk.pill(height)
     color: disabled ? Qt.alpha(Colours.m3onSurface, filled ? 0.1 : 0) : filled ? Colours.m3primary : "transparent"
     Behavior on color { CAnim {} }
     StateLayer { disabled: tb.disabled; color: tb.filled ? Colours.m3onPrimary : Colours.m3primary; onClicked: tb.clicked() }

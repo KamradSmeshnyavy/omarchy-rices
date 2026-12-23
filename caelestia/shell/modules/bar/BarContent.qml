@@ -31,6 +31,19 @@ Item {
   readonly property int vPadding: Tk.padding.large
   readonly property var cfg: Config.o.bar
   readonly property real gap: Tk.spacing.medium
+  // caelestia: док (вариант Notch) — бар снизу длиной в своё содержимое; координаты остаются экранными, сужается колонка
+  readonly property bool dock: Tk.notch && edge === "bottom"
+  readonly property real dockPad: Tk.padding.extraLarge
+  readonly property int dockBoxes: [startBox, centerBox, endBox].filter(b => b.visible).length
+  readonly property real dockLen: Math.min(width, 2 * Math.round((sNat + cNat + eNat + dockGap * Math.max(0, dockBoxes - 1)) / 2 + dockPad))
+  readonly property real dockGap: Tk.spacing.extraLarge
+  // Под курсором док растёт только вправо: иначе раскрывшийся виджет уезжает из-под курсора, закрывается, и так по кругу
+  property bool dockHeld: false
+  readonly property real dockWant: Math.round((width - dockLen) / 2)
+  property real dockLeft: 0
+  onDockWantChanged: if (!dockHeld || dockLeft + dockLen > width) dockLeft = dockWant
+  onDockHeldChanged: if (!dockHeld) dockLeft = dockWant
+  Behavior on dockLeft { enabled: root.dock && !root.dockHeld; Anim { type: "fastSpatial" } }
 
   // "Along" is the bar's own axis: a height on a column, a width on a row.
   // Nothing below measures a bar item in x or y without going through these.
@@ -60,6 +73,10 @@ Item {
   // placed, so the plugin pill doesn't pick it up.
   readonly property var shownLayout: {
     const hid = Array.from(cfg.layout.hidden || [])
+    if (dock) {
+      const rest = list => list.filter(id => hid.indexOf(id) < 0 && id !== "apps" && id !== "activeWindow")
+      return Object.assign({}, layout, { start: rest(layout.start), center: rest(layout.center).concat(["apps"]), end: rest(layout.end), drawer: rest(layout.drawer) })
+    }
     if (!hid.length) return layout
     const keep = list => list.filter(id => hid.indexOf(id) < 0)
     return Object.assign({}, layout, { start: keep(layout.start), center: keep(layout.center), end: keep(layout.end), drawer: keep(layout.drawer) })
@@ -107,7 +124,7 @@ Item {
   onRenderedChanged: Qt.callLater(updateSegs)
   Component.onCompleted: updateSegs()
   // The section whose free space the window title takes ("" while it is off).
-  readonly property string titleIn: BarLayout.flexSection(layout, cfg.activeWindow.enabled)
+  readonly property string titleIn: dock ? "" : BarLayout.flexSection(layout, cfg.activeWindow.enabled)
 
   // Entries register as they are created. The items there is only one of are
   // also looked up by id; layoutGen re-runs whatever depends on the set.
@@ -186,7 +203,7 @@ Item {
     const boxes = [startBox, centerBox, endBox].filter(b => b.visible).length
     return len + gap * Math.max(0, n - boxes) + gap * Math.max(0, boxes - 1)
   }
-  readonly property real flexRoom: alen(col) - fixedLen - titleMin
+  readonly property real flexRoom: (dock ? width * 0.86 : alen(col)) - fixedLen - titleMin
   readonly property real flexMin: (trayE && trayE.visible ? trayE.collapsedLen : 0) + (pluginsE && pluginsE.visible ? pluginsE.pill.minLen : 0)
   // Both worked out whether or not they are shown, so hiding one can't
   // bring it straight back.
@@ -379,7 +396,7 @@ Item {
     y: root.vertical ? start : Math.round((root.height - height) / 2)
     width: root.vertical ? Tk.barInner : Math.max(0, end - start)
     height: root.vertical ? Math.max(0, end - start) : Tk.barInner
-    radius: Tk.barInner / 2
+    radius: Tk.pill(Tk.barInner)
     color: Qt.alpha(Colours.m3primary, 0.14)
     border.width: 2
     border.color: Colours.m3primary
@@ -420,6 +437,7 @@ Item {
   readonly property bool groupsExpanded: (!!trayE && trayE.expanded) || (!!pluginsE && pluginsE.expanded) || drawerOpen
 
   function hoverAt(a, onBar) {
+    dockHeld = dock && onBar && a >= dockLeft && a <= dockLeft + dockLen
     for (const e of entries())
       if (typeof e.hoverAt === "function") e.hoverAt(a, onBar)
   }
@@ -666,7 +684,7 @@ Item {
         y: box.y + (root.vertical ? first.y : Math.round((box.height - height) / 2))
         width: root.vertical ? Tk.barInner : last.x + last.width - first.x
         height: root.vertical ? last.y + last.height - first.y : Tk.barInner
-        radius: (root.vertical ? width : height) / 2
+        radius: Tk.pill(root.vertical ? width : height)
         color: Colours.m3surfaceContainer
         visible: box.visible
       }
@@ -674,8 +692,8 @@ Item {
     // Padded at its two ends along the bar.
     anchors.topMargin: root.vertical ? root.vPadding : 0
     anchors.bottomMargin: root.vertical ? root.vPadding : 0
-    anchors.leftMargin: root.vertical ? 0 : root.vPadding
-    anchors.rightMargin: root.vertical ? 0 : root.vPadding
+    anchors.leftMargin: root.vertical ? 0 : root.dock ? root.dockLeft + root.dockPad : root.vPadding
+    anchors.rightMargin: root.vertical ? 0 : root.dock ? root.width - root.dockLeft - root.dockLen + root.dockPad : root.vPadding
 
     Section {
       id: startBox

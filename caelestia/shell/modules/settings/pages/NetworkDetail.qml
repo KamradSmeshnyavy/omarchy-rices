@@ -45,7 +45,7 @@ ColumnLayout {
     Rectangle {
       implicitWidth: implicitHeight
       implicitHeight: headIcon.implicitHeight + Tk.padding.medium * 2
-      radius: height / 2
+      radius: Tk.pill(height)
       color: root.isActive ? Colours.m3primaryContainer : Colours.m3surfaceContainerHighest
       MIcon {
         id: headIcon

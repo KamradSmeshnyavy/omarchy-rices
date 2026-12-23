@@ -11,7 +11,7 @@ Rectangle {
   signal clicked()
   implicitWidth: pr.implicitWidth + Tk.padding.large * 2
   implicitHeight: pr.implicitHeight + Tk.padding.small * 2
-  radius: ps.pressed ? Tk.rounding.small : height / 2
+  radius: ps.pressed ? Tk.rounding.small : Tk.pill(height)
   color: filled ? Colours.m3primary : Colours.m3secondaryContainer
   Behavior on radius { Anim { type: "fastSpatial" } }
   StateLayer { id: ps; color: p.filled ? Colours.m3onPrimary : Colours.m3onSecondaryContainer; onClicked: p.clicked() }

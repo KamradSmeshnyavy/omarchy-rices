@@ -32,7 +32,7 @@ Item {
   Rectangle {
     id: track
     anchors.fill: parent
-    radius: height / 2
+    radius: Tk.pill(height)
     color: root.disabled ? (root.checked ? Qt.alpha(Colours.m3onSurface, 0.12) : Qt.alpha(Colours.m3surfaceContainerHighest, 0.38))
       : root.checked ? Colours.m3primary : Colours.layer(Colours.palette.m3surfaceContainerHighest, root.cLayer)
     Behavior on color { CAnim {} }
@@ -54,7 +54,7 @@ Item {
       readonly property real nonAnimWidth: root.pressed ? height * 1.2 : height
       width: nonAnimWidth
       height: parent.height - Tk.padding.extraSmall
-      radius: height / 2
+      radius: Tk.pill(height)
       anchors.verticalCenter: parent.verticalCenter
       x: root.checked ? parent.width - nonAnimWidth - Tk.padding.extraSmall / 2 : Tk.padding.extraSmall / 2
       color: root.disabled ? (root.checked ? Colours.m3surface : Qt.alpha(Colours.m3onSurface, 0.12))
@@ -110,7 +110,7 @@ Item {
     }
   }
 
-  FocusRing { target: root; innerRadius: root.height / 2; shown: root.focused }
+  FocusRing { target: root; innerRadius: Tk.pill(root.height); shown: root.focused }
 
   MouseArea {
     id: mouse

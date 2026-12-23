@@ -121,7 +121,7 @@
     "dddd, MMMM d": "dddd, d MMMM", "MMM d": "d MMM"
   },
   "files": {
-    "ControlPages": { "Display": "Экран", "Power": "Питание", "Look": "Вид", "Open": "Открытая", "Saved": "Сохранено", "Performance": "Производительность" },
+    "ControlPages": { "Variant": "Вариант", "Classic": "Classic", "Glass": "Glass", "Display": "Экран", "Power": "Питание", "Look": "Вид", "Open": "Открытая", "Saved": "Сохранено", "Performance": "Производительность" },
     "Sys": { "Clear": "Ясно" },
     "Dashboard": { "Performance": "Система" },
     "PerfTab": { "h ": " ч ", "m": " мин" },

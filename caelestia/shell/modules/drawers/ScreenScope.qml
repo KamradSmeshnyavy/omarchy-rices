@@ -471,7 +471,7 @@ Scope {
   }
   // What an edge reserves: the frame's border, or the bar's breadth on its own.
   function zoneFor(edge) {
-    return edge === barPos && cfg.bar.persistent && !barOff ? Tk.barWidth : Tk.border
+    return edge === barPos && cfg.bar.persistent && !barOff ? Tk.barWidth : edge === "top" && Tk.notch ? island.restHeight : Tk.border
   }
   Reserve { anchors.left: true; exclusiveZone: scope.zoneFor("left") }
   Reserve { anchors.top: true; exclusiveZone: scope.zoneFor("top") }
@@ -487,6 +487,12 @@ Scope {
       barPos: scope.barPos
       barZone: scope.zoneFor(scope.barPos)
     }
+  }
+
+  // caelestia: стол варианта Zen
+  LazyLoader {
+    active: Tk.zen && scope.desktopHere
+    ZenScene { screen: scope.screen }
   }
 
   // The lock card drawn above the session lock, and its closing after
@@ -522,7 +528,7 @@ Scope {
     // Kept up through the outro so the last toast can finish leaving. The
     // first half of the test is deliberately computed outside this window, so
     // a surface that was taken down can always bring itself back.
-    visible: NotifService.popupsEnabled && scope.toastsHere
+    visible: NotifService.popupsEnabled && scope.toastsHere && (!Tk.notch || scope.hasFullscreen)
       && ((NotifService.popups.length > 0 && !toastStack.suppressed) || toastStack.implicitHeight > 0)
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
@@ -737,7 +743,7 @@ Scope {
     // (Caelestia utilities/Wrapper.qml shouldBeActive).
     readonly property bool uOpen: scope.sidebar || (scope.utilities && !scope.session)
     // The OSD gives way to utilities (Caelestia osd/Wrapper.qml shouldBeActive).
-    readonly property bool osdOpen: scope.osd && scope.cfg.osd.enabled && !scope.utilities && !scope.control
+    readonly property bool osdOpen: !Tk.notch && scope.osd && scope.cfg.osd.enabled && !scope.utilities && !scope.control
     property real dOffC: dOpen ? 0 : 1
     property real lOffC: lOpen ? 0 : 1
     property real sOffC: sOpen ? 0 : 1
@@ -807,7 +813,20 @@ Scope {
     readonly property real dw: (dash && dash.implicitWidth) || Tk.px(854)
     readonly property real dh: dash ? dash.implicitHeight : 0
     readonly property real dx: ax + Math.round((aw - dw) / 2)
-    readonly property real dy: ay + (-dh - 5) * dS
+    readonly property real dy: ay + (Tk.notch ? 0 : (-dh - 5) * dS)
+    // caelestia: остров (вариант Notch) и док. Дашборд — тот же остров, развёрнутый: прямоугольник идёт от одного к другому.
+    property real isleW: island.implicitWidth
+    property real isleH: island.implicitHeight
+    Behavior on isleW { Anim { type: "fastSpatial" } }
+    Behavior on isleH { Anim { type: "fastSpatial" } }
+    readonly property real isleOpen: Math.max(0, 1 - dOff)
+    readonly property var isleRect: {
+      if (!Tk.notch || fs >= 1) return null
+      const p = dVis && dh > 0 ? isleOpen : 0, w = isleW + (dw - isleW) * p, h = isleH + (dh - isleH) * p
+      return [ax + (aw - w) / 2, ay - (h + 5) * fs, w, h]
+    }
+    readonly property bool dock: Tk.notch && scope.barPos === "bottom"
+    readonly property var dockRect: dock && bw > 0.5 ? [bar.dockLeft, height - bw, bar.dockLen, bw] : null
     // Launcher (bottom centre)
     readonly property real lw: launch ? launch.implicitWidth : 0
     property real lh: launch ? launch.implicitHeight : 0
@@ -1064,12 +1083,16 @@ Scope {
 
     mask: Region {
       // While settings are open the whole screen takes input (click outside closes).
-      x: win.fs >= 1 || win.modal ? 0 : win.ax
-      y: win.fs >= 1 || win.modal ? 0 : win.ay
-      width: win.fs >= 1 || win.modal ? win.width : win.aw
-      height: win.fs >= 1 || win.modal ? win.height : win.ah
+      // caelestia: рамка тоньше 2 px — край всё равно ловит наведение
+      readonly property int l: Math.max(2, win.ax)
+      readonly property int t: Tk.notch ? win.ay : Math.max(2, win.ay)
+      x: win.fs >= 1 || win.modal ? 0 : l
+      y: win.fs >= 1 || win.modal ? 0 : t
+      width: win.fs >= 1 || win.modal ? win.width : Math.min(win.width - 2, win.ax + win.aw) - l
+      height: win.fs >= 1 || win.modal ? win.height : Math.min(win.height - 2, win.ay + win.ah) - t
       intersection: win.modal ? Intersection.Combine : Intersection.Xor
-      Region { intersection: Intersection.Subtract; x: win.dx; y: win.ay; width: win.dVis && !win.modal ? win.dw : 0; height: win.dVis ? Math.max(0, win.dy + win.dh - win.ay) : 0 }
+      Region { intersection: Intersection.Subtract; x: win.dx; y: win.ay; width: win.dVis && !Tk.notch && !win.modal ? win.dw : 0; height: win.dVis ? Math.max(0, win.dy + win.dh - win.ay) : 0 }
+      Region { intersection: Intersection.Subtract; x: win.isleRect ? win.isleRect[0] : 0; y: 0; width: win.isleRect && !win.modal ? win.isleRect[2] : 0; height: win.isleRect ? Math.max(0, win.isleRect[1] + win.isleRect[3]) : 0 }
       Region { intersection: Intersection.Subtract; x: win.lx; y: win.ly; width: win.lVis && !win.modal ? win.lw : 0; height: win.lVis ? Math.max(0, win.ay + win.ah - win.ly) : 0 }
       Region { intersection: Intersection.Subtract; x: win.cpx; y: win.cpy; width: win.cpVis && !win.modal ? win.cpw : 0; height: win.cpVis ? Math.max(0, win.ay + win.ah - win.cpy) : 0 }
       Region { intersection: Intersection.Subtract; x: win.sMaskX; y: win.sy; width: win.sVis && !win.modal ? win.sMaskW : 0; height: win.sVis ? win.sh : 0 }
@@ -1226,7 +1249,7 @@ Scope {
       ey: scope.barVert ? from[1] + from[3] / 2 : (scope.barPos === "top" ? win.ay : win.ay + win.ah)
     }
     // The drawers' rects as drawn (r0..r9, see BlobSurface below).
-    readonly property var dRect: dVis ? morphSw.rect("dashboard", dLiq.rect([dx, dy, dw, dh])) : null
+    readonly property var dRect: Tk.notch ? isleRect : dVis ? morphSw.rect("dashboard", dLiq.rect([dx, dy, dw, dh])) : null
     readonly property var lRect: lVis ? morphSw.rect("launcher", lLiq.rect([lx, ly, lw, lh])) : null
     readonly property var sRect: sVis ? morphSw.rect("session", sLiq.rect([sx, sy, sw, sh])) : null
     readonly property var pRect: pVis && !pHandoff ? morphSw.rect("popout", pLiq.rect([prx, pry, prw, prh])) : null
@@ -1238,7 +1261,7 @@ Scope {
     readonly property var sbRect: sbVis ? morphSw.rect("sidebar", [scope.mirror ? sbx : sbx - sbOver, sbRectY, sbw + sbOver, sbRectH]) : null
     readonly property var oRect: oVis ? morphSw.rect("overview", oLiq.rect([ox, oy, ow, oh])) : null
     readonly property var cpRect: cpVis ? cpLiq.rect([cpx, cpy, cpw, cph]) : null
-    readonly property var osdRect: osdVis ? osdLiq.rect([osdX, osdY, osdW, osdH]) : null
+    readonly property var osdRect: Tk.notch ? dockRect : osdVis ? osdLiq.rect([osdX, osdY, osdW, osdH]) : null
 
     // Morph motion's panel switch (see morphChanged): the panel left, as it
     // is drawn now, and the panels a name stands for.
@@ -1263,7 +1286,7 @@ Scope {
 
     // What the glass's bevel bends (Glass.lens): the wallpaper and this
     // screen's windows, rebuilt; live only while a drawer is open.
-    readonly property bool anyDrawer: !!(dRect || lRect || sRect || pRect || nRect || uRect || sbRect || oRect || cpRect || osdRect || controlDrawer.colRect)
+    readonly property bool anyDrawer: Tk.notch ? !!(dVis || lRect || sRect || pRect || nRect || uRect || sbRect || oRect || cpRect || controlDrawer.colRect) : !!(dRect || lRect || sRect || pRect || nRect || uRect || sbRect || oRect || cpRect || osdRect || controlDrawer.colRect)
     Loader {
       id: glassBackdrop
       anchors.fill: parent
@@ -1301,7 +1324,14 @@ Scope {
       // shader renders into and MultiEffect then blurs; with shadows off
       // that whole round trip produced the same pixels the shader can write
       // straight to the window. Glass draws its own shadow: no effect then.
-      layer.enabled: (scope.cfg.appearance.shadow && !Glass.enabled) || Glass.nested
+      layer.enabled: !relayer && ((scope.cfg.appearance.shadow && !Glass.enabled) || Glass.nested)
+      // caelestia: сменили стекло на ходу — слой пересоздаётся: иначе он держит поля прежней тени и сжимает рамку
+      property bool relayer: false
+      Connections {
+        target: Glass
+        function onEnabledChanged() { glassBody.relayer = true; relayerDone.restart() }
+      }
+      Timer { id: relayerDone; interval: 32; onTriggered: { glassBody.layer.sourceRect = Qt.rect(0, 0, 0, 0); glassBody.relayer = false } }
       layer.effect: Glass.enabled ? null : shadowEffect
       property Component shadowEffect: MultiEffect {
         shadowEnabled: true
@@ -1311,8 +1341,8 @@ Scope {
 
       BlobSurface {
         anchors.fill: parent
-        hole: Qt.rect(win.ax, win.ay, win.aw, win.ah)
-        frameRadius: Tk.borderRounding * (1 - win.fs)
+        hole: win.dock ? Qt.rect(0, 0, win.width, win.height) : Qt.rect(win.ax, win.ay, win.aw, win.ah)
+        frameRadius: Tk.borderRounding * (1 - win.fs) * (win.dock ? 0 : Tk.border > 0 ? 1 : win.barProg)
         color: Qt.alpha(Colours.m3surface, 1)
         Behavior on color { CAnim {} }
         glassA: Glass.a
@@ -1343,10 +1373,10 @@ Scope {
         // Caelestia PR #2149 ContentWindow.qml: the popout's corners are
         // concentric with the cards inside it (card radius + popout padding);
         // detached (the window info panel) it keeps the drawers' radius.
-        readonly property real pRound: Tk.rounding.extraLarge + Tk.padding.large * (1 - Math.min(1, Math.max(0, win.pDet)))
+        readonly property real pRound: Tk.concentric(Tk.rounding.extraLarge, Tk.padding.large * (1 - Math.min(1, Math.max(0, win.pDet))))
         readonly property real pCornerLiq: pLiq.corner(win.pRect, pRound)
         readonly property real pCorner: pCornerLiq !== -1 ? pCornerLiq : pRound
-        corners: [dLiq.corner(win.dRect, radius), lLiq.corner(win.lRect, radius), sLiq.corner(win.sRect, radius),
+        corners: [Tk.notch ? -1 : dLiq.corner(win.dRect, radius), lLiq.corner(win.lRect, radius), sLiq.corner(win.sRect, radius),
           pCorner, nLiq.corner(win.nRect, radius),
           uRound >= 0 ? uRound : scope.flipV ? [-1, -1, jr, -1] : scope.mirror ? [jr, -1, -1, -1] : [-1, -1, -1, jr],
           scope.flipV ? [-1, -1, -1, jr] : scope.mirror ? [-1, jr, -1, -1] : [-1, -1, jr, -1],
@@ -1476,7 +1506,7 @@ Scope {
         }
         // Dashboard: hover the top edge.
         if (scope.cfg.dashboard.enabled) {
-          const showDash = scope.cfg.dashboard.showOnHover && inTopDash(x, y)
+          const showDash = (Tk.notch ? scope.dashboard : scope.cfg.dashboard.showOnHover) && inTopDash(x, y)
           if (!scope.dashShortcut) scope.dashboard = showDash
           // Caelestia hands a shortcut-opened dashboard to the pointer once it
           // hovers it -- which also takes the keyboard away. Not mid-way
@@ -1489,7 +1519,7 @@ Scope {
         // away (Caelestia Interactions.qml). Caelestia sets it on every move;
         // only a change of hover is acted on here, so moving over the bar
         // doesn't throw away the OSD a volume key has just shown.
-        if (scope.cfg.osd.enabled && win.sbOff >= 1) {
+        if (!Tk.notch && scope.cfg.osd.enabled && win.sbOff >= 1) {
           const showOsd = inOsd(x, y)
           if (showOsd !== scope.osdHovered) {
             scope.osdHovered = showOsd
@@ -1535,9 +1565,9 @@ Scope {
       // Hyprland where the cursor is; Quickshell has no cursor API.
       Timer {
         id: pointerPoll
-        interval: 350
+        interval: bar.groupsExpanded ? 350 : 1000
         repeat: true
-        running: bar.groupsExpanded
+        running: bar.groupsExpanded || bar.dockHeld
         onTriggered: if (!cursorProc.running) cursorProc.running = true
       }
       Process {
@@ -1684,6 +1714,22 @@ Scope {
         onKeysWanted: drawerKeyItem.forceActiveFocus()
       }
 
+      // ---- caelestia: остров варианта Notch
+      Island {
+        id: island
+        visible: Tk.notch && opacity > 0
+        enabled: visible && !covered
+        opacity: Math.max(0, 1 - win.isleOpen * 3) * (1 - win.fs)
+        x: win.isleRect ? win.isleRect[0] : 0
+        y: win.isleRect ? win.isleRect[1] : 0
+        width: win.isleRect ? win.isleRect[2] : implicitWidth
+        height: win.isleRect ? win.isleRect[3] : implicitHeight
+        clip: true
+        scope: screenScope
+        covered: scope.dashboard || win.isleOpen > 0.3
+        HoverHandler { onHoveredChanged: island.hovered = hovered }
+      }
+
       // ---- dashboard
       Loader {
         id: dashLoader
@@ -1694,10 +1740,10 @@ Scope {
           width: win.dw
           height: win.dh
           visible: win.dVis
-          opacity: dLiq.active ? dLiq.contentOpacity : (1 - win.dOff) * dMorph.fade * morphSw.gate("dashboard")
+          opacity: dLiq.active ? dLiq.contentOpacity : (Tk.notch ? Math.max(0, Math.min(1, (win.isleOpen - 0.45) / 0.5)) : 1 - win.dOff) * dMorph.fade * morphSw.gate("dashboard")
           transform: [
             Matrix4x4 { matrix: dashDeform.matrixAt(win.dw / 2, win.dh / 2) },
-            Scale { origin.x: win.dw / 2; origin.y: 0; xScale: dLiq.contentScale[0]; yScale: dLiq.contentScale[1] },
+            Scale { origin.x: win.dw / 2; origin.y: 0; xScale: Tk.notch ? 0.8 + 0.2 * Math.min(1, win.isleOpen) : dLiq.contentScale[0]; yScale: Tk.notch ? xScale : dLiq.contentScale[1] },
             Scale { origin.x: win.dw / 2; origin.y: win.dh / 2; xScale: dMorph.grow; yScale: dMorph.grow },
             Translate { x: morphSw.shiftX("dashboard", win.morphFinal("dashboard")); y: dMorph.rise + morphSw.shiftY("dashboard", win.morphFinal("dashboard")) }
           ]

@@ -103,8 +103,8 @@ Item {
   readonly property var secBody: place(mix(tileA - tile / 2, secA), colC + colT - secTuck, mix(tile, secL), secTuck + secT * Math.max(0, grow))
   readonly property var colRect: colVis ? liq.rect(colBody) : null
   readonly property var secRect: secVis ? secBody : null
-  readonly property real colRadius: Tk.rounding.large + pad
-  readonly property real secRadius: Tk.rounding.largeIncreased + pad
+  readonly property real colRadius: Tk.concentric(Tk.rounding.large, pad)
+  readonly property real secRadius: Tk.concentric(Tk.rounding.largeIncreased, pad)
   readonly property alias colVec: colDeform.vec
   readonly property alias secVec: secDeform.vec
   BlobDeform { id: colDeform; extra: liq.neck; amount: 0.1; cx: root.colBody[0] + root.colBody[2] / 2; cy: root.colBody[1] + root.colBody[3] / 2 }

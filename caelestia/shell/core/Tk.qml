@@ -30,6 +30,9 @@ QtObject {
   function clamp(v, lo, hi) { return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : 1 }
   // A size with no Caelestia token, at the UI scale.
   function px(n) { return Math.round(n * uiScale) }
+  // caelestia: радиус пилюли высотой h — половина высоты, а при скруглении меньше 1 меньше (Slate: прямые углы)
+  function pill(h) { return h / 2 * Math.min(1, clamp(scaleCfg.rounding, 0, 4)) }
+  function concentric(r, pad) { return r > 0 ? r + pad : 0 }
   function font(n) { return Math.max(1, Math.round(n * fontScale)) }
   // Caelestia's padding and spacing are all multiples of 4, so at 1x every
   // sum, half and centring offset lands on a whole pixel. Rounded one by one
@@ -52,7 +55,7 @@ QtObject {
     readonly property int extraLarge: Math.round(28 * tk.roundScale)
     readonly property int extraLargeIncreased: Math.round(32 * tk.roundScale)
     readonly property int extraExtraLarge: Math.round(48 * tk.roundScale)
-    readonly property int full: 1000
+    readonly property int full: tk.scaleCfg.rounding > 0 ? 1000 : 0
   }
   readonly property QtObject spacing: QtObject {
     readonly property int extraSmall: tk.even(4, tk.spaceScale)
@@ -93,6 +96,9 @@ QtObject {
     readonly property int small: tk.iconPt(15)
   }
 
+  // caelestia: варианты, у которых свои части (остальные — только настройки)
+  readonly property bool notch: Config.o.look.variant === "notch"
+  readonly property bool zen: Config.o.look.variant === "zen"
   // Frame / bar (user-configurable)
   readonly property int border: Config.o.border.thickness
   // The frame's corner is a rounding, so it follows the rounding scale;
@@ -106,7 +112,7 @@ QtObject {
   // The edge the bar is on, set by Bar.qml from the host's resolved position.
   property string barEdge: "left"
   readonly property bool barVertical: barEdge === "left" || barEdge === "right"
-  readonly property int barInner: px(40)
+  readonly property int barInner: px(clamp(Config.o.bar.size, 24, 64))
   readonly property int barWidth: barInner + 2 * Math.max(padding.small, border)
 
   // Sizes

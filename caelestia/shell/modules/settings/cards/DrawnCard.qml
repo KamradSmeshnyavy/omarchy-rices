@@ -48,7 +48,7 @@ ConnectedRect {
             visible: root.chip !== ""
             implicitWidth: chipText.implicitWidth + Tk.padding.medium * 2
             implicitHeight: chipText.implicitHeight + Tk.padding.extraSmall * 2
-            radius: height / 2
+            radius: Tk.pill(height)
             color: root.active ? Colours.m3tertiaryContainer : "transparent"
             border.width: root.active ? 0 : 1
             border.color: Colours.m3outlineVariant

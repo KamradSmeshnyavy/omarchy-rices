@@ -394,7 +394,7 @@ Item {
     })[source] || { text: source, bg: Colours.m3surfaceContainerHigh, fg: Colours.m3onSurface }
     implicitWidth: chipText.implicitWidth + Tk.padding.small * 2
     implicitHeight: chipText.implicitHeight + Tk.padding.extraSmall / 2
-    radius: height / 2
+    radius: Tk.pill(height)
     color: look.bg
     MText {
       id: chipText

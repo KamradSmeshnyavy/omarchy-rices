@@ -115,7 +115,7 @@ Item {
 
     Rectangle {
       anchors.fill: parent
-      radius: Math.min(width, height) / 2
+      radius: Tk.pill(Math.min(width, height))
       gradient: Gradient {
         orientation: root.vertical ? Gradient.Vertical : Gradient.Horizontal
         GradientStop { position: 0; color: "transparent" }
@@ -130,7 +130,7 @@ Item {
       y: 0
       width: root.vertical ? parent.width : parent.width / 2
       height: root.vertical ? parent.height / 2 : parent.height
-      radius: Math.min(width, height) / 2
+      radius: Tk.pill(Math.min(width, height))
       opacity: root.scrollPos < -Tk.padding.extraSmall ? 0 : 1
       Behavior on opacity { Anim { type: "effects" } }
     }
@@ -139,7 +139,7 @@ Item {
       y: root.vertical ? parent.height - height : 0
       width: root.vertical ? parent.width : parent.width / 2
       height: root.vertical ? parent.height / 2 : parent.height
-      radius: Math.min(width, height) / 2
+      radius: Tk.pill(Math.min(width, height))
       opacity: root.scrollPos > -root.maxScroll + Tk.padding.extraSmall ? 0 : 1
       Behavior on opacity { Anim { type: "effects" } }
     }

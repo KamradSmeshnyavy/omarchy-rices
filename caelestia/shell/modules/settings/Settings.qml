@@ -158,7 +158,7 @@ Item {
     Rectangle {
       Layout.fillWidth: true
       implicitHeight: searchField.implicitHeight + Tk.padding.large * 2
-      radius: height / 2
+      radius: Tk.pill(height)
       color: Colours.m3surfaceContainerLowest
       border.width: 1
       border.color: Colours.m3outlineVariant
@@ -272,7 +272,7 @@ Item {
                 Layout.topMargin: -1
                 Layout.bottomMargin: -1
                 implicitWidth: height
-                radius: height / 2
+                radius: Tk.pill(height)
                 color: item.current ? Colours.m3primary : Colours.m3secondaryContainer
                 Behavior on color { CAnim {} }
                 MIcon {

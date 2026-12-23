@@ -701,7 +701,7 @@ Item {
     anchors.bottomMargin: Math.max(0, root.padding - Tk.border)
     readonly property int vpad: Math.round((Tk.padding.medium + Tk.padding.large) / 2)
     height: search.implicitHeight + vpad * 2
-    radius: height / 2
+    radius: Tk.pill(height)
     color: Colours.m3surfaceContainer
 
     MIcon {

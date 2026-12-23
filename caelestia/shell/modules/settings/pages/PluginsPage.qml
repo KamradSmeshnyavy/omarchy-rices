@@ -231,7 +231,7 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.topMargin: Tk.spacing.small
     implicitHeight: search.implicitHeight + Tk.padding.medium * 2
-    radius: height / 2
+    radius: Tk.pill(height)
     color: Colours.m3surfaceContainerLowest
     border.width: 1
     border.color: Colours.m3outlineVariant

@@ -36,7 +36,7 @@ Item {
     Rectangle {
       implicitWidth: implicitHeight
       implicitHeight: icon.implicitHeight + Tk.padding.small * 2
-      radius: height / 2
+      radius: Tk.pill(height)
       color: root.connected ? Colours.m3primary : Colours.m3secondaryContainer
       Behavior on color { CAnim {} }
       MIcon {

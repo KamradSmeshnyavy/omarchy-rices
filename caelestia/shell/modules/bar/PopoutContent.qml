@@ -335,7 +335,7 @@ Item {
     Layout.fillWidth: true
     Layout.topMargin: Tk.spacing.medium
     implicitHeight: wbRow.implicitHeight + Tk.padding.extraSmall * 2
-    radius: wbState.pressed ? Tk.rounding.small : height / 2
+    radius: wbState.pressed ? Tk.rounding.small : Tk.pill(height)
     color: Colours.m3primaryContainer
     Behavior on radius { Anim { type: "effects" } }
     StateLayer { id: wbState; color: Colours.m3onPrimaryContainer; onClicked: wb.clicked() }
@@ -905,7 +905,7 @@ Item {
             Rectangle {
               implicitHeight: noBattIcon.implicitHeight + Tk.padding.small * 2
               implicitWidth: implicitHeight
-              radius: height / 2
+              radius: Tk.pill(height)
               color: Colours.m3secondaryContainer
               MIcon { id: noBattIcon; anchors.centerIn: parent; text: "power"; size: Tk.iconSize.medium; color: Colours.m3onSecondaryContainer }
             }
@@ -1060,7 +1060,7 @@ Item {
             readonly property bool shown: hasWatts || bat.charging
             implicitWidth: powerRow.implicitWidth + Tk.padding.small * 2
             implicitHeight: powerRow.implicitHeight + Tk.padding.extraSmall
-            radius: height / 2
+            radius: Tk.pill(height)
             color: Qt.alpha(bc.accentColour, 0.15)
             scale: shown ? 1 : 0
             opacity: shown ? 1 : 0
@@ -1124,8 +1124,8 @@ Item {
         property bool first
         property bool last
         readonly property bool active: PowerProfiles.profile === segment.profile
-        readonly property real outerRadius: height / 2
-        property real innerRadius: active ? height / 2 : Tk.rounding.small
+        readonly property real outerRadius: Tk.pill(height)
+        property real innerRadius: active ? Tk.pill(height) : Tk.rounding.small
 
         implicitWidth: active ? profiles.innerWidth - profiles.inactiveWidth * 2 - profileRow.spacing * 2 : profiles.inactiveWidth
         implicitHeight: profileIcon.implicitHeight + Tk.padding.small * 2
