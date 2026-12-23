@@ -55,7 +55,7 @@ ClippingRectangle {
     MText {
       Layout.fillWidth: true
       animate: true
-      text: (root.player?.trackTitle ?? Tr.t("Nothing playing")) || Tr.t("Unknown track")
+      text: root.player?.trackTitle || (root.player?.isPlaying ? Tr.t("Unknown track") : Tr.t("Nothing playing"))
       color: Colours.m3primary
       horizontalAlignment: Text.AlignHCenter
       font.pointSize: Tk.title.medium
@@ -66,7 +66,7 @@ ClippingRectangle {
     MText {
       Layout.fillWidth: true
       animate: true
-      text: (root.player?.trackArtist ?? Tr.t("Try playing some music!")) || Tr.t("Unknown artist")
+      text: root.player?.trackArtist || (root.player?.isPlaying ? Tr.t("Unknown artist") : Tr.t("Try playing some music!"))
       color: Colours.m3onSurfaceVariant
       horizontalAlignment: Text.AlignHCenter
       font.pointSize: Tk.body.small

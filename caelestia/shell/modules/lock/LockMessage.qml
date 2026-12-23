@@ -17,30 +17,15 @@ Item {
 
     const attempts = lock.failedAttempts > 1 ? ` (${lock.failedAttempts})` : ""
     if (lock.fingerprint)
-      return `Incorrect password${attempts}. Please try again or use fingerprint.`
-    return `Incorrect password${attempts}. Please try again.`
+      return Tr.t("Incorrect password%1. Please try again or use fingerprint.").replace("%1", attempts)
+    return Tr.t("Incorrect password%1. Please try again.").replace("%1", attempts)
   }
 
   readonly property string stateMsg: {
     // Caelestia also names the layout whenever it isn't the default (the
     // first configured), so a password typed in the wrong one makes sense.
-    const layout = KbService.activeIndex > 0 ? (KbService.activeKeymap || KbService.activeLabel) : ""
-    if (layout) {
-      if (Sys.capsLock && Sys.numLock)
-        return `Caps lock and Num lock are ON.\nKeyboard layout: ${layout}`
-      if (Sys.capsLock)
-        return `Caps lock is ON. Keyboard layout: ${layout}`
-      if (Sys.numLock)
-        return `Num lock is ON. Keyboard layout: ${layout}`
-      return `Keyboard layout: ${layout}`
-    }
-    if (Sys.capsLock && Sys.numLock)
-      return Tr.t("Caps lock and Num lock are ON.")
-    if (Sys.capsLock)
-      return Tr.t("Caps lock is ON.")
-    if (Sys.numLock)
-      return Tr.t("Num lock is ON.")
-    return ""
+    const layout = KbService.activeIndex > 0 ? String(KbService.code || KbService.activeKeymap).toUpperCase() : ""
+    return [Sys.capsLock ? Tr.t("Caps lock is ON.") : "", layout ? Tr.t("Keyboard layout: ") + layout : ""].filter(s => s).join("\n")
   }
 
   property bool stateMsgShouldBeVisible

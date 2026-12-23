@@ -83,7 +83,7 @@ Rectangle {
       Layout.alignment: Qt.AlignHCenter
       visible: root.showDetails
       animate: true
-      text: `Feels like ${Sys.feelsLike}`
+      text: Tr.t("Feels like") + " " + Sys.feelsLike
       color: Colours.m3onSurfaceVariant
       font.pointSize: Tk.body.large
     }
@@ -96,7 +96,7 @@ Rectangle {
         const today = Sys.forecast[0]
         if (!today)
           return " "
-        return `High ${Sys.fmtTemp(today.max)} • Low ${Sys.fmtTemp(today.min)}`
+        return Tr.t("High") + " " + Sys.fmtTemp(today.max) + " • " + Tr.t("Low") + " " + Sys.fmtTemp(today.min)
       }
       color: Colours.m3onSurfaceVariant
       font.pointSize: Tk.body.medium

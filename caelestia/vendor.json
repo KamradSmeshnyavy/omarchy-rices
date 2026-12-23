@@ -520,9 +520,9 @@
   },
   {
    "file": "modules/settings/SettingsModel.js",
-   "why": "окно настроек: блокировку рисует наш плагин: переключатели автора ничего не меняют",
-   "find": "(?<=title: \"Lock screen\",\\n    rows: \\[\\n).*?(?=\\n    \\]\\n  \\},\\n  // Caelestia osdconfig)",
-   "with": "      { type: \"custom\", comp: \"lock\" }"
+   "why": "окно настроек: какой вид рисует блокировку, выбирают в карточке; строка-переключатель автора не нужна",
+   "find": "(?<=title: \"Lock screen\",\\n    rows: \\[\\n)\\s*\\{ type: \"toggle\", key: \"lock\\.enabled\".*?\\n",
+   "with": ""
   },
   {
    "file": "modules/settings/SettingsModel.js",
@@ -584,7 +584,7 @@
    "file": "core/Colours.qml",
    "why": "окно настроек: читаемые подписи: у Nord, Solarized, Tokyo Night и Dracula outline на карточке — контраст 1,7–2,1",
    "find": "  readonly property color m3outlineVariant: ",
-   "with": "  // caelestia: второстепенный текст. Это outline, подтянутый к onSurfaceVariant, пока контраст с карточкой не станет 4:1\n  function luma(c) {\n    const f = x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)\n    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b)\n  }\n  function contrast(a, b) {\n    const x = luma(a), y = luma(b)\n    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)\n  }\n  readonly property color m3subtext: {\n    for (let f = 0; f < 1; f += 0.1) {\n      const c = mix(m3outline, m3onSurfaceVariant, f)\n      if (contrast(c, m3surfaceContainer) >= 4) return c\n    }\n    return m3onSurfaceVariant\n  }\n  readonly property color m3outlineVariant: "
+   "with": "  // caelestia: второстепенный текст. Это outline, подтянутый к onSurfaceVariant, пока контраст с карточкой не станет 4:1\n  function luma(c) {\n    const f = x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)\n    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b)\n  }\n  function contrast(a, b) {\n    const x = luma(a), y = luma(b)\n    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)\n  }\n  // цвет надписи на фигуре: свой, а если почти сливается — самый заметный из запасных\n  function readable(c, bg) {\n    if (contrast(c, bg) >= 3) return c\n    return [m3onPrimaryContainer, m3onSurface, m3surface].reduce((a, b) => contrast(b, bg) > contrast(a, bg) ? b : a, c)\n  }\n  readonly property color m3subtext: {\n    for (let f = 0; f < 1; f += 0.1) {\n      const c = mix(m3outline, m3onSurfaceVariant, f)\n      if (contrast(c, m3surfaceContainer) >= 4) return c\n    }\n    return m3onSurfaceVariant\n  }\n  readonly property color m3outlineVariant: "
   },
   {
    "file": "modules/settings/common/RowLabel.qml",
@@ -615,6 +615,133 @@
    "why": "окно настроек: карточка «кто рисует» — часть группы строк",
    "find": "r\\.comp === \"seeds\" \\|\\|",
    "with": "r.comp === \"seeds\" || r.comp === \"notifs\" || r.comp === \"osd\" ||"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: у блокировки нет своего «включено» — условие только у кнопок питания",
+   "find": "\\{ key: \"lock\\.enabled\", value: true \\}, (?=\\{ key: \"lock\\.resources\")",
+   "with": ""
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: у блокировки нет своего «включено»",
+   "find": " when: \\{ key: \"lock\\.enabled\", value: true \\},",
+   "with": "",
+   "count": 11
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: гашение экрана — в сервисе блокировки Omarchy, оболочка им не управляет",
+   "find": "\\s*\\{ type: \"section\", text: \"Screen\" \\},\\s*\\{ type: \"select\", key: \"lock\\.blankAfter\".*?\\n      \\] \\},",
+   "with": ""
+  },
+  {
+   "file": "modules/lock/LockUi.qml",
+   "why": "мост: дать полю фокус снаружи",
+   "find": "(?=  function wake\\(\\) \\{)",
+   "with": "  function grab() { if (keys.typing) keys.forceActiveFocus() }\n"
+  },
+  {
+   "file": "modules/lock/LockUi.qml",
+   "why": "просмотр: не забирать клавиши — Esc закрывает его",
+   "find": "    id: keys\\n(.*?)    focus: true\\n    Component\\.onCompleted: Qt\\.callLater\\(forceActiveFocus\\)\\n    onActiveFocusChanged: if \\(!activeFocus\\)\\n(.*?)      if \\(!keys\\.activeFocus\\)",
+   "with": "    id: keys\n    // null — ещё не знаем, просмотр ли это\n    readonly property bool typing: !!root.view && root.view.preview !== true\n    enabled: typing\n    onTypingChanged: if (typing) Qt.callLater(forceActiveFocus)\n@1    focus: typing\n    onActiveFocusChanged: if (typing && !activeFocus)\n@2      if (keys.typing && !keys.activeFocus)"
+  },
+  {
+   "file": "modules/lock/LockMessage.qml",
+   "why": "перевод: составные фразы",
+   "find": "return `Incorrect password\\$\\{attempts\\}\\. Please try again or use fingerprint\\.`",
+   "with": "return Tr.t(\"Incorrect password%1. Please try again or use fingerprint.\").replace(\"%1\", attempts)"
+  },
+  {
+   "file": "modules/lock/LockMessage.qml",
+   "why": "перевод: составные фразы",
+   "find": "return `Incorrect password\\$\\{attempts\\}\\. Please try again\\.`",
+   "with": "return Tr.t(\"Incorrect password%1. Please try again.\").replace(\"%1\", attempts)"
+  },
+  {
+   "file": "modules/lock/LockMessage.qml",
+   "why": "блокировка: Num Lock у нас включён всегда — сообщать не о чем; раскладка и Caps Lock — строками",
+   "find": "const layout = (KbService[^\\n]*)\\n.*?return \"\"\\n  \\}(?=\\n\\n  property bool stateMsgShouldBeVisible)",
+   "with": "const layout = @1\n    return [Sys.capsLock ? Tr.t(\"Caps lock is ON.\") : \"\", layout ? Tr.t(\"Keyboard layout: \") + layout : \"\"].filter(s => s).join(\"\\n\")\n  }"
+  },
+  {
+   "file": "modules/lock/LockWeather.qml",
+   "why": "перевод: составные фразы",
+   "find": "`Feels like \\$\\{Sys\\.feelsLike\\}`",
+   "with": "Tr.t(\"Feels like\") + \" \" + Sys.feelsLike"
+  },
+  {
+   "file": "modules/lock/LockWeather.qml",
+   "why": "перевод: составные фразы",
+   "find": "`High \\$\\{Sys\\.fmtTemp\\(today\\.max\\)\\} • Low \\$\\{Sys\\.fmtTemp\\(today\\.min\\)\\}`",
+   "with": "Tr.t(\"High\") + \" \" + Sys.fmtTemp(today.max) + \" • \" + Tr.t(\"Low\") + \" \" + Sys.fmtTemp(today.min)"
+  },
+  {
+   "file": "modules/lock/LockFetch.qml",
+   "why": "блокировка: при размере 85 % имя и время работы не помещались рядом с логотипом",
+   "find": "bigFont: width > Tk\\.sizes\\.lockLargeFontWidth",
+   "with": "bigFont: width > Tk.sizes.lockLargeFontWidth * 1.3"
+  },
+  {
+   "file": "modules/lock/LockFetch.qml",
+   "why": "блокировка: при размере 85 % имя и время работы не помещались рядом с логотипом",
+   "find": "spacing: Tk\\.spacing\\.extraLarge",
+   "with": "spacing: root.bigFont ? Tk.spacing.extraLarge : Tk.spacing.large"
+  },
+  {
+   "file": "modules/lock/LockPassword.qml",
+   "why": "удаляемый знак получает index -1 — фигуры для него нет",
+   "find": "shapeQueue\\[char\\.index %",
+   "with": "shapeQueue[Math.max(0, char.index) %"
+  },
+  {
+   "file": "modules/lock/LockNotifs.qml",
+   "why": "блокировка: надпись почти сливалась с карточкой",
+   "find": "(text: root\\.hidden \\? \"Unlock for notifications\" : \"All up to date!\"\\s*color: Colours\\.)m3outlineVariant",
+   "with": "@1m3subtext"
+  },
+  {
+   "file": "modules/lock/LockMedia.qml",
+   "why": "плеер без дорожки: «ничего не играет», а не «трек неизвестен»",
+   "find": "\\(root\\.player\\?\\.trackTitle \\?\\? \"Nothing playing\"\\) \\|\\| \"Unknown track\"",
+   "with": "root.player?.trackTitle || (root.player?.isPlaying ? \"Unknown track\" : \"Nothing playing\")"
+  },
+  {
+   "file": "modules/lock/LockMedia.qml",
+   "why": "плеер без дорожки",
+   "find": "\\(root\\.player\\?\\.trackArtist \\?\\? \"Try playing some music!\"\\) \\|\\| \"Unknown artist\"",
+   "with": "root.player?.trackArtist || (root.player?.isPlaying ? \"Unknown artist\" : \"Try playing some music!\")"
+  },
+  {
+   "file": "modules/lock/LockResources.qml",
+   "why": "блокировка: в части палитр цифра сливалась со своей фигурой",
+   "find": "color: res\\.colour\\n",
+   "with": "color: Colours.readable(res.colour, res.shapeColour)\n"
+  },
+  {
+   "file": "modules/lock/LockResources.qml",
+   "why": "блокировка: в части палитр значок сливался со своей фигурой",
+   "find": "(text: res\\.icon\\n\\s*color: )Colours\\.m3secondary",
+   "with": "@1Colours.readable(Colours.m3secondary, res.shapeColour)"
+  },
+  {
+   "file": "modules/lock/LockMessage.qml",
+   "why": "блокировка: раскладка — кодом (RU)",
+   "find": "\\(KbService\\.activeKeymap \\|\\| KbService\\.activeLabel\\)",
+   "with": "String(KbService.code || KbService.activeKeymap).toUpperCase()"
+  },
+  {
+   "file": "modules/lock/LockResources.qml",
+   "why": "блокировка: волны шагают общим таймером 20 раз в секунду — на 120 Гц они занимали видеокарту на 70 %",
+   "find": "running: res\\.fillValue > 0",
+   "with": "running: false\n          phase: root.wavePhase"
+  },
+  {
+   "file": "modules/lock/LockResources.qml",
+   "why": "блокировка: волны шагают общим таймером 20 раз в секунду — на 120 Гц они занимали видеокарту на 70 %",
+   "find": "(?=  implicitHeight: layout\\.implicitHeight \\+ Tk\\.padding\\.large \\* 2)",
+   "with": "  property real wavePhase: 0\n  Timer {\n    interval: 50\n    repeat: true\n    running: root.onScreen && !root.controlsShown\n    onTriggered: root.wavePhase = (root.wavePhase + interval / 2000) % 1\n  }\n\n"
   }
  ],
  "i18n": {

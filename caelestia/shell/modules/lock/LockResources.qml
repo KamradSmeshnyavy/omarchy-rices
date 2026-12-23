@@ -65,6 +65,14 @@ Rectangle {
     }
   }
 
+  property real wavePhase: 0
+  Timer {
+    interval: 50
+    repeat: true
+    running: root.onScreen && !root.controlsShown
+    onTriggered: root.wavePhase = (root.wavePhase + interval / 2000) % 1
+  }
+
   implicitHeight: layout.implicitHeight + Tk.padding.large * 2
   radius: Tk.rounding.extraLarge
   color: Colours.m3surfaceContainer
@@ -254,7 +262,8 @@ Rectangle {
           lineWidth: Math.max(Tk.px(3), shape.implicitSize / 22)
           frequency: 3
           color: res.fillColour
-          running: res.fillValue > 0
+          running: false
+          phase: root.wavePhase
         }
       }
     }
@@ -266,7 +275,7 @@ Rectangle {
       MIcon {
         Layout.alignment: Qt.AlignHCenter
         text: res.icon
-        color: Colours.m3secondary
+        color: Colours.readable(Colours.m3secondary, res.shapeColour)
         size: Tk.iconSize.medium * root.fontScale
       }
 
@@ -274,7 +283,7 @@ Rectangle {
         Layout.alignment: Qt.AlignHCenter
         // Strings.percentOne: a whole percent.
         text: `${Math.round(res.value * 100)}%`
-        color: res.colour
+        color: Colours.readable(res.colour, res.shapeColour)
         font.pointSize: Tk.headline.large * root.fontScale
         weight: Font.Medium
         axes: ({ "ROND": 25, "wdth": 50 })

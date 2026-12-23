@@ -16,7 +16,7 @@ Rectangle {
   required property real rootHeight
 
   readonly property int cBoxSize: Tk.body.medium * 2
-  readonly property bool bigFont: width > Tk.sizes.lockLargeFontWidth
+  readonly property bool bigFont: width > Tk.sizes.lockLargeFontWidth * 1.3
   readonly property bool sideLogo: width > Tk.sizes.lockLargeLogoWidth
   readonly property bool showSwatches: rootHeight > Tk.sizes.lockColourRowHeight
 
@@ -78,7 +78,7 @@ Rectangle {
     RowLayout {
       Layout.fillWidth: true
       Layout.fillHeight: true
-      spacing: Tk.spacing.extraLarge
+      spacing: root.bigFont ? Tk.spacing.extraLarge : Tk.spacing.large
 
       LogoIcon {
         Layout.alignment: Qt.AlignVCenter

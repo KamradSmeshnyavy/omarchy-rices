@@ -602,7 +602,21 @@ var subpages = {
   lock: {
     title: "Lock screen",
     rows: [
-      { type: "custom", comp: "lock" }
+      { type: "custom", comp: "lock" },
+      { type: "section", text: "Cards" },
+      { type: "toggle", key: "lock.weather", label: "Weather", subtext: "Conditions, temperature and today's high and low" },
+      { type: "toggle", key: "lock.fetch", label: "Fetch", subtext: "Uptime, session and battery beside the logo" },
+      { type: "toggle", key: "lock.media", label: "Media", subtext: "What is playing, with skip and pause" },
+      { type: "toggle", key: "lock.resources", label: "Resources", subtext: "CPU, memory and disk" },
+      { type: "toggle", key: "lock.notifs", label: "Notifications", subtext: "The notification dock, grouped as in the sidebar" },
+      { type: "section", text: "Privacy" },
+      { type: "toggle", key: "lock.hideNotifs", label: "Hide notification contents", subtext: "Show \"Unlock for notifications\" instead of the notifications themselves" },
+      { type: "toggle", key: "lock.sessionControls", when: [{ key: "lock.resources", value: true }], label: "Session buttons", subtext: "Hover the resources card for logout, shutdown, sleep and reboot. They work without the password" },
+      { type: "toggle", key: "lock.revealPassword", label: "Show password button", subtext: "Let the icon in the password field show the characters typed" },
+      { type: "section", text: "Appearance" },
+      { type: "toggle", key: "lock.useWallpaper", label: "Use the wallpaper", subtext: "Show the wallpaper behind the lock instead of a blurred copy of the screen" },
+      { type: "toggle", key: "lock.blur", label: "Blur the wallpaper", subtext: "Blur the wallpaper behind the lock card; the screen copy is always blurred" },
+      { type: "toggle", key: "lock.recolourLogo", label: "Recolour the logo", subtext: "Tint the fetch card's logo with the scheme" }
     ]
   },
   // Caelestia osdconfig.hpp; Caelestia has no Nexus page for it.

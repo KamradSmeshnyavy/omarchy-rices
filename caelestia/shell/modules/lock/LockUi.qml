@@ -57,6 +57,7 @@ Item {
   readonly property int cardWidth: Math.round(height * Tk.sizes.lockHeightMult * Tk.sizes.lockRatio)
   readonly property int cardHeight: Math.round(height * Tk.sizes.lockHeightMult)
 
+  function grab() { if (keys.typing) keys.forceActiveFocus() }
   function wake() {
     if (view)
       view.wakeRequested()
@@ -255,19 +256,22 @@ Item {
   // typing anywhere on the lock reaches the password field.
   Item {
     id: keys
+    // null — ещё не знаем, просмотр ли это
+    readonly property bool typing: !!root.view && root.view.preview !== true
+    enabled: typing
+    onTypingChanged: if (typing) Qt.callLater(forceActiveFocus)
 
     // The surface hands focus to whoever asks first, and this UI is loaded
     // into it a frame late, so it takes focus itself rather than waiting --
     // and takes it back if anything else grabs it, as Caelestia's field does.
-    focus: true
-    Component.onCompleted: Qt.callLater(forceActiveFocus)
-    onActiveFocusChanged: if (!activeFocus)
+    focus: typing
+    onActiveFocusChanged: if (typing && !activeFocus)
       forceActiveFocus()
     // A VT switch (NVIDIA forces one around every suspend) takes the keyboard
     // away, and the grab above doesn't stick while the window is inactive, so
     // typing went nowhere until a click. Omarchy's view does the same.
     Window.onActiveFocusItemChanged: Qt.callLater(() => {
-      if (!keys.activeFocus)
+      if (keys.typing && !keys.activeFocus)
         keys.forceActiveFocus()
     })
 

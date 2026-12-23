@@ -54,7 +54,7 @@ ColumnLayout {
       MText {
         Layout.alignment: Qt.AlignHCenter
         text: root.hidden ? Tr.t("Unlock for notifications") : Tr.t("All up to date!")
-        color: Colours.m3outlineVariant
+        color: Colours.m3subtext
         font.family: Tk.mono
         font.pointSize: Tk.body.large
         weight: Font.Medium

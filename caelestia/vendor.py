@@ -135,6 +135,9 @@ def translate(out, cfg):
         text = PLURAL.sub(plural, text)
         used.update(("plurals", x) for x in re.findall(r'Tr\.(?:noun|n)\([^,]+, "([^"]+)"', text))
 
+        # вписанное правками vendor.json: Tr.t("…") уже на месте
+        used.update(("strings", json.loads(x)) for x in re.findall(r'Tr\.t\(("(?:\\.|[^"\\])*")\)', text))
+
         def one(m):
             tok = m[0]
             if tok[0] != '"' or COMPARED.search(text, max(0, m.start() - 40), m.start()):

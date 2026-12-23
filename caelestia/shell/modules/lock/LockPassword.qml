@@ -384,7 +384,7 @@ Rectangle {
       // its value lands, and an undefined shape is both warned about and
       // drawn as nothing until the next password change.
       shape: root.shapeQueue && root.shapeQueue.length
-        ? root.shapeQueue[char.index % root.shapeQueue.length]
+        ? root.shapeQueue[Math.max(0, char.index) % root.shapeQueue.length]
         : "circle"
       color: Colours.m3onSurface
 

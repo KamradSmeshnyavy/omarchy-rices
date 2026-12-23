@@ -361,6 +361,11 @@ QtObject {
     const x = luma(a), y = luma(b)
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
   }
+  // цвет надписи на фигуре: свой, а если почти сливается — самый заметный из запасных
+  function readable(c, bg) {
+    if (contrast(c, bg) >= 3) return c
+    return [m3onPrimaryContainer, m3onSurface, m3surface].reduce((a, b) => contrast(b, bg) > contrast(a, bg) ? b : a, c)
+  }
   readonly property color m3subtext: {
     for (let f = 0; f < 1; f += 0.1) {
       const c = mix(m3outline, m3onSurfaceVariant, f)
