@@ -12,7 +12,8 @@ Item {
     case "power": bar.openSession(); return true
     case "overview": bar.toggle("overview"); return true
     case "clipboard": bar.toggle("launcher", "clipboard"); return true
-    case "settings": bar.toggle("utilities"); return true
+    case "settings": bar.toggle("control"); return true
+    case "sidebar": bar.toggle("sidebar"); return true
     case "prefs": bar.toggle("settings"); return true
     case "wifi": return bar.summonBarWidget("omarchy.network")
     case "bluetooth": return bar.summonBarWidget("omarchy.bluetooth")

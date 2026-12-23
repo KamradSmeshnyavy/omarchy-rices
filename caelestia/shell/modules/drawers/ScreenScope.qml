@@ -109,6 +109,15 @@ Scope {
   }
   property bool utilities: false
   property bool overview: false
+  // caelestia: панель Super+M (modules/control/ControlDrawer.qml) — одна из панелей: открыта она — закрыты остальные
+  property bool control: false
+  property int controlIndex: 0
+  onControlChanged: if (control) {
+    launcher = false; session = false; dashboard = false; dashShortcut = false; popout = ""; settings = false
+    sidebar = false; utilities = false; overview = false
+  }
+  readonly property bool controlRival: launcher || session || dashboard || popout !== "" || settings || sidebar || utilities || overview || barFocus
+  onControlRivalChanged: if (controlRival) control = false
   onOverviewChanged: morphChanged("overview", overview)
   // Caelestia's OSD (modules/osd/Wrapper.qml): out on a volume or brightness
   // change for hideDelay, or while the pointer is on it.
@@ -189,7 +198,7 @@ Scope {
   // through keyHook. Omarchy's panel keys (KeyNav), plus Tab / 1..4 for
   // dashboard tabs and Shift+X to clear the notifications.
   readonly property bool drawerKeys: !popoutHeld && !barFocus && !launcher && !session && !overview && !settings
-    && (sidebar || (dashboard && dashShortcut) || (utilities && utilShortcut))
+    && (control || sidebar || (dashboard && dashShortcut) || (utilities && utilShortcut))
   onDrawerKeysChanged: if (drawerKeys) win.primeFocus()
 
   NavCursor {
@@ -217,6 +226,7 @@ Scope {
     }
   }
   function drawerKey(e) {
+    if (control) { controlDrawer.key(e); return }
     if (e.text === "X") {
       if (sidebar && sidebarPanel) sidebarPanel.navClearAll()
       e.accepted = true
@@ -349,7 +359,7 @@ Scope {
 
   function closeAll() {
     barFocus = false
-    launcher = false; session = false; dashboard = false; dashShortcut = false; popout = ""; settings = false; sidebar = false; utilities = false; overview = false
+    launcher = false; session = false; dashboard = false; dashShortcut = false; popout = ""; settings = false; sidebar = false; utilities = false; overview = false; control = false
   }
 
   onUtilitiesChanged: {
@@ -362,6 +372,14 @@ Scope {
     function onToggleRequested(name, screenName, arg) {
       if (screenName !== scope.screen.name) return
       if (name === "close") { scope.closeAll(); return }
+      // С именем раздела открывает его и закрывает, только если он уже открыт
+      if (name === "control") {
+        if (scope.hasFullscreen) return
+        const there = !arg || controlDrawer.page === arg
+        if (arg && !there) controlDrawer.selectId(arg)
+        scope.control = !(scope.control && there)
+        return
+      }
       // Caelestia only reaches the window info panel from the active-window
       // popout; the IPC opens it straight away, centred on the bar.
       if (name === "windowInfo") {
@@ -430,6 +448,7 @@ Scope {
     }
   }
   onHasFullscreenChanged: {
+    control = false
     osd = false
     osdHovered = false
     launcher = false
@@ -718,7 +737,7 @@ Scope {
     // (Caelestia utilities/Wrapper.qml shouldBeActive).
     readonly property bool uOpen: scope.sidebar || (scope.utilities && !scope.session)
     // The OSD gives way to utilities (Caelestia osd/Wrapper.qml shouldBeActive).
-    readonly property bool osdOpen: scope.osd && scope.cfg.osd.enabled && !scope.utilities
+    readonly property bool osdOpen: scope.osd && scope.cfg.osd.enabled && !scope.utilities && !scope.control
     property real dOffC: dOpen ? 0 : 1
     property real lOffC: lOpen ? 0 : 1
     property real sOffC: sOpen ? 0 : 1
@@ -1058,6 +1077,8 @@ Scope {
       Region { intersection: Intersection.Subtract; x: win.ux; y: win.uMaskY; width: win.uVis && !win.modal ? Math.max(0, win.uw) : 0; height: win.uVis ? win.uMaskH : 0 }
       Region { intersection: Intersection.Subtract; x: win.sideMaskX(win.sbx); y: win.sby; width: win.sbVis && !win.modal ? win.sideMaskW(win.sbx, win.sbw) : 0; height: win.sbVis ? win.sbh : 0 }
       Region { intersection: Intersection.Subtract; x: win.osdMaskX; y: win.osdY; width: win.osdVis && !win.modal ? win.osdMaskW : 0; height: win.osdVis ? win.osdH : 0 }
+      Region { intersection: Intersection.Subtract; x: controlDrawer.colMask.x; y: controlDrawer.colMask.y; width: win.modal ? 0 : controlDrawer.colMask.width; height: controlDrawer.colMask.height }
+      Region { intersection: Intersection.Subtract; x: controlDrawer.secMask.x; y: controlDrawer.secMask.y; width: win.modal ? 0 : controlDrawer.secMask.width; height: controlDrawer.secMask.height }
       Region { intersection: Intersection.Subtract; x: win.tx; y: win.ty; width: win.th > 0 && !win.modal && !scope.hasFullscreen ? win.tw : 0; height: win.th }
     }
 
@@ -1105,7 +1126,7 @@ Scope {
         else if (scope.barFocus && scope.popout === "") bar.takeKeys()
       }
     }
-    readonly property bool grabWanted: scope.barFocus || scope.launcher || scope.session || scope.settings || scope.overview || scope.sidebar || (scope.utilities && scope.utilShortcut) || (scope.dashboard && scope.dashShortcut) || scope.popoutSticky
+    readonly property bool grabWanted: scope.control || scope.barFocus || scope.launcher || scope.session || scope.settings || scope.overview || scope.sidebar || (scope.utilities && scope.utilShortcut) || (scope.dashboard && scope.dashShortcut) || scope.popoutSticky
     HyprlandFocusGrab {
       id: grab
       windows: [win]
@@ -1242,7 +1263,7 @@ Scope {
 
     // What the glass's bevel bends (Glass.lens): the wallpaper and this
     // screen's windows, rebuilt; live only while a drawer is open.
-    readonly property bool anyDrawer: !!(dRect || lRect || sRect || pRect || nRect || uRect || sbRect || oRect || cpRect || osdRect)
+    readonly property bool anyDrawer: !!(dRect || lRect || sRect || pRect || nRect || uRect || sbRect || oRect || cpRect || osdRect || controlDrawer.colRect)
     Loader {
       id: glassBackdrop
       anchors.fill: parent
@@ -1263,7 +1284,7 @@ Scope {
       id: drawerMotion
       enabled: Glass.motion
       rects: [win.dRect, win.lRect, win.sRect, win.pRect, win.nRect,
-              win.uRect, win.sbRect, win.oRect, win.cpRect, win.osdRect]
+              win.uRect, win.sbRect, win.oRect, win.cpRect, win.osdRect, controlDrawer.colRect, controlDrawer.secRect]
     }
 
     // ---------------------------------------------------- background
@@ -1309,9 +1330,9 @@ Scope {
         // r0 dashboard, r1 launcher, r2 session, r3 popout, r4 settings,
         // r5 utilities, r6 sidebar, r7 overview, r8 clipboard preview, r9 OSD.
         rects: [win.dRect, win.lRect, win.sRect, win.pRect, win.nRect,
-                win.uRect, win.sbRect, win.oRect, win.cpRect, win.osdRect]
+                win.uRect, win.sbRect, win.oRect, win.cpRect, win.osdRect, controlDrawer.colRect, controlDrawer.secRect]
         deforms: [dashDeform.vec, launchDeform.vec, sessDeform.vec, popDeform.vec, nDeform.vec,
-                  utilDeform.vec, sbDeform.vec, oDeform.vec, cpDeform.vec, osdDeform.vec]
+                  utilDeform.vec, sbDeform.vec, oDeform.vec, cpDeform.vec, osdDeform.vec, controlDrawer.colVec, controlDrawer.secVec]
         // The corner the sidebar and utilities share flattens as the sidebar
         // comes in (its left side; the right, with a right-hand bar; the
         // utilities' bottom and the sidebar's top, with a bottom bar).
@@ -1329,7 +1350,7 @@ Scope {
           pCorner, nLiq.corner(win.nRect, radius),
           uRound >= 0 ? uRound : scope.flipV ? [-1, -1, jr, -1] : scope.mirror ? [jr, -1, -1, -1] : [-1, -1, -1, jr],
           scope.flipV ? [-1, -1, -1, jr] : scope.mirror ? [-1, jr, -1, -1] : [-1, -1, jr, -1],
-          oLiq.corner(win.oRect, radius), cpLiq.corner(win.cpRect, radius), osdLiq.corner(win.osdRect, radius)]
+          oLiq.corner(win.oRect, radius), cpLiq.corner(win.cpRect, radius), osdLiq.corner(win.osdRect, radius), controlDrawer.colRadius, controlDrawer.secRadius]
         bumps: pDetach.showing ? pDetach.bumps : nDetach.bumps
         // The clipboard preview is its own panel beside the launcher, as
         // Caelestia PR #1298 draws it, not a bulge of it.
@@ -1396,6 +1417,7 @@ Scope {
 
       onPressed: e => {
         dragStart = Qt.point(e.x, e.y)
+        if (scope.control && !controlDrawer.contains(e.x, e.y)) scope.control = false
         if ((scope.popout === "appgroup" || scope.popout === "appmenu") && !inPopout(e.x, e.y) && barDepth(e.x, e.y) >= win.bw) scope.popout = ""
         // A click on the scrim (outside the settings panel) closes it.
         if (scope.settings && !(e.x >= win.nx && e.x <= win.nx + win.nw && e.y >= win.ny && e.y <= win.ny + win.nh)) scope.settings = false
@@ -1420,7 +1442,7 @@ Scope {
         // still open under the pointer -- Settings › Taskbar is where you try
         // them -- but nothing else reacts: no popouts over the panel, no
         // drawers.
-        if (scope.settings) {
+        if (scope.settings || scope.control) {
           bar.hoverAt(barAlong(e.x, e.y), barDepth(e.x, e.y) < win.bw && win.barProg > 0.5)
           return
         }
@@ -1650,6 +1672,16 @@ Scope {
             }
           }
         }
+      }
+
+      // ---- caelestia: панель Super+M
+      ControlDrawer {
+        id: controlDrawer
+        anchors.fill: parent
+        scope: screenScope
+        host: screenScope.host
+        area: Qt.rect(win.ax, win.ay, win.aw, win.ah)
+        onKeysWanted: drawerKeyItem.forceActiveFocus()
       }
 
       // ---- dashboard

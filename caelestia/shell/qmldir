@@ -1,6 +1,15 @@
 singleton CaeBus 1.0 services/CaeBus.qml
 singleton Tr 1.0 services/Tr.qml
 CaeBridge 1.0 CaeBridge.qml
+singleton ControlService 1.0 services/ControlService.qml
+ControlDrawer 1.0 modules/control/ControlDrawer.qml
+ControlHead 1.0 modules/control/ControlHead.qml
+ControlPage 1.0 modules/control/ControlPage.qml
+ControlPages 1.0 modules/control/ControlPages.qml
+ControlRow 1.0 modules/control/ControlRow.qml
+ControlSegments 1.0 modules/control/ControlSegments.qml
+ControlSlider 1.0 modules/control/ControlSlider.qml
+ControlTile 1.0 modules/control/ControlTile.qml
 AboutCard 1.0 modules/settings/cards/AboutCard.qml
 ActiveIndicator 1.0 modules/bar/workspaces/ActiveIndicator.qml
 Anim 1.0 components/Anim.qml

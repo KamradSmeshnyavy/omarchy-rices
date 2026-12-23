@@ -82,6 +82,8 @@ ShaderEffect {
   property rect r7: rectAt(7)
   property rect r8: rectAt(8)
   property rect r9: rectAt(9)
+  property rect r10: rectAt(10)
+  property rect r11: rectAt(11)
   property vector4d c0: radiiAt(0)
   property vector4d c1: radiiAt(1)
   property vector4d c2: radiiAt(2)
@@ -92,6 +94,8 @@ ShaderEffect {
   property vector4d c7: radiiAt(7)
   property vector4d c8: radiiAt(8)
   property vector4d c9: radiiAt(9)
+  property vector4d c10: radiiAt(10)
+  property vector4d c11: radiiAt(11)
   property vector4d d0: deformAt(0)
   property vector4d d1: deformAt(1)
   property vector4d d2: deformAt(2)
@@ -102,6 +106,8 @@ ShaderEffect {
   property vector4d d7: deformAt(7)
   property vector4d d8: deformAt(8)
   property vector4d d9: deformAt(9)
+  property vector4d d10: deformAt(10)
+  property vector4d d11: deformAt(11)
   property real excl56: excludes(5, 6) ? 1 : 0
   property real excl18: excludes(1, 8) ? 1 : 0
   property vector4d b0: bumpAt(0)
@@ -110,6 +116,6 @@ ShaderEffect {
   property vector4d b3: bumpAt(3)
   property vector4d m0: Qt.vector4d(motionAt(0), motionAt(1), motionAt(2), motionAt(3))
   property vector4d m1: Qt.vector4d(motionAt(4), motionAt(5), motionAt(6), motionAt(7))
-  property vector4d m2: Qt.vector4d(motionAt(8), motionAt(9), 0, 0)
+  property vector4d m2: Qt.vector4d(motionAt(8), motionAt(9), motionAt(10), motionAt(11))
   property vector4d bk: Qt.vector4d(bumpBlend(0), bumpBlend(1), bumpBlend(2), bumpBlend(3))
 }

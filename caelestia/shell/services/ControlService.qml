@@ -1,0 +1,117 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import ".."
+
+// caelestia: то, чего нет у сервисов оболочки, для панели Super+M (modules/control): DNS, VPN, темы райса, режим
+// чтения, кто управляет питанием. Опрос — только пока открыт раздел (refresh), данные — scripts/control.py.
+QtObject {
+  id: root
+
+  readonly property string script: String(Qt.resolvedUrl("../scripts/control.py")).replace("file://", "")
+
+  property var dns: ({ uuid: "", dev: "", servers: [] })
+  property var vpn: ({ tailscale: { present: false, up: false, login: false, exit: "", nodes: [] }, v2rayn: { present: false, up: false, name: "" } })
+  property var themes: []
+  property var power: ({ profiles: false, tlp: false, mode: "" })
+  property bool reading: false
+  property bool readingHere: false
+  // действие, которое ещё идёт: "dns", "tailscale", "exit", "theme"
+  property string busy: ""
+  property string failed: ""
+
+  readonly property var ts: vpn.tailscale
+  readonly property var v2: vpn.v2rayn
+  readonly property bool vpnUp: ts.up || v2.up
+
+  function refresh(what) {
+    if (what === "wifi") dnsRead.running = true
+    else if (what === "vpn") vpnRead.running = true
+    else if (what === "display") readingRead.running = true
+    else if (what === "power") powerRead.running = true
+    else if (what === "look") themesRead.running = true
+  }
+  // Значки столбца показывают состояние всех разделов сразу
+  function refreshAll() { for (const w of ["wifi", "vpn", "display", "power", "look"]) refresh(w) }
+
+  component Read: Process {
+    id: rd
+    required property string what
+    signal got(var data)
+    command: [root.script, what]
+    stdout: StdioCollector {
+      onStreamFinished: { try { rd.got(JSON.parse(text)) } catch (e) {} }
+    }
+  }
+  property Read dnsRead: Read { what: "dns"; onGot: d => root.dns = d }
+  property Read vpnRead: Read { what: "vpn"; onGot: d => root.vpn = d }
+  property Read themesRead: Read { what: "themes"; onGot: d => root.themes = d }
+  property Read powerRead: Read { what: "power"; onGot: d => root.power = d }
+
+  function act(kind, args, after) {
+    if (busy !== "") return false
+    busy = kind
+    failed = ""
+    action.after = after || ""
+    action.command = [script].concat(args)
+    action.running = true
+    return true
+  }
+  property Process action: Process {
+    property string after
+    stdout: StdioCollector { id: actionOut }
+    onExited: {
+      let ok = false
+      try { ok = JSON.parse(actionOut.text).ok } catch (e) {}
+      root.failed = ok ? "" : root.busy
+      root.busy = ""
+      if (after !== "") root.refresh(after)
+    }
+  }
+
+  // ---------------------------------------------------------------- DNS
+  readonly property var dnsPresets: [
+    { id: "auto", name: Tr.t("Auto"), servers: [] },
+    { id: "cloudflare", name: "1.1.1.1", servers: ["1.1.1.1", "1.0.0.1", "2606:4700:4700::1111", "2606:4700:4700::1001"] },
+    { id: "adguard", name: "AdGuard", servers: ["94.140.14.14", "94.140.15.15", "2a10:50c0::ad1:ff", "2a10:50c0::ad2:ff"] }
+  ]
+  // "" — свои адреса, которых нет среди готовых
+  readonly property string dnsPreset: {
+    const now = dns.servers
+    const hit = dnsPresets.find(p => p.servers.length ? now.indexOf(p.servers[0]) === 0 : now.length === 0)
+    return hit ? hit.id : ""
+  }
+  function setDns(id) {
+    const p = dnsPresets.find(x => x.id === id)
+    if (!p || !dns.uuid || id === dnsPreset) return
+    act("dns", ["dns-set", dns.uuid, dns.dev].concat(p.servers), "wifi")
+  }
+
+  // ---------------------------------------------------------------- VPN
+  function setTailscale(on) { act("tailscale", ["tailscale", on ? "up" : "down"], "vpn") }
+  function setExit(ip) { act("exit", ip ? ["exit", ip] : ["exit"], "vpn") }
+
+  // --------------------------------------------------------------- темы
+  readonly property string theme: themeName.text().trim()
+  readonly property var themeNow: themes.find(t => t.id === theme) || null
+  readonly property string themePair: themeNow ? themeNow.pair : ""
+  property FileView themeName: FileView {
+    path: Quickshell.env("HOME") + "/.local/state/omarchy/current/theme.name"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+  }
+  function setTheme(id) { if (id && id !== theme) Wallpapers.setTheme(id) }
+
+  // ------------------------------------------------------- режим чтения
+  readonly property string readingScript: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.customizer/scripts/reading-mode.sh"
+  property Process readingRead: Process {
+    command: [root.readingScript, "status"]
+    stdout: StdioCollector { onStreamFinished: { const s = text.trim(); root.readingHere = s !== ""; root.reading = s === "on" } }
+  }
+  function setReading(on) {
+    reading = on
+    Quickshell.execDetached([readingScript, on ? "on" : "off"])
+  }
+}

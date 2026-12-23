@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Sound": "Звук", "Not connected": "Нет подключения", "Auto": "Авто", "Connected: ": "Подключено: ", "No connected devices": "Ничего не подключено",
+    "Stop search": "Хватит искать", "Please wait...": "Подождите…", "Sign in needed: tailscale up": "Нужен вход: tailscale up",
+    "Didn't work: check it in a terminal": "Не вышло — проверьте в терминале", "On": "Включено", "Exit node": "Выходной узел", "None": "Без узла",
+    "Not on the network": "Не в сети", "No VPN found": "VPN не найден", "Tailscale and v2rayN show up here": "Здесь появятся Tailscale и v2rayN",
+    "Night light": "Ночной свет", "Warmth": "Теплота", "Reading mode": "Режим чтения", "Paper page instead of the desktop": "Экран как бумажная страница",
+    "Fully charged": "Заряжена", "On battery": "От батареи", "Power mode": "Режим питания", "Saver": "Экономия", "Faster": "Быстрее",
+    "Power mode is managed by TLP": "Режимом питания управляет TLP", "Power mode is set by the system": "Режим питания задаёт система",
+    "The screen won't turn off by itself": "Экран не погаснет сам", "Session menu": "Меню питания", "Lock, sleep, shut down": "Блокировка, сон, выключение",
+    "Dark": "Тёмная", "Light": "Светлая", "Panel size": "Размер панелей",
     "Active since ": "Включено с ", "just now": "только что", "Address: 0x": "Адрес: 0x", "Address: unknown": "Адрес: неизвестен",
     "All displays": "Все экраны", "All files": "Все файлы", "All up to date!": "Всё прочитано!",
     "Application still open": "Приложение ещё открыто", "Apply or reset your changes first": "Сначала примените или сбросьте изменения",
@@ -112,6 +121,7 @@
     "dddd, MMMM d": "dddd, d MMMM", "MMM d": "d MMM"
   },
   "files": {
+    "ControlPages": { "Display": "Экран", "Power": "Питание", "Look": "Вид", "Open": "Открытая", "Saved": "Сохранено", "Performance": "Производительность" },
     "Sys": { "Clear": "Ясно" },
     "Dashboard": { "Performance": "Система" },
     "PerfTab": { "h ": " ч ", "m": " мин" },

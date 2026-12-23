@@ -57,6 +57,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 r7;
     vec4 r8;
     vec4 r9;
+    vec4 r10;
+    vec4 r11;
     vec4 c0;          // per-corner radii: tr, br, bl, tl
     vec4 c1;
     vec4 c2;
@@ -67,6 +69,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 c7;
     vec4 c8;
     vec4 c9;
+    vec4 c10;
+    vec4 c11;
     vec4 d0;          // deformation: m00, m01, m11 (symmetric 2x2), extra blend (liquid neck)
     vec4 d1;
     vec4 d2;
@@ -77,6 +81,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 d7;
     vec4 d8;
     vec4 d9;
+    vec4 d10;
+    vec4 d11;
     float excl56;     // > 0.5: r5 and r6 don't blend (Caelestia BlobRect.exclude)
     float excl18;     // > 0.5: r1 and r8 don't blend
     vec4 b0;          // liquid bumps: centre x, y, radius x, y (r <= 0.3 disables)
@@ -138,7 +144,9 @@ vec4 rectAt(int i) {
     if (i == 6) return r6;
     if (i == 7) return r7;
     if (i == 8) return r8;
-    return r9;
+    if (i == 9) return r9;
+    if (i == 10) return r10;
+    return r11;
 }
 
 vec4 radiiAt(int i) {
@@ -151,12 +159,14 @@ vec4 radiiAt(int i) {
     if (i == 6) return c6;
     if (i == 7) return c7;
     if (i == 8) return c8;
-    return c9;
+    if (i == 9) return c9;
+    if (i == 10) return c10;
+    return c11;
 }
 
 // An unset deformation (all zero) is the identity.
 vec3 deformAt(int i) {
-    vec4 d = d9;
+    vec4 d = d11;
     if (i == 0) d = d0;
     else if (i == 1) d = d1;
     else if (i == 2) d = d2;
@@ -166,6 +176,8 @@ vec3 deformAt(int i) {
     else if (i == 6) d = d6;
     else if (i == 7) d = d7;
     else if (i == 8) d = d8;
+    else if (i == 9) d = d9;
+    else if (i == 10) d = d10;
     if (d.x == 0.0 && d.z == 0.0) return vec3(1.0, 0.0, 1.0);
     return d.xyz;
 }
@@ -180,13 +192,15 @@ float neckAt(int i) {
     if (i == 6) return d6.w;
     if (i == 7) return d7.w;
     if (i == 8) return d8.w;
-    return d9.w;
+    if (i == 9) return d9.w;
+    if (i == 10) return d10.w;
+    return d11.w;
 }
 
 float motionAt(int i) {
     if (i < 4) return i == 0 ? m0.x : i == 1 ? m0.y : i == 2 ? m0.z : m0.w;
     if (i < 8) return i == 4 ? m1.x : i == 5 ? m1.y : i == 6 ? m1.z : m1.w;
-    return i == 8 ? m2.x : m2.y;
+    return i == 8 ? m2.x : i == 9 ? m2.y : i == 10 ? m2.z : m2.w;
 }
 
 // An ellipse's distance, near enough at the edge for a blend.
@@ -235,11 +249,11 @@ void main() {
 
     // Phase 1: each rect's distance, through its deformation. Caelestia
     // blob.frag main(), phase 1.
-    float d[10];
-    float neck[10];
-    vec2 ctrs[10];
-    vec2 halves[10]; // screen-space half extents of the deformed rect
-    for (int i = 0; i < 10; i++) {
+    float d[12];
+    float neck[12];
+    vec2 ctrs[12];
+    vec2 halves[12]; // screen-space half extents of the deformed rect
+    for (int i = 0; i < 12; i++) {
         vec4 r = rectAt(i);
         ctrs[i] = r.xy + r.zw * 0.5;
         halves[i] = r.zw * 0.5;
@@ -290,10 +304,10 @@ void main() {
 
     // Phase 2 and 3: hard min, then the pairwise smooth mins.
     float merged = 1e10;
-    for (int i = 0; i < 10; i++) merged = min(merged, d[i]);
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 12; i++) merged = min(merged, d[i]);
+    for (int i = 0; i < 12; i++) {
         if (d[i] >= 1e9) continue;
-        for (int j = i + 1; j < 10; j++) {
+        for (int j = i + 1; j < 12; j++) {
             float kij = k + max(neck[i], neck[j]);
             if (d[j] >= 1e9 || max(d[i], d[j]) >= kij) continue;
             if (excluded(i, j)) continue;
@@ -319,7 +333,7 @@ void main() {
         // back so it leaves through a pocket rather than raising a bump.
         float sinkValue = 0.0;
         float preOff = k * (2.0 - sqrt(2.0)) * 0.5;
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 12; i++) {
             if (d[i] >= 1e9) continue;
             vec2 ctr = ctrs[i];
             vec2 sh = halves[i];
@@ -359,7 +373,7 @@ void main() {
         merged = smin(merged, dFrame, kFrameJoin);
         // The liquid neck: a wider fillet between a moving drawer and the
         // frame. smin is monotone, so this only ever adds to the one above.
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 12; i++) {
             if (d[i] >= 1e9 || neck[i] <= 0.0) continue;
             merged = min(merged, smin(d[i], dFrame, kFrameJoin + neck[i]));
         }
@@ -404,7 +418,7 @@ void main() {
     float inside = max(-body, 0.0);
     int near = -1;
     float dn = 1e10;
-    for (int i = 0; i < 10; i++) if (d[i] < dn) { dn = d[i]; near = i; }
+    for (int i = 0; i < 12; i++) if (d[i] < dn) { dn = d[i]; near = i; }
     // 1 on a drawer, 0 on the frame, turning over the fillet between them.
     float onDrawer = near >= 0 ? smoothstep(-k, k, dFrame - dn) : 0.0;
     vec2 toLight = normalize(vec2(-0.55, -0.83));

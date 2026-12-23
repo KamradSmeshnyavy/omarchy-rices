@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "shell")
@@ -28,6 +29,7 @@ ADAPTERS = os.path.join(HERE, "adapters")
 TEXT = (".qml", ".js", ".py", ".sh", ".json", ".lua", "qmldir")
 COMMENT = re.compile(r"^\s*(//|\*|/\*|#(?!!)|--)")
 EXEC = set()
+QSB = os.environ.get("QSB", "/usr/lib/qt6/bin/qsb")
 
 
 def rename(line):
@@ -133,6 +135,24 @@ def translate(out, cfg):
     return idle, left
 
 
+def shaders(out, cfg):
+    """Шейдеры, чей исходник мы правим (vendor.json → qsb), собираем сами: .qsb автора — из его исходника."""
+    for rel in cfg["qsb"]:
+        built = os.path.join(OUT, rel + ".qsb")
+        try:  # исходник тот же — собранное не трогаем: qsb не обещает побайтово одинаковый вывод
+            if open(os.path.join(OUT, rel), "rb").read() == out[rel]:
+                out[rel + ".qsb"] = open(built, "rb").read()
+                continue
+        except OSError:
+            pass
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, os.path.basename(rel))
+            with open(src, "wb") as f:
+                f.write(out[rel])
+            subprocess.run([QSB, "--glsl", "100es,120,150", "--hlsl", "50", "--msl", "12", "-o", src + ".qsb", src], check=True)
+            out[rel + ".qsb"] = open(src + ".qsb", "rb").read()
+
+
 def sync(files, check):
     changed, removed = [], []
     for rel, data in sorted(files.items()):
@@ -181,6 +201,7 @@ def main():
     if a.untranslated:
         print("\n".join(left))
         return
+    shaders(files, cfg)
     changed, removed = sync(files, a.check)
     print(f"shell/: {len(files)} файлов, изменено {len(changed)}, удалено {len(removed)}" + (" (проверка)" if a.check else ""))
     for r in changed[:20]:

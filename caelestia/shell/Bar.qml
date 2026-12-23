@@ -625,6 +625,8 @@ Item {
     }
     function sidebar(): void { root.toggle("sidebar") }
     function utilities(): void { root.toggle("utilities") }
+    // Super+M: control(""), или сразу раздел: wifi bluetooth vpn audio display power look
+    function control(page: string): void { root.toggle("control", page) }
     function overview(): void { root.toggle("overview") }
     function toggles(): void { root.toggle("utilities") }
     // The active window's details and actions (Caelestia's window info).

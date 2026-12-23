@@ -1,0 +1,573 @@
+import QtQuick
+import Quickshell
+import Quickshell.Services.UPower
+import "../.."
+
+// caelestia: семь разделов панели Super+M. Свои — только раскладка и то, чего нет у оболочки (ControlService);
+// сети, Bluetooth, звук, яркость, ночной свет и «не засыпать» — её же сервисы.
+QtObject {
+  id: root
+  property var panel
+
+  // Плитки столбца: состояние видно, не открывая раздел. toggle — второй щелчок или Пробел.
+  readonly property var tiles: [
+    { id: "wifi", page: wifi }, { id: "bluetooth", page: bluetooth },
+    { id: "vpn", page: vpn }, { id: "audio", page: audio },
+    { id: "display", page: display }, { id: "power", page: power },
+    { id: "look", page: look }
+  ]
+  readonly property var dev: UPower.displayDevice
+  readonly property bool laptop: !!dev && dev.isLaptopBattery
+  readonly property bool charging: !!dev && [UPowerDeviceState.Charging, UPowerDeviceState.FullyCharged, UPowerDeviceState.PendingCharge].includes(dev.state)
+
+  function icon(id) {
+    switch (id) {
+    case "wifi": return !NetService.wifiEnabled ? "wifi_off" : NetService.connectedNetwork ? Sys.networkIcon(NetService.strength(NetService.connectedNetwork)) : "wifi"
+    case "bluetooth": return !BtService.enabled ? "bluetooth_disabled" : BtService.devices.some(d => d && d.connected) ? "bluetooth_connected" : "bluetooth"
+    case "vpn": return ControlService.vpnUp ? "vpn_lock" : "vpn_key"
+    case "audio": return AudioService.volumeIcon(AudioService.volume, AudioService.muted)
+    case "display": return NightLight.on ? "nightlight" : "brightness_6"
+    case "power": return IdleService.enabled ? "coffee" : laptop ? Sys.batteryIcon(dev.percentage, charging) : "power"
+    case "look": return "palette"
+    }
+    return ""
+  }
+  function on(id) {
+    switch (id) {
+    case "wifi": return NetService.wifiEnabled
+    case "bluetooth": return BtService.enabled
+    case "vpn": return ControlService.vpnUp
+    case "audio": return !AudioService.muted
+    case "display": return NightLight.on
+    case "power": return IdleService.enabled
+    }
+    return false
+  }
+  function toggle(id) {
+    switch (id) {
+    case "wifi": NetService.setWifiEnabled(!NetService.wifiEnabled); break
+    case "bluetooth": BtService.setEnabled(!BtService.enabled); break
+    case "vpn": if (ControlService.ts.present) ControlService.setTailscale(!ControlService.ts.up); break
+    case "audio": AudioService.setMuted(!AudioService.muted); break
+    case "display": NightLight.set(!NightLight.on); break
+    case "power": IdleService.toggle(); break
+    case "look": ControlService.setTheme(ControlService.themePair); break
+    }
+  }
+
+  // ------------------------------------------------------------- Wi-Fi
+  property Component wifi: Component {
+    ControlPage {
+      id: pg
+      onHoldRequested: on => { NetService.holdScan(on); if (!on) NetService.passwordSsid = "" }
+
+      PopoutHeader {
+        width: parent.width
+        icon: root.icon("wifi")
+        title: "Wireless"
+        subtitle: !NetService.wifiEnabled ? "Off" : NetService.connectedNetwork ? Tr.n(NetService.networks.length, "network", "networks") : "Not connected"
+        active: NetService.wifiEnabled
+        hasToggle: true
+        checked: NetService.wifiEnabled
+        onToggled: c => NetService.setWifiEnabled(c)
+      }
+      ControlRow {
+        visible: Sys.ethernet
+        icon: "cable"
+        title: "Ethernet"
+        subtitle: "Connected"
+        active: true
+        pressable: false
+      }
+      Column {
+        visible: NetService.wifiEnabled
+        width: parent.width
+        spacing: Tk.spacing.extraSmall / 2
+        Repeater {
+          id: nets
+          model: ScriptModel { values: NetService.sorted(6) }
+          Column {
+            id: ap
+            required property var modelData
+            required property int index
+            readonly property bool asking: NetService.passwordSsid === modelData.name && !NetService.isEnterprise(modelData.security)
+            width: parent.width
+            spacing: Tk.spacing.extraSmall / 2
+            ControlRow {
+              first: ap.index === 0
+              last: ap.index === nets.count - 1 && !ap.asking
+              active: ap.modelData.connected
+              loading: NetService.busy && NetService.actionSsid === ap.modelData.name
+              warning: NetService.failureSsid === ap.modelData.name && NetService.failureReason !== ""
+              icon: Sys.networkIcon(NetService.strength(ap.modelData))
+              title: ap.modelData.name
+              subtitle: loading ? "Connecting..." : warning ? NetService.failureReason : ap.modelData.connected ? "Connected"
+                : ap.modelData.known ? "Saved" : NetService.isOpen(ap.modelData.security) ? "Open" : "Secured"
+              // Подключённую сеть случайным нажатием не рвём: для этого — кнопка справа
+              pressable: !ap.modelData.connected
+              onClicked: {
+                if (NetService.isEnterprise(ap.modelData.security) && !ap.modelData.known) root.panel.openSettings("network")
+                else NetService.activate(ap.modelData)
+              }
+              IconButton {
+                visible: ap.modelData.connected
+                icon: "link_off"
+                type: "text"
+                onClicked: NetService.disconnect(ap.modelData)
+              }
+            }
+            Loader {
+              active: ap.asking
+              visible: active
+              height: item ? item.implicitHeight + Tk.spacing.small * 2 : 0
+              width: parent.width
+              sourceComponent: OutlinedField {
+                id: pass
+                // подпись поля поднимается на рамку — оставляем ей место под строкой
+                transform: Translate { y: Tk.spacing.small }
+                placeholderText: "Password"
+                verticalPadding: Tk.padding.medium
+                field.echoMode: TextInput.Password
+                Component.onCompleted: field.forceActiveFocus()
+                Component.onDestruction: if (root.panel) root.panel.takeKeys()
+                onAccepted: { NetService.connectWithPsk(ap.modelData, text); root.panel.takeKeys() }
+                Keys.onEscapePressed: NetService.passwordSsid = ""
+              }
+            }
+          }
+        }
+      }
+      ControlHead { visible: ControlService.dns.uuid !== ""; text: "DNS" + (ControlService.dnsPreset === "" ? " · " + ControlService.dns.servers.slice(0, 2).join(", ") : "") }
+      ControlSegments {
+        visible: ControlService.dns.uuid !== ""
+        disabled: ControlService.busy === "dns"
+        model: ControlService.dnsPresets.map(p => ({ id: p.id, name: p.id === "auto" ? "Auto" : p.name, icon: "" }))
+        current: ControlService.dnsPreset
+        onPicked: id => ControlService.setDns(id)
+      }
+      Buttons { page: "network"; action: "Rescan"; actionIcon: "wifi_find"; onActed: Sys.run("nmcli device wifi rescan") }
+    }
+  }
+
+  // --------------------------------------------------------- Bluetooth
+  property Component bluetooth: Component {
+    ControlPage {
+      id: bt
+      property bool search: false
+      function look(on) { if (on !== search) { search = on; BtService.holdDiscovery(on) } }
+      onHoldRequested: on => { if (!on) look(false) }
+      readonly property var shown: {
+        const rank = d => d.connected ? 0 : 1
+        const mine = [...BtService.saved].sort((a, b) => rank(a) - rank(b) || BtService.label(a).localeCompare(BtService.label(b)))
+        return mine.concat(search ? BtService.discovered : []).slice(0, 7)
+      }
+
+      PopoutHeader {
+        readonly property int conn: BtService.devices.filter(d => d && d.connected).length
+        width: parent.width
+        icon: root.icon("bluetooth")
+        title: "Bluetooth"
+        subtitle: !BtService.enabled ? "Off" : conn > 0 ? "Connected: " + conn : "No connected devices"
+        active: BtService.enabled
+        hasToggle: true
+        checked: BtService.enabled
+        onToggled: c => BtService.setEnabled(c)
+      }
+      Column {
+        visible: BtService.enabled
+        width: parent.width
+        spacing: Tk.spacing.extraSmall / 2
+        Repeater {
+          id: devs
+          model: ScriptModel { values: bt.shown }
+          ControlRow {
+            required property var modelData
+            required property int index
+            readonly property string pending: BtService.pendingOf(modelData)
+            first: index === 0
+            last: index === devs.count - 1
+            active: modelData.connected
+            loading: pending !== ""
+            warning: modelData.connected && modelData.batteryAvailable && modelData.battery < 0.2
+            icon: Sys.bluetoothIcon(modelData.icon)
+            title: BtService.label(modelData)
+            navKey: modelData.address
+            subtitle: pending === "disconnecting" ? "Disconnecting..." : pending !== "" ? "Connecting..."
+              : modelData.connected ? (modelData.batteryAvailable ? Math.round(modelData.battery * 100) + "% battery" : "Connected")
+              : BtService.remembered(modelData) ? "Saved" : "Not paired"
+            onClicked: BtService.toggle(modelData)
+          }
+        }
+      }
+      Buttons {
+        page: "bluetooth"
+        action: bt.search ? "Stop search" : "Discover"
+        actionIcon: "bluetooth_searching"
+        off: !BtService.enabled
+        onActed: bt.look(!bt.search)
+      }
+    }
+  }
+
+  // --------------------------------------------------------------- VPN
+  property Component vpn: Component {
+    ControlPage {
+      Title { text: "VPN" }
+      ControlRow {
+        visible: ControlService.ts.present
+        icon: "vpn_lock"
+        title: "Tailscale"
+        subtitle: ControlService.busy === "tailscale" ? "Please wait..." : ControlService.ts.login ? "Sign in needed: tailscale up"
+          : ControlService.failed === "tailscale" ? "Didn't work: check it in a terminal" : ControlService.ts.up ? "On" : "Off"
+        warning: ControlService.failed === "tailscale" || ControlService.ts.login
+        loading: ControlService.busy === "tailscale"
+        toggle: true
+        checked: ControlService.ts.up
+        onClicked: ControlService.setTailscale(!ControlService.ts.up)
+      }
+      ControlHead { visible: exits.visible; text: "Exit node" }
+      Column {
+        id: exits
+        visible: ControlService.ts.up && ControlService.ts.nodes.length > 0
+        width: parent.width
+        spacing: Tk.spacing.extraSmall / 2
+        ControlRow {
+          title: "None"
+          last: false
+          active: ControlService.ts.exit === ""
+          mark: active
+          onClicked: ControlService.setExit("")
+        }
+        Repeater {
+          model: ScriptModel { values: ControlService.ts.nodes; objectProp: "ip" }
+          ControlRow {
+            required property var modelData
+            required property int index
+            first: false
+            last: index === ControlService.ts.nodes.length - 1
+            title: modelData.name
+            subtitle: modelData.online ? modelData.place : "Not on the network"
+            active: ControlService.ts.exit === modelData.ip
+            mark: active
+            pressable: modelData.online || active
+            onClicked: ControlService.setExit(modelData.ip)
+          }
+        }
+      }
+      ControlRow {
+        id: v2row
+        visible: ControlService.v2.present
+        icon: "public"
+        title: "v2rayN"
+        subtitle: ControlService.v2.up ? (ControlService.v2.name || "On") : "Off"
+        active: ControlService.v2.up
+        onClicked: { root.panel.close(); Quickshell.execDetached(["gtk-launch", "v2rayN-bin"]) }
+        MIcon { text: "open_in_new"; size: Tk.iconSize.small; color: v2row.active ? Colours.m3onSecondaryContainer : Colours.m3onSurfaceVariant }
+      }
+      ControlRow {
+        visible: !ControlService.ts.present && !ControlService.v2.present
+        icon: "vpn_key_off"
+        title: "No VPN found"
+        subtitle: "Tailscale and v2rayN show up here"
+        pressable: false
+      }
+    }
+  }
+
+  // -------------------------------------------------------------- звук
+  property Component audio: Component {
+    ControlPage {
+      onHoldRequested: on => AudioService.users += on ? 1 : -1
+      Title { text: "Sound" }
+      ControlSlider {
+        title: "Volume"
+        icon: AudioService.volumeIcon(AudioService.volume, AudioService.muted)
+        button: true
+        off: AudioService.muted
+        value: AudioService.volume
+        onMoved: v => AudioService.setVolume(v)
+        onPressedIcon: AudioService.setMuted(!AudioService.muted)
+      }
+      ControlSlider {
+        visible: !!AudioService.source
+        title: "Microphone"
+        icon: AudioService.micIcon(AudioService.sourceVolume, AudioService.sourceMuted)
+        button: true
+        off: AudioService.sourceMuted
+        value: AudioService.sourceVolume
+        onMoved: v => AudioService.setSourceVolume(v)
+        onPressedIcon: AudioService.setSourceMuted(!AudioService.sourceMuted)
+      }
+      ControlHead { text: "Output device" }
+      Devices { list: AudioService.sinks; now: AudioService.sink; icon: "speaker"; onPicked: n => AudioService.setAudioSink(n) }
+      ControlHead { visible: AudioService.sources.length > 1; text: "Input device" }
+      Devices { visible: AudioService.sources.length > 1; list: AudioService.sources; now: AudioService.source; icon: "mic"; onPicked: n => AudioService.setAudioSource(n) }
+      Buttons { page: "audio" }
+    }
+  }
+  component Title: MText {
+    width: parent ? parent.width : implicitWidth
+    leftPadding: Tk.padding.extraSmall
+    bottomPadding: Tk.padding.extraSmall
+    font.pointSize: Tk.title.medium
+    weight: Font.Medium
+    elide: Text.ElideRight
+  }
+  component Devices: Column {
+    id: dv
+    property var list: []
+    property var now
+    property string icon
+    signal picked(var node)
+    width: parent ? parent.width : 0
+    spacing: Tk.spacing.extraSmall / 2
+    Repeater {
+      model: dv.list
+      ControlRow {
+        required property var modelData
+        required property int index
+        first: index === 0
+        last: index === dv.list.length - 1
+        icon: dv.icon
+        title: AudioService.deviceName(modelData)
+        active: dv.now === modelData
+        mark: active
+        onClicked: dv.picked(modelData)
+      }
+    }
+  }
+
+  // ------------------------------------------------------------- экран
+  property Component display: Component {
+    ControlPage {
+      onHoldRequested: on => on ? DisplayService.hold() : DisplayService.release()
+      Title { text: "Display" }
+      Repeater {
+        model: Quickshell.screens.map(s => s.name).filter(n => DisplayService.brightness[n] !== undefined)
+        ControlSlider {
+          required property string modelData
+          title: Quickshell.screens.length > 1 ? "Brightness" + " · " + modelData : "Brightness"
+          icon: "brightness_6"
+          value: (DisplayService.brightness[modelData] || 0) / 100
+          // Ниже одного процента экран гаснет совсем
+          onMoved: v => DisplayService.setBrightness(modelData, Math.max(1, Math.round(v * 100)))
+        }
+      }
+      ControlRow {
+        icon: "nightlight"
+        title: "Night light"
+        subtitle: NightLight.on ? NightLight.cfg.nightTemp + " K" : "Off"
+        toggle: true
+        checked: NightLight.on
+        onClicked: NightLight.set(!NightLight.on)
+      }
+      ControlSlider {
+        visible: NightLight.on
+        title: "Warmth"
+        icon: "thermostat"
+        // правее — теплее: 6000 K … 2500 K
+        value: (6000 - NightLight.cfg.nightTemp) / 3500
+        valueText: Math.round((6000 - pos * 3500) / 100) * 100 + " K"
+        onMoved: v => NightLight.setTemperature(Math.round((6000 - v * 3500) / 100) * 100)
+      }
+      ControlRow {
+        visible: ControlService.readingHere
+        icon: "menu_book"
+        title: "Reading mode"
+        subtitle: "Paper page instead of the desktop"
+        toggle: true
+        checked: ControlService.reading
+        onClicked: ControlService.setReading(!ControlService.reading)
+      }
+      Buttons { page: "display" }
+    }
+  }
+
+  // ----------------------------------------------------------- питание
+  property Component power: Component {
+    ControlPage {
+      id: pw
+      function fmt(s) {
+        const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60
+        return (h ? Tr.n(h, "hour", "hours") + " " : "") + Tr.n(m, "min", "mins")
+      }
+      function modeName(m) {
+        return m === "performance" ? "Performance" : m === "low-power" ? "Power saver" : m === "balanced" ? "Balanced" : m
+      }
+      Title { text: "Power" }
+      Rectangle {
+        visible: root.laptop
+        width: parent.width
+        implicitHeight: Tk.px(88)
+        radius: Tk.rounding.extraLarge
+        color: Colours.m3surfaceContainer
+        clip: true
+        // Заряд — заливка карточки, как в попауте батареи
+        Rectangle {
+          property real level: 0
+          Component.onCompleted: level = Qt.binding(() => root.dev ? root.dev.percentage : 0)
+          width: parent.width * level
+          height: parent.height
+          topLeftRadius: parent.radius
+          bottomLeftRadius: parent.radius
+          topRightRadius: Tk.rounding.small
+          bottomRightRadius: Tk.rounding.small
+          color: root.dev && root.dev.percentage < 0.2 && !root.charging ? Colours.m3errorContainer : Colours.m3secondaryContainer
+          Behavior on level { Anim { type: "slowSpatial" } }
+          Behavior on color { CAnim {} }
+        }
+        MText {
+          id: perc
+          anchors.left: parent.left
+          anchors.leftMargin: Tk.padding.large
+          anchors.verticalCenter: parent.verticalCenter
+          text: Math.round((root.dev ? root.dev.percentage : 0) * 100) + "%"
+          font.pointSize: Tk.headline.medium
+          font.features: ({ "tnum": 1 })
+          weight: Font.Medium
+        }
+        MText {
+          anchors.left: perc.right
+          anchors.right: parent.right
+          anchors.margins: Tk.padding.large
+          anchors.verticalCenter: parent.verticalCenter
+          horizontalAlignment: Text.AlignRight
+          elide: Text.ElideRight
+          text: {
+            const d = root.dev
+            if (!d) return ""
+            if (d.state === UPowerDeviceState.FullyCharged) return "Fully charged"
+            const left = root.charging ? d.timeToFull : d.timeToEmpty
+            const head = root.charging ? "Charging" : "On battery"
+            return left > 0 ? head + " · " + pw.fmt(left) : head
+          }
+          color: Colours.m3onSurface
+        }
+      }
+      ControlHead { visible: ControlService.power.profiles; text: "Power mode" }
+      ControlSegments {
+        visible: ControlService.power.profiles
+        model: [{ id: "0", name: "Saver", icon: "energy_savings_leaf" }, { id: "1", name: "Balanced", icon: "balance" }]
+          .concat(PowerProfiles.hasPerformanceProfile ? [{ id: "2", name: "Faster", icon: "rocket_launch" }] : [])
+        current: PowerProfiles.profile === PowerProfile.PowerSaver ? "0" : PowerProfiles.profile === PowerProfile.Performance ? "2" : "1"
+        onPicked: id => PowerProfiles.profile = id === "0" ? PowerProfile.PowerSaver : id === "2" ? PowerProfile.Performance : PowerProfile.Balanced
+      }
+      // Без службы профилей (ею бывает и tlp-pd) режим меняет только root — показываем, какой он сейчас
+      ControlRow {
+        visible: !ControlService.power.profiles && ControlService.power.mode !== ""
+        icon: "speed"
+        title: pw.modeName(ControlService.power.mode)
+        subtitle: ControlService.power.tlp ? "Power mode is managed by TLP" : "Power mode is set by the system"
+        pressable: false
+      }
+      ControlRow {
+        icon: "coffee"
+        title: "Keep awake"
+        subtitle: IdleService.enabled ? "The screen won't turn off by itself" : "Off"
+        toggle: true
+        checked: IdleService.enabled
+        onClicked: IdleService.toggle()
+      }
+      ControlRow {
+        icon: "power_settings_new"
+        title: "Session menu"
+        subtitle: "Lock, sleep, shut down"
+        onClicked: { root.panel.close(); root.panel.host.openSession() }
+      }
+    }
+  }
+
+  // --------------------------------------------------------------- вид
+  property Component look: Component {
+    ControlPage {
+      id: lk
+      property string hoverName: ""
+      Title { text: "Look" }
+      ControlSegments {
+        disabled: ControlService.themePair === ""
+        model: [{ id: "dark", name: "Dark", icon: "dark_mode" }, { id: "light", name: "Light", icon: "light_mode" }]
+        current: ControlService.themeNow ? ControlService.themeNow.mode : Colours.light ? "light" : "dark"
+        onPicked: id => { if (id !== current) ControlService.setTheme(ControlService.themePair) }
+      }
+      ControlHead {
+        text: "Theme" + " · " + (lk.hoverName || (ControlService.themeNow ? ControlService.themeNow.name : ControlService.theme))
+      }
+      Grid {
+        id: grid
+        readonly property int cell: Math.floor((width - columnSpacing * (columns - 1)) / columns)
+        width: parent.width
+        columns: 8
+        columnSpacing: Tk.spacing.small
+        rowSpacing: Tk.spacing.small
+        Repeater {
+          model: ScriptModel { values: ControlService.themes; objectProp: "id" }
+          Rectangle {
+            id: sw
+            required property var modelData
+            readonly property bool now: modelData.id === ControlService.theme
+            property string navKey: modelData.id
+            width: grid.cell
+            height: grid.cell
+            radius: now ? Tk.rounding.medium : height / 2
+            color: modelData.bg
+            border.width: now ? 3 : 1
+            border.color: now ? Colours.m3primary : Colours.m3outlineVariant
+            Behavior on radius { Anim { type: "fastSpatial" } }
+            // три главных цвета темы
+            Rectangle { x: parent.width * 0.22; y: parent.height * 0.24; width: parent.width * 0.36; height: width; radius: width / 2; color: sw.modelData.a }
+            Rectangle { x: parent.width * 0.52; y: parent.height * 0.32; width: parent.width * 0.26; height: width; radius: width / 2; color: sw.modelData.b }
+            Rectangle { x: parent.width * 0.4; y: parent.height * 0.54; width: parent.width * 0.26; height: width; radius: width / 2; color: sw.modelData.c }
+            StateLayer {
+              id: ss
+              readonly property bool hot: containsMouse || focused
+              onHotChanged: { if (hot) lk.hoverName = sw.modelData.name; else if (lk.hoverName === sw.modelData.name) lk.hoverName = "" }
+              onClicked: ControlService.setTheme(sw.modelData.id)
+            }
+          }
+        }
+      }
+      ControlSlider {
+        title: "Panel size"
+        icon: "format_size"
+        // 0,6 … 1,4; меняется, когда отпустили: панель растёт вместе с ним
+        live: false
+        keyStep: 0.0625
+        value: (Tk.uiScale - 0.6) / 0.8
+        valueText: Math.round((0.6 + pos * 0.8) * 100) + "%"
+        onMoved: v => { Config.set("appearance.scale.source", "custom"); Config.set("appearance.scale.ui", Math.round((0.6 + v * 0.8) * 20) / 20) }
+      }
+      Buttons { page: "style"; action: "Wallpaper"; actionIcon: "wallpaper"; onActed: { root.panel.close(); root.panel.host.openWallpapers() } }
+    }
+  }
+
+  // Ряд внизу раздела: своё действие и страница настроек
+  component Buttons: ButtonRow {
+    id: br
+    property string page
+    property string action
+    property string actionIcon
+    property bool off
+    signal acted()
+    width: parent ? parent.width : 0
+    height: implicitHeight
+    spacing: Tk.spacing.small
+    IconTextButton {
+      visible: br.action !== ""
+      fillWidth: true
+      type: "tonal"
+      shapeMorph: true
+      disabled: br.off
+      icon: br.actionIcon
+      text: br.action
+      onClicked: br.acted()
+    }
+    IconTextButton {
+      fillWidth: true
+      type: "tonal"
+      shapeMorph: true
+      icon: "settings"
+      text: "Settings"
+      onClicked: root.panel.openSettings(br.page)
+    }
+  }
+}

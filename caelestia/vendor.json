@@ -49,7 +49,7 @@
    "file": "qmldir",
    "why": "синглтон моста",
    "find": "\\AAboutCard ",
-   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nAboutCard "
+   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nAboutCard "
   },
   {
    "file": "Bar.qml",
@@ -267,6 +267,201 @@
    "why": "размер по умолчанию: оригинал рассчитан на экран 1920, у ноутбука 1440 логических точек",
    "find": "scale: \\{ source: \"omarchy\", ui: 1\\.0,",
    "with": "scale: { source: \"custom\", ui: 0.85,"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "^    vec4 r9;([^\\n]*)\\n",
+   "with": "    vec4 r9;\n    vec4 r10;\n    vec4 r11;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "^    vec4 c9;([^\\n]*)\\n",
+   "with": "    vec4 c9;\n    vec4 c10;\n    vec4 c11;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "^    vec4 d9;([^\\n]*)\\n",
+   "with": "    vec4 d9;\n    vec4 d10;\n    vec4 d11;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "    if \\(i == 8\\) return r8;\\n    return r9;\\n",
+   "with": "    if (i == 8) return r8;\n    if (i == 9) return r9;\n    if (i == 10) return r10;\n    return r11;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "    if \\(i == 8\\) return c8;\\n    return c9;\\n",
+   "with": "    if (i == 8) return c8;\n    if (i == 9) return c9;\n    if (i == 10) return c10;\n    return c11;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "    vec4 d = d9;\\n",
+   "with": "    vec4 d = d11;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "    else if \\(i == 8\\) d = d8;\\n",
+   "with": "    else if (i == 8) d = d8;\n    else if (i == 9) d = d9;\n    else if (i == 10) d = d10;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "    if \\(i == 8\\) return d8\\.w;\\n    return d9\\.w;\\n",
+   "with": "    if (i == 8) return d8.w;\n    if (i == 9) return d9.w;\n    if (i == 10) return d10.w;\n    return d11.w;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "    return i == 8 \\? m2\\.x : m2\\.y;\\n",
+   "with": "    return i == 8 ? m2.x : i == 9 ? m2.y : i == 10 ? m2.z : m2.w;\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "\\[10\\];",
+   "with": "[12];",
+   "count": 4
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "< 10; ",
+   "with": "< 12; ",
+   "count": 7
+  },
+  {
+   "file": "components/shapes/BlobSurface.qml",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "  property rect r9: rectAt\\(9\\)\\n",
+   "with": "  property rect r9: rectAt(9)\n  property rect r10: rectAt(10)\n  property rect r11: rectAt(11)\n"
+  },
+  {
+   "file": "components/shapes/BlobSurface.qml",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "  property vector4d c9: radiiAt\\(9\\)\\n",
+   "with": "  property vector4d c9: radiiAt(9)\n  property vector4d c10: radiiAt(10)\n  property vector4d c11: radiiAt(11)\n"
+  },
+  {
+   "file": "components/shapes/BlobSurface.qml",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "  property vector4d d9: deformAt\\(9\\)\\n",
+   "with": "  property vector4d d9: deformAt(9)\n  property vector4d d10: deformAt(10)\n  property vector4d d11: deformAt(11)\n"
+  },
+  {
+   "file": "components/shapes/BlobSurface.qml",
+   "why": "панель Super+M (modules/control): две капли сверх десяти",
+   "find": "motionAt\\(9\\), 0, 0\\)",
+   "with": "motionAt(9), motionAt(10), motionAt(11))"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): состояние",
+   "find": "  property bool overview: false\\n",
+   "with": "  property bool overview: false\n  // caelestia: панель Super+M (modules/control/ControlDrawer.qml) — одна из панелей: открыта она — закрыты остальные\n  property bool control: false\n  property int controlIndex: 0\n  onControlChanged: if (control) {\n    launcher = false; session = false; dashboard = false; dashShortcut = false; popout = \"\"; settings = false\n    sidebar = false; utilities = false; overview = false\n  }\n  readonly property bool controlRival: launcher || session || dashboard || popout !== \"\" || settings || sidebar || utilities || overview || barFocus\n  onControlRivalChanged: if (controlRival) control = false\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): клавиши",
+   "find": "    && \\(sidebar \\|\\| \\(dashboard && dashShortcut\\)",
+   "with": "    && (control || sidebar || (dashboard && dashShortcut)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): клавиши",
+   "find": "  function drawerKey\\(e\\) \\{\\n",
+   "with": "  function drawerKey(e) {\n    if (control) { controlDrawer.key(e); return }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): закрыть всё",
+   "find": "sidebar = false; utilities = false; overview = false\\n  \\}\\n\\n  onUtilitiesChanged",
+   "with": "sidebar = false; utilities = false; overview = false; control = false\n  }\n\n  onUtilitiesChanged"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): вызов",
+   "find": "      if \\(name === \"close\"\\) \\{ scope\\.closeAll\\(\\); return \\}\\n",
+   "with": "      if (name === \"close\") { scope.closeAll(); return }\n      // С именем раздела открывает его и закрывает, только если он уже открыт\n      if (name === \"control\") {\n        if (scope.hasFullscreen) return\n        const there = !arg || controlDrawer.page === arg\n        if (arg && !there) controlDrawer.selectId(arg)\n        scope.control = !(scope.control && there)\n        return\n      }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): полный экран",
+   "find": "  onHasFullscreenChanged: \\{\\n",
+   "with": "  onHasFullscreenChanged: {\n    control = false\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): в ней свои ползунки",
+   "find": "scope\\.osd && scope\\.cfg\\.osd\\.enabled && !scope\\.utilities\\n",
+   "with": "scope.osd && scope.cfg.osd.enabled && !scope.utilities && !scope.control\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): мышь",
+   "find": "(      Region \\{ intersection: Intersection\\.Subtract; x: win\\.osdMaskX;[^\\n]*\\n)",
+   "with": "      Region { intersection: Intersection.Subtract; x: win.osdMaskX; y: win.osdY; width: win.osdVis && !win.modal ? win.osdMaskW : 0; height: win.osdVis ? win.osdH : 0 }\n      Region { intersection: Intersection.Subtract; x: controlDrawer.colMask.x; y: controlDrawer.colMask.y; width: win.modal ? 0 : controlDrawer.colMask.width; height: controlDrawer.colMask.height }\n      Region { intersection: Intersection.Subtract; x: controlDrawer.secMask.x; y: controlDrawer.secMask.y; width: win.modal ? 0 : controlDrawer.secMask.width; height: controlDrawer.secMask.height }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): щелчок мимо",
+   "find": "grabWanted: scope\\.barFocus \\|\\|",
+   "with": "grabWanted: scope.control || scope.barFocus ||"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): щелчок мимо",
+   "find": "      onPressed: e => \\{\\n        dragStart = Qt\\.point\\(e\\.x, e\\.y\\)\\n",
+   "with": "      onPressed: e => {\n        dragStart = Qt.point(e.x, e.y)\n        if (scope.control && !controlDrawer.contains(e.x, e.y)) scope.control = false\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): наведение не подменяет",
+   "find": "        if \\(scope\\.settings\\) \\{\\n          bar\\.hoverAt",
+   "with": "        if (scope.settings || scope.control) {\n          bar.hoverAt"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): капли в рамке",
+   "find": "oRect \\|\\| cpRect \\|\\| osdRect\\)",
+   "with": "oRect || cpRect || osdRect || controlDrawer.colRect)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): капли в рамке",
+   "find": "win\\.oRect, win\\.cpRect, win\\.osdRect\\]",
+   "with": "win.oRect, win.cpRect, win.osdRect, controlDrawer.colRect, controlDrawer.secRect]",
+   "count": 2
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): капли в рамке",
+   "find": "cpDeform\\.vec, osdDeform\\.vec\\]",
+   "with": "cpDeform.vec, osdDeform.vec, controlDrawer.colVec, controlDrawer.secVec]"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): капли в рамке",
+   "find": "osdLiq\\.corner\\(win\\.osdRect, radius\\)\\]",
+   "with": "osdLiq.corner(win.osdRect, radius), controlDrawer.colRadius, controlDrawer.secRadius]"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "панель Super+M (modules/control): содержимое",
+   "find": "      // ---- dashboard\\n",
+   "with": "      // ---- caelestia: панель Super+M\n      ControlDrawer {\n        id: controlDrawer\n        anchors.fill: parent\n        scope: screenScope\n        host: screenScope.host\n        area: Qt.rect(win.ax, win.ay, win.aw, win.ah)\n        onKeysWanted: drawerKeyItem.forceActiveFocus()\n      }\n\n      // ---- dashboard\n"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "панель Super+M (modules/control): IPC",
+   "find": "    function utilities\\(\\): void \\{ root\\.toggle\\(\"utilities\"\\) \\}\\n",
+   "with": "    function utilities(): void { root.toggle(\"utilities\") }\n    // Super+M: control(\"\"), или сразу раздел: wifi bluetooth vpn audio display power look\n    function control(page: string): void { root.toggle(\"control\", page) }\n"
   }
  ],
  "i18n": {
@@ -295,5 +490,8 @@
    "Digital Microphone",
    "Headset Microphone"
   ]
- }
+ },
+ "qsb": [
+  "shaders/blob.frag"
+ ]
 }
