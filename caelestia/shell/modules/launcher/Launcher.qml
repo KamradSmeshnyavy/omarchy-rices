@@ -156,6 +156,7 @@ Item {
   }
 
   onModeChanged: {
+    if (mode === "wallpapers") { WallLibrary.openTab(wantTab); wantTab = "" }
     if (mode === "menu") { menuReset(); MenuService.open("root") }
     clipConfirm = false
   }
@@ -172,6 +173,7 @@ Item {
     // actions; `cmd` (Omarchy's own pickers) is kept for reference only.
     { name: Tr.t("Theme"), comment: Tr.t("Change the Omarchy theme"), icon: "palette", autocomplete: "theme", cmd: 'theme=$(omarchy-theme-switcher); [[ -n $theme ]] && omarchy-theme-set "$theme"' },
     { name: Tr.t("Wallpaper"), comment: Tr.t("Change the wallpaper"), icon: "wallpaper", autocomplete: "wallpaper", cmd: 'background=$(omarchy-theme-bg-switcher); [[ -n $background ]] && omarchy-theme-bg-set "$background"' },
+    { name: Tr.t("Live wallpapers"), comment: Tr.t("Videos and GIFs from the library and every theme"), icon: "animated_images", autocomplete: "wallpaper", tab: "live" },
     { name: Tr.t("Random"), comment: Tr.t("Next background"), icon: "wallpaper", cmd: "omarchy theme bg next" },
     { name: Tr.t("Nightlight"), comment: Tr.t("Toggle night light"), icon: "nightlight", cmd: "omarchy toggle nightlight" },
     // The launcher slides out and is destroyed first (~500ms), or it is in the shot.
@@ -208,6 +210,7 @@ Item {
   // Results are DesktopEntry objects, entries of `actions`, or menu rows.
   function isApp(r) { return !!r && typeof r.execute === "function" }
   function isMenuRow(r) { return !!r && r.itemId !== undefined }
+  property string wantTab: ""
   function activate(r, mods) {
     if (!r) return
     if (isMenuRow(r)) { activateMenuRow(r); return }
@@ -220,7 +223,7 @@ Item {
       return
     }
     if (!isApp(r) && r.settings) { root.openSettings(); return }
-    if (!isApp(r) && r.autocomplete) { search.text = prefix + r.autocomplete + " "; return }
+    if (!isApp(r) && r.autocomplete) { wantTab = r.tab || ""; search.text = prefix + r.autocomplete + " "; return }
     if (isApp(r)) r.execute(); else Sys.run(r.cmd)
     root.dismissed()
   }
@@ -299,7 +302,9 @@ Item {
 
   readonly property real contentW: listMode ? Tk.sizes.launcherItemWidth
     : Math.max(Tk.sizes.launcherItemWidth * 1.2, carouselView ? carouselView.implicitWidth : 0)
-  readonly property real contentH: listMode ? listH : Tk.sizes.launcherWallpaperHeight
+  readonly property real contentH: listMode ? listH : Tk.sizes.launcherWallpaperHeight + tabsH
+  // caelestia: вкладки «Тема / Библиотека / Живые» — только у обоев
+  readonly property real tabsH: animState === "wallpapers" ? wallTabs.implicitHeight + Tk.spacing.small : 0
 
   implicitWidth: contentW + padding * 2
   implicitHeight: contentH + padding + padding + searchBox.height + Math.max(0, padding - Tk.border)
@@ -556,11 +561,19 @@ Item {
       }
     }
 
+    WallTabs {
+      id: wallTabs
+      visible: root.animState === "wallpapers"
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+    }
+
     Loader {
       id: carousel
       active: !root.listMode
       asynchronous: true
       anchors.top: parent.top
+      anchors.topMargin: root.tabsH
       anchors.bottom: parent.bottom
       anchors.horizontalCenter: parent.horizontalCenter
       sourceComponent: WallpaperList {
@@ -597,7 +610,9 @@ Item {
           color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.large; weight: Font.Medium
         }
         MText {
-          text: root.animState === "wallpapers" && Wallpapers.walls.length === 0
+          text: root.animState === "wallpapers" && WallLibrary.tab !== "theme" && WallLibrary.values.length === 0
+            ? Tr.t("Put pictures or videos in ") + WallLibrary.folders.join(", ")
+            : root.animState === "wallpapers" && Wallpapers.walls.length === 0
             ? Tr.t("Try putting some wallpapers in ~/.config/omarchy/backgrounds/") + Wallpapers.currentTheme
             : root.menuMode && !MenuService.available ? Tr.t("Omarchy's menu engine was not found in ") + MenuService.omarchyPath
             : root.clipShown && !ClipboardService.available ? Tr.t("Omarchy's clipboard engine was not found in ") + ClipboardService.omarchyPath
@@ -761,6 +776,7 @@ Item {
           return
         }
         if (e.key === Qt.Key_Escape) { root.dismissed(); e.accepted = true }
+        else if (root.mode === "wallpapers" && (e.key === Qt.Key_Up || e.key === Qt.Key_Down)) { WallLibrary.step(e.key === Qt.Key_Up ? -1 : 1); e.accepted = true }
         else if (e.key === Qt.Key_Down || (e.key === Qt.Key_Tab && !(e.modifiers & Qt.ShiftModifier))
                  || (root.cfg.vimKeybinds && (e.modifiers & Qt.ControlModifier) && (e.key === Qt.Key_J || e.key === Qt.Key_N))) { root.stepList(1); e.accepted = true }
         else if ((root.mode === "wallpapers" || root.mode === "themes") && (e.key === Qt.Key_Left || e.key === Qt.Key_Right)) {

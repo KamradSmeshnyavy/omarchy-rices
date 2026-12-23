@@ -556,6 +556,7 @@ var subpages = {
       { type: "section", text: "Display" },
       { type: "stepper", key: "launcher.maxShown", label: "Max items shown", from: 3, to: 12, step: 1 },
       { type: "stepper", key: "launcher.maxWallpapers", label: "Max wallpapers shown", subtext: "Carousel size for \">wallpaper\" and \">theme\"", from: 1, to: 15, step: 2 },
+      { type: "toggle", key: "launcher.livePreview", label: "Live wallpaper preview", subtext: "Play the video on its card and on the desktop while you browse" },
       { type: "stepper", key: "launcher.dragThreshold", label: "Drag threshold", subtext: "Pixels dragged up from the bottom edge before it opens", from: 10, to: 200, step: 5 },
       { type: "section", text: "Behaviour" },
       { type: "toggle", key: "launcher.vimKeybinds", label: "Vim keybinds", subtext: "Navigate results with Ctrl+J / Ctrl+K" },

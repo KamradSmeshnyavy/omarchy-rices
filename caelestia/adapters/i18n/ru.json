@@ -1,5 +1,11 @@
 {
   "strings": {
+    "Colours from the wallpaper": "Цвета из обоев", "Follow the picture or a frame of the video": "По картинке или кадру видео",
+    "from the wallpaper": "из обоев", "Vivid": "Яркие", "Exact": "Точные", "One tone": "Один тон",
+    "Live wallpapers": "Живые обои", "Videos and GIFs from the library and every theme": "Видео и GIF из библиотеки и всех тем",
+    "Put pictures or videos in ": "Положите картинки или видео в ", "Live wallpaper": "Живые обои", "Motion": "Движение",
+    "Stops by itself under windows and in full screen": "Замирает под окнами",
+    "Quiet while something else plays": "Замолкает, пока играет что-то ещё", "Wallpaper volume": "Громкость обоев",
     "Sound": "Звук", "Not connected": "Нет подключения", "Auto": "Авто", "Connected: ": "Подключено: ", "No connected devices": "Ничего не подключено",
     "Stop search": "Хватит искать", "Please wait...": "Подождите…", "Sign in needed: tailscale up": "Нужен вход: tailscale up",
     "Didn't work: check it in a terminal": "Не вышло — проверьте в терминале", "On": "Включено", "Exit node": "Выходной узел", "None": "Без узла",
@@ -121,7 +127,8 @@
     "dddd, MMMM d": "dddd, d MMMM", "MMM d": "d MMM"
   },
   "files": {
-    "ControlPages": { "Variant": "Вариант", "Classic": "Classic", "Glass": "Glass", "Display": "Экран", "Power": "Питание", "Look": "Вид", "Open": "Открытая", "Saved": "Сохранено", "Performance": "Производительность" },
+    "ControlPages": { "Soft": "Мягкие", "Variant": "Вариант", "Classic": "Classic", "Glass": "Glass", "Display": "Экран", "Power": "Питание", "Look": "Вид", "Open": "Открытая", "Saved": "Сохранено", "Performance": "Производительность" },
+    "WallLibrary": { "Theme": "Тема", "Library": "Библиотека", "Live": "Живые" },
     "Sys": { "Clear": "Ясно" },
     "Dashboard": { "Performance": "Система" },
     "PerfTab": { "h ": " ч ", "m": " мин" },

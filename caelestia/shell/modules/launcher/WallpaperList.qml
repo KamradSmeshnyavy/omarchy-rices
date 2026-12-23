@@ -24,7 +24,7 @@ PathView {
   readonly property string current: themes ? Wallpapers.currentTheme : Wallpapers.currentWall
 
   readonly property var values: {
-    const all = themes ? Wallpapers.themes : Wallpapers.walls
+    const all = themes ? Wallpapers.themes : WallLibrary.values
     const q = search.trim().toLowerCase()
     return q ? all.filter(w => w.label.toLowerCase().indexOf(q) >= 0 || w.key.split("/").pop().toLowerCase().indexOf(q) >= 0) : all
   }
@@ -69,11 +69,11 @@ PathView {
     if (pair) offset = 0
     else positionViewAtIndex(currentIndex, PathView.Center)
   })
-  Component.onCompleted: { Wallpapers.reload(); recentre() }
+  Component.onCompleted: { Wallpapers.reload(); WallLibrary.reload(); recentre() }
   Component.onDestruction: Wallpapers.stopPreview()
 
   onThemesChanged: if (themes) Wallpapers.stopPreview()
-  onCurrentItemChanged: if (currentItem && !themes) Wallpapers.preview(currentItem.modelData.key)
+  onCurrentItemChanged: if (currentItem && !themes) { Wallpapers.preview(currentItem.modelData.key); WallLibrary.wantClip(currentItem.modelData.key) }
 
   implicitWidth: Math.min(numItems, count) * itemWidth
   pathItemCount: numItems

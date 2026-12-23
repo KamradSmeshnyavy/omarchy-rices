@@ -104,6 +104,43 @@ QtObject {
   }
   function setTheme(id) { if (id && id !== theme) Wallpapers.setTheme(id) }
 
+  // --------------------------------------------------------- цвета из обоев
+  // Тема dynamic-caelestia: omarchy-rice-dynamic + build.py райса. Следит за обоями сама (плагин обоев), здесь —
+  // включить, выбрать схему и светлую / тёмную. themeBefore — куда вернуться.
+  readonly property bool dynamic: theme === "dynamic-caelestia"
+  property string dynScheme: "wallpaper"
+  property FileView dynFile: FileView {
+    path: Quickshell.env("HOME") + "/.config/omarchy/dynamic.json"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: { try { root.dynScheme = (JSON.parse(text()).caelestia || {}).scheme || "wallpaper" } catch (e) {} }
+  }
+  property Process dynRun: Process {
+    onExited: code => { root.failed = code === 0 ? "" : "dynamic"; if (root.busy === "dynamic") root.busy = "" }
+  }
+  function dynCall(args) {
+    if (dynRun.running) return
+    busy = "dynamic"
+    dynRun.command = ["omarchy-rice-dynamic"].concat(args)
+    dynRun.running = true
+  }
+  function setDynamic(on) {
+    if (on === dynamic) return
+    if (!on) {
+      // меняются только цвета, обои остаются
+      Quickshell.execDetached(["env", "OMARCHY_THEME_SKIP_BACKGROUND=1", "omarchy-theme-set", Config.o.look.themeBefore || (Colours.light ? "caelestia-light" : "caelestia-dark")])
+      return
+    }
+    Config.set("look.themeBefore", theme)
+    dynCall(["build", "caelestia"].concat(Wallpapers.currentWall ? [Wallpapers.currentWall] : []))
+  }
+  function setDynScheme(id) { if (id !== dynScheme) { dynScheme = id; dynCall(["set", "caelestia", "--scheme", id]) } }
+  function setMode(id) {
+    if (dynamic) dynCall(["set", "caelestia", "--mode", id])
+    else if (themeNow && themeNow.mode !== id) setTheme(themePair)
+  }
+
   // ------------------------------------------------------------ вариант
   // Пресет варианта применяет Customizer: и оболочка, и отступы окон; тема, обои и шрифты остаются.
   readonly property string variant: Config.o.look.variant

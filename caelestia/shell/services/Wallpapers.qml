@@ -68,35 +68,46 @@ QtObject {
   function url(path) { return path ? "file://" + path.split("/").map(encodeURIComponent).join("/") : "" }
   // Thumbnail of the current background (videos have no image of their own).
   readonly property string currentThumb: {
-    const w = walls.find(x => x.key === currentWall)
+    const w = walls.concat(WallLibrary.library, WallLibrary.live).find(x => x.key === currentWall)
     return w ? w.thumb : isVideo(currentWall) ? "" : currentWall
   }
   function isVideo(path) { return /\.(mp4|m4v|mov|webm|mkv|avi)$/i.test(path) }
   function label(path) { return path.split("/").pop().replace(/\.[^.]+$/, "").replace(/^\d+-/, "").replace(/[-_]/g, " ") }
 
-  // Live preview on the Omarchy background while the carousel scrolls, as
-  // Caelestia's Wallpapers.preview. Videos are skipped: decoding one per step
-  // is too heavy. The debounce keeps a fast scroll to one IPC call.
+  // Предпросмотр на столе, пока листается карусель. background preview (kamradsmeshnyavy.background) не перекрашивает
+  // динамическую тему; нет его — обычный set. Видео играет owe: он следит за ссылкой current/background, поэтому для
+  // живых обоев ссылка на время переставляется (moved) и возвращается в stopPreview().
+  readonly property string link: Quickshell.env("HOME") + "/.local/state/omarchy/current/background"
   property string previewPath: ""
+  property bool moved: false
+  function show(path) {
+    const live = WallLibrary.isLive(path) || WallLibrary.isLive(currentWall) || moved
+    moved = live && path !== currentWall
+    Quickshell.execDetached(["sh", "-c", '[ "$3" = 1 ] && ln -nsf "$1" "$2"; omarchy-shell background preview "$1" >/dev/null 2>&1 || omarchy-shell -q background set "$1"',
+      "sh", path, link, live ? "1" : "0"])
+  }
   function preview(path) {
-    if (isVideo(path) || path === previewPath) return
+    if (path === previewPath || (WallLibrary.isLive(path) && !Config.o.launcher.livePreview)) return
     previewPath = path
+    // видео — только если на нём задержались: декодер запускается не на каждый шаг
+    previewTimer.interval = WallLibrary.isLive(path) ? 450 : 120
     previewTimer.restart()
   }
   function stopPreview() {
     previewTimer.stop()
-    if (previewPath && previewPath !== currentWall && currentWall)
-      Quickshell.execDetached(["omarchy-shell", "-q", "background", "set", currentWall])
+    WallLibrary.wantClip("")
+    if (previewPath && currentWall && (moved || previewPath !== currentWall)) show(currentWall)
     previewPath = ""
   }
   property Timer previewTimer: Timer {
     interval: 120
-    onTriggered: if (root.previewPath) Quickshell.execDetached(["omarchy-shell", "-q", "background", "set", root.previewPath])
+    onTriggered: if (root.previewPath) root.show(root.previewPath)
   }
 
   function setWallpaper(path) {
     previewTimer.stop()
     previewPath = ""
+    moved = false
     currentWall = path
     Quickshell.execDetached(["omarchy-theme-bg-set", path])
   }
@@ -112,7 +123,7 @@ QtObject {
       onStreamFinished: {
         const out = []
         for (const line of text.split("\n")) {
-          if (line.startsWith("current:")) { root.currentWall = line.slice(8); continue }
+          if (line.startsWith("current:")) { if (!root.moved) root.currentWall = line.slice(8); continue }
           const [path, thumb] = line.split("\t")
           if (path) out.push({ key: path, thumb: thumb || path, label: root.label(path) })
         }

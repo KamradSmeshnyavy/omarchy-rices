@@ -16,14 +16,20 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(HERE, "..", "nothing"))
+sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+sys.path.append(HERE)  # в конце: иначе import build нашёл бы сам этот файл, а не nothing/build.py
 import build as nb  # noqa: E402
+import hct  # noqa: E402
 import originals  # noqa: E402
 import preview  # noqa: E402
+import wallpaper_colors as wc  # noqa: E402
 from palettes import contrast  # noqa: E402
 
 REPO, BRANCH = "caelestia-dots/lib", "main"
@@ -142,6 +148,131 @@ def make(name, title, mode, c, out):
     roles = {k: v for k, v in c.items() if not re.match(r"term\d+$", k)}
     w("caelestia.json", json.dumps({"mode": mode, "roles": roles}, indent=1) + "\n")
     preview.draw(c, out)
+
+
+# ── тема из обоев (omarchy-rice-dynamic) ──
+# Оригинал (caelestia-lib, src/scheme/generator.cpp): роли Material 3 от главного цвета картинки, цвета терминала —
+# gruvbox, именованные — catppuccin, всё сдвинуто по тону к обоям. Роли здесь считает matugen (те же схемы Material),
+# остальное — hct.py. Видео — по представительному кадру (wallpaper_colors.still).
+DYNAMIC_BASE = "dark"
+# режим omarchy-rice-dynamic → схема Material; wallpaper — «умный» выбор оригинала по красочности картинки (smart.cpp)
+M3 = {"wallpaper": "smart", "vitreus": "tonal-spot", "accent": "tonal-spot", "mono": "tonal-spot", "soft": "neutral",
+      "vivid": "vibrant", "pure": "fidelity", "pure-soft": "content", "pure-vivid": "expressive", "grey": "monochrome"}
+TERM = {"dark": "282828 cc241d 98971a d79921 458588 b16286 689d6a a89984 928374 fb4934 b8bb26 fabd2f 83a598 d3869b 8ec07c ebdbb2",
+        "light": "fdf9f3 ff6188 a9dc76 fc9867 ffd866 f47fd4 78dce8 333034 121212 ff6188 a9dc76 fc9867 ffd866 f47fd4 78dce8 333034"}
+NAMED = dict(zip("rosewater flamingo pink mauve red maroon peach yellow green teal sky sapphire blue lavender".split(), zip(
+    "f5e0dc f2cdcd f5c2e7 cba6f7 f38ba8 eba0ac fab387 f9e2af a6e3a1 94e2d5 89dceb 74c7ec 89b4fa b4befe".split(),
+    "dc8a78 dd7878 ea76cb 8839ef d20f39 e64553 fe640b df8e1d 40a02b 179299 04a5e5 209fb5 1e66f5 7287fd".split())))
+KDE = {"klink": "2980b9", "kvisited": "9b59b6", "knegative": "da4453", "kneutral": "f67400", "kpositive": "27ae60"}
+SUCCESS = {"success": ("b5ccba", "4f6354"), "onSuccess": ("213528", "ffffff"),
+           "successContainer": ("374b3e", "d1e8d5"), "onSuccessContainer": ("d1e9d6", "0c1f13")}
+
+
+def base_modes():
+    return {name.removeprefix("caelestia-"): x[2] for name, x in schemes().items()}
+
+
+def smart(picture):
+    """Красочность Хаслера — Зюсструнк: серые картинки — neutral, бледные — content, прочие — tonal-spot (smart.cpp)."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(picture).convert("RGB")
+    im.thumbnail((256, 256))
+    r, g, b = np.asarray(im, dtype=float).reshape(-1, 3).T
+    rg, yb = r - g, (r + g) / 2 - b
+    v = np.hypot(rg.std(), yb.std()) + 0.3 * np.hypot(rg.mean(), yb.mean())
+    return "neutral" if v < 10 else "content" if v < 20 else "tonal-spot"
+
+
+def tonal_spot(source, mode):
+    """Запасной путь без matugen: схема tonal-spot (Material 3, спецификация 2021) от одного цвета."""
+    h = hct.from_hex(source)[0]
+    tones = {"P": (h, 36), "S": (h, 16), "T": (h + 60, 24), "N": (h, 6), "V": (h, 8), "E": (25, 84)}
+    table = {"surface": "N 6 98", "surfaceDim": "N 6 87", "surfaceBright": "N 24 98", "surfaceContainerLowest": "N 4 100",
+             "surfaceContainerLow": "N 10 96", "surfaceContainer": "N 12 94", "surfaceContainerHigh": "N 17 92",
+             "surfaceContainerHighest": "N 22 90", "background": "N 6 98", "onBackground": "N 90 10", "onSurface": "N 90 10",
+             "surfaceVariant": "V 30 90", "onSurfaceVariant": "V 80 30", "outline": "V 60 50", "outlineVariant": "V 30 80",
+             "inverseSurface": "N 90 20", "inverseOnSurface": "N 20 95", "inversePrimary": "P 40 80"}
+    for k, w in (("P", "primary"), ("S", "secondary"), ("T", "tertiary"), ("E", "error")):
+        up = w.capitalize()
+        table.update({w: f"{k} 80 40", f"on{up}": f"{k} 20 100", f"{w}Container": f"{k} 30 90", f"on{up}Container": f"{k} 90 30"})
+        if k != "E":
+            table.update({f"{w}Fixed": f"{k} 90 90", f"{w}FixedDim": f"{k} 80 80", f"on{up}Fixed": f"{k} 10 10",
+                          f"on{up}FixedVariant": f"{k} 30 30"})
+    out = {}
+    for role, spec in table.items():
+        k, dark, light = spec.split()
+        out[role] = hct.to_hex(tones[k][0] % 360, tones[k][1], float(dark if mode == "dark" else light))
+    return out, source
+
+
+def material(picture, seed, mode, flavour):
+    """({роль: цвет}, ключевой цвет палитры). matugen берёт цвета картинки тем же алгоритмом Material, что и оригинал."""
+    if shutil.which("matugen"):
+        r = subprocess.run(["matugen", "image", str(picture), "--mode", mode, "--type", "scheme-" + flavour, "--json", "hex",
+                            "--dry-run", "--quiet", "--source-color-index", "0"], capture_output=True, text=True)
+        try:
+            got = json.loads(r.stdout)["colors"]
+            camel = lambda k: re.sub(r"_(\w)", lambda m: m.group(1).upper(), k)  # noqa: E731
+            roles = {camel(k): v[mode]["color"].lower() for k, v in got.items()}
+            return roles, roles.pop("sourceColor")
+        except (ValueError, KeyError):
+            print(f"matugen: {r.stderr.strip()[:200]} — считаю сам", file=sys.stderr)
+    return tonal_spot(seed["accent"], mode)
+
+
+def tint(colour, towards, boost, flavour, dark):
+    """adjusted() оригинала: тон — к обоям, светлота — на boost, у neutral меньше насыщенности, у monochrome её нет."""
+    if flavour == "monochrome":
+        h, _, t = hct.from_hex(colour)
+        return hct.to_hex(h, 0, t + (100 - t) * 0.65 if dark else t * 0.65)
+    h, c, t = hct.harmonise(colour, towards, 100)
+    return hct.to_hex(h, max(0, c - (15 if flavour == "neutral" else 0)), t * (1 + boost))
+
+
+def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False):
+    mode = s["mode"]
+    dark = mode == "dark"
+    every = {n.removeprefix("caelestia-"): x for n, x in schemes().items()}
+    with tempfile.TemporaryDirectory() as tmp:
+        picture = wc.still(s["image"], tmp)
+        flavour = M3.get(scheme, "smart")
+        if flavour == "smart":
+            flavour = smart(picture)
+        c, key = material(picture, s, mode, flavour)
+    if not dark and flavour in ("fidelity", "content") and hct.from_hex(c["primary"])[2] < 25:
+        # fidelity и content держат светлоту самой картинки: от тёмных обоев акцент светлой темы выходил чёрным
+        h, ch, _ = hct.from_hex(key)
+        c.update(primary=hct.to_hex(h, max(ch, 36), 40), onPrimary="#ffffff", surfaceTint=hct.to_hex(h, max(ch, 36), 40),
+                 primaryContainer=hct.to_hex(h, max(ch, 36), 90), onPrimaryContainer=hct.to_hex(h, max(ch, 36), 30))
+    if flavour == "neutral":  # adjustNeutral
+        c = {k: hct.to_hex(h, max(0, ch - 15), t) for k, (h, ch, t) in ((k, hct.from_hex(v)) for k, v in c.items())}
+    if scheme == "accent":
+        # палитра схемы облика, с обоев — только три акцентных семейства; в другом режиме — та же схема, если она в нём есть
+        src = every.get(base, every[DYNAMIC_BASE])
+        same = [x for x in every.values() if x[:2] == src[:2] and x[2] == mode] or \
+               [x for x in every.values() if x[0] == src[0] and x[2] == mode] or [every["dark" if dark else "light"]]
+        own = read_scheme(same[0][3])
+        own.update({k: v for k, v in c.items() if re.search(r"primary|secondary|tertiary", k, re.I)})
+        c = own
+    else:
+        sign = 1 if dark else -1
+        for i, t in enumerate(TERM[mode].split()):
+            c[f"term{i}"] = tint("#" + t, key, (0.35 if i < 8 else 0.2) * sign, flavour, dark)
+        for k, (d, l) in NAMED.items():
+            c[k] = tint("#" + (d if dark else l), key, 0.05 if dark else -0.2, flavour, dark)
+        for k, v in KDE.items():
+            c[k] = tint("#" + v, c["primary"], 0.1, flavour, dark)
+            c[k + "Selection"] = tint("#" + v, c["onPrimaryFixedVariant"], 0.1, flavour, dark)
+        for k, (d, l) in SUCCESS.items():
+            c[k] = tint("#" + (d if dark else l), "#" + (d if dark else l), 0, flavour, dark)
+        if scheme == "mono":  # терминал — ступени одного тона; красный остаётся красным
+            h, ch, _ = hct.from_hex(c["primary"])
+            for i in range(16):
+                if i not in (1, 9):
+                    _, was, t = hct.from_hex(c[f"term{i}"])
+                    c[f"term{i}"] = hct.to_hex(h, min(ch, was), t)
+    make(name, "Caelestia Dynamic", mode, c, out)
 
 
 def sync():

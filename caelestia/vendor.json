@@ -789,13 +789,13 @@
    "file": "core/Defaults.js",
    "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): имя варианта — по нему включаются части, которых нет в настройках",
    "find": "^var values = \\{\\n",
-   "with": "var values = {\n  look: { variant: \"classic\" },   // caelestia: classic | glass | notch | zen | slate\n"
+   "with": "var values = {\n  look: { variant: \"classic\", themeBefore: \"\" },   // caelestia: classic | glass | notch | zen | slate\n"
   },
   {
    "file": "core/Config.qml",
    "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): имя варианта",
    "find": "^    JsonAdapter \\{\\n",
-   "with": "    JsonAdapter {\n      // caelestia: вариант райса — classic | glass | notch | zen | slate\n      property JsonObject look: JsonObject {\n        property string variant: \"classic\"\n      }\n"
+   "with": "    JsonAdapter {\n      // caelestia: вариант райса — classic | glass | notch | zen | slate\n      property JsonObject look: JsonObject {\n        property string variant: \"classic\"\n        // тема до «цветов из обоев» — к ней возвращает выключатель\n        property string themeBefore: \"\"\n      }\n"
   },
   {
    "file": "core/Defaults.js",
@@ -991,9 +991,9 @@
   },
   {
    "file": "qmldir",
-   "why": "вариант Zen (стол): новый тип",
+   "why": "вариант Zen (стол), вкладки обоев: новые типы",
    "find": "^Island 1\\.0 ",
-   "with": "ZenScene 1.0 modules/background/ZenScene.qml\nIsland 1.0 "
+   "with": "singleton WallLibrary 1.0 services/WallLibrary.qml\nWallTabs 1.0 modules/launcher/WallTabs.qml\nZenScene 1.0 modules/background/ZenScene.qml\nIsland 1.0 "
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -1030,6 +1030,120 @@
    "why": "горизонтальный бар: раскрытые индикаторы шире бара становились label, длина «свёрнуто» не считалась, и слот без конца раскрывался и сворачивался (GPU 40–99 % в покое)",
    "find": "^    if \\(naturalHeight <= logicalBreadth \\+ 0\\.5 && naturalWidth <= logicalBreadth \\+ 0\\.5\\) return \\\"icon\\\"\\n",
    "with": "    // caelestia: ряд индикаторов — всегда icon, как в вертикальном баре: иначе, раскрывшись, он не может свернуться\n    if (indicatorHost && naturalHeight <= logicalBreadth + 0.5) return \"icon\"\n    if (naturalHeight <= logicalBreadth + 0.5 && naturalWidth <= logicalBreadth + 0.5) return \"icon\"\n"
+  },
+  {
+   "file": "services/Wallpapers.qml",
+   "why": "живой предпросмотр видео и предпросмотр без перекраски динамической темы",
+   "find": "  // Live preview on the Omarchy background while the carousel scrolls.*?(?=  function setTheme\\(name\\) \\{)",
+   "with": "  // Предпросмотр на столе, пока листается карусель. background preview (kamradsmeshnyavy.background) не перекрашивает\n  // динамическую тему; нет его — обычный set. Видео играет owe: он следит за ссылкой current/background, поэтому для\n  // живых обоев ссылка на время переставляется (moved) и возвращается в stopPreview().\n  readonly property string link: Quickshell.env(\"HOME\") + \"/.local/state/omarchy/current/background\"\n  property string previewPath: \"\"\n  property bool moved: false\n  function show(path) {\n    const live = WallLibrary.isLive(path) || WallLibrary.isLive(currentWall) || moved\n    moved = live && path !== currentWall\n    Quickshell.execDetached([\"sh\", \"-c\", '[ \"$3\" = 1 ] && ln -nsf \"$1\" \"$2\"; omarchy-shell background preview \"$1\" >/dev/null 2>&1 || omarchy-shell -q background set \"$1\"',\n      \"sh\", path, link, live ? \"1\" : \"0\"])\n  }\n  function preview(path) {\n    if (path === previewPath || (WallLibrary.isLive(path) && !Config.o.launcher.livePreview)) return\n    previewPath = path\n    // видео — только если на нём задержались: декодер запускается не на каждый шаг\n    previewTimer.interval = WallLibrary.isLive(path) ? 450 : 120\n    previewTimer.restart()\n  }\n  function stopPreview() {\n    previewTimer.stop()\n    WallLibrary.wantClip(\"\")\n    if (previewPath && currentWall && (moved || previewPath !== currentWall)) show(currentWall)\n    previewPath = \"\"\n  }\n  property Timer previewTimer: Timer {\n    interval: 120\n    onTriggered: if (root.previewPath) root.show(root.previewPath)\n  }\n\n  function setWallpaper(path) {\n    previewTimer.stop()\n    previewPath = \"\"\n    moved = false\n    currentWall = path\n    Quickshell.execDetached([\"omarchy-theme-bg-set\", path])\n  }\n"
+  },
+  {
+   "file": "services/Wallpapers.qml",
+   "why": "пока ссылка переставлена предпросмотром, текущие обои — прежние",
+   "find": "if \\(line\\.startsWith\\(\"current:\"\\)\\) \\{ root\\.currentWall = line\\.slice\\(8\\); continue \\}(?=\\n          const \\[path, thumb\\])",
+   "with": "if (line.startsWith(\"current:\")) { if (!root.moved) root.currentWall = line.slice(8); continue }"
+  },
+  {
+   "file": "services/Wallpapers.qml",
+   "why": "миниатюра текущих обоев — и из библиотеки, и у живых",
+   "find": "    const w = walls\\.find\\(x => x\\.key === currentWall\\)\\n",
+   "with": "    const w = walls.concat(WallLibrary.library, WallLibrary.live).find(x => x.key === currentWall)\n"
+  },
+  {
+   "file": "modules/launcher/WallpaperList.qml",
+   "why": "вкладки: тема, библиотека, живые",
+   "find": "themes \\? Wallpapers\\.themes : Wallpapers\\.walls\\n",
+   "with": "themes ? Wallpapers.themes : WallLibrary.values\n"
+  },
+  {
+   "file": "modules/launcher/WallpaperList.qml",
+   "why": "вкладки: библиотека перечитывается при открытии",
+   "find": "Component\\.onCompleted: \\{ Wallpapers\\.reload\\(\\); recentre\\(\\) \\}",
+   "with": "Component.onCompleted: { Wallpapers.reload(); WallLibrary.reload(); recentre() }"
+  },
+  {
+   "file": "modules/launcher/WallpaperList.qml",
+   "why": "живое превью на карточке",
+   "find": "onCurrentItemChanged: if \\(currentItem && !themes\\) Wallpapers\\.preview\\(currentItem\\.modelData\\.key\\)",
+   "with": "onCurrentItemChanged: if (currentItem && !themes) { Wallpapers.preview(currentItem.modelData.key); WallLibrary.wantClip(currentItem.modelData.key) }"
+  },
+  {
+   "file": "modules/launcher/WallpaperItem.qml",
+   "why": "живые обои: ролик на выбранной карточке, значок «живые» и «со звуком»",
+   "find": "(      Behavior on opacity \\{ Anim \\{ type: \\\"effects\\\" \\} \\}\\n    \\}\\n)(  \\}\\n\\n  MText \\{\\n    id: label)",
+   "with": "@1\n    // caelestia: короткий ролик вместо миниатюры, пока карточка в центре (scripts/walls.py clip)\n    Loader {\n      anchors.fill: parent\n      active: root.live && root.PathView.isCurrentItem && WallLibrary.clipFor === root.modelData.key && WallLibrary.clip !== \"\"\n      sourceComponent: AnimatedImage {\n        source: Wallpapers.url(WallLibrary.clip)\n        fillMode: Image.PreserveAspectCrop\n        cache: false\n        opacity: status === AnimatedImage.Ready ? 1 : 0\n        Behavior on opacity { Anim { type: \"effects\" } }\n      }\n    }\n    Rectangle {\n      visible: root.live\n      anchors { right: parent.right; top: parent.top; margins: Tk.padding.small }\n      width: badge.implicitWidth + Tk.padding.small * 2\n      height: badge.implicitHeight + Tk.padding.extraSmall * 2\n      radius: height / 2\n      color: Qt.alpha(Colours.m3surface, 0.8)\n      Row {\n        id: badge\n        anchors.centerIn: parent\n        spacing: Tk.spacing.extraSmall\n        MIcon { text: \"play_arrow\"; fill: 1; size: Tk.iconSize.small; color: Colours.m3onSurface }\n        MIcon { visible: WallLibrary.hasSound(root.modelData.key); text: WallLibrary.sound ? \"volume_up\" : \"volume_off\"; fill: 1; size: Tk.iconSize.small; color: Colours.m3onSurface }\n      }\n    }\n@2"
+  },
+  {
+   "file": "modules/launcher/WallpaperItem.qml",
+   "why": "живые обои: признак",
+   "find": "  required property int index\\n",
+   "with": "  required property int index\n  readonly property bool live: WallLibrary.isLive(root.modelData.key)\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки над каруселью обоев",
+   "find": ": Tk\\.sizes\\.launcherWallpaperHeight\\n",
+   "with": ": Tk.sizes.launcherWallpaperHeight + tabsH\n  // caelestia: вкладки «Тема / Библиотека / Живые» — только у обоев\n  readonly property real tabsH: animState === \"wallpapers\" ? wallTabs.implicitHeight + Tk.spacing.small : 0\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки над каруселью обоев",
+   "find": "(    Loader \\{\\n      id: carousel\\n.*?      anchors\\.top: parent\\.top\\n)",
+   "with": "    WallTabs {\n      id: wallTabs\n      visible: root.animState === \"wallpapers\"\n      anchors.top: parent.top\n      anchors.horizontalCenter: parent.horizontalCenter\n    }\n\n@1      anchors.topMargin: root.tabsH\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки: вверх / вниз",
+   "find": "(?=        else if \\(e\\.key === Qt\\.Key_Down \\|\\| \\(e\\.key === Qt\\.Key_Tab)",
+   "with": "        else if (root.mode === \"wallpapers\" && (e.key === Qt.Key_Up || e.key === Qt.Key_Down)) { WallLibrary.step(e.key === Qt.Key_Up ? -1 : 1); e.accepted = true }\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки: открываемся там, где текущие обои",
+   "find": "(  onModeChanged: \\{\\n)",
+   "with": "@1    if (mode === \"wallpapers\") { WallLibrary.openTab(wantTab); wantTab = \"\" }\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки: действие «Живые обои»",
+   "find": "(  function activate\\(r, mods\\) \\{\\n)",
+   "with": "  property string wantTab: \"\"\n@1"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки: действие «Живые обои»",
+   "find": "\\{ search\\.text = prefix \\+ r\\.autocomplete \\+ \\\" \\\"; return \\}",
+   "with": "{ wantTab = r.tab || \"\"; search.text = prefix + r.autocomplete + \" \"; return }"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки: действие «Живые обои»",
+   "find": "(?=    \\{ name: \\\"Random\\\", comment: \\\"Next background\\\")",
+   "with": "    { name: \"Live wallpapers\", comment: \"Videos and GIFs from the library and every theme\", icon: \"animated_images\", autocomplete: \"wallpaper\", tab: \"live\" },\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вкладки: подсказка у пустой вкладки",
+   "find": "root\\.animState === \\\"wallpapers\\\" && Wallpapers\\.walls\\.length === 0\\n",
+   "with": "root.animState === \"wallpapers\" && WallLibrary.tab !== \"theme\" && WallLibrary.values.length === 0\n            ? Tr.t(\"Put pictures or videos in \") + WallLibrary.folders.join(\", \")\n            : root.animState === \"wallpapers\" && Wallpapers.walls.length === 0\n"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "карусель: живое превью и папки библиотеки",
+   "find": "(        property int maxWallpapers: 9\\n)",
+   "with": "@1        property bool livePreview: true\n        property list<string> wallpaperFolders: [\"~/Pictures/Wallpapers\"]\n"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "карусель: живое превью и папки библиотеки",
+   "find": "maxWallpapers: 9,",
+   "with": "maxWallpapers: 9, livePreview: true, wallpaperFolders: [\"~/Pictures/Wallpapers\"],"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "карусель: живое превью",
+   "find": "(      \\{ type: \\\"stepper\\\", key: \\\"launcher\\.maxWallpapers\\\"[^\\n]*\\n)",
+   "with": "@1      { type: \"toggle\", key: \"launcher.livePreview\", label: \"Live wallpaper preview\", subtext: \"Play the video on its card and on the desktop while you browse\" },\n"
   }
  ],
  "i18n": {

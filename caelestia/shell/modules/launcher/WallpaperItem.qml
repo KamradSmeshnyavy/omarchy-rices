@@ -11,6 +11,7 @@ Item {
 
   required property var modelData
   required property int index
+  readonly property bool live: WallLibrary.isLive(root.modelData.key)
 
   scale: 0.5
   opacity: 0
@@ -72,6 +73,34 @@ Item {
       sourceSize.height: image.height * (QsWindow.window ? QsWindow.window.devicePixelRatio : 1)
       opacity: status === Image.Ready ? 1 : 0
       Behavior on opacity { Anim { type: "effects" } }
+    }
+
+    // caelestia: короткий ролик вместо миниатюры, пока карточка в центре (scripts/walls.py clip)
+    Loader {
+      anchors.fill: parent
+      active: root.live && root.PathView.isCurrentItem && WallLibrary.clipFor === root.modelData.key && WallLibrary.clip !== ""
+      sourceComponent: AnimatedImage {
+        source: Wallpapers.url(WallLibrary.clip)
+        fillMode: Image.PreserveAspectCrop
+        cache: false
+        opacity: status === AnimatedImage.Ready ? 1 : 0
+        Behavior on opacity { Anim { type: "effects" } }
+      }
+    }
+    Rectangle {
+      visible: root.live
+      anchors { right: parent.right; top: parent.top; margins: Tk.padding.small }
+      width: badge.implicitWidth + Tk.padding.small * 2
+      height: badge.implicitHeight + Tk.padding.extraSmall * 2
+      radius: Tk.pill(height)
+      color: Qt.alpha(Colours.m3surface, 0.8)
+      Row {
+        id: badge
+        anchors.centerIn: parent
+        spacing: Tk.spacing.extraSmall
+        MIcon { text: "play_arrow"; fill: 1; size: Tk.iconSize.small; color: Colours.m3onSurface }
+        MIcon { visible: WallLibrary.hasSound(root.modelData.key); text: WallLibrary.sound ? "volume_up" : "volume_off"; fill: 1; size: Tk.iconSize.small; color: Colours.m3onSurface }
+      }
     }
   }
 

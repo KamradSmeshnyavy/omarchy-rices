@@ -286,6 +286,7 @@
     "Arrange apps, app groups and directory shortcuts below. The Apps section itself can be moved in Taskbar › Bar.": "Порядок приложений, групп и папок. Сам док можно передвинуть в «Панели › Бар».", " apps": " прил.", "Pinned app": "Приложение", "Unavailable · kept for when it returns": "Недоступно · место сохранено", "Move up": "Выше", "Move down": "Ниже", "Remove item": "Убрать", "Name": "Название",
     "Choose apps": "Выбрать приложения", "Pin apps": "Закрепить приложения", "Choose from installed apps": "Из установленных", "Import launcher favourites": "Взять избранные из лаунчера", "Copy current favourites; later edits are independent": "Скопирует нынешние; дальше списки живут отдельно", "Add a group": "Новая группа", "Group name, e.g. Work": "Название, например «Работа»", "Add group": "Добавить группу", "Add folder": "Добавить папку", "Choose a directory to pin": "Какую папку закрепить", "Choose a folder": "Выберите папку",
     "Nothing is in the tray right now.": "Сейчас в трее пусто.", "Hidden · not running": "Скрыт · не запущен", "Omarchy themes": "Темы Omarchy", "Theme backgrounds": "Обои темы", "No backgrounds for this theme": "У этой темы нет обоев",
-    "Always visible": "Виден всегда", "Reveal on hover": "Выезжает у края", "Hidden until toggled": "Скрыт, пока не вызовут", "Screen": "Экран", "Focused screen": "Экран с курсором"
+    "Always visible": "Виден всегда", "Reveal on hover": "Выезжает у края", "Hidden until toggled": "Скрыт, пока не вызовут", "Screen": "Экран", "Focused screen": "Экран с курсором",
+    "Live wallpaper preview": "Живое превью обоев", "Play the video on its card and on the desktop while you browse": "Проигрывать видео на карточке и на столе, пока листаете"
   }
 }

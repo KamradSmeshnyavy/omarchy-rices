@@ -75,6 +75,8 @@ QtObject {
       // caelestia: вариант райса — classic | glass | notch | zen | slate
       property JsonObject look: JsonObject {
         property string variant: "classic"
+        // тема до «цветов из обоев» — к ней возвращает выключатель
+        property string themeBefore: ""
       }
       property JsonObject appearance: JsonObject {
         property string palette: "material"
@@ -252,6 +254,8 @@ QtObject {
         property bool enabled: true
         property int maxShown: 7
         property int maxWallpapers: 9
+        property bool livePreview: true
+        property list<string> wallpaperFolders: ["~/Pictures/Wallpapers"]
         property string actionPrefix: ">"
         // Typing this walks the Omarchy menu inside the launcher.
         property string menuPrefix: ":"

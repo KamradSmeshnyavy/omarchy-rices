@@ -482,12 +482,31 @@ QtObject {
     ControlPage {
       id: lk
       property string hoverName: ""
+      // пока раздел открыт, следим, какие обои стоят
+      onHoldRequested: on => { if (on) Wallpapers.holdCurrent(); else Wallpapers.releaseCurrent() }
       Title { text: Tr.t("Look", "ControlPages") }
       ControlSegments {
-        disabled: ControlService.themePair === ""
+        disabled: ControlService.themePair === "" && !ControlService.dynamic || ControlService.busy === "dynamic"
         model: [{ id: "dark", name: Tr.t("Dark"), icon: "dark_mode" }, { id: "light", name: Tr.t("Light"), icon: "light_mode" }]
         current: ControlService.themeNow ? ControlService.themeNow.mode : Colours.light ? "light" : "dark"
-        onPicked: id => { if (id !== current) ControlService.setTheme(ControlService.themePair) }
+        onPicked: id => { if (id !== current) ControlService.setMode(id) }
+      }
+      ControlRow {
+        icon: "colorize"
+        title: Tr.t("Colours from the wallpaper")
+        subtitle: ControlService.failed === "dynamic" ? Tr.t("Didn't work: check it in a terminal") : Tr.t("Follow the picture or a frame of the video")
+        warning: ControlService.failed === "dynamic"
+        loading: ControlService.busy === "dynamic"
+        toggle: true
+        checked: ControlService.dynamic
+        onClicked: ControlService.setDynamic(!ControlService.dynamic)
+      }
+      ControlSegments {
+        visible: ControlService.dynamic
+        disabled: ControlService.busy === "dynamic"
+        model: [{ id: "wallpaper", name: Tr.t("Auto") }, { id: "soft", name: Tr.t("Soft", "ControlPages") }, { id: "vivid", name: Tr.t("Vivid") }, { id: "pure", name: Tr.t("Exact") }, { id: "mono", name: Tr.t("One tone") }]
+        current: ControlService.dynScheme
+        onPicked: id => ControlService.setDynScheme(id)
       }
       ControlHead { text: Tr.t("Variant", "ControlPages") }
       ControlSegments {
@@ -496,7 +515,7 @@ QtObject {
         onPicked: id => ControlService.setVariant(id)
       }
       ControlHead {
-        text: Tr.t("Theme") + " · " + (lk.hoverName || (ControlService.themeNow ? ControlService.themeNow.name : ControlService.theme))
+        text: Tr.t("Theme") + " · " + (lk.hoverName || (ControlService.dynamic ? Tr.t("from the wallpaper") : ControlService.themeNow ? ControlService.themeNow.name : ControlService.theme))
       }
       Grid {
         id: grid
@@ -541,6 +560,41 @@ QtObject {
         value: (Tk.uiScale - 0.6) / 0.8
         valueText: Math.round((0.6 + pos * 0.8) * 100) + "%"
         onMoved: v => { Config.set("appearance.scale.source", "custom"); Config.set("appearance.scale.ui", Math.round((0.6 + v * 0.8) * 20) / 20) }
+      }
+      // Живые обои: пауза и звук — только пока они стоят
+      ControlHead { visible: WallLibrary.playing; text: Tr.t("Live wallpaper") }
+      Column {
+        visible: WallLibrary.playing
+        width: parent.width
+        spacing: Tk.spacing.extraSmall / 2
+        Component.onCompleted: WallLibrary.refresh()
+        ControlRow {
+          last: false
+          icon: WallLibrary.paused ? "pause" : "play_arrow"
+          title: Tr.t("Motion")
+          subtitle: WallLibrary.paused ? Tr.t("Paused") : Tr.t("Stops by itself under windows and in full screen")
+          toggle: true
+          checked: !WallLibrary.paused
+          onClicked: WallLibrary.setPaused(!WallLibrary.paused)
+        }
+        ControlRow {
+          first: false
+          icon: WallLibrary.sound ? "volume_up" : "volume_off"
+          title: Tr.t("Sound")
+          subtitle: !WallLibrary.sound ? Tr.t("Off") : Tr.t("Quiet while something else plays")
+          toggle: true
+          checked: WallLibrary.sound
+          onClicked: WallLibrary.setSound(!WallLibrary.sound)
+        }
+      }
+      ControlSlider {
+        visible: WallLibrary.playing && WallLibrary.sound
+        title: Tr.t("Wallpaper volume")
+        icon: "volume_up"
+        live: false
+        value: WallLibrary.volume
+        valueText: Math.round(pos * 100) + "%"
+        onMoved: v => WallLibrary.setVolume(v)
       }
       Buttons { page: "style"; action: Tr.t("Wallpaper"); actionIcon: "wallpaper"; onActed: { root.panel.close(); root.panel.host.openWallpapers() } }
     }

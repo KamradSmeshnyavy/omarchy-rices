@@ -482,12 +482,31 @@ QtObject {
     ControlPage {
       id: lk
       property string hoverName: ""
+      // пока раздел открыт, следим, какие обои стоят
+      onHoldRequested: on => { if (on) Wallpapers.holdCurrent(); else Wallpapers.releaseCurrent() }
       Title { text: "Look" }
       ControlSegments {
-        disabled: ControlService.themePair === ""
+        disabled: ControlService.themePair === "" && !ControlService.dynamic || ControlService.busy === "dynamic"
         model: [{ id: "dark", name: "Dark", icon: "dark_mode" }, { id: "light", name: "Light", icon: "light_mode" }]
         current: ControlService.themeNow ? ControlService.themeNow.mode : Colours.light ? "light" : "dark"
-        onPicked: id => { if (id !== current) ControlService.setTheme(ControlService.themePair) }
+        onPicked: id => { if (id !== current) ControlService.setMode(id) }
+      }
+      ControlRow {
+        icon: "colorize"
+        title: "Colours from the wallpaper"
+        subtitle: ControlService.failed === "dynamic" ? "Didn't work: check it in a terminal" : "Follow the picture or a frame of the video"
+        warning: ControlService.failed === "dynamic"
+        loading: ControlService.busy === "dynamic"
+        toggle: true
+        checked: ControlService.dynamic
+        onClicked: ControlService.setDynamic(!ControlService.dynamic)
+      }
+      ControlSegments {
+        visible: ControlService.dynamic
+        disabled: ControlService.busy === "dynamic"
+        model: [{ id: "wallpaper", name: "Auto" }, { id: "soft", name: "Soft" }, { id: "vivid", name: "Vivid" }, { id: "pure", name: "Exact" }, { id: "mono", name: "One tone" }]
+        current: ControlService.dynScheme
+        onPicked: id => ControlService.setDynScheme(id)
       }
       ControlHead { text: "Variant" }
       ControlSegments {
@@ -496,7 +515,7 @@ QtObject {
         onPicked: id => ControlService.setVariant(id)
       }
       ControlHead {
-        text: "Theme" + " · " + (lk.hoverName || (ControlService.themeNow ? ControlService.themeNow.name : ControlService.theme))
+        text: "Theme" + " · " + (lk.hoverName || (ControlService.dynamic ? Tr.t("from the wallpaper") : ControlService.themeNow ? ControlService.themeNow.name : ControlService.theme))
       }
       Grid {
         id: grid
@@ -541,6 +560,41 @@ QtObject {
         value: (Tk.uiScale - 0.6) / 0.8
         valueText: Math.round((0.6 + pos * 0.8) * 100) + "%"
         onMoved: v => { Config.set("appearance.scale.source", "custom"); Config.set("appearance.scale.ui", Math.round((0.6 + v * 0.8) * 20) / 20) }
+      }
+      // Живые обои: пауза и звук — только пока они стоят
+      ControlHead { visible: WallLibrary.playing; text: "Live wallpaper" }
+      Column {
+        visible: WallLibrary.playing
+        width: parent.width
+        spacing: Tk.spacing.extraSmall / 2
+        Component.onCompleted: WallLibrary.refresh()
+        ControlRow {
+          last: false
+          icon: WallLibrary.paused ? "pause" : "play_arrow"
+          title: "Motion"
+          subtitle: WallLibrary.paused ? "Paused" : "Stops by itself under windows and in full screen"
+          toggle: true
+          checked: !WallLibrary.paused
+          onClicked: WallLibrary.setPaused(!WallLibrary.paused)
+        }
+        ControlRow {
+          first: false
+          icon: WallLibrary.sound ? "volume_up" : "volume_off"
+          title: "Sound"
+          subtitle: !WallLibrary.sound ? "Off" : "Quiet while something else plays"
+          toggle: true
+          checked: WallLibrary.sound
+          onClicked: WallLibrary.setSound(!WallLibrary.sound)
+        }
+      }
+      ControlSlider {
+        visible: WallLibrary.playing && WallLibrary.sound
+        title: "Wallpaper volume"
+        icon: "volume_up"
+        live: false
+        value: WallLibrary.volume
+        valueText: Math.round(pos * 100) + "%"
+        onMoved: v => WallLibrary.setVolume(v)
       }
       Buttons { page: "style"; action: "Wallpaper"; actionIcon: "wallpaper"; onActed: { root.panel.close(); root.panel.host.openWallpapers() } }
     }
