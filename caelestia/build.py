@@ -13,7 +13,6 @@ fastfetch/config.jsonc, рамки окон — hypr/variables.lua. Цветна
   python3 build.py caelestia-dark …    выбранные
 """
 import json
-import math
 import os
 import re
 import shutil
@@ -29,6 +28,7 @@ import build as nb  # noqa: E402
 import eye  # noqa: E402
 import hct  # noqa: E402
 import originals  # noqa: E402
+import numpy as np  # noqa: E402
 import preview  # noqa: E402
 import wallpaper_colors as wc  # noqa: E402
 from palettes import contrast  # noqa: E402
@@ -154,17 +154,16 @@ def make(name, title, mode, c, out, picture=None):
 # ── тема из обоев (omarchy-rice-dynamic) ──
 # Оригинал (caelestia-lib, src/scheme/generator.cpp) берёт цвет, которого на картинке больше всего, и приводит его к
 # пастели Material: розовый свет на синем давал бледно-голубую тему. Здесь цвета ищет eye.py — по заметности — и они
-# остаются такими, какие есть; от Material — набор ролей и их светлоты, от оригинала — цвета терминала (gruvbox) и
-# именованные (catppuccin), подстроенные под обои. Видео — по представительному кадру (wallpaper_colors.still).
+# остаются такими, какие есть; терминал — тоже из цветов картинки. От Material — только набор ролей и их светлоты.
+# Видео — по представительному кадру (wallpaper_colors.still).
 DYNAMIC_BASE = "dark"
-TERM = {"dark": "282828 cc241d 98971a d79921 458588 b16286 689d6a a89984 928374 fb4934 b8bb26 fabd2f 83a598 d3869b 8ec07c ebdbb2",
-        "light": "fdf9f3 ff6188 a9dc76 fc9867 ffd866 f47fd4 78dce8 333034 121212 ff6188 a9dc76 fc9867 ffd866 f47fd4 78dce8 333034"}
-NAMED = dict(zip("rosewater flamingo pink mauve red maroon peach yellow green teal sky sapphire blue lavender".split(), zip(
-    "f5e0dc f2cdcd f5c2e7 cba6f7 f38ba8 eba0ac fab387 f9e2af a6e3a1 94e2d5 89dceb 74c7ec 89b4fa b4befe".split(),
-    "dc8a78 dd7878 ea76cb 8839ef d20f39 e64553 fe640b df8e1d 40a02b 179299 04a5e5 209fb5 1e66f5 7287fd".split())))
-KDE = {"klink": "2980b9", "kvisited": "9b59b6", "knegative": "da4453", "kneutral": "f67400", "kpositive": "27ae60"}
-SUCCESS = {"success": ("b5ccba", "4f6354"), "onSuccess": ("213528", "ffffff"),
-           "successContainer": ("374b3e", "d1e8d5"), "onSuccessContainer": ("d1e9d6", "0c1f13")}
+# слоты терминала 1…6 и тон (HCT), который от них ждут: красный — ошибки, зелёный — «добавлено» и строки, …
+SLOTS = [("red", 25), ("green", 142), ("yellow", 88), ("blue", 262), ("magenta", 335), ("cyan", 200)]
+NAMED = {"rosewater": "magenta", "flamingo": "magenta", "pink": "magenta", "mauve": "magenta", "red": "red", "maroon": "red",
+         "peach": "yellow", "yellow": "yellow", "green": "green", "teal": "cyan", "sky": "cyan", "sapphire": "blue",
+         "blue": "blue", "lavender": "blue"}
+KDE = {"klink": "blue", "kvisited": "magenta", "knegative": "red", "kneutral": "yellow", "kpositive": "green"}
+SUCCESS = {"success": (76, 38), "onSuccess": (15, 100), "successContainer": (30, 90), "onSuccessContainer": (90, 12)}
 
 
 def base_modes():
@@ -195,16 +194,21 @@ def spread(tones, mode):
 
 
 # режим → (множитель насыщенности акцентов, её пределы, множитель и потолок насыщенности фона, пределы светлоты акцента)
-SEEN = {"wallpaper": (1.0, 26, 72, 1.0, 10, (62, 82), (34, 46)), "pure": (1.0, 0, 120, 1.3, 16, (56, 90), (28, 47)),
-        "soft": (0.6, 16, 34, 0.7, 6, (72, 84), (38, 47)), "vivid": (1.35, 48, 120, 1.4, 14, (62, 82), (38, 47)),
-        "pure-soft": (0.7, 0, 50, 1.0, 10, (62, 90), (28, 47)), "pure-vivid": (1.3, 0, 120, 1.6, 20, (56, 86), (32, 47)),
+SEEN = {"wallpaper": (1.0, 0, 100, 1.0, 12, (55, 86), (28, 46)), "pure": (1.0, 0, 150, 1.0, 24, (55, 92), (20, 47)),
+        "soft": (0.65, 0, 40, 0.8, 8, (66, 86), (34, 47)), "vivid": (1.3, 40, 150, 1.3, 16, (55, 82), (34, 47)),
+        "pure-soft": (0.8, 0, 60, 1.0, 12, (60, 90), (28, 47)), "pure-vivid": (1.2, 0, 150, 1.4, 24, (55, 86), (28, 47)),
         "grey": (0, 0, 0, 0, 0, (72, 88), (28, 44))}
 SEEN.update(mono=SEEN["wallpaper"], accent=SEEN["wallpaper"], vitreus=SEEN["wallpaper"])
 
 
+def away(a, b):
+    return abs((a - b + 180) % 360 - 180)
+
+
 def seen(picture, mode, scheme):
     """Тема из цветов, которые видны на картинке (eye.py): акценты — её самые заметные цвета с их насыщенностью и
-    светлотой (в пределах читаемого), панели — оттенка её же тёмных или светлых мест. Возвращает (роли, акценты)."""
+    светлотой (в пределах читаемого), панели — оттенка её же тёмных или светлых мест. Цвета
+    терминала — тоже только её (terminal)."""
     dark = mode == "dark"
     gain, least, most, ground_gain, ground_most, on_dark, on_light = SEEN[scheme]
     got = eye.look(picture)
@@ -219,8 +223,11 @@ def seen(picture, mode, scheme):
         return x[0], max(min(x[1] * gain, most), min(least, x[1] * 1.5)), max(lo, min(hi, x[2]))
     acc = [fit(x) for x in found]
     p = acc[0]
-    s = acc[1] if len(acc) > 1 else (p[0], p[1] * 0.55, p[2])
-    t = acc[2] if len(acc) > 2 else (s[0], s[1] * 0.75, min(hi, s[2] + 6)) if len(acc) > 1 else (p[0], p[1] * 0.75, min(hi, p[2] + 6))
+    # общий цвет картинки: чего на ней больше всего, кроме фона панелей и самого акцента (серебро машины, синева ночи)
+    rest = [x for x in got["colours"] if (x[2] > 22 if dark else x[2] < 88) and (away(x[0], p[0]) > 34 or x[1] < 12)]
+    body = fit(max(rest, key=lambda x: x[3])) if rest and scheme != "mono" else (p[0], p[1] * 0.55, p[2])
+    s = acc[1] if len(acc) > 1 else body
+    t = acc[2] if len(acc) > 2 else body if len(acc) > 1 else (p[0], p[1] * 0.75, min(hi, p[2] + 6))
     n = min(ground_most, ground[1] * ground_gain) * (1 if dark else 0.6)
     c = spread({"P": p, "S": s, "T": t, "N": (ground[0], n), "V": (ground[0], n * 1.5), "E": (25, 84)}, mode)
     for w, x in (("primary", p), ("secondary", s), ("tertiary", t)):
@@ -230,33 +237,55 @@ def seen(picture, mode, scheme):
         c[w + "Container"] = hct.to_hex(x[0], x[1] * (0.7 if dark else 0.5), 30 if dark else 90)
         c["on" + up + "Container"] = hct.to_hex(x[0], x[1] * 0.4, 90 if dark else 20)
     c["surfaceTint"] = c["primary"]
-    return c, acc
+    c.update(terminal(got["colours"], acc, c, lo, hi, gain, scheme, dark))
+    h, ch, _ = hct.from_hex(c["term1"])  # ошибки и кнопка выключения — тем же красным, что в терминале
+    c.update(error=c["term1"], onError=max((hct.to_hex(h, 20, 8), "#ffffff"), key=lambda v: contrast(v, c["term1"])),
+             errorContainer=hct.to_hex(h, ch * 0.7, 30 if dark else 90), onErrorContainer=hct.to_hex(h, ch * 0.4, 90 if dark else 20))
+    return c
 
 
-def paint(colour, acc, boost, scheme, dark):
-    """Цвет терминала: тон — от ближайшего цвета обоев, если он рядом, иначе свой, чуть сдвинутый к акценту: красный
-    остаётся красным, зелёный — зелёным. Насыщенность и светлота — в настроении обоев: на пастельных терминал тоже
-    пастельный, на ярких — яркий."""
-    h, c, t = hct.from_hex(colour)
-    if c > 12:
-        turn = lambda x: (x[0] - h + 180) % 360 - 180  # noqa: E731
-        near = min(acc, key=lambda x: abs(turn(x)))
-        d = turn(near)
-        mood = max(26, min(acc[0][1] * 1.05, 64))
-        c, t = min(c, mood) * 0.5 + mood * 0.5, t + (acc[0][2] - t) * 0.5
-        if abs(d) < 32:
-            h = near[0]
-        else:
-            d = turn(acc[0])
-            h += math.copysign(min(abs(d) * 0.5, 12), d)
-        c *= {"soft": 0.65, "vivid": 1.15, "grey": 0}.get(scheme, 1)
-    return hct.to_hex(h % 360, c, t + (100 - t) * boost if dark else t * (1 - boost))
-
-
-def tint(colour, towards, boost, scheme):
-    """Именованный цвет: тон чуть сдвинут к обоям, светлота — на boost; в grey — без цвета."""
-    h, c, t = hct.harmonise(colour, towards, 12)
-    return hct.to_hex(h, 0 if scheme == "grey" else c, t * (1 + boost))
+def terminal(found, acc, c, lo, hi, gain, scheme, dark):
+    """Палитра терминала из цветов картинки, чужих нет. Слоту достаётся цвет, похожий по тону; если такого нет — другой
+    цвет картинки, в том числе серый: пусть «зелёный» будет серебром машины, а не зеленью, которой на обоях нет.
+    Исключение — красный: если его на картинке нет, остаётся приглушённый, иначе не увидеть ошибок."""
+    lo, hi = (max(lo, 58), max(hi, 88)) if dark else (lo, hi)
+    if scheme == "mono":
+        found = [x for x in found if away(x[0], acc[0][0]) < 34 or x[1] < 8]
+    pool = [(x[0], x[1], x[2]) for x in acc]
+    for h, ch, t, _ in found:
+        x = (h, ch * gain, max(lo, min(hi, t)))
+        lab = lambda v: eye.oklab(np.array([nb.hex2rgb(hct.to_hex(*v))], float))[0]  # noqa: E731
+        if (t > 30 if dark else t < 80) and all(np.linalg.norm(lab(x) - lab(y)) > 0.05 for y in pool):
+            pool.append(x)
+    # мало разных цветов — добавляем ступени светлоты тех же
+    step = 0
+    while len(pool) < 7:
+        h, ch, t = pool[step % len(pool)]
+        t2 = t + 14 if t + 14 <= (92 if dark else 47) else t - 14
+        pool.append((h, ch * 0.8, max(lo, t2)))
+        step += 1
+    got, free = {}, list(pool)
+    pairs = sorted((away(x[0], want), i, k) for i, x in enumerate(pool) for k, want in SLOTS if x[1] >= 14)
+    for d, i, k in pairs:
+        if d <= 40 and k not in got and pool[i] in free:
+            got[k] = pool[i]
+            free.remove(pool[i])
+    if "red" not in got:
+        got["red"] = (25, 0 if scheme == "grey" else max(36, min(acc[0][1], 60)) * min(gain, 1), 64 if dark else 42)
+    for k, _ in SLOTS:
+        if k in got:
+            continue
+        # «добавлено» и строки не должны сливаться с ошибками
+        good = [x for x in free if away(x[0], got["red"][0]) > 34 or x[1] < 14] if k == "green" else free
+        got[k] = (good or free or pool)[0]
+        if got[k] in free:
+            free.remove(got[k])
+    out = {"term0": c["surfaceContainerHigh"], "term7": c["onSurfaceVariant"], "term8": c["outline"], "term15": c["onSurface"]}
+    for i, (k, _) in enumerate(SLOTS, 1):
+        h, ch, t = got[k]
+        out[f"term{i}"] = hct.to_hex(h, ch, t)
+        out[f"term{i + 8}"] = hct.to_hex(h, ch, min(94, t + 7) if dark else max(18, t - 7))
+    return out
 
 
 def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False):
@@ -265,8 +294,7 @@ def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False):
     every = {n.removeprefix("caelestia-"): x for n, x in schemes().items()}
     with tempfile.TemporaryDirectory() as tmp:
         picture = wc.still(s["image"], tmp)
-        c, acc = seen(picture, mode, scheme)
-        key = c["primary"]
+        c = seen(picture, mode, scheme)
         if scheme == "accent":
             # палитра схемы облика, с обоев — только три акцентных семейства; в другом режиме — та же схема, если она в нём есть
             src = every.get(base, every[DYNAMIC_BASE])
@@ -276,21 +304,15 @@ def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False):
             own.update({k: v for k, v in c.items() if re.search(r"primary|secondary|tertiary", k, re.I)})
             c = own
         else:
-            for i, t in enumerate(TERM[mode].split()):
-                c[f"term{i}"] = paint("#" + t, acc, 0.12 if i < 8 else 0.08, scheme, dark)
-            for k, (d, l) in NAMED.items():
-                c[k] = tint("#" + (d if dark else l), key, 0.05 if dark else -0.2, scheme)
+            # именованные цвета оболочки — те же шесть слотов, а не свои
+            slot = {k: c[f"term{i}"] for i, (k, _) in enumerate(SLOTS, 1)}
+            for k, v in NAMED.items():
+                c[k] = slot[v]
             for k, v in KDE.items():
-                c[k] = tint("#" + v, c["primary"], 0.1, scheme)
-                c[k + "Selection"] = tint("#" + v, c["onPrimaryFixedVariant"], 0.1, scheme)
+                c[k], c[k + "Selection"] = slot[v], c["primaryContainer"]
+            h, ch, _ = hct.from_hex(slot["green"])
             for k, (d, l) in SUCCESS.items():
-                c[k] = tint("#" + (d if dark else l), "#" + (d if dark else l), 0, scheme)
-            if scheme == "mono":  # терминал — ступени одного тона; красный остаётся красным
-                h, ch, _ = hct.from_hex(c["primary"])
-                for i in range(16):
-                    if i not in (1, 9):
-                        _, was, t = hct.from_hex(c[f"term{i}"])
-                        c[f"term{i}"] = hct.to_hex(h, min(ch, was), t)
+                c[k] = hct.to_hex(h, min(ch, 40), d if dark else l)
         make(name, "Caelestia Dynamic", mode, c, out, picture)
 
 
