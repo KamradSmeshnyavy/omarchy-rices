@@ -261,6 +261,12 @@
    "find": "label: modelData\\.description \\|\\| modelData\\.name;",
    "with": "label: AudioService.deviceName(modelData);",
    "count": 2
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "размер по умолчанию: оригинал рассчитан на экран 1920, у ноутбука 1440 логических точек",
+   "find": "scale: \\{ source: \"omarchy\", ui: 1\\.0,",
+   "with": "scale: { source: \"custom\", ui: 0.85,"
   }
  ],
  "i18n": {
