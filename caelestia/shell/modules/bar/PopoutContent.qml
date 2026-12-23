@@ -20,6 +20,7 @@ Item {
   property var host
   property string name: ""
   property var trayItem: null
+  property var hostedSlot: null
   property string appGroup: ""
   property var appMenuItem: null
   property var screen: null
@@ -39,7 +40,15 @@ Item {
   // in the (animating) popout. Switching fades the old page out
   // (DefaultEffects) and unloads it, and fades the new one in (SlowEffects),
   // while the popout resizes around them.
+  Component {
+    id: hosted
+    Item {
+      implicitWidth: root.hostedSlot ? Math.max(1, root.hostedSlot.panelW - Tk.padding.large * 2) : 1
+      implicitHeight: root.hostedSlot ? Math.max(1, root.hostedSlot.panelH - Tk.padding.large * 2) : 1
+    }
+  }
   readonly property var pages: ({
+    hosted: hosted,
     appgroup: appgroup, appmenu: appmenu, network: network, wirelesspassword: wirelesspassword, bluetooth: bluetooth, battery: battery, audio: audio,
     kblayout: kblayout, lockstatus: lockstatus, update: update, traymenu: traymenu, activewindow: activewindow, winfo: winfo
   })

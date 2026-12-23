@@ -281,8 +281,31 @@ Scope {
   // on-demand) component would resolve `scope` to.
   readonly property var screenScope: scope
 
+  // caelestia: панель чужого виджета (KeyboardPanel Omarchy) занимает место родного попаута: тело рисует рамка (pRect),
+  // карточка панели прозрачна и лежит поверх (BarWidgetSlot). Клавиши и клик мимо — у самой панели, она окном выше.
+  property var hostedSlot: null
+  readonly property bool canHost: !barOff && win.fs === 0 && !hasFullscreen
+  readonly property bool hostedShown: popout === "hosted"
+  readonly property rect popoutRect: Qt.rect(win.px, win.py, win.pw, win.ph)
+  readonly property rect popoutView: Qt.rect(win.pcx, win.pcy, win.pcw, win.pch)
+  function openHosted(slot, center) {
+    if (session) session = false
+    hostedSlot = slot
+    popoutCenter = center
+    popoutKeys = false
+    popout = "hosted"
+    if (!cfg.bar.persistent) barHover = true
+  }
+  function closeHostedSlot(slot) {
+    if (hostedSlot !== slot) return
+    if (popout === "hosted") popout = ""
+    if (!cfg.bar.persistent && !barFocus) barHover = false
+  }
+
   property string popoutWas: ""
   onPopoutChanged: {
+    // родной попаут или другая панель сменили чужую — закрыть и её
+    if (popoutWas === "hosted" && popout !== "hosted" && hostedSlot) hostedSlot.dismissHosted()
     if (popout === "") {
       if (popoutKeys && !cfg.bar.persistent && !barFocus) barHover = false
       popoutKeys = false
@@ -1386,6 +1409,7 @@ Scope {
         bar.hoverAt(-1, false)
         if (!scope.dashShortcut) scope.dashboard = false
         if (!scope.utilShortcut) scope.utilities = false
+        if (scope.hostedShown) return
         if (!scope.popoutSticky) scope.popout = ""
         scope.barHover = false
       }
@@ -1467,7 +1491,7 @@ Scope {
         const onBar = barDepth(x, y) < win.bw && win.barProg > 0.5
         bar.hoverAt(barAlong(x, y), onBar)
 
-        if (scope.popoutHeld) return
+        if (scope.popoutHeld || scope.hostedShown) return
         if (onBar) {
           const p = bar.popoutAt(barAlong(x, y))
           if (p) {
@@ -1609,6 +1633,7 @@ Scope {
             appGroup: scope.appGroup
             appMenuItem: scope.appMenuItem
             trayItem: scope.trayItem
+            hostedSlot: scope.hostedSlot
             screen: scope.screen
             open: scope.popout !== ""
             property string lastName: ""

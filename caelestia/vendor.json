@@ -68,6 +68,126 @@
    "why": "значка thermometer_alert нет в ttf-material-symbols-variable 2.874 — рисовался текстом _ALERT",
    "find": "\"thermometer_alert\"",
    "with": "\"local_fire_department\""
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: состояние",
+   "find": "  property string popoutWas: \"\"\\n  onPopoutChanged: \\{\\n",
+   "with": "  // caelestia: панель чужого виджета (KeyboardPanel Omarchy) занимает место родного попаута: тело рисует рамка (pRect),\n  // карточка панели прозрачна и лежит поверх (BarWidgetSlot). Клавиши и клик мимо — у самой панели, она окном выше.\n  property var hostedSlot: null\n  readonly property bool canHost: !barOff && win.fs === 0 && !hasFullscreen\n  readonly property bool hostedShown: popout === \"hosted\"\n  readonly property rect popoutRect: Qt.rect(win.px, win.py, win.pw, win.ph)\n  readonly property rect popoutView: Qt.rect(win.pcx, win.pcy, win.pcw, win.pch)\n  function openHosted(slot, center) {\n    if (session) session = false\n    hostedSlot = slot\n    popoutCenter = center\n    popoutKeys = false\n    popout = \"hosted\"\n    if (!cfg.bar.persistent) barHover = true\n  }\n  function closeHostedSlot(slot) {\n    if (hostedSlot !== slot) return\n    if (popout === \"hosted\") popout = \"\"\n    if (!cfg.bar.persistent && !barFocus) barHover = false\n  }\n\n  property string popoutWas: \"\"\n  onPopoutChanged: {\n    // родной попаут или другая панель сменили чужую — закрыть и её\n    if (popoutWas === \"hosted\" && popout !== \"hosted\" && hostedSlot) hostedSlot.dismissHosted()\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: уход курсора не закрывает",
+   "find": "        if \\(!scope\\.popoutSticky\\) scope\\.popout = \"\"\\n        scope\\.barHover = false\\n",
+   "with": "        if (scope.hostedShown) return\n        if (!scope.popoutSticky) scope.popout = \"\"\n        scope.barHover = false\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: наведение не подменяет",
+   "find": "        if \\(scope\\.popoutHeld\\) return\\n        if \\(onBar\\) \\{\\n",
+   "with": "        if (scope.popoutHeld || scope.hostedShown) return\n        if (onBar) {\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: размер",
+   "find": "            trayItem: scope\\.trayItem\\n            screen: scope\\.screen\\n",
+   "with": "            trayItem: scope.trayItem\n            hostedSlot: scope.hostedSlot\n            screen: scope.screen\n"
+  },
+  {
+   "file": "modules/bar/PopoutContent.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: размер",
+   "find": "  property var trayItem: null\\n  property string appGroup: \"\"\\n",
+   "with": "  property var trayItem: null\n  property var hostedSlot: null\n  property string appGroup: \"\"\n"
+  },
+  {
+   "file": "modules/bar/PopoutContent.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: пустая страница размером с панель",
+   "find": "  readonly property var pages: \\(\\{\\n",
+   "with": "  Component {\n    id: hosted\n    Item {\n      implicitWidth: root.hostedSlot ? Math.max(1, root.hostedSlot.panelW - Tk.padding.large * 2) : 1\n      implicitHeight: root.hostedSlot ? Math.max(1, root.hostedSlot.panelH - Tk.padding.large * 2) : 1\n    }\n  }\n  readonly property var pages: ({\n    hosted: hosted,\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: слот",
+   "find": "  function resolveCompatibilitySurface\\(\\) \\{\\n",
+   "with": "  // caelestia: панель, слитая с рамкой (ScreenScope.openHosted). В полноэкранном режиме рамки нет — остаётся карточка.\n  property var fusedScope: null\n  readonly property bool fused: fusedScope !== null\n  readonly property real panelW: compatibilityPanel ? Number(compatibilityPanel.contentWidth) || 1 : 1\n  readonly property real panelH: compatibilityPanel ? Number(compatibilityPanel.drawnHeight) || Number(compatibilityPanel.contentHeight) || 1 : 1\n  readonly property bool panelOpen: compatibilityPanel ? !!compatibilityPanel.open : false\n  onPanelOpenChanged: {\n    if (panelOpen) {\n      const s = host && typeof host.scopeFor === \"function\" ? host.scopeFor(host.slotScreen(root)) : null\n      fusedScope = s && s.canHost ? s : null\n      if (fusedScope) {\n        const c = root.mapToItem(null, root.width / 2, root.height / 2)\n        fusedScope.openHosted(root, vertical ? c.y : c.x)\n      }\n    } else if (fusedScope) fusedScope.closeHostedSlot(root)\n  }\n  function dismissHosted() {\n    if (!panelOpen) return\n    if (activeItem && typeof activeItem.close === \"function\") activeItem.close()\n    else if (compatibilityPanel) compatibilityPanel.close()\n  }\n  // Видимая часть отростка: содержимое открывается вместе с ним и не заходит на бар.\n  readonly property rect fusedRect: {\n    if (!fused) return Qt.rect(0, 0, 0, 0)\n    const p = fusedScope.popoutRect, v = fusedScope.popoutView\n    const x = Math.max(v.x, p.x + (p.width - panelW) / 2), y = Math.max(v.y, p.y + (p.height - panelH) / 2)\n    return Qt.rect(Math.round(x), Math.round(y), Math.max(0, Math.min(panelW, v.x + v.width - x)), Math.max(0, Math.min(panelH, v.y + v.height - y)))\n  }\n\n  function resolveCompatibilitySurface() {\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: место",
+   "find": "    if \\(!cardSurfaceActive\\) return 0\\n    var edge = Tk\\.barWidth \\+ Tk\\.spacing\\.medium\\n    if \\(root\\.edge === \"left\"\\) return edge\\n",
+   "with": "    if (!cardSurfaceActive) return 0\n    if (fused) return fusedRect.x\n    var edge = Tk.barWidth + Tk.spacing.medium\n    if (root.edge === \"left\") return edge\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: место",
+   "find": "    if \\(!cardSurfaceActive\\) return 0\\n    var cardH = ",
+   "with": "    if (!cardSurfaceActive) return 0\n    if (fused) return fusedRect.y\n    var cardH = "
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "отступ панели при Omarchy 4.5",
+   "find": "    const across = compatibilityPanel \\? Number\\(vertical \\? compatibilityPanel\\.barW : compatibilityPanel\\.barH\\) \\|\\| 0 : 0\\n",
+   "with": "    // caelestia: с Omarchy 4.5 панель берёт толщину бара из bar.barSize (barThickness), а не из ширины окна\n    const across = !compatibilityPanel ? 0 : \"barThickness\" in compatibilityPanel ? Number(compatibilityPanel.barThickness) || 0\n      : Number(vertical ? compatibilityPanel.barW : compatibilityPanel.barH) || 0\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: размер и обрезка",
+   "find": "    property: \"width\"\\n    value: root\\.hostedCardW\\n    when: root\\.cardSurfaceActive\\n    restoreMode: Binding\\.RestoreNone\\n  \\}\\n",
+   "with": "    property: \"width\"\n    value: root.fused ? root.fusedRect.width : root.hostedCardW\n    when: root.cardSurfaceActive\n    restoreMode: Binding.RestoreNone\n  }\n  Binding {\n    target: root.compatibilityCard\n    property: \"height\"\n    value: root.fused ? root.fusedRect.height : root.panelH\n    when: root.cardSurfaceActive\n    restoreMode: Binding.RestoreNone\n  }\n  Binding {\n    target: root.compatibilityCard\n    property: \"clip\"\n    value: root.fused\n    when: root.cardSurfaceActive\n    restoreMode: Binding.RestoreNone\n  }\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: тело рисует рамка",
+   "find": "    value: Colours\\.m3surfaceContainer\\n    when: root\\.cardSurfaceActive\\n",
+   "with": "    value: root.fused ? \"transparent\" : Colours.m3surfaceContainer\n    when: root.cardSurfaceActive\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "чужая панель (агенты, Tailscale…) — отросток рамки, как родные: без контура",
+   "find": "      color: Colours\\.m3outlineVariant,\\n      widths: \\{ top: 1, right: 1, bottom: 1, left: 1 \\},\\n",
+   "with": "      color: root.fused ? \"transparent\" : Colours.m3outlineVariant,\n      widths: root.fused ? { top: 0, right: 0, bottom: 0, left: 0 } : { top: 1, right: 1, bottom: 1, left: 1 },\n"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "клоны стоковых виджетов — дубли",
+   "find": "        if \\(meta \\&\\& meta\\.firstParty\\) continue\\n        seen\\[id\\] = true\\n",
+   "with": "        if (meta && meta.firstParty) continue\n        // caelestia: наши клоны стоковых виджетов (меню, сеть, звук…) — тоже дубли родных значков\n        if (BarLayout.DUPLICATES.hasOwnProperty(id.replace(/^kamradsmeshnyavy\\./, \"omarchy.\"))) continue\n        seen[id] = true\n"
+  },
+  {
+   "file": "modules/bar/BarWidgetSlot.qml",
+   "why": "слот выгружен — отросток убрать",
+   "find": "  Component\\.onDestruction: \\{\\n",
+   "with": "  Component.onDestruction: {\n    if (fusedScope) fusedScope.closeHostedSlot(root)\n"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "список дублей",
+   "find": "\\Aimport QtQuick\\n",
+   "with": "import QtQuick\nimport \"core/BarLayout.js\" as BarLayout\n"
+  },
+  {
+   "file": "modules/bar/PluginBarFacade.qml",
+   "why": "шрифт чужих панелей — как у родных",
+   "find": "  readonly property string fontFamily: Tk\\.mono",
+   "with": "  readonly property string fontFamily: Tk.sans"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "клавиши календаря и погоды Omarchy — дашборд",
+   "find": "    var t = widgetTargets\\[id\\]\\n    var s = scopeFor\\(screenName\\)\\n",
+   "with": "    var t = widgetTargets[id]\n    var s = scopeFor(screenName)\n    // caelestia: календарь и погода Omarchy живут здесь на дашборде\n    if (s && (id === \"omarchy.clock\" || id === \"omarchy.weather\")) {\n      toggleRequested(\"dashboard\", s.screen.name, id === \"omarchy.weather\" ? \"weather\" : \"\")\n      return true\n    }\n"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "клавиши календаря и погоды: закрыть дашборд",
+   "find": "  function hideBarWidget\\(id\\) \\{\\n",
+   "with": "  function hideBarWidget(id) {\n    if (id === \"omarchy.clock\" || id === \"omarchy.weather\") {\n      for (const s of scopes) s.dashboard = false\n      return true\n    }\n"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "клавиши календаря и погоды: открыт ли дашборд",
+   "find": "  function isBarWidgetOpen\\(id\\) \\{\\n",
+   "with": "  function isBarWidgetOpen(id) {\n    if (id === \"omarchy.clock\" || id === \"omarchy.weather\") return scopes.some(s => s.dashboard)\n"
   }
  ]
 }

@@ -17,7 +17,7 @@ QtObject {
   readonly property color barForeground: Colours.m3secondary
   readonly property color background: Colours.m3surfaceContainer
   readonly property color urgent: Colours.m3error
-  readonly property string fontFamily: Tk.mono
+  readonly property string fontFamily: Tk.sans
   // The edge of the bar this widget sits in (each screen can have its own).
   property string position: host ? host.position : "left"
   property bool vertical: host ? host.vertical : true

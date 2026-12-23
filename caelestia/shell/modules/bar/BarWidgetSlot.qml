@@ -361,6 +361,35 @@ Item {
     return null
   }
 
+  // caelestia: панель, слитая с рамкой (ScreenScope.openHosted). В полноэкранном режиме рамки нет — остаётся карточка.
+  property var fusedScope: null
+  readonly property bool fused: fusedScope !== null
+  readonly property real panelW: compatibilityPanel ? Number(compatibilityPanel.contentWidth) || 1 : 1
+  readonly property real panelH: compatibilityPanel ? Number(compatibilityPanel.drawnHeight) || Number(compatibilityPanel.contentHeight) || 1 : 1
+  readonly property bool panelOpen: compatibilityPanel ? !!compatibilityPanel.open : false
+  onPanelOpenChanged: {
+    if (panelOpen) {
+      const s = host && typeof host.scopeFor === "function" ? host.scopeFor(host.slotScreen(root)) : null
+      fusedScope = s && s.canHost ? s : null
+      if (fusedScope) {
+        const c = root.mapToItem(null, root.width / 2, root.height / 2)
+        fusedScope.openHosted(root, vertical ? c.y : c.x)
+      }
+    } else if (fusedScope) fusedScope.closeHostedSlot(root)
+  }
+  function dismissHosted() {
+    if (!panelOpen) return
+    if (activeItem && typeof activeItem.close === "function") activeItem.close()
+    else if (compatibilityPanel) compatibilityPanel.close()
+  }
+  // Видимая часть отростка: содержимое открывается вместе с ним и не заходит на бар.
+  readonly property rect fusedRect: {
+    if (!fused) return Qt.rect(0, 0, 0, 0)
+    const p = fusedScope.popoutRect, v = fusedScope.popoutView
+    const x = Math.max(v.x, p.x + (p.width - panelW) / 2), y = Math.max(v.y, p.y + (p.height - panelH) / 2)
+    return Qt.rect(Math.round(x), Math.round(y), Math.max(0, Math.min(panelW, v.x + v.width - x)), Math.max(0, Math.min(panelH, v.y + v.height - y)))
+  }
+
   function resolveCompatibilitySurface() {
     compatibilityPanel = findCompatibilityPanel(activeItem)
     compatibilityCard = findCompatibilityCard(compatibilityPanel)
@@ -388,6 +417,7 @@ Item {
   }
   readonly property real hostedCardX: {
     if (!cardSurfaceActive) return 0
+    if (fused) return fusedRect.x
     var edge = Tk.barWidth + Tk.spacing.medium
     if (root.edge === "left") return edge
     if (root.edge === "right") return hostedScreenW - hostedCardW - edge
@@ -395,6 +425,7 @@ Item {
   }
   readonly property real hostedCardY: {
     if (!cardSurfaceActive) return 0
+    if (fused) return fusedRect.y
     var cardH = Number(compatibilityCard.height) || 300
     var edge = Tk.barWidth + Tk.spacing.medium
     if (root.edge === "top") return edge
@@ -415,7 +446,9 @@ Item {
   readonly property real panelGap: {
     // The window's width on a column, its height on a row: KeyboardPanel takes
     // whichever is across the bar for the bar's own size.
-    const across = compatibilityPanel ? Number(vertical ? compatibilityPanel.barW : compatibilityPanel.barH) || 0 : 0
+    // caelestia: с Omarchy 4.5 панель берёт толщину бара из bar.barSize (barThickness), а не из ширины окна
+    const across = !compatibilityPanel ? 0 : "barThickness" in compatibilityPanel ? Number(compatibilityPanel.barThickness) || 0
+      : Number(vertical ? compatibilityPanel.barW : compatibilityPanel.barH) || 0
     return Math.round(Tk.barWidth + Tk.spacing.medium - across)
   }
   Binding {
@@ -449,7 +482,21 @@ Item {
   Binding {
     target: root.compatibilityCard
     property: "width"
-    value: root.hostedCardW
+    value: root.fused ? root.fusedRect.width : root.hostedCardW
+    when: root.cardSurfaceActive
+    restoreMode: Binding.RestoreNone
+  }
+  Binding {
+    target: root.compatibilityCard
+    property: "height"
+    value: root.fused ? root.fusedRect.height : root.panelH
+    when: root.cardSurfaceActive
+    restoreMode: Binding.RestoreNone
+  }
+  Binding {
+    target: root.compatibilityCard
+    property: "clip"
+    value: root.fused
     when: root.cardSurfaceActive
     restoreMode: Binding.RestoreNone
   }
@@ -458,7 +505,7 @@ Item {
   Binding {
     target: root.compatibilityCard
     property: "color"
-    value: Colours.m3surfaceContainer
+    value: root.fused ? "transparent" : Colours.m3surfaceContainer
     when: root.cardSurfaceActive
     restoreMode: Binding.RestoreNone
   }
@@ -477,8 +524,8 @@ Item {
     target: root.compatibilityCard
     property: "borderSpec"
     value: ({
-      color: Colours.m3outlineVariant,
-      widths: { top: 1, right: 1, bottom: 1, left: 1 },
+      color: root.fused ? "transparent" : Colours.m3outlineVariant,
+      widths: root.fused ? { top: 0, right: 0, bottom: 0, left: 0 } : { top: 1, right: 1, bottom: 1, left: 1 },
       gradient: { colors: [], angle: 0, enabled: false }
     })
     when: root.cardSurfaceActive
@@ -729,6 +776,7 @@ Item {
     createItem()
   }
   Component.onDestruction: {
+    if (fusedScope) fusedScope.closeHostedSlot(root)
     if (host) host.unregisterPluginSlot(root)
     // See Bar.retireFacade: the widget outlives this slot's context.
     if (activeItem && host && typeof host.retireFacade === "function" && "bar" in activeItem) {

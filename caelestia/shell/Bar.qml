@@ -1,4 +1,5 @@
 import QtQuick
+import "core/BarLayout.js" as BarLayout
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -100,6 +101,8 @@ Item {
         // Skip first-party (stock) widgets — only show user-installed ones.
         var meta = reg.metadataFor(id)
         if (meta && meta.firstParty) continue
+        // caelestia: наши клоны стоковых виджетов (меню, сеть, звук…) — тоже дубли родных значков
+        if (BarLayout.DUPLICATES.hasOwnProperty(id.replace(/^kamradsmeshnyavy\./, "omarchy."))) continue
         seen[id] = true
         collected.push(entry)
       }
@@ -356,6 +359,11 @@ Item {
     }
     var t = widgetTargets[id]
     var s = scopeFor(screenName)
+    // caelestia: календарь и погода Omarchy живут здесь на дашборде
+    if (s && (id === "omarchy.clock" || id === "omarchy.weather")) {
+      toggleRequested("dashboard", s.screen.name, id === "omarchy.weather" ? "weather" : "")
+      return true
+    }
     if (t && t.settings && s) {
       toggleRequested("settings", s.screen.name, t.settings)
       return true
@@ -372,6 +380,10 @@ Item {
     return openBarWidget(String(id || ""), barScreen())
   }
   function hideBarWidget(id) {
+    if (id === "omarchy.clock" || id === "omarchy.weather") {
+      for (const s of scopes) s.dashboard = false
+      return true
+    }
     if (hostedSlot(id, barScreen())) return closeHosted(id)
     var t = widgetTargets[id]
     if (t && t.settings) {
@@ -396,6 +408,7 @@ Item {
     return hidden
   }
   function isBarWidgetOpen(id) {
+    if (id === "omarchy.clock" || id === "omarchy.weather") return scopes.some(s => s.dashboard)
     var t = hostedSlot(id, barScreen()) ? null : widgetTargets[id]
     if (t && t.settings) return scopes.some(s => s.settings && s.nexusPage === t.settings)
     if (t) {
