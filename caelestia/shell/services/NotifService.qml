@@ -62,8 +62,16 @@ QtObject {
   // Known once the probe below has answered, which is also when the body
   // renderer is loaded: the two daemons have different ones.
   property bool deck: false
+  // caelestia: уведомления ведёт наш плагин — тогда формат файлов и разбор текста его
+  readonly property string ownDir: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.notifications"
+  property string logicDir: omarchyPath + "/shell/plugins/notifications"
+  property FileView ownProbe: FileView {
+    path: root.ownDir + "/NotificationLogic.js"
+    printErrors: false
+    onLoaded: { root.logicDir = root.ownDir; root.deck = false; root.loadBodyLogic() }
+    onLoadFailed: root.deckProbe.path = root.omarchyPath + "/shell/plugins/notifications/Store.js"
+  }
   property FileView deckProbe: FileView {
-    path: root.omarchyPath + "/shell/plugins/notifications/Store.js"
     printErrors: false
     onLoaded: { root.deck = true; root.loadBodyLogic() }
     onLoadFailed: { root.deck = false; root.loadBodyLogic() }
@@ -82,7 +90,7 @@ QtObject {
         + '  function styled(b, a, i) { return L.styledBody(b, a, i) }\n'
         + '}'
     try {
-      const o = Qt.createQmlObject(src, root, "file://" + omarchyPath + "/shell/plugins/notifications/CaelestiaBodyLogic.qml")
+      const o = Qt.createQmlObject(src, root, "file://" + logicDir + "/CaelestiaBodyLogic.qml")
       if (o.ok) bodyLogic = o
       else { o.destroy(); console.warn("Caelestia: this Omarchy's notification logic has no body renderer; notification bodies are plain text") }
     } catch (e) {

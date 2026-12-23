@@ -22,7 +22,8 @@ import glob, json, os, sys, time
 state_dir = os.path.expanduser("~/.local/state/omarchy/notifications")
 hist_dir = os.path.join(state_dir, "history")
 omarchy = os.environ.get("OMARCHY_PATH") or "/usr/share/omarchy"
-deck = os.path.isfile(os.path.join(omarchy, "shell", "plugins", "notifications", "Store.js"))
+deck = os.path.isfile(os.path.join(omarchy, "shell", "plugins", "notifications", "Store.js")) and not os.path.isfile(
+    os.path.expanduser("~/.config/omarchy/plugins/kamradsmeshnyavy.notifications/NotificationLogic.js"))
 runtime = os.environ.get("XDG_RUNTIME_DIR") or ""
 popups_file = os.path.join(runtime, "caelestia-notifs-popups.json") if runtime else ""
 

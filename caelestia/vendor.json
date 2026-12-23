@@ -188,6 +188,24 @@
    "why": "клавиши календаря и погоды: открыт ли дашборд",
    "find": "  function isBarWidgetOpen\\(id\\) \\{\\n",
    "with": "  function isBarWidgetOpen(id) {\n    if (id === \"omarchy.clock\" || id === \"omarchy.weather\") return scopes.some(s => s.dashboard)\n"
+  },
+  {
+   "file": "services/NotifService.qml",
+   "why": "наш kamradsmeshnyavy.notifications держит по файлу на уведомление (стабильный формат), хотя у Omarchy 4.5 уже «колода»",
+   "find": "  property FileView deckProbe: FileView \\{\\n    path: root\\.omarchyPath \\+ \"/shell/plugins/notifications/Store\\.js\"\\n",
+   "with": "  // caelestia: уведомления ведёт наш плагин — тогда формат файлов и разбор текста его\n  readonly property string ownDir: Quickshell.env(\"HOME\") + \"/.config/omarchy/plugins/kamradsmeshnyavy.notifications\"\n  property string logicDir: omarchyPath + \"/shell/plugins/notifications\"\n  property FileView ownProbe: FileView {\n    path: root.ownDir + \"/NotificationLogic.js\"\n    printErrors: false\n    onLoaded: { root.logicDir = root.ownDir; root.deck = false; root.loadBodyLogic() }\n    onLoadFailed: root.deckProbe.path = root.omarchyPath + \"/shell/plugins/notifications/Store.js\"\n  }\n  property FileView deckProbe: FileView {\n"
+  },
+  {
+   "file": "services/NotifService.qml",
+   "why": "наш kamradsmeshnyavy.notifications держит по файлу на уведомление (стабильный формат), хотя у Omarchy 4.5 уже «колода»",
+   "find": "\"file://\" \\+ omarchyPath \\+ \"/shell/plugins/notifications/CaelestiaBodyLogic\\.qml\"",
+   "with": "\"file://\" + logicDir + \"/CaelestiaBodyLogic.qml\""
+  },
+  {
+   "file": "scripts/notifs.py",
+   "why": "наш kamradsmeshnyavy.notifications держит по файлу на уведомление (стабильный формат), хотя у Omarchy 4.5 уже «колода»",
+   "find": "\"notifications\", \"Store\\.js\"\\)\\)\\n",
+   "with": "\"notifications\", \"Store.js\")) and not os.path.isfile(\n    os.path.expanduser(\"~/.config/omarchy/plugins/kamradsmeshnyavy.notifications/NotificationLogic.js\"))\n"
   }
  ]
 }
