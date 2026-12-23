@@ -141,9 +141,9 @@ QtObject {
     function onDndChanged() {
       if (!root.armed || !root.cfg.dndChanged) return
       if (NotifService.dnd)
-        root.toast("Do not disturb enabled", "Popup notifications are now disabled", "do_not_disturb_on")
+        root.toast(Tr.t("Do not disturb enabled"), Tr.t("Popup notifications are now disabled"), "do_not_disturb_on")
       else
-        root.toast("Do not disturb disabled", "Popup notifications are now enabled", "do_not_disturb_off")
+        root.toast(Tr.t("Do not disturb disabled"), Tr.t("Popup notifications are now enabled"), "do_not_disturb_off")
     }
   }
 
@@ -156,13 +156,13 @@ QtObject {
     if (currentSink === "") return
     if (armed && sinkName !== "" && sinkName !== currentSink && cfg.audioOutputChanged)
       // Keyed as the output switcher's OSD (OsdService), which says the same.
-      toast("Audio output changed", "Now using: " + currentSink, "volume_up", info, 0, "osd:output")
+      toast(Tr.t("Audio output changed"), Tr.t("Now using: ") + currentSink, "volume_up", info, 0, "osd:output")
     sinkName = currentSink
   }
   onCurrentSourceChanged: {
     if (currentSource === "") return
     if (armed && sourceName !== "" && sourceName !== currentSource && cfg.audioInputChanged)
-      toast("Audio input changed", "Now using: " + currentSource, "mic")
+      toast(Tr.t("Audio input changed"), Tr.t("Now using: ") + currentSource, "mic")
     sourceName = currentSource
   }
 
@@ -172,9 +172,9 @@ QtObject {
     function onEnabledChanged() {
       if (!root.armed || !root.cfg.gameModeChanged) return
       if (GameMode.enabled)
-        root.toast("Game mode enabled", "Disabled Hyprland animations, blur, gaps and shadows", "gamepad")
+        root.toast(Tr.t("Game mode enabled"), Tr.t("Disabled Hyprland animations, blur, gaps and shadows"), "gamepad")
       else
-        root.toast("Game mode disabled", "Hyprland settings restored", "gamepad")
+        root.toast(Tr.t("Game mode disabled"), Tr.t("Hyprland settings restored"), "gamepad")
     }
   }
 
@@ -185,9 +185,9 @@ QtObject {
     function onOnBatteryChanged() {
       if (!root.armed || !root.cfg.chargingChanged || !UPower.displayDevice || !UPower.displayDevice.ready || !UPower.displayDevice.isLaptopBattery) return
       if (UPower.onBattery)
-        root.toast("Charger unplugged", "Battery is discharging", "power_off")
+        root.toast(Tr.t("Charger unplugged"), Tr.t("Battery is discharging"), "power_off")
       else
-        root.toast("Charger plugged in", "Battery is charging", "power")
+        root.toast(Tr.t("Charger plugged in"), Tr.t("Battery is charging"), "power")
     }
   }
 
@@ -203,6 +203,6 @@ QtObject {
     if (trackKey === "" || trackKey === nowPlayingKey) return
     nowPlayingKey = trackKey
     if (armed && cfg.nowPlaying && Sys.player)
-      toast("Now playing", Sys.player.trackArtist + " - " + Sys.player.trackTitle, "music_note")
+      toast(Tr.t("Now playing"), Sys.player.trackArtist + " - " + Sys.player.trackTitle, "music_note")
   }
 }

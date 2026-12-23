@@ -23,14 +23,14 @@ Item {
       Layout.fillWidth: true
       Column {
         spacing: Tk.spacing.extraSmall
-        MText { text: Sys.city || "Loading..."; font.pointSize: Tk.font(28); weight: Font.DemiBold }
-        MText { text: new Date().toLocaleDateString(Qt.locale(), "dddd, MMMM d"); color: Colours.m3onSurfaceVariant }
+        MText { text: Sys.city || Tr.t("Loading..."); font.pointSize: Tk.font(28); weight: Font.DemiBold }
+        MText { text: new Date().toLocaleDateString(Tr.locale, Tr.t("dddd, MMMM d")); color: Colours.m3onSurfaceVariant }
       }
       Item { Layout.fillWidth: true }
       Row {
         spacing: Tk.spacing.largeIncreased
-        Stat { icon: "wb_twilight"; label: "Sunrise"; value: Sys.sunrise }
-        Stat { icon: "bedtime"; label: "Sunset"; value: Sys.sunset }
+        Stat { icon: "wb_twilight"; label: Tr.t("Sunrise"); value: Sys.sunrise }
+        Stat { icon: "bedtime"; label: Tr.t("Sunset"); value: Sys.sunset }
       }
     }
 
@@ -56,16 +56,16 @@ Item {
     RowLayout {
       Layout.fillWidth: true
       spacing: Tk.spacing.medium
-      Detail { icon: "water_drop"; label: "Humidity"; value: Sys.humidity + "%"; colour: Colours.m3secondary }
-      Detail { icon: "thermostat"; label: "Feels like"; value: Sys.feelsLike; colour: Colours.m3primary }
-      Detail { icon: "air"; label: "Wind"; value: Sys.windSpeed ? Sys.windSpeed + (Sys.imperial ? " mph" : " km/h") : "--"; colour: Colours.m3tertiary }
+      Detail { icon: "water_drop"; label: Tr.t("Humidity"); value: Sys.humidity + "%"; colour: Colours.m3secondary }
+      Detail { icon: "thermostat"; label: Tr.t("Feels like"); value: Sys.feelsLike; colour: Colours.m3primary }
+      Detail { icon: "air"; label: Tr.t("Wind"); value: Sys.windSpeed ? Sys.windSpeed + (Sys.imperial ? Tr.t(" mph") : Tr.t(" km/h")) : "--"; colour: Colours.m3tertiary }
     }
 
     MText {
       Layout.topMargin: Tk.spacing.medium
       Layout.leftMargin: Tk.padding.medium
       visible: Sys.forecast.length > 0
-      text: "7-day forecast"
+      text: Tr.t("7-day forecast")
       font.pointSize: Tk.body.medium
       weight: Font.DemiBold
     }
@@ -88,8 +88,8 @@ Item {
             id: dayCol
             anchors.centerIn: parent
             spacing: Tk.spacing.small
-            MText { Layout.alignment: Qt.AlignHCenter; text: day.index === 0 ? "Today" : day.d.toLocaleDateString(Qt.locale(), "ddd"); font.pointSize: Tk.body.medium; weight: Font.DemiBold; color: Colours.m3primary }
-            MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.spacing.extraSmall; text: day.d.toLocaleDateString(Qt.locale(), "MMM d"); opacity: 0.7; color: Colours.m3onSurfaceVariant }
+            MText { Layout.alignment: Qt.AlignHCenter; text: day.index === 0 ? Tr.t("Today") : day.d.toLocaleDateString(Tr.locale, "ddd"); font.pointSize: Tk.body.medium; weight: Font.DemiBold; color: Colours.m3primary }
+            MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.spacing.extraSmall; text: day.d.toLocaleDateString(Tr.locale, Tr.t("MMM d")); opacity: 0.7; color: Colours.m3onSurfaceVariant }
             MIcon { Layout.alignment: Qt.AlignHCenter; text: Sys.weatherIconFor(day.modelData.code, 1); size: Tk.iconSize.extraLarge; color: Colours.m3secondary }
             MText { Layout.alignment: Qt.AlignHCenter; text: Math.round(day.modelData.min) + "° / " + Math.round(day.modelData.max) + "°"; weight: Font.DemiBold; color: Colours.m3tertiary }
           }

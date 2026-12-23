@@ -168,8 +168,8 @@ QtObject {
     Qt.callLater(refresh)
     Config.set("bar.layout.fresh", Array.from(c.fresh).concat(placed))
     const names = placed.map(id => { const w = widgets.find(x => x.id === id); return w && w.name ? w.name : id })
-    Toaster.toast(placed.length === 1 ? "New bar widget" : "New bar widgets",
-      names.join(", ") + (placed.length === 1 ? " is" : " are") + " on the bar now. Move or remove it in Settings › Taskbar",
+    Toaster.toast(placed.length === 1 ? Tr.t("New bar widget") : Tr.t("New bar widgets"),
+      names.join(", ") + (placed.length === 1 ? Tr.t(" is") : Tr.t(" are")) + Tr.t(" on the bar now. Move or remove it in Settings › Taskbar"),
       "widgets", Toaster.info, 0, "caelestia:new-widgets")
   }
   // Settings › Taskbar's reset: the default layout, and a first adoption
@@ -321,7 +321,7 @@ QtObject {
     onExited: (code) => {
       root.loading = false
       if (code !== 0)
-        root.error = "Couldn't read the plugin list (omarchy plugin list)"
+        root.error = Tr.t("Couldn't read the plugin list (omarchy plugin list)")
     }
   }
 

@@ -26,8 +26,8 @@ Item {
     visible: !root.anyShown
     spacing: Tk.spacing.medium
     MIcon { Layout.alignment: Qt.AlignHCenter; text: "tune"; size: Tk.iconSize.extraLarge * 2; color: Colours.m3onSurfaceVariant }
-    MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.spacing.small; text: "No widgets enabled"; font.pointSize: Tk.title.large; weight: Font.Medium }
-    MText { Layout.alignment: Qt.AlignHCenter; text: "Enable widgets in the dashboard settings"; color: Colours.m3onSurfaceVariant }
+    MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.spacing.small; text: Tr.t("No widgets enabled"); font.pointSize: Tk.title.large; weight: Font.Medium }
+    MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("Enable widgets in the dashboard settings"); color: Colours.m3onSurfaceVariant }
   }
 
   RowLayout {
@@ -45,7 +45,7 @@ Item {
         HeroCard {
           visible: root.cfg.showCpu
           Layout.fillWidth: true
-          icon: "memory"; label: "CPU"
+          icon: "memory"; label: Tr.t("CPU")
           subLabel: Sys.cpuName
           usage: Sys.cpu; temperature: Sys.cpuTemp
           accent: Colours.m3primary
@@ -53,8 +53,8 @@ Item {
         HeroCard {
           visible: root.gpuShown
           Layout.fillWidth: true
-          icon: "desktop_windows"; label: "GPU"
-          subLabel: Sys.gpuName + (Sys.gpuSleeping ? " · sleeping" : "")
+          icon: "desktop_windows"; label: Tr.t("GPU")
+          subLabel: Sys.gpuName + (Sys.gpuSleeping ? Tr.t(" · sleeping") : "")
           usage: Sys.gpu; temperature: Sys.gpuTemp
           accent: Colours.m3secondary
         }
@@ -136,7 +136,7 @@ Item {
       width: Tk.px(100); height: Tk.px(100)
       color: Colours.m3secondaryContainer
       shape: hero.usage >= 0.8 ? "softBurst" : hero.usage >= 0.4 ? "sunny" : "cookie4"
-      MText { id: usageLabel; anchors.bottom: parent.top; anchors.horizontalCenter: parent.horizontalCenter; text: "Usage"; color: Colours.m3onSurfaceVariant }
+      MText { id: usageLabel; anchors.bottom: parent.top; anchors.horizontalCenter: parent.horizontalCenter; text: Tr.t("Usage"); color: Colours.m3onSurfaceVariant }
       MText { anchors.centerIn: parent; text: root.pct(hero.usage); color: hero.accent; font.pointSize: Tk.headline.small; weight: Font.Medium; axes: ({ "ROND": 25, "wdth": 50 }) }
     }
   }
@@ -173,14 +173,14 @@ Item {
             spacing: 0
             MIcon { Layout.alignment: Qt.AlignHCenter; text: "hard_drive"; color: storage.accent; size: Tk.iconSize.medium }
             MText { Layout.alignment: Qt.AlignHCenter; text: root.pct(storage.perc); font.pointSize: Tk.title.large; weight: Font.Medium; axes: ({ "ROND": 25, "wdth": 90 }); color: storage.accent }
-            MText { Layout.alignment: Qt.AlignHCenter; text: "Used"; color: Colours.m3onSurfaceVariant }
+            MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("Used"); color: Colours.m3onSurfaceVariant }
           }
         }
         ColumnLayout {
           Layout.minimumWidth: Tk.px(160)
           spacing: Tk.spacing.extraSmall
-          MText { text: "Storage"; font.pointSize: Tk.title.medium; weight: Font.Medium }
-          MText { text: storage.disk ? Sys.fmtUsage(storage.disk.used, storage.disk.total) : "No disks detected"; font.pointSize: Tk.body.large; color: storage.accent }
+          MText { text: Tr.t("Storage"); font.pointSize: Tk.title.medium; weight: Font.Medium }
+          MText { text: storage.disk ? Sys.fmtUsage(storage.disk.used, storage.disk.total) : Tr.t("No disks detected"); font.pointSize: Tk.body.large; color: storage.accent }
         }
       }
       SplitSelect {
@@ -188,7 +188,7 @@ Item {
         menuOnTop: true
         minLeftWidth: srow.implicitWidth * 0.6
         fallbackIcon: "storage"
-        fallbackText: "No disks"
+        fallbackText: Tr.t("No disks")
         items: Sys.disks.map(d => ({ icon: "storage", text: d.mount, value: d.mount }))
         current: Sys.primaryDisk ? Sys.primaryDisk.mount : ""
         onSelected: v => { Sys.primaryMount = v; Sys.diskProbe.running = true }
@@ -209,7 +209,7 @@ Item {
       RowLayout {
         spacing: Tk.spacing.small
         MIcon { text: "swap_vert"; color: Colours.m3primary; size: Tk.iconSize.medium }
-        MText { text: "Network"; font.pointSize: Tk.title.medium; weight: Font.Medium }
+        MText { text: Tr.t("Network"); font.pointSize: Tk.title.medium; weight: Font.Medium }
       }
       Item {
         Layout.topMargin: Tk.spacing.medium
@@ -222,15 +222,15 @@ Item {
           line2: Sys.downHistory
           historyLength: Sys.netHistory
         }
-        MText { anchors.centerIn: parent; text: "Collecting data..."; color: Colours.m3outline; visible: Sys.downHistory.length < 2 }
+        MText { anchors.centerIn: parent; text: Tr.t("Collecting data..."); color: Colours.m3outline; visible: Sys.downHistory.length < 2 }
       }
-      NetRow { icon: "download"; label: "Download"; value: Sys.fmtBytes(Sys.downSpeed, true); colour: Colours.m3tertiary }
-      NetRow { icon: "upload"; label: "Upload"; value: Sys.fmtBytes(Sys.upSpeed, true); colour: Colours.m3secondary }
+      NetRow { icon: "download"; label: Tr.t("Download"); value: Sys.fmtBytes(Sys.downSpeed, true); colour: Colours.m3tertiary }
+      NetRow { icon: "upload"; label: Tr.t("Upload"); value: Sys.fmtBytes(Sys.upSpeed, true); colour: Colours.m3secondary }
       RowLayout {
         Layout.fillWidth: true
         spacing: Tk.spacing.small
         MIcon { text: "history"; color: Colours.m3onSurfaceVariant; size: Tk.iconSize.medium }
-        MText { text: "Total"; color: Colours.m3onSurfaceVariant }
+        MText { text: Tr.t("Total"); color: Colours.m3onSurfaceVariant }
         Item { Layout.fillWidth: true }
         MText { text: "↓" + Sys.fmtBytes(Sys.downTotal) + " ↑" + Sys.fmtBytes(Sys.upTotal); color: Colours.m3onSurfaceVariant }
       }
@@ -264,7 +264,7 @@ Item {
         Layout.leftMargin: -Tk.padding.extraSmall
         spacing: Tk.spacing.small
         MIcon { text: "memory_alt"; fill: 1; weight: Font.DemiBold; color: Colours.m3tertiary; size: Tk.iconSize.medium }
-        MText { text: "Memory"; font.pointSize: Tk.title.medium; weight: Font.Medium }
+        MText { text: Tr.t("Memory"); font.pointSize: Tk.title.medium; weight: Font.Medium }
       }
       CircularProgress {
         Behavior on clampedVal { Anim {} }
@@ -281,7 +281,7 @@ Item {
           anchors.verticalCenterOffset: Tk.padding.extraSmall
           spacing: 0
           MText { Layout.alignment: Qt.AlignHCenter; text: root.pct(Sys.mem); font.pointSize: Tk.title.large; weight: Font.Medium; axes: ({ "ROND": 25, "wdth": 90 }); color: Colours.m3tertiary }
-          MText { Layout.alignment: Qt.AlignHCenter; text: "Used"; color: Colours.m3onSurfaceVariant }
+          MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("Used"); color: Colours.m3onSurfaceVariant }
         }
       }
       MText { Layout.alignment: Qt.AlignHCenter; text: Sys.fmtUsage(Sys.memUsedGb * 1073741824, Sys.memTotalGb * 1073741824); font.pointSize: Tk.body.medium }
@@ -336,7 +336,7 @@ Item {
     readonly property bool charging: dev && [UPowerDeviceState.Charging, UPowerDeviceState.FullyCharged, UPowerDeviceState.PendingCharge].indexOf(dev.state) >= 0
     spacing: 0
     MIcon { Layout.leftMargin: -Tk.padding.extraSmall; text: "battery_full"; color: tc.accentColour; size: Tk.iconSize.large }
-    MText { Layout.fillWidth: true; text: "Battery"; color: tc.textColour; font.pointSize: Tk.body.medium }
+    MText { Layout.fillWidth: true; text: Tr.t("Battery"); color: tc.textColour; font.pointSize: Tk.body.medium }
     Item { Layout.fillHeight: true }
     MText {
       Layout.alignment: Qt.AlignRight
@@ -344,12 +344,12 @@ Item {
       color: tc.subTextColour
       text: {
         if (!tc.dev) return ""
-        if (tc.dev.state === UPowerDeviceState.FullyCharged) return "Full"
-        if (tc.charging) return "Charging"
+        if (tc.dev.state === UPowerDeviceState.FullyCharged) return Tr.t("Full")
+        if (tc.charging) return Tr.t("Charging")
         const s = tc.dev.timeToEmpty
         if (!s) return "..."
         const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60)
-        return h > 0 ? h + "h " + m + "m" : m + "m"
+        return h > 0 ? h + Tr.t("h ", "PerfTab") + m + Tr.t("m", "PerfTab") : m + Tr.t("m", "PerfTab")
       }
     }
     RowLayout {

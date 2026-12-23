@@ -62,18 +62,18 @@ QtObject {
   // ------------------------------------------------------------ display
   function securityLabel(sec) {
     switch (sec) {
-      case WifiSecurityType.Open: return "Open"
-      case WifiSecurityType.Owe: return "Enhanced open"
+      case WifiSecurityType.Open: return Tr.t("Open", "NetService")
+      case WifiSecurityType.Owe: return Tr.t("Enhanced open")
       case WifiSecurityType.WpaPsk: return "WPA"
       case WifiSecurityType.Wpa2Psk: return "WPA2"
       case WifiSecurityType.Sae: return "WPA3"
       case WifiSecurityType.WpaEap:
-      case WifiSecurityType.Wpa2Eap: return "Enterprise"
+      case WifiSecurityType.Wpa2Eap: return Tr.t("Enterprise")
       case WifiSecurityType.Wpa3SuiteB192: return "WPA3 Enterprise"
       case WifiSecurityType.StaticWep:
       case WifiSecurityType.DynamicWep: return "WEP"
       case WifiSecurityType.Leap: return "LEAP"
-      default: return "Unknown"
+      default: return Tr.t("Unknown")
     }
   }
   function isOpen(sec) { return sec === WifiSecurityType.Open || sec === WifiSecurityType.Owe }
@@ -133,10 +133,10 @@ QtObject {
     const ours = actionKind === "connect" && actionSsid === net.name
     const needsKey = !isOpen(net.security)
     failureSsid = net.name
-    failureReason = reason === ConnectionFailReason.NoSecrets && needsKey ? "Password required"
-      : reason === ConnectionFailReason.WifiAuthTimeout && needsKey ? "Wrong password"
-      : reason === ConnectionFailReason.WifiNetworkLost ? "Network lost"
-      : "Couldn't connect"
+    failureReason = reason === ConnectionFailReason.NoSecrets && needsKey ? Tr.t("Password required")
+      : reason === ConnectionFailReason.WifiAuthTimeout && needsKey ? Tr.t("Wrong password")
+      : reason === ConnectionFailReason.WifiNetworkLost ? Tr.t("Network lost")
+      : Tr.t("Couldn't connect")
     if (ours) {
       actionTimeout.stop()
       actionSsid = ""
@@ -194,7 +194,7 @@ QtObject {
     property string secret: ""
     stdinEnabled: true
     onStarted: { write(secret + "\n"); secret = "" }
-    onExited: code => { if (code !== 0 && root.actionKind === "connect") { root.failureSsid = root.actionSsid; root.failureReason = code === 3 ? "Can't read the CA certificate" : "Couldn't connect"; root.finish() } }
+    onExited: code => { if (code !== 0 && root.actionKind === "connect") { root.failureSsid = root.actionSsid; root.failureReason = code === 3 ? Tr.t("Can't read the CA certificate") : Tr.t("Couldn't connect"); root.finish() } }
   }
   function disconnect(net) { run("disconnect", net, n => n.disconnect()) }
   function forget(net) { run("forget", net, n => n.forget()) }
@@ -207,7 +207,7 @@ QtObject {
   property Timer actionTimeout: Timer {
     interval: 25000
     onTriggered: {
-      if (root.actionKind !== "") { root.failureSsid = root.actionSsid; root.failureReason = "Timed out" }
+      if (root.actionKind !== "") { root.failureSsid = root.actionSsid; root.failureReason = Tr.t("Timed out") }
       root.actionSsid = ""
       root.actionKind = ""
     }

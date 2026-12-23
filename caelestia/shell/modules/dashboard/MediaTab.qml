@@ -155,8 +155,8 @@ Item {
           color: Colours.m3primaryContainer
           MIcon { id: nothingIcon; anchors.centerIn: parent; text: "queue_music"; size: Tk.iconSize.large * 2; color: Colours.m3onPrimaryContainer }
         }
-        MText { Layout.alignment: Qt.AlignHCenter; text: "Nothing playing"; font.pointSize: Tk.headline.medium; weight: Font.Medium }
-        MText { text: "Play something for it to show up here!"; color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.large }
+        MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("Nothing playing"); font.pointSize: Tk.headline.medium; weight: Font.Medium }
+        MText { text: Tr.t("Play something for it to show up here!"); color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.large }
       }
 
       RowLayout {
@@ -181,8 +181,8 @@ Item {
           }
 
           MText { Layout.fillWidth: true; text: root.player ? (root.player.trackTitle || "") : ""; font.pointSize: Tk.title.large; weight: Font.Medium; elide: Text.ElideRight; animate: true }
-          MText { Layout.fillWidth: true; text: root.player ? (root.player.trackArtist || "Unknown artist") : ""; color: Colours.m3onSurfaceVariant; font.pointSize: Tk.title.medium; weight: Font.Medium; elide: Text.ElideRight; animate: true }
-          MText { Layout.fillWidth: true; text: root.player ? (root.player.trackAlbum || "Unknown album") : ""; color: Colours.m3secondary; font.pointSize: Tk.title.medium; weight: Font.Medium; elide: Text.ElideRight; animate: true }
+          MText { Layout.fillWidth: true; text: root.player ? (root.player.trackArtist || Tr.t("Unknown artist")) : ""; color: Colours.m3onSurfaceVariant; font.pointSize: Tk.title.medium; weight: Font.Medium; elide: Text.ElideRight; animate: true }
+          MText { Layout.fillWidth: true; text: root.player ? (root.player.trackAlbum || Tr.t("Unknown album")) : ""; color: Colours.m3secondary; font.pointSize: Tk.title.medium; weight: Font.Medium; elide: Text.ElideRight; animate: true }
 
           RowLayout {
             Layout.topMargin: Tk.spacing.extraLargeIncreased
@@ -279,7 +279,7 @@ Item {
             spacing: Tk.spacing.medium
             z: 1
             MIcon { text: "lyrics"; size: Tk.iconSize.medium }
-            MText { Layout.fillWidth: true; text: "Lyrics"; font.pointSize: Tk.title.medium; weight: Font.Medium }
+            MText { Layout.fillWidth: true; text: Tr.t("Lyrics"); font.pointSize: Tk.title.medium; weight: Font.Medium }
             // Caelestia dashboard/media/LyricsInfo.qml: where the lyrics came
             // from, in a blob that swells out of the button. There is no
             // timing offset to show: Omacale has none to adjust.
@@ -295,11 +295,11 @@ Item {
                   spacing: Tk.spacing.extraSmall
                   opacity: parent.ready ? 1 : 0
                   Behavior on opacity { Anim { type: "effects" } }
-                  MText { text: "Backend: LRCLIB"; color: Colours.m3onSurfaceVariant; animate: true }
+                  MText { text: Tr.t("Backend: LRCLIB"); color: Colours.m3onSurfaceVariant; animate: true }
                   MText {
                     Layout.maximumWidth: Tk.px(500)
                     readonly property var m: Sys.lyricsMatch
-                    text: m ? "Selected candidate: " + [m.title, m.artist, m.album].filter(v => v).join(" | ") : ""
+                    text: m ? Tr.t("Selected candidate: ") + [m.title, m.artist, m.album].filter(v => v).join(" | ") : ""
                     visible: !!m
                     color: Colours.m3onSurfaceVariant
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -311,7 +311,7 @@ Item {
                   anchors.centerIn: parent
                   opacity: parent.ready ? 0 : 1
                   Behavior on opacity { Anim { type: "effects" } }
-                  text: Sys.lyricsState === "loading" ? "Loading..." : Config.o.dashboard.lyrics ? "No lyrics found" : "Lyrics are off"
+                  text: Sys.lyricsState === "loading" ? Tr.t("Loading...") : Config.o.dashboard.lyrics ? Tr.t("No lyrics found") : Tr.t("Lyrics are off")
                   color: Colours.m3onSurfaceVariant
                   font.pointSize: Tk.body.medium
                   animate: true
@@ -346,7 +346,7 @@ Item {
                   containsIcon: true
                 }
               }
-              MText { Layout.alignment: Qt.AlignHCenter; text: "Loading lyrics..."; color: Colours.m3onSurfaceVariant; font.pointSize: Tk.title.medium; weight: Font.Medium }
+              MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("Loading lyrics..."); color: Colours.m3onSurfaceVariant; font.pointSize: Tk.title.medium; weight: Font.Medium }
             }
 
             // None
@@ -357,7 +357,7 @@ Item {
               visible: opacity > 0
               Behavior on opacity { Anim { type: "slowEffects" } }
               MIcon { Layout.alignment: Qt.AlignHCenter; text: Config.o.dashboard.lyrics ? "sentiment_sad" : "lyrics"; size: Tk.iconSize.large * 2; color: Colours.m3outline }
-              MText { Layout.alignment: Qt.AlignHCenter; text: Config.o.dashboard.lyrics ? "No lyrics found" : "Lyrics are off"; color: Colours.m3outline; font.pointSize: Tk.title.medium; weight: Font.Medium }
+              MText { Layout.alignment: Qt.AlignHCenter; text: Config.o.dashboard.lyrics ? Tr.t("No lyrics found") : Tr.t("Lyrics are off"); color: Colours.m3outline; font.pointSize: Tk.title.medium; weight: Font.Medium }
             }
 
             // Lines
@@ -430,7 +430,7 @@ Item {
             menuOnTop: true
             minLeftWidth: root.sectionWidth - Tk.padding.medium - Tk.px(38)
             fallbackIcon: "music_off"
-            fallbackText: "No players"
+            fallbackText: Tr.t("No players")
             items: Sys.players.map(p => ({ icon: "animated_images", text: Sys.playerName(p), value: p }))
             current: Sys.player
             onSelected: v => Sys.manualPlayer = v

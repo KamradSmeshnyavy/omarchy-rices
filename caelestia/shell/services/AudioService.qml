@@ -82,20 +82,20 @@ Singleton {
   function friendly(text) {
     return String(text || "").trim()
       .replace(/^sof-soundwire\s+/i, "").replace(/^built-?in audio\s+/i, "")
-      .replace(/\s+Output$/i, "").replace(/\s+Input$/i, "")
+      .replace(/^.+ HD Audio\s+(?=\S)/, "").replace(/\s+Output( \(Stereo\))?$/i, "").replace(/\s+Input$/i, "")
       .replace(/\bMicrophones\b/g, "Microphone")
   }
   function props(n) { return n && n.ready && n.properties ? n.properties : {} }
   function deviceName(n) {
-    if (!n) return "Unknown"
+    if (!n) return Tr.t("Unknown")
     const p = props(n)
-    return friendly(n.nickname || p["node.nick"] || p["device.profile.description"] || "")
-      || friendly(n.description || p["node.description"] || n.name || "Unknown")
+    return Tr.t(friendly(n.nickname || p["node.nick"] || p["device.profile.description"] || "")
+      || friendly(n.description || p["node.description"] || n.name || Tr.t("Unknown")))
   }
   function streamName(n) {
-    if (!n) return "Unknown"
+    if (!n) return Tr.t("Unknown")
     const p = props(n)
-    return p["application.name"] || n.description || p["media.name"] || n.name || "Unknown application"
+    return p["application.name"] || n.description || p["media.name"] || n.name || Tr.t("Unknown application")
   }
   function volumeIcon(v, m) { return m ? "no_sound" : v >= 0.5 ? "volume_up" : v > 0 ? "volume_down" : "volume_mute" }
   function micIcon(v, m) { return !m && v > 0 ? "mic" : "mic_off" }

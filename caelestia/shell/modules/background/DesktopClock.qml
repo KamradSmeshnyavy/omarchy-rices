@@ -113,7 +113,7 @@ Item {
         spacing: 0
 
         ClockText {
-          text: Qt.formatDate(clock.date, "MMMM").toUpperCase()
+          text: Tr.date(clock.date, "MMMM").toUpperCase()
           size: Tk.title.medium * root.clockScale
           font.letterSpacing: 4
           weight: Font.Bold
@@ -121,7 +121,7 @@ Item {
         }
 
         ClockText {
-          text: Qt.formatDate(clock.date, "dd")
+          text: Tr.date(clock.date, "dd")
           size: Tk.headline.medium * root.clockScale
           font.letterSpacing: 2
           weight: Font.Medium
@@ -129,7 +129,7 @@ Item {
         }
 
         ClockText {
-          text: Qt.formatDate(clock.date, "dddd")
+          text: Tr.date(clock.date, "dddd")
           size: Tk.body.large * root.clockScale
           font.letterSpacing: 2
           color: root.safeSecondary

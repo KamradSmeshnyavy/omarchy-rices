@@ -269,7 +269,7 @@ Rectangle {
         type: "text"
         iconSize: Tk.iconSize.medium
         onClicked: entry.configure()
-        Accessible.name: "Configure taskbar apps"
+        Accessible.name: Tr.t("Configure taskbar apps")
       }
     }
   }

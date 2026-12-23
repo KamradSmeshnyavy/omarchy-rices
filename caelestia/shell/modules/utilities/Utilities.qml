@@ -176,13 +176,13 @@ Item {
           spacing: Tk.spacing.medium
 
           MText {
-            text: modal.isShot ? "Delete screenshot?" : "Delete recording?"
+            text: modal.isShot ? Tr.t("Delete screenshot?") : Tr.t("Delete recording?")
             font.pointSize: Tk.body.large
           }
 
           MText {
             Layout.fillWidth: true
-            text: (modal.isShot ? "Screenshot '" : "Recording '") + modal.path + "' will be permanently deleted."
+            text: (modal.isShot ? Tr.t("Screenshot '") : Tr.t("Recording '")) + modal.path + Tr.t("' will be permanently deleted.")
             color: Colours.m3onSurfaceVariant
             font.pointSize: Tk.body.small
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -195,13 +195,13 @@ Item {
 
             IconTextButton {
               type: "text"
-              text: "Cancel"
+              text: Tr.t("Cancel")
               fontSize: Tk.body.small
               onClicked: RecordService.confirmDelete = ""
             }
             IconTextButton {
               type: "text"
-              text: "Delete"
+              text: Tr.t("Delete")
               fontSize: Tk.body.small
               onClicked: {
                 RecordService.remove(RecordService.confirmDelete)

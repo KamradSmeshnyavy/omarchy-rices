@@ -32,7 +32,7 @@ GlassCard {
     RowLayout {
       spacing: Tk.spacing.medium
       MIcon { text: "brightness_6"; size: Tk.iconSize.medium; color: Colours.m3onSurfaceVariant }
-      MText { Layout.fillWidth: true; text: "Displays"; font.pointSize: Tk.body.medium }
+      MText { Layout.fillWidth: true; text: Tr.t("Displays"); font.pointSize: Tk.body.medium }
       // Same brightness on every display (display.linkBrightness).
       IconButton {
         type: "text"
@@ -47,7 +47,7 @@ GlassCard {
       visible: DisplayService.linked
       Layout.fillWidth: true
       spacing: Tk.spacing.medium
-      MText { Layout.preferredWidth: Tk.px(80); text: "All displays"; color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.small; elide: Text.ElideRight }
+      MText { Layout.preferredWidth: Tk.px(80); text: Tr.t("All displays"); color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.small; elide: Text.ElideRight }
       MSlider {
         Layout.fillWidth: true
         implicitHeight: Tk.px(26)

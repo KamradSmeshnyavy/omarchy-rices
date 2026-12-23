@@ -109,7 +109,7 @@ Rectangle {
         // NotifService.bodyMarkup: StyledText with image tags stripped, never
         // Markdown, so showing a body fetches nothing.
         textFormat: NotifService.bodyFormat
-        text: root.bodyText ? NotifService.bodyMarkup(root.modelData) : "No body here! :/"
+        text: root.bodyText ? NotifService.bodyMarkup(root.modelData) : Tr.t("No body here! :/")
         color: root.isCritical ? Colours.m3secondary : Colours.m3outline
         wrapMode: Text.WordWrap
         onLinkActivated: link => { if (NotifService.openLink(link)) root.linkOpened() }
@@ -178,7 +178,7 @@ Rectangle {
             }
             Component {
               id: textComp
-              MText { text: "Open"; color: Colours.m3onSurfaceVariant }
+              MText { text: Tr.t("Open"); color: Colours.m3onSurfaceVariant }
             }
           }
         }

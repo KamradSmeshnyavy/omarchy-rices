@@ -69,7 +69,7 @@ ColumnLayout {
       anchors.right: parent.right
       y: -clock.topOff(minuteMetrics)
 
-      text: Qt.formatDateTime(sysClock.date, "mm")
+      text: Tr.date(sysClock.date, "mm")
       color: Colours.m3secondary
       font.pointSize: Tk.headline.large * (Sys.h12 ? 3.8 : 7) * root.centerScale
       weight: Font.Medium
@@ -108,7 +108,7 @@ ColumnLayout {
             y: -clock.topOff(amPmMetrics)
           }
 
-          text: Qt.formatDateTime(sysClock.date, "AP")
+          text: Tr.date(sysClock.date, "AP")
           color: Colours.m3onSurface
           font.pointSize: Tk.headline.small * 2 * root.centerScale
           weight: Font.Medium
@@ -127,7 +127,7 @@ ColumnLayout {
   MText {
     Layout.alignment: Qt.AlignHCenter
 
-    text: Qt.formatDateTime(sysClock.date, "dddd • d MMM").toUpperCase()
+    text: Tr.date(sysClock.date, "dddd • d MMM").toUpperCase()
     color: Colours.m3onSurface
     font.pointSize: Tk.title.medium
     weight: Font.DemiBold

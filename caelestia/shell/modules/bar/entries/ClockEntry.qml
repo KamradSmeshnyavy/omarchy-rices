@@ -49,8 +49,8 @@ Rectangle {
     }
     // Day and date, a faint tertiary divider, then hours, colon and
     // minutes as separate texts spacing.extraSmall apart, as KDE's are.
-    MText { visible: bar.cfg.clock.showDate; Layout.alignment: Qt.AlignVCenter; text: Qt.formatDate(bar.sysClock.date, "ddd"); font.pointSize: Tk.body.small; color: Colours.m3tertiary }
-    MText { visible: bar.cfg.clock.showDate; Layout.alignment: Qt.AlignVCenter; text: Qt.formatDate(bar.sysClock.date, "d"); font.pointSize: Tk.body.small; color: Colours.m3tertiary }
+    MText { visible: bar.cfg.clock.showDate; Layout.alignment: Qt.AlignVCenter; text: Tr.date(bar.sysClock.date, "ddd"); font.pointSize: Tk.body.small; color: Colours.m3tertiary }
+    MText { visible: bar.cfg.clock.showDate; Layout.alignment: Qt.AlignVCenter; text: Tr.date(bar.sysClock.date, "d"); font.pointSize: Tk.body.small; color: Colours.m3tertiary }
     Rectangle {
       visible: bar.cfg.clock.showDate
       Layout.alignment: Qt.AlignVCenter
@@ -104,8 +104,8 @@ Rectangle {
       visible: bar.cfg.clock.showDate
       Layout.alignment: Qt.AlignHCenter
       spacing: clockCol.spacing - Tk.px(4)
-      MText { Layout.alignment: Qt.AlignHCenter; text: Qt.formatDate(bar.sysClock.date, "ddd"); font.pointSize: Tk.body.small * 0.9; color: Colours.m3tertiary }
-      MText { Layout.alignment: Qt.AlignHCenter; text: Qt.formatDate(bar.sysClock.date, "d"); font.pointSize: clockCol.size * 1.1; color: Colours.m3tertiary }
+      MText { Layout.alignment: Qt.AlignHCenter; text: Tr.date(bar.sysClock.date, "ddd"); font.pointSize: Tk.body.small * 0.9; color: Colours.m3tertiary }
+      MText { Layout.alignment: Qt.AlignHCenter; text: Tr.date(bar.sysClock.date, "d"); font.pointSize: clockCol.size * 1.1; color: Colours.m3tertiary }
       Rectangle {
         Layout.fillWidth: true
         Layout.leftMargin: -Tk.padding.extraSmall

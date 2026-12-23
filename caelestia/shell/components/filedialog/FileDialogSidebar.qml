@@ -28,7 +28,7 @@ Rectangle {
       Layout.alignment: Qt.AlignHCenter
       Layout.topMargin: Tk.padding.extraSmall / 2
       Layout.bottomMargin: Tk.spacing.medium
-      text: root.dialog.selectFolder ? "Folders" : "Files"
+      text: root.dialog.selectFolder ? Tr.t("Folders") : Tr.t("Files")
       font.pointSize: Tk.body.large
       weight: Font.Bold
     }

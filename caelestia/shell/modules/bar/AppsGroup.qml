@@ -63,7 +63,7 @@ ColumnLayout {
       MText {
         visible: root.members.length === 0
         Layout.fillWidth: true
-        text: "No available apps. Add apps in Settings › Taskbar › Apps."
+        text: Tr.t("No available apps. Add apps in Settings › Taskbar › Apps.")
         color: Colours.m3onSurfaceVariant
         wrapMode: Text.WordWrap
       }

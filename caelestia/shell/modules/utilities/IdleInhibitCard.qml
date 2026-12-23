@@ -44,13 +44,13 @@ GlassCard {
 
       MText {
         Layout.fillWidth: true
-        text: "Keep awake"
+        text: Tr.t("Keep awake")
         font.pointSize: Tk.body.medium
         elide: Text.ElideRight
       }
       MText {
         Layout.fillWidth: true
-        text: IdleService.enabled ? "Preventing sleep mode" : "Normal power management"
+        text: IdleService.enabled ? Tr.t("Preventing sleep mode") : Tr.t("Normal power management")
         color: Colours.m3onSurfaceVariant
         font.pointSize: Tk.body.small
         elide: Text.ElideRight
@@ -84,7 +84,7 @@ GlassCard {
       MText {
         id: activeText
         anchors.centerIn: parent
-        text: "Active since " + (IdleService.enabledSince ? Sys.time(IdleService.enabledSince) : "just now")
+        text: Tr.t("Active since ") + (IdleService.enabledSince ? Sys.time(IdleService.enabledSince) : Tr.t("just now"))
         color: Colours.m3onPrimary
         font.pointSize: Math.round(Tk.body.small * 0.9)
       }

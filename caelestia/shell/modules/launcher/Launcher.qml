@@ -161,22 +161,22 @@ Item {
   }
 
   readonly property var actions: [
-    { name: "Calculator", comment: "Do simple maths equations", icon: "calculate", autocomplete: "calc" },
-    { name: "Clipboard", comment: "Browse the clipboard history", icon: "content_paste", autocomplete: "clipboard" },
-    { name: "Settings", comment: "Open Caelestia settings", icon: "settings", settings: true },
-    { name: "Lock", comment: "Lock the screen", icon: "lock", cmd: "omarchy system lock", dangerous: true },
-    { name: "Logout", comment: "End this session", icon: "logout", cmd: "omarchy system logout", dangerous: true },
-    { name: "Shutdown", comment: "Power off", icon: "power_settings_new", cmd: "omarchy system shutdown", dangerous: true },
-    { name: "Reboot", comment: "Restart the computer", icon: "cached", cmd: "omarchy system reboot", dangerous: true },
+    { name: Tr.t("Calculator"), comment: Tr.t("Do simple maths equations"), icon: "calculate", autocomplete: "calc" },
+    { name: Tr.t("Clipboard"), comment: Tr.t("Browse the clipboard history"), icon: "content_paste", autocomplete: "clipboard" },
+    { name: Tr.t("Settings"), comment: Tr.t("Open Caelestia settings"), icon: "settings", settings: true },
+    { name: Tr.t("Lock"), comment: Tr.t("Lock the screen"), icon: "lock", cmd: "omarchy system lock", dangerous: true },
+    { name: Tr.t("Logout"), comment: Tr.t("End this session"), icon: "logout", cmd: "omarchy system logout", dangerous: true },
+    { name: Tr.t("Shutdown"), comment: Tr.t("Power off"), icon: "power_settings_new", cmd: "omarchy system shutdown", dangerous: true },
+    { name: Tr.t("Reboot"), comment: Tr.t("Restart the computer"), icon: "cached", cmd: "omarchy system reboot", dangerous: true },
     // These autocomplete into the carousel, as Caelestia's Wallpaper/Scheme
     // actions; `cmd` (Omarchy's own pickers) is kept for reference only.
-    { name: "Theme", comment: "Change the Omarchy theme", icon: "palette", autocomplete: "theme", cmd: 'theme=$(omarchy-theme-switcher); [[ -n $theme ]] && omarchy-theme-set "$theme"' },
-    { name: "Wallpaper", comment: "Change the wallpaper", icon: "wallpaper", autocomplete: "wallpaper", cmd: 'background=$(omarchy-theme-bg-switcher); [[ -n $background ]] && omarchy-theme-bg-set "$background"' },
-    { name: "Random", comment: "Next background", icon: "wallpaper", cmd: "omarchy theme bg next" },
-    { name: "Nightlight", comment: "Toggle night light", icon: "nightlight", cmd: "omarchy toggle nightlight" },
+    { name: Tr.t("Theme"), comment: Tr.t("Change the Omarchy theme"), icon: "palette", autocomplete: "theme", cmd: 'theme=$(omarchy-theme-switcher); [[ -n $theme ]] && omarchy-theme-set "$theme"' },
+    { name: Tr.t("Wallpaper"), comment: Tr.t("Change the wallpaper"), icon: "wallpaper", autocomplete: "wallpaper", cmd: 'background=$(omarchy-theme-bg-switcher); [[ -n $background ]] && omarchy-theme-bg-set "$background"' },
+    { name: Tr.t("Random"), comment: Tr.t("Next background"), icon: "wallpaper", cmd: "omarchy theme bg next" },
+    { name: Tr.t("Nightlight"), comment: Tr.t("Toggle night light"), icon: "nightlight", cmd: "omarchy toggle nightlight" },
     // The launcher slides out and is destroyed first (~500ms), or it is in the shot.
-    { name: "Screenshot", comment: "Capture a region", icon: "screenshot_region", cmd: "sleep 0.7; omarchy capture screenshot" },
-    { name: "Update", comment: "Update the system", icon: "system_update_alt", cmd: "omarchy launch floating-terminal-with-presentation omarchy update" }
+    { name: Tr.t("Screenshot"), comment: Tr.t("Capture a region"), icon: "screenshot_region", cmd: "sleep 0.7; omarchy capture screenshot" },
+    { name: Tr.t("Update"), comment: Tr.t("Update the system"), icon: "system_update_alt", cmd: "omarchy launch floating-terminal-with-presentation omarchy update" }
   ]
 
   readonly property var results: {
@@ -184,7 +184,7 @@ Item {
     if (calcMode) return [calcRow]
     if (clipMode) return ClipboardService.rows(query)
     const q = (actionMode ? search.text.slice(prefix.length) : search.text).trim().toLowerCase()
-    if (actionMode) return actions.filter(a => (cfg.dangerousActions || !a.dangerous) && (!q || a.name.toLowerCase().indexOf(q) >= 0))
+    if (actionMode) return actions.filter(a => (cfg.dangerousActions || !a.dangerous) && (!q || Tr.has(a.name, q)))
     const favs = Config.o.launcher.favouriteApps
     const fav = e => favs.indexOf(e.id) >= 0 ? 0 : 1
     const apps = AppService.launchable
@@ -416,7 +416,7 @@ Item {
           MText {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
-            text: !parent.res ? "Type an expression to calculate"
+            text: !parent.res ? Tr.t("Type an expression to calculate")
               : parent.res.error ? "error: " + parent.res.error
               : parent.res.parsed + " = " + parent.res.value
             color: !parent.res ? Colours.m3onSurfaceVariant : parent.res.error ? Colours.m3error : Colours.m3onSurface
@@ -442,7 +442,7 @@ Item {
               anchors.verticalCenter: parent.verticalCenter
               anchors.right: qalcIcon.left
               anchors.rightMargin: Tk.spacing.small
-              text: "Open in calculator"
+              text: Tr.t("Open in calculator")
               color: Colours.m3onTertiary
               font.pointSize: Tk.label.medium
               weight: Font.Medium
@@ -589,21 +589,21 @@ Item {
       Column {
         anchors.verticalCenter: parent.verticalCenter
         MText {
-          text: root.animState === "wallpapers" ? "No wallpapers found" : root.animState === "themes" ? "No themes found"
-            : root.menuMode && !MenuService.available ? "Omarchy menu unavailable"
-            : root.menuMode && !MenuService.ready ? "Reading the Omarchy menu…"
-            : root.clipShown && !ClipboardService.available ? "Omarchy clipboard unavailable"
-            : emptyState.clipEmpty ? "Clipboard history is empty" : "No results"
+          text: root.animState === "wallpapers" ? Tr.t("No wallpapers found") : root.animState === "themes" ? Tr.t("No themes found")
+            : root.menuMode && !MenuService.available ? Tr.t("Omarchy menu unavailable")
+            : root.menuMode && !MenuService.ready ? Tr.t("Reading the Omarchy menu…")
+            : root.clipShown && !ClipboardService.available ? Tr.t("Omarchy clipboard unavailable")
+            : emptyState.clipEmpty ? Tr.t("Clipboard history is empty") : Tr.t("No results")
           color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.large; weight: Font.Medium
         }
         MText {
           text: root.animState === "wallpapers" && Wallpapers.walls.length === 0
-            ? "Try putting some wallpapers in ~/.config/omarchy/backgrounds/" + Wallpapers.currentTheme
-            : root.menuMode && !MenuService.available ? "Omarchy's menu engine was not found in " + MenuService.omarchyPath
-            : root.clipShown && !ClipboardService.available ? "Omarchy's clipboard engine was not found in " + ClipboardService.omarchyPath
-            : emptyState.clipEmpty && !ClipboardService.recording ? "Enable the omarchy.clipboard plugin to record history"
-            : emptyState.clipEmpty ? "Copy something and it shows up here"
-            : "Try searching for something else"
+            ? Tr.t("Try putting some wallpapers in ~/.config/omarchy/backgrounds/") + Wallpapers.currentTheme
+            : root.menuMode && !MenuService.available ? Tr.t("Omarchy's menu engine was not found in ") + MenuService.omarchyPath
+            : root.clipShown && !ClipboardService.available ? Tr.t("Omarchy's clipboard engine was not found in ") + ClipboardService.omarchyPath
+            : emptyState.clipEmpty && !ClipboardService.recording ? Tr.t("Enable the omarchy.clipboard plugin to record history")
+            : emptyState.clipEmpty ? Tr.t("Copy something and it shows up here")
+            : Tr.t("Try searching for something else")
           color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.medium
         }
       }
@@ -659,12 +659,12 @@ Item {
           spacing: Tk.spacing.medium
 
           MText {
-            text: "Clear clipboard history?"
+            text: Tr.t("Clear clipboard history?")
             font.pointSize: Tk.body.large
           }
           MText {
             Layout.fillWidth: true
-            text: "All " + ClipboardService.history.length + " entries will be removed."
+            text: Tr.t("All ") + ClipboardService.history.length + Tr.t(" entries will be removed.")
             color: Colours.m3onSurfaceVariant
             font.pointSize: Tk.body.small
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -676,13 +676,13 @@ Item {
 
             IconTextButton {
               type: "text"
-              text: "Cancel"
+              text: Tr.t("Cancel")
               fontSize: Tk.body.small
               onClicked: { root.clipConfirm = false; search.forceActiveFocus() }
             }
             IconTextButton {
               type: "text"
-              text: "Clear"
+              text: Tr.t("Clear")
               fontSize: Tk.body.small
               onClicked: { ClipboardService.clear(); root.clipConfirm = false; search.forceActiveFocus() }
             }
@@ -791,7 +791,7 @@ Item {
       }
       MText {
         anchors.verticalCenter: parent.verticalCenter
-        text: 'Type "' + root.prefix + '" for commands, "' + root.menuPrefix + '" for the Omarchy menu'
+        text: Tr.t("Type \"") + root.prefix + Tr.t("\" for commands, \"") + root.menuPrefix + Tr.t("\" for the Omarchy menu")
         color: Colours.m3onSurfaceVariant
         font.pointSize: Tk.body.small
         opacity: search.text ? 0 : 1

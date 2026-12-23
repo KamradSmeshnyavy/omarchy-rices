@@ -15,10 +15,10 @@ GlassCard {
   property int tab: 0
   property string shot: "screenshot"
   readonly property var shots: [
-    { icon: "screenshot_region", text: "Screenshot", activeText: "Screenshot", value: "screenshot" },
-    { icon: "text_fields", text: "Text", activeText: "Text", value: "text" },
-    { icon: "qr_code_scanner", text: "QR Code", activeText: "QR Code", value: "qr" },
-    { icon: "colorize", text: "Color", activeText: "Color", value: "color" }
+    { icon: "screenshot_region", text: Tr.t("Screenshot"), activeText: Tr.t("Screenshot"), value: "screenshot" },
+    { icon: "text_fields", text: Tr.t("Text"), activeText: Tr.t("Text"), value: "text" },
+    { icon: "qr_code_scanner", text: Tr.t("QR Code"), activeText: Tr.t("QR Code"), value: "qr" },
+    { icon: "colorize", text: Tr.t("Color"), activeText: Tr.t("Color"), value: "color" }
   ]
   readonly property var shotCmds: ({
     screenshot: "omarchy-capture-screenshot", text: "omarchy-capture-text",
@@ -73,13 +73,13 @@ GlassCard {
 
         MText {
           Layout.fillWidth: true
-          text: root.tab === 0 ? "Screen recorder" : "Screenshot"
+          text: root.tab === 0 ? Tr.t("Screen recorder") : Tr.t("Screenshot")
           font.pointSize: Tk.body.medium
           elide: Text.ElideRight
         }
         MText {
           Layout.fillWidth: true
-          text: root.tab === 0 && RecordService.running ? "Running..." : "Ready"
+          text: root.tab === 0 && RecordService.running ? Tr.t("Running...") : Tr.t("Ready")
           color: Colours.m3onSurfaceVariant
           font.pointSize: Tk.body.small
           elide: Text.ElideRight
@@ -96,11 +96,11 @@ GlassCard {
         current: RecordService.source
         // Omarchy's menu › Capture › Screenrecord, entry for entry.
         items: [
-          { icon: "volume_off", text: "No audio", activeText: "Record", value: "none" },
-          { icon: "volume_up", text: "Desktop audio", activeText: "Record", value: "desktop" },
-          { icon: "mic", text: "Desktop + mic", activeText: "Record", value: "mic" }
+          { icon: "volume_off", text: Tr.t("No audio"), activeText: Tr.t("Record"), value: "none" },
+          { icon: "volume_up", text: Tr.t("Desktop audio"), activeText: Tr.t("Record"), value: "desktop" },
+          { icon: "mic", text: Tr.t("Desktop + mic"), activeText: Tr.t("Record"), value: "mic" }
         ].concat(RecordService.hasWebcam ? [
-          { icon: "videocam", text: "Desktop + mic + webcam", activeText: "Record", value: "webcam" }
+          { icon: "videocam", text: Tr.t("Desktop + mic + webcam"), activeText: Tr.t("Record"), value: "webcam" }
         ] : [])
         onSelected: v => {
           RecordService.source = v
@@ -129,7 +129,7 @@ GlassCard {
       spacing: Tk.spacing.small
 
       Repeater {
-        model: [{ icon: "screen_record", text: "Record" }, { icon: "screenshot_monitor", text: "Screenshot" }]
+        model: [{ icon: "screen_record", text: Tr.t("Record") }, { icon: "screenshot_monitor", text: Tr.t("Screenshot") }]
         IconTextButton {
           required property var modelData
           required property int index
@@ -217,7 +217,7 @@ GlassCard {
           const e = RecordService.elapsed
           const h = Math.floor(e / 3600), m = Math.floor((e % 3600) / 60)
           const s = String(Math.floor(e % 60)).padStart(2, "0")
-          return "Recording for " + (h > 0 ? h + ":" + String(m).padStart(2, "0") + ":" + s : m + ":" + s)
+          return Tr.t("Recording for ") + (h > 0 ? h + ":" + String(m).padStart(2, "0") + ":" + s : m + ":" + s)
         }
         font.pointSize: Tk.body.medium
         elide: Text.ElideMiddle

@@ -32,7 +32,7 @@ ColumnLayout {
 
     MText {
       Layout.fillWidth: true
-      text: "Move to workspace"
+      text: Tr.t("Move to workspace")
       elide: Text.ElideRight
     }
 
@@ -99,7 +99,7 @@ ColumnLayout {
     Button {
       color: Colours.m3secondaryContainer
       onColor: Colours.m3onSecondaryContainer
-      text: root.ipc && root.ipc.floating ? "Tile" : "Float"
+      text: root.ipc && root.ipc.floating ? Tr.t("Tile") : Tr.t("Float")
       onClicked: root.dispatch("float", 'action = "toggle"')
     }
 
@@ -112,7 +112,7 @@ ColumnLayout {
       sourceComponent: Button {
         color: Colours.m3secondaryContainer
         onColor: Colours.m3onSecondaryContainer
-        text: root.ipc && root.ipc.pinned ? "Unpin" : "Pin"
+        text: root.ipc && root.ipc.pinned ? Tr.t("Unpin") : Tr.t("Pin")
         onClicked: root.dispatch("pin")
       }
     }
@@ -120,7 +120,7 @@ ColumnLayout {
     Button {
       color: Colours.m3errorContainer
       onColor: Colours.m3onErrorContainer
-      text: "Kill"
+      text: Tr.t("Kill")
       // Unlike Caelestia, the panel closes: it follows the active window, so
       // it would otherwise turn straight to the next one, and a second click
       // on Kill would take that window too.

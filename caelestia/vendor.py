@@ -8,6 +8,8 @@ omacale — самостоятельный bar-плагин. У нас он ра
     <пользователь>.notifications и затёрли бы наши. Вместо них — adapters/services/Handover.qml (пустышка);
   • поверх кладутся adapters/ (тот же относительный путь), затем правки из vendor.json → rewrite (каждая обязана
     сработать: молча отвалившаяся правка — это баг после обновления автора);
+  • надписи переводятся: литералы QML, которые есть в adapters/i18n/ru.json, оборачиваются в Tr.t("…") (services/Tr.qml);
+    --untranslated покажет похожие на надписи литералы без перевода;
   • пишутся только изменившиеся файлы (полная перезапись роняла живой Quickshell), лишние удаляются.
 
   python3 vendor.py                 собрать shell/ (из ~/src/rice-refs/omacale, OMACALE_SRC)
@@ -72,6 +74,65 @@ def collect(src, cfg):
     return out
 
 
+# --- перевод -------------------------------------------------------------------------------------------------------
+I18N = os.path.join(ADAPTERS, "i18n", "ru.json")
+# Комментарии и regex-литералы — чтобы кавычки в них не сбивали разбор строк
+TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"
+  |(?<=[(,=:\[!&|?{};])\s*/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/[a-z]*""", re.S | re.X)
+COMPARED = re.compile(r"(?:[=!]==?|\bcase|indexOf\(|includes\(|startsWith\(|import|console\.\w+\()\s*$")
+KEY = re.compile(r"\s*(?:[=!]==?|\]?\s*\+?=[^=])")
+PLURAL = re.compile(r'([\w.]+) \+ \((\1) === 1 \? " ([^"]+)" : " ([^"]+)"\)')
+UI = re.compile(r'"(?:[A-Z][a-z]+(?: [^"]*)?|[^"]*[a-z] [a-z][^"]*)"')
+
+
+def translate(out, cfg):
+    """Надписи QML → Tr.t("…"). Сравнения, ключи объектов и импорты не трогаем: там строка — не надпись."""
+    d = json.load(open(I18N))
+    used, left = {("strings", x) for x in cfg["dynamic"]}, []
+    for rel in sorted(out):
+        if not rel.endswith(".qml") or rel == "services/Tr.qml" or any(rel.startswith(s) for s in cfg["skip"]):
+            continue
+        name = os.path.basename(rel)[:-4]
+        own = d["files"].get(name, {})
+        text = out[rel].decode("utf-8")
+
+        def plural(m):
+            if m[3] not in d["plurals"]:
+                sys.exit(f"vendor: {rel}: нет форм числа для «{m[3]}» в i18n/ru.json")
+            used.add(("plurals", m[3]))
+            return f'Tr.n({m[1]}, "{m[3]}", "{m[4]}")'
+
+        text = PLURAL.sub(plural, text)
+        used.update(("plurals", x) for x in re.findall(r'Tr\.noun\([^,]+, "([^"]+)"', text))
+
+        def one(m):
+            tok = m[0]
+            if tok[0] != '"' or COMPARED.search(text, max(0, m.start() - 40), m.start()):
+                return tok
+            before = text[:m.start()].rstrip()
+            after = text[m.end():m.end() + 12]
+            if KEY.match(after) or (after.lstrip()[:1] == ":" and before[-1:] in "{,") or before.endswith(("Tr.t(", "Tr.n(")):
+                return tok
+            s = json.loads(tok) if "\\x" not in tok and "\\'" not in tok else tok[1:-1]
+            if s in own:
+                used.add((name, s))
+                return f'Tr.t({tok}, "{name}")'
+            if s in d["strings"] and rel not in cfg["raw"].get(s, []):
+                used.add(("strings", s))
+                return f"Tr.t({tok})"
+            if UI.fullmatch(tok):
+                left.append(f"{rel}: {tok}")
+            return tok
+
+        new = TOKEN.sub(one, text)
+        new = new.replace("Qt.formatDate(", "Tr.date(").replace("Qt.formatDateTime(", "Tr.date(").replace("Qt.locale()", "Tr.locale")
+        if new != out[rel].decode("utf-8") and "Tr." in new and not re.search(r'^import "(?:\.|(?:\.\./)*\.\.)"', new, re.M) and "/" in rel:
+            sys.exit(f"vendor: {rel}: есть перевод, но файл не импортирует корень оболочки — Tr не найдётся")
+        out[rel] = new.encode("utf-8")
+    idle = [f"{k}: {s}" for k, part in (("strings", d["strings"]), ("plurals", d["plurals"]), *d["files"].items()) for s in part if (k, s) not in used]
+    return idle, left
+
+
 def sync(files, check):
     changed, removed = [], []
     for rel, data in sorted(files.items()):
@@ -105,6 +166,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=os.environ.get("OMACALE_SRC", os.path.expanduser("~/src/rice-refs/omacale")))
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--untranslated", action="store_true", help="надписи без перевода")
     a = ap.parse_args()
     if not os.path.isfile(os.path.join(a.src, "Bar.qml")):
         sys.exit(f"vendor: нет {a.src} — клонируйте github.com/AyushKr2003/omacale")
@@ -112,7 +174,14 @@ def main():
     head = subprocess.run(["git", "-C", a.src, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     if head != cfg["commit"]:
         print(f"vendor: коммит {head[:7]}, а в vendor.json записан {cfg['commit'][:7]} — проверьте и обновите", file=sys.stderr)
-    changed, removed = sync(files := collect(a.src, cfg), a.check)
+    files = collect(a.src, cfg)
+    idle, left = translate(files, cfg["i18n"])
+    for x in idle:
+        print("vendor: перевод ни разу не пригодился —", x, file=sys.stderr)
+    if a.untranslated:
+        print("\n".join(left))
+        return
+    changed, removed = sync(files, a.check)
     print(f"shell/: {len(files)} файлов, изменено {len(changed)}, удалено {len(removed)}" + (" (проверка)" if a.check else ""))
     for r in changed[:20]:
         print("  ~", r)

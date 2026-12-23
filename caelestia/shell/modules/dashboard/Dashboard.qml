@@ -18,10 +18,10 @@ Item {
   property int tab: 0
   readonly property var cfg: Config.o.dashboard
   readonly property var allTabs: [
-    { id: "dashboard", icon: "dashboard", text: "Dashboard", page: dash },
-    { id: "media", icon: "queue_music", text: "Media", page: media },
-    { id: "performance", icon: "speed", text: "Performance", page: perf },
-    { id: "weather", icon: "cloud", text: "Weather", page: weather }
+    { id: "dashboard", icon: "dashboard", text: Tr.t("Dashboard"), page: dash },
+    { id: "media", icon: "queue_music", text: Tr.t("Media"), page: media },
+    { id: "performance", icon: "speed", text: Tr.t("Performance", "Dashboard"), page: perf },
+    { id: "weather", icon: "cloud", text: Tr.t("Weather"), page: weather }
   ]
   readonly property var tabs: {
     const t = allTabs.filter(x => cfg.tabs[x.id])
@@ -397,7 +397,7 @@ Item {
       anchors.leftMargin: Tk.spacing.small
       anchors.verticalCenter: uptimeShape.verticalCenter
       anchors.verticalCenterOffset: Math.round(font.pointSize * 0.1)
-      text: "up " + Sys.uptime
+      text: Tr.t("up ") + Sys.uptime
       width: Tk.sizes.userWidth - x - Tk.padding.extraLarge
       elide: Text.ElideRight
     }
@@ -489,7 +489,7 @@ Item {
           opacity: calRoot.animOpacity
           transform: Translate { x: calRoot.animTranslate }
           anchors.centerIn: parent
-          text: Qt.formatDate(calRoot.shown, "MMMM yyyy")
+          text: Tr.monthYear(calRoot.shown)
           color: Colours.m3primary
           font.pointSize: Tk.title.small
           font.capitalization: Font.Capitalize
@@ -505,7 +505,7 @@ Item {
       Layout.fillWidth: true
       topPadding: Tk.px(6)
       bottomPadding: Tk.px(6)
-      readonly property int first: Qt.locale().firstDayOfWeek
+      readonly property int first: Tr.locale.firstDayOfWeek
       Repeater {
         model: 7
         MText {
@@ -513,7 +513,7 @@ Item {
           readonly property int weekday: (daysRow.first + index) % 7
           width: daysRow.width / 7
           horizontalAlignment: Text.AlignHCenter
-          text: Qt.locale().dayName(weekday, Locale.ShortFormat)
+          text: Tr.locale.dayName(weekday, Locale.ShortFormat)
           weight: Font.Medium
           color: weekday === 0 || weekday === 6 ? Colours.m3tertiary : Colours.m3onSurface
         }
@@ -604,11 +604,11 @@ Item {
       anchors.left: parent.left; anchors.right: parent.right
       spacing: Tk.spacing.small
       MText { width: parent.width - Tk.padding.extraLargeIncreased; anchors.horizontalCenter: parent.horizontalCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; animate: true
-        text: root.player ? (root.player.trackTitle || "Unknown title") : "No media"; color: Colours.m3primary; font.pointSize: Tk.title.small; weight: Font.Medium }
+        text: root.player ? (root.player.trackTitle || Tr.t("Unknown title")) : Tr.t("No media"); color: Colours.m3primary; font.pointSize: Tk.title.small; weight: Font.Medium }
       MText { width: parent.width - Tk.padding.extraLargeIncreased; anchors.horizontalCenter: parent.horizontalCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; animate: true
-        text: root.player ? (root.player.trackAlbum || "Unknown album") : "No media"; color: Colours.m3outline }
+        text: root.player ? (root.player.trackAlbum || Tr.t("Unknown album")) : Tr.t("No media"); color: Colours.m3outline }
       MText { width: parent.width - Tk.padding.extraLargeIncreased; anchors.horizontalCenter: parent.horizontalCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; animate: true
-        text: root.player ? (root.player.trackArtist || "Unknown artist") : "No media"; color: Colours.m3secondary }
+        text: root.player ? (root.player.trackArtist || Tr.t("Unknown artist")) : Tr.t("No media"); color: Colours.m3secondary }
     }
     // Caelestia dash/Media.qml: a ButtonRow, so a pressed button bulges,
     // spacing.medium under the artist.

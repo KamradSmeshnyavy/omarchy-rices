@@ -681,7 +681,7 @@ Item {
       hoverEnabled: true
       acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
       cursorShape: Qt.PointingHandCursor
-      onEntered: root.host.showTooltip(compactButton, root.placeholder ? root.displayName + " · idle" : root.displayName)
+      onEntered: root.host.showTooltip(compactButton, root.placeholder ? root.displayName + Tr.t(" · idle") : root.displayName)
       onExited: root.host.hideTooltip(compactButton)
       onClicked: function(mouse) { root.triggerCompactAction(mouse.button) }
     }
@@ -747,7 +747,7 @@ Item {
     }
     // A widget that won't start (an Omarchy update changed what it expects)
     // takes no room, and Settings › Taskbar says so on its row.
-    PluginService.setWidgetError(root.moduleName, item ? "" : (why || comp.errorString() || "it didn't start"))
+    PluginService.setWidgetError(root.moduleName, item ? "" : (why || comp.errorString() || Tr.t("it didn't start")))
     if (!item) return
     item.anchors.fill = stage
     activeItem = item

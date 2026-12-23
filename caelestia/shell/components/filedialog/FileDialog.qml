@@ -22,9 +22,9 @@ LazyLoader {
   id: loader
 
   property var cwd: ["Home"]
-  property string filterLabel: "All files"
+  property string filterLabel: Tr.t("All files")
   property var filters: ["*"]
-  property string title: "Select a file"
+  property string title: Tr.t("Select a file")
   property bool selectFolder: false
   // Caelestia's Images.validImageExtensions, as far as Qt's image plugins read
   // them: shown as thumbnails, and the filter for picking an image.

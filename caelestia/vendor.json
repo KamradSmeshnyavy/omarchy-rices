@@ -49,7 +49,7 @@
    "file": "qmldir",
    "why": "синглтон моста",
    "find": "\\AAboutCard ",
-   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nCaeBridge 1.0 CaeBridge.qml\nAboutCard "
+   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nAboutCard "
   },
   {
    "file": "Bar.qml",
@@ -206,6 +206,88 @@
    "why": "наш kamradsmeshnyavy.notifications держит по файлу на уведомление (стабильный формат), хотя у Omarchy 4.5 уже «колода»",
    "find": "\"notifications\", \"Store\\.js\"\\)\\)\\n",
    "with": "\"notifications\", \"Store.js\")) and not os.path.isfile(\n    os.path.expanduser(\"~/.config/omarchy/plugins/kamradsmeshnyavy.notifications/NotificationLogic.js\"))\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "перевод: составные фразы",
+   "find": "a\\.name\\.toLowerCase\\(\\)\\.indexOf\\(q\\) >= 0\\)\\)",
+   "with": "Tr.has(a.name, q)))"
+  },
+  {
+   "file": "modules/launcher/ClipboardItem.qml",
+   "why": "перевод: составные фразы",
+   "find": "text\\.length \\+ more \\+ \" characters, \" \\+ words \\+ more \\+ \" words\"",
+   "with": "text.length + more + \" \" + Tr.noun(text.length, \"character\", \"characters\") + \", \" + words + more + \" \" + Tr.noun(words, \"word\", \"words\")"
+  },
+  {
+   "file": "modules/sidebar/Sidebar.qml",
+   "why": "перевод: составные фразы",
+   "find": "\\(dock\\.notifCount === 1 \\? \"notification\" : \"notifications\"\\)",
+   "with": "Tr.noun(dock.notifCount, \"notification\", \"notifications\")"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "перевод: составные фразы",
+   "find": "Qt\\.formatDate\\(calRoot\\.shown, \"MMMM yyyy\"\\)",
+   "with": "Tr.monthYear(calRoot.shown)"
+  },
+  {
+   "file": "modules/lock/LockNotifs.qml",
+   "why": "перевод: составные фразы",
+   "find": "\\(NotifService\\.count === 1 \\? \"1 notification\" : `\\$\\{NotifService\\.count\\} notifications`\\)",
+   "with": "Tr.n(NotifService.count, \"notification\", \"notifications\")"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "перевод: составные фразы",
+   "find": "'Type \"' \\+ root\\.prefix \\+ '\" for commands, \"' \\+ root\\.menuPrefix \\+ '\" for the Omarchy menu'",
+   "with": "\"Type \\\"\" + root.prefix + \"\\\" for commands, \\\"\" + root.menuPrefix + \"\\\" for the Omarchy menu\""
+  },
+  {
+   "file": "services/AudioService.qml",
+   "why": "до готовности узла имя — длинное описание карты: все устройства выглядели одинаково",
+   "find": "\\.replace\\(/\\\\s\\+Output\\$/i, \"\"\\)",
+   "with": ".replace(/^.+ HD Audio\\s+(?=\\S)/, \"\").replace(/\\s+Output( \\(Stereo\\))?$/i, \"\")"
+  },
+  {
+   "file": "services/AudioService.qml",
+   "why": "до готовности узла имя — длинное описание карты: все устройства выглядели одинаково",
+   "find": "    return friendly\\(n\\.nickname \\|\\| p\\[\"node\\.nick\"\\] \\|\\| p\\[\"device\\.profile\\.description\"\\] \\|\\| \"\"\\)\\n      \\|\\| friendly\\(n\\.description \\|\\| p\\[\"node\\.description\"\\] \\|\\| n\\.name \\|\\| \"Unknown\"\\)",
+   "with": "    return Tr.t(friendly(n.nickname || p[\"node.nick\"] || p[\"device.profile.description\"] || \"\")\n      || friendly(n.description || p[\"node.description\"] || n.name || \"Unknown\"))"
+  },
+  {
+   "file": "modules/bar/PopoutContent.qml",
+   "why": "длинное описание карты обрезалось — все устройства выглядели одинаково",
+   "find": "label: modelData\\.description \\|\\| modelData\\.name;",
+   "with": "label: AudioService.deviceName(modelData);",
+   "count": 2
   }
- ]
+ ],
+ "i18n": {
+  "_comment": "skip — файлы без перевода (настройки — позже), raw — строка → файлы, где она не надпись, а имя папки или ключ; dynamic — переводы для строк, которых нет в коде (имена устройств)",
+  "skip": [
+   "modules/settings/",
+   "services/IconFiles.qml",
+   "services/IconFontCheck.qml"
+  ],
+  "raw": {
+   "File system": [
+    "components/filedialog/FileDialogSidebar.qml"
+   ],
+   "Desktop": [
+    "components/filedialog/FileDialogSidebar.qml",
+    "components/filedialog/FolderContents.qml",
+    "services/Sys.qml"
+   ],
+   "Microphone": [
+    "services/AudioService.qml"
+   ]
+  },
+  "dynamic": [
+   "Speaker",
+   "Headphones",
+   "Digital Microphone",
+   "Headset Microphone"
+  ]
+ }
 }

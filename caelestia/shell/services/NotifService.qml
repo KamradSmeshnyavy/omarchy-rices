@@ -157,11 +157,11 @@ QtObject {
     const t = timestampOf(n)
     if (!t) return ""
     const ageMins = Math.floor(Math.max(0, now - t) / 60000)
-    if (ageMins < 1) return "now"
+    if (ageMins < 1) return Tr.t("now", "NotifService")
     const h = Math.floor(ageMins / 60), d = Math.floor(h / 24)
-    if (d > 0) return d + "d"
-    if (h > 0) return h + "h"
-    return ageMins + "m"
+    if (d > 0) return d + Tr.t("d", "NotifService")
+    if (h > 0) return h + Tr.t("h", "NotifService")
+    return ageMins + Tr.t("m", "NotifService")
   }
 
   function reload() {

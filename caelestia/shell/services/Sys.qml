@@ -23,7 +23,7 @@ QtObject {
   // 12-hour "hh" when the same format string has an AP, so format both and
   // drop the AP.
   function hour(d) { return d ? (h12 ? Qt.formatTime(d, "hh AP").split(" ")[0] : Qt.formatTime(d, "HH")) : "" }
-  function dateTime(d) { return d ? Qt.formatDateTime(d, "d MMM yyyy, " + timeFormat) : "" }
+  function dateTime(d) { return d ? Tr.date(d, "d MMM yyyy, " + timeFormat) : "" }
   // Quickshell's own Hyprland socket, not a `hyprctl` process: spawning one
   // takes long enough that a dispatch made as a panel closes can land after
   // the surface is gone (the overview's click-to-switch did).
@@ -288,10 +288,10 @@ QtObject {
       const s = parseFloat(String(root.uptimeFile.text()).split(" ")[0]) || 0
       const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60
       const parts = []
-      if (d) parts.push(d + (d === 1 ? " day" : " days"))
-      if (h) parts.push(h + (h === 1 ? " hour" : " hours"))
-      if (!d && m) parts.push(m + (m === 1 ? " minute" : " minutes"))
-      root.uptime = parts.join(", ") || "just now"
+      if (d) parts.push(Tr.n(d, "day", "days"))
+      if (h) parts.push(Tr.n(h, "hour", "hours"))
+      if (!d && m) parts.push(Tr.n(m, "minute", "minutes"))
+      root.uptime = parts.join(", ") || Tr.t("just now")
     }
   }
 
@@ -299,7 +299,7 @@ QtObject {
   // Open-Meteo via scripts/weather.sh — Caelestia's source and WMO codes.
   property string weatherIcon: "cloud"
   property string temp: "--°"
-  property string weatherDesc: "Weather"
+  property string weatherDesc: Tr.t("Weather")
   property string city: ""
   property string feelsLike: "--°"
   property int humidity: 0
@@ -320,12 +320,12 @@ QtObject {
     "95": "thunderstorm", "96": "thunderstorm", "99": "thunderstorm"
   })
   readonly property var wmoText: ({
-    "0": "Clear", "1": "Clear", "2": "Partly cloudy", "3": "Overcast", "45": "Fog", "48": "Fog",
-    "51": "Drizzle", "53": "Drizzle", "55": "Drizzle", "56": "Freezing drizzle", "57": "Freezing drizzle",
-    "61": "Light rain", "63": "Rain", "65": "Heavy rain", "66": "Light rain", "67": "Heavy rain",
-    "71": "Light snow", "73": "Snow", "75": "Heavy snow", "77": "Snow", "80": "Light rain", "81": "Rain",
-    "82": "Heavy rain", "85": "Light snow showers", "86": "Heavy snow showers", "95": "Thunderstorm",
-    "96": "Thunderstorm with hail", "99": "Thunderstorm with hail"
+    "0": Tr.t("Clear", "Sys"), "1": Tr.t("Clear", "Sys"), "2": Tr.t("Partly cloudy"), "3": Tr.t("Overcast"), "45": Tr.t("Fog"), "48": Tr.t("Fog"),
+    "51": Tr.t("Drizzle"), "53": Tr.t("Drizzle"), "55": Tr.t("Drizzle"), "56": Tr.t("Freezing drizzle"), "57": Tr.t("Freezing drizzle"),
+    "61": Tr.t("Light rain"), "63": Tr.t("Rain"), "65": Tr.t("Heavy rain"), "66": Tr.t("Light rain"), "67": Tr.t("Heavy rain"),
+    "71": Tr.t("Light snow"), "73": Tr.t("Snow"), "75": Tr.t("Heavy snow"), "77": Tr.t("Snow"), "80": Tr.t("Light rain"), "81": Tr.t("Rain"),
+    "82": Tr.t("Heavy rain"), "85": Tr.t("Light snow showers"), "86": Tr.t("Heavy snow showers"), "95": Tr.t("Thunderstorm"),
+    "96": Tr.t("Thunderstorm with hail"), "99": Tr.t("Thunderstorm with hail")
   })
   function weatherIconFor(code, day) {
     const i = wmoIcons[String(code)] || "air"
@@ -351,7 +351,7 @@ QtObject {
           root.humidity = c.relative_humidity_2m
           root.windSpeed = Math.round(c.wind_speed_10m)
           root.weatherIcon = root.weatherIconFor(c.weather_code, c.is_day)
-          root.weatherDesc = root.wmoText[String(c.weather_code)] || "Unknown"
+          root.weatherDesc = root.wmoText[String(c.weather_code)] || Tr.t("Unknown")
           root.forecast = j.daily
           if (j.daily.length) { root.sunriseIso = j.daily[0].sunrise || ""; root.sunsetIso = j.daily[0].sunset || "" }
         } catch (e) {}

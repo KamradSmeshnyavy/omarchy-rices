@@ -54,10 +54,10 @@ QtObject {
       let reply = {}
       try { reply = JSON.parse(result.stdout) } catch (error) {}
       if (result.state === "ok" && (reply.state === "closed" || reply.state === "gone")) return
-      const message = reply.state === "windows-open" ? "The app still has an open window. Check for an unsaved document or a confirmation."
-        : reply.state === "still-running" ? "The app did not finish quitting. Its process was not forcibly killed."
-        : "Could not quit the application. " + (reply.reason || result.reason || result.state)
-      Toaster.toast("Application still open", message, "error", Toaster.error, 6000, "taskbar-quit")
+      const message = reply.state === "windows-open" ? Tr.t("The app still has an open window. Check for an unsaved document or a confirmation.")
+        : reply.state === "still-running" ? Tr.t("The app did not finish quitting. Its process was not forcibly killed.")
+        : Tr.t("Could not quit the application. ") + (reply.reason || result.reason || result.state)
+      Toaster.toast(Tr.t("Application still open"), message, "error", Toaster.error, 6000, "taskbar-quit")
     }
   }
   function pin(app, on) {

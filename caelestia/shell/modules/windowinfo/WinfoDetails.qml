@@ -15,14 +15,14 @@ ColumnLayout {
 
   Label {
     Layout.topMargin: Tk.padding.extraLargeIncreased
-    text: root.client ? root.client.title : "No active client"
+    text: root.client ? root.client.title : Tr.t("No active client")
     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
     font.pointSize: Tk.body.large
     weight: Font.Medium
   }
 
   Label {
-    text: root.ipc && root.ipc.class !== undefined ? root.ipc.class : "No active client"
+    text: root.ipc && root.ipc.class !== undefined ? root.ipc.class : Tr.t("No active client")
     color: Colours.m3tertiary
     font.pointSize: Tk.body.large
   }
@@ -39,66 +39,66 @@ ColumnLayout {
 
   Detail {
     icon: "location_on"
-    text: root.client && root.client.address ? "Address: 0x" + root.client.address : "Address: unknown"
+    text: root.client && root.client.address ? Tr.t("Address: 0x") + root.client.address : Tr.t("Address: unknown")
     color: Colours.m3primary
   }
   Detail {
     icon: "location_searching"
-    text: "Position: " + (root.ipc && root.ipc.at ? root.ipc.at[0] + ", " + root.ipc.at[1] : "-1, -1")
+    text: Tr.t("Position: ") + (root.ipc && root.ipc.at ? root.ipc.at[0] + ", " + root.ipc.at[1] : "-1, -1")
   }
   Detail {
     icon: "resize"
-    text: "Size: " + (root.ipc && root.ipc.size ? root.ipc.size[0] + " x " + root.ipc.size[1] : "-1 x -1")
+    text: Tr.t("Size: ") + (root.ipc && root.ipc.size ? root.ipc.size[0] + " x " + root.ipc.size[1] : "-1 x -1")
     color: Colours.m3tertiary
   }
   Detail {
     icon: "workspaces"
-    text: "Workspace: " + (root.client && root.client.workspace ? root.client.workspace.name + " (" + root.client.workspace.id + ")" : "-1 (-1)")
+    text: Tr.t("Workspace: ") + (root.client && root.client.workspace ? root.client.workspace.name + " (" + root.client.workspace.id + ")" : "-1 (-1)")
     color: Colours.m3secondary
   }
   Detail {
     icon: "desktop_windows"
     text: {
       const mon = root.client ? root.client.monitor : null
-      return mon ? "Monitor: " + mon.name + " (" + mon.id + ") at " + mon.x + ", " + mon.y : "Monitor: unknown"
+      return mon ? Tr.t("Monitor: ") + mon.name + " (" + mon.id + Tr.t(") at ") + mon.x + ", " + mon.y : Tr.t("Monitor: unknown")
     }
   }
   Detail {
     icon: "page_header"
-    text: root.ipc && root.ipc.initialTitle ? "Initial title: " + root.ipc.initialTitle : "Initial title: unknown"
+    text: root.ipc && root.ipc.initialTitle ? Tr.t("Initial title: ") + root.ipc.initialTitle : Tr.t("Initial title: unknown")
     color: Colours.m3tertiary
   }
   Detail {
     icon: "category"
-    text: root.ipc && root.ipc.initialClass ? "Initial class: " + root.ipc.initialClass : "Initial class: unknown"
+    text: root.ipc && root.ipc.initialClass ? Tr.t("Initial class: ") + root.ipc.initialClass : Tr.t("Initial class: unknown")
   }
   Detail {
     icon: "account_tree"
-    text: "Process id: " + (root.ipc && root.ipc.pid !== undefined ? root.ipc.pid : -1)
+    text: Tr.t("Process id: ") + (root.ipc && root.ipc.pid !== undefined ? root.ipc.pid : -1)
     color: Colours.m3primary
   }
   Detail {
     icon: "picture_in_picture_center"
-    text: root.ipc && root.ipc.floating ? "Floating: yes" : "Floating: no"
+    text: root.ipc && root.ipc.floating ? Tr.t("Floating: yes") : Tr.t("Floating: no")
     color: Colours.m3secondary
   }
   Detail {
     icon: "gradient"
-    text: root.ipc && root.ipc.xwayland ? "Xwayland: yes" : "Xwayland: no"
+    text: root.ipc && root.ipc.xwayland ? Tr.t("Xwayland: yes") : Tr.t("Xwayland: no")
   }
   Detail {
     icon: "keep"
-    text: root.ipc && root.ipc.pinned ? "Pinned: yes" : "Pinned: no"
+    text: root.ipc && root.ipc.pinned ? Tr.t("Pinned: yes") : Tr.t("Pinned: no")
     color: Colours.m3secondary
   }
   Detail {
     icon: "fullscreen"
     text: {
       const fs = root.ipc ? root.ipc.fullscreen : undefined
-      if (fs === 0) return "Fullscreen state: off"
-      if (fs === 1) return "Fullscreen state: maximised"
-      if (fs !== undefined) return "Fullscreen state: on"
-      return "Fullscreen state: unknown"
+      if (fs === 0) return Tr.t("Fullscreen state: off")
+      if (fs === 1) return Tr.t("Fullscreen state: maximised")
+      if (fs !== undefined) return Tr.t("Fullscreen state: on")
+      return Tr.t("Fullscreen state: unknown")
     }
     color: Colours.m3tertiary
   }

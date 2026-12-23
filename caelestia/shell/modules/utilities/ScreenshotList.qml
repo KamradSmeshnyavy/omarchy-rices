@@ -16,7 +16,7 @@ ColumnLayout {
   function label(name) {
     const m = name.match(/(\d{4})-(\d{2})-(\d{2})[_ T-](\d{2})[-:](\d{2})[-:](\d{2})/) || name.match(/(\d{4})(\d{2})(\d{2})_(\d{2})-(\d{2})-(\d{2})/)
     if (!m) return name.replace(/\.[^.]+$/, "")
-    return "Screenshot at " + Sys.dateTime(new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]))
+    return Tr.t("Screenshot at ") + Sys.dateTime(new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]))
   }
   // Caelestia closes the drawers before handing a recording to another app.
   function closeDrawers() {
@@ -36,7 +36,7 @@ ColumnLayout {
       spacing: Tk.spacing.medium
 
       MIcon { Layout.alignment: Qt.AlignVCenter; text: "list"; size: Tk.iconSize.large }
-      MText { Layout.alignment: Qt.AlignVCenter; Layout.fillWidth: true; text: "Screenshots"; font.pointSize: Tk.body.medium }
+      MText { Layout.alignment: Qt.AlignVCenter; Layout.fillWidth: true; text: Tr.t("Screenshots"); font.pointSize: Tk.body.medium }
       IconButton {
         type: "text"
         round: false
@@ -141,7 +141,7 @@ ColumnLayout {
             Behavior on scale { Anim {} }
             Behavior on Layout.preferredWidth { Anim {} }
           }
-          MText { text: "No screenshots found"; color: Colours.m3outline }
+          MText { text: Tr.t("No screenshots found"); color: Colours.m3outline }
         }
       }
     }

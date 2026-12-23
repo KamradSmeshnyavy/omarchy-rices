@@ -22,7 +22,7 @@ QtObject {
     const n = String(d && (d.deviceName || d.name) || "").trim()
     return n !== "" && !/^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i.test(n) && !/^[0-9a-f-]{32,36}$/i.test(n)
   }
-  function label(d) { return String(d && (d.deviceName || d.name) || "Unknown device").trim() }
+  function label(d) { return String(d && (d.deviceName || d.name) || Tr.t("Unknown device")).trim() }
 
   readonly property var saved: devices.filter(d => remembered(d))
     .sort((a, b) => (b.connected - a.connected) || label(a).localeCompare(label(b)))

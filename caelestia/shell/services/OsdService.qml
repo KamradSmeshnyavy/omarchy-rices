@@ -138,8 +138,8 @@ QtObject {
   }
 
   readonly property var mediaTitles: ({
-    "play": "Playing", "pause": "Paused", "next": "Next track",
-    "previous": "Previous track", "source": "Media source"
+    "play": Tr.t("Playing"), "pause": Tr.t("Paused"), "next": Tr.t("Next track"),
+    "previous": Tr.t("Previous track"), "source": Tr.t("Media source")
   })
   readonly property var mediaIcons: ({
     "play": "play_arrow", "pause": "pause", "next": "skip_next",
@@ -156,25 +156,25 @@ QtObject {
       : { title: message || title, body: "", icon: icon, group: group }
     if (key.indexOf("volume") === 0)
       return p.hasProgress
-        ? plain("Volume", key === "volume-muted" ? "volume_off" : "volume_up", "volume")
-        : { title: "Audio output changed", body: "Now using: " + message, icon: "volume_up", group: "output" }
+        ? plain(Tr.t("Volume"), key === "volume-muted" ? "volume_off" : "volume_up", "volume")
+        : { title: Tr.t("Audio output changed"), body: Tr.t("Now using: ") + message, icon: "volume_up", group: "output" }
     if (key.indexOf("microphone") === 0 || key.indexOf("mic") === 0)
-      return plain("Microphone", /(muted|off)$/.test(key) ? "mic_off" : "mic", "microphone")
-    if (key === "brightness" || key === "display") return plain("Brightness", "light_mode", "brightness")
-    if (key === "keyboard") return plain("Keyboard backlight", "keyboard", "keyboard")
-    if (key === "touchpad") return plain("Touchpad", "touchpad_mouse", key)
-    if (key === "touch" || key === "touchscreen") return plain("Touchscreen", "touch_app", key)
-    if (key === "shutdown" || key === "power" || key === "poweroff") return plain("Shutting down", "power_settings_new", "power")
-    if (key === "reboot" || key === "restart") return plain("Rebooting", "restart_alt", "power")
-    if (key === "logout" || key === "sign-out" || key === "leave") return plain("Logging out", "logout", "power")
+      return plain(Tr.t("Microphone"), /(muted|off)$/.test(key) ? "mic_off" : "mic", "microphone")
+    if (key === "brightness" || key === "display") return plain(Tr.t("Brightness"), "light_mode", "brightness")
+    if (key === "keyboard") return plain(Tr.t("Keyboard backlight"), "keyboard", "keyboard")
+    if (key === "touchpad") return plain(Tr.t("Touchpad"), "touchpad_mouse", key)
+    if (key === "touch" || key === "touchscreen") return plain(Tr.t("Touchscreen"), "touch_app", key)
+    if (key === "shutdown" || key === "power" || key === "poweroff") return plain(Tr.t("Shutting down"), "power_settings_new", "power")
+    if (key === "reboot" || key === "restart") return plain(Tr.t("Rebooting"), "restart_alt", "power")
+    if (key === "logout" || key === "sign-out" || key === "leave") return plain(Tr.t("Logging out"), "logout", "power")
     const media = /^(media|player)(-(play|pause|next|previous|source))?$/.exec(key)
     if (media) {
       const action = media[3] || ""
-      return { title: mediaTitles[action] || "Media", body: message, icon: mediaIcons[action] || "music_note", group: "media" }
+      return { title: mediaTitles[action] || Tr.t("Media"), body: message, icon: mediaIcons[action] || "music_note", group: "media" }
     }
-    if (key === String.fromCodePoint(0xF01DA)) return plain("Downloading", "download", "download")
-    if (key === String.fromCodePoint(0xF14DE)) return plain("Launching", "rocket_launch", "launch")
-    return plain(p.hasProgress ? "Progress" : "", "info", "other:" + key)
+    if (key === String.fromCodePoint(0xF01DA)) return plain(Tr.t("Downloading"), "download", "download")
+    if (key === String.fromCodePoint(0xF14DE)) return plain(Tr.t("Launching"), "rocket_launch", "launch")
+    return plain(p.hasProgress ? Tr.t("Progress") : "", "info", "other:" + key)
   }
 
   // What the last OSD shown was: "sliders", or the toast (Omarchy has one

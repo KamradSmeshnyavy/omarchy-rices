@@ -317,7 +317,7 @@ QtObject {
   // A saved profile, tried the same way (kept as it is, nothing saved).
   function applyProfile(name) {
     if (!editable || previewBusy) return
-    if (dirty) { lastError = "Apply or reset your changes first"; return }
+    if (dirty) { lastError = Tr.t("Apply or reset your changes first"); return }
     startPreview({ profile_name: name, timeout_seconds: 30 }, false, true)
   }
   // Every layout change goes through here: the daemon applies it, owns the
@@ -519,15 +519,15 @@ QtObject {
   // The status line under each sub-page row (RowNav `status: "fn:<id>"`).
   function navStatus(id) {
     const c = Config.o.display
-    if (id === "profiles") return (activeProfile || "No profile in use") + (auto.auto ? " · switches automatically" : " · kept by hand")
-    if (id === "workspaces") return ({ off: "Off", manual: "Manual", sequential: "Sequential", interleave: "Interleaved" })[Model.wsStrategy(draft ? draft.workspaces : null)]
-    if (id === "brightness") return linked ? "Same on every screen" : "Each screen on its own"
-    if (id === "night") return (NightLight.on ? "On · " + c.nightTemp + " K" : "Off") + (c.nightSchedule === "sun" ? " · sunset to sunrise" : c.nightSchedule === "custom" ? " · " + c.nightFrom + " to " + c.nightTo : "")
+    if (id === "profiles") return (activeProfile || Tr.t("No profile in use")) + (auto.auto ? Tr.t(" · switches automatically") : Tr.t(" · kept by hand"))
+    if (id === "workspaces") return ({ off: Tr.t("Off"), manual: Tr.t("Manual"), sequential: Tr.t("Sequential"), interleave: Tr.t("Interleaved") })[Model.wsStrategy(draft ? draft.workspaces : null)]
+    if (id === "brightness") return linked ? Tr.t("Same on every screen") : Tr.t("Each screen on its own")
+    if (id === "night") return (NightLight.on ? Tr.t("On · ") + c.nightTemp + " K" : Tr.t("Off")) + (c.nightSchedule === "sun" ? Tr.t(" · sunset to sunrise") : c.nightSchedule === "custom" ? " · " + c.nightFrom + " to " + c.nightTo : "")
     if (id === "shell") {
       const bars = Quickshell.screens.map(s => s.name).filter(n => Config.o.bar.excludedScreens.indexOf(n) < 0)
-      return "Bar on " + (bars.join(", ") || "no screen")
+      return Tr.t("Bar on ") + (bars.join(", ") || Tr.t("no screen"))
     }
-    if (id === "text") return (textSize ? textSize + " px text" : "Text size") + " · " + (c.cursorSize ? c.cursorSize + " px cursor" : "Omarchy's cursor")
+    if (id === "text") return (textSize ? textSize + Tr.t(" px text") : Tr.t("Text size")) + " · " + (c.cursorSize ? c.cursorSize + Tr.t(" px cursor") : Tr.t("Omarchy's cursor"))
     return ""
   }
 

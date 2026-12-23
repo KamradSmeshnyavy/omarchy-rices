@@ -42,14 +42,14 @@ Item {
         }
         MText {
           Layout.alignment: Qt.AlignHCenter
-          text: "No active client"
+          text: Tr.t("No active client")
           color: Colours.m3outline
           font.pointSize: Tk.font(28)
           weight: Font.Medium
         }
         MText {
           Layout.alignment: Qt.AlignHCenter
-          text: "Try switching to a window"
+          text: Tr.t("Try switching to a window")
           color: Colours.m3outline
           font.pointSize: Tk.body.large
         }
@@ -76,10 +76,10 @@ Item {
     animate: true
     text: {
       const c = root.client
-      if (!c) return "No active client"
+      if (!c) return Tr.t("No active client")
       const mon = c.monitor
       const at = root.ipc && root.ipc.at ? root.ipc.at : [0, 0]
-      return c.title + " on monitor " + (mon ? mon.name : "?") + " at " + at[0] + ", " + at[1]
+      return c.title + Tr.t(" on monitor ") + (mon ? mon.name : "?") + Tr.t(" at ") + at[0] + ", " + at[1]
     }
   }
 }

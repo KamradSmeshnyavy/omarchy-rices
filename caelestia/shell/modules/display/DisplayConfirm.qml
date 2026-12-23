@@ -51,7 +51,7 @@ PanelWindow {
       MIcon { Layout.alignment: Qt.AlignHCenter; text: "monitor"; size: Tk.iconSize.extraLarge; color: Colours.m3primary }
       MText {
         Layout.alignment: Qt.AlignHCenter
-        text: "Keep these display settings?"
+        text: Tr.t("Keep these display settings?")
         font.pointSize: Tk.title.medium
         weight: Font.Medium
       }
@@ -60,7 +60,7 @@ PanelWindow {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         color: Colours.m3onSurfaceVariant
-        text: "The previous settings come back in " + DisplayService.seconds + (DisplayService.seconds === 1 ? " second" : " seconds") + " unless you keep these."
+        text: Tr.t("The previous settings come back in ") + Tr.n(DisplayService.seconds, "second", "seconds") + Tr.t(" unless you keep these.")
       }
       // The daemon's deadline as a fraction of the 30 seconds asked for.
       Rectangle {
@@ -80,13 +80,13 @@ PanelWindow {
         Layout.alignment: Qt.AlignRight
         spacing: Tk.spacing.small
         IconTextButton {
-          type: "tonal"; isRound: true; icon: "undo"; text: "Revert"
+          type: "tonal"; isRound: true; icon: "undo"; text: Tr.t("Revert")
           horizontalPadding: Tk.padding.large
           disabled: DisplayService.actionPending
           onClicked: DisplayService.revert()
         }
         IconTextButton {
-          type: "filled"; isRound: true; icon: "check"; text: "Keep"
+          type: "filled"; isRound: true; icon: "check"; text: Tr.t("Keep")
           horizontalPadding: Tk.padding.large
           disabled: DisplayService.actionPending
           onClicked: DisplayService.keep()

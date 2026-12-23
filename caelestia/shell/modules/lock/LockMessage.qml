@@ -35,11 +35,11 @@ Item {
       return `Keyboard layout: ${layout}`
     }
     if (Sys.capsLock && Sys.numLock)
-      return "Caps lock and Num lock are ON."
+      return Tr.t("Caps lock and Num lock are ON.")
     if (Sys.capsLock)
-      return "Caps lock is ON."
+      return Tr.t("Caps lock is ON.")
     if (Sys.numLock)
-      return "Num lock is ON."
+      return Tr.t("Num lock is ON.")
     return ""
   }
 

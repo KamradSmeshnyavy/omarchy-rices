@@ -550,7 +550,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             anchors.margins: Tk.padding.medium
             horizontalAlignment: Text.AlignHCenter
-            text: "Open"
+            text: Tr.t("Open")
             color: actions.faceOn
             font.pointSize: Tk.body.small
             elide: Text.ElideRight

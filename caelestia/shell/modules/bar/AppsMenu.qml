@@ -20,13 +20,13 @@ ColumnLayout {
   readonly property bool running: isApp && TaskbarApps.windowsFor(appItem).length > 0
   readonly property var actions: {
     if (!appItem) return []
-    const out = [{id:"open", icon:isApp ? "open_in_new" : appItem.type === "group" ? "apps" : "folder_open", label:running ? "Focus window" : "Open"}]
-    if (isApp && running) out.push({id:"new",icon:"add",label:"New window"})
-    out.push({id:"pin",icon:pinned ? "keep_off" : "keep",label:pinned ? "Unpin from taskbar" : "Pin to taskbar"})
-    if (!isApp) out.push({id:"edit",icon:"edit",label:appItem.type === "group" ? "Edit group" : "Rename folder"})
+    const out = [{id:"open", icon:isApp ? "open_in_new" : appItem.type === "group" ? "apps" : "folder_open", label:running ? Tr.t("Focus window") : Tr.t("Open")}]
+    if (isApp && running) out.push({id:"new",icon:"add",label:Tr.t("New window")})
+    out.push({id:"pin",icon:pinned ? "keep_off" : "keep",label:pinned ? Tr.t("Unpin from taskbar") : Tr.t("Pin to taskbar")})
+    if (!isApp) out.push({id:"edit",icon:"edit",label:appItem.type === "group" ? Tr.t("Edit group") : Tr.t("Rename folder")})
     if (running) {
-      out.push({id:"close",icon:"close",label:"Close all windows"})
-      out.push({id:"quit",icon:"power_settings_new",label:TaskbarApps.quitting ? "Quitting application…" : "Quit application",disabled:TaskbarApps.quitting})
+      out.push({id:"close",icon:"close",label:Tr.t("Close all windows")})
+      out.push({id:"quit",icon:"power_settings_new",label:TaskbarApps.quitting ? Tr.t("Quitting application…") : Tr.t("Quit application"),disabled:TaskbarApps.quitting})
     }
     return out
   }

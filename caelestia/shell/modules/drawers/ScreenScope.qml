@@ -556,8 +556,8 @@ Scope {
   // process, and a fatal in it took the whole shell down (issue #5).
   FileDialog {
     id: facePicker
-    title: "Select a profile picture"
-    filterLabel: "Image files"
+    title: Tr.t("Select a profile picture")
+    filterLabel: Tr.t("Image files")
     filters: imageSuffixes
     onAccepted: path => faceCopy.copy(path)
   }
@@ -584,7 +584,7 @@ Scope {
   }
   FileDialog {
     id: filePicker
-    filterLabel: "Image files"
+    filterLabel: Tr.t("Image files")
     onAccepted: path => { if (scope.filePick) scope.filePick(path); scope.filePick = null; if (scope.fileReopen) fileReopenTimer.start() }
     onRejected: { scope.filePick = null; if (scope.fileReopen) fileReopenTimer.start() }
   }
@@ -609,8 +609,8 @@ Scope {
     function notify(ok) {
       const shown = src.startsWith(Quickshell.env("HOME") + "/") ? "~" + src.slice(Quickshell.env("HOME").length) : src
       Quickshell.execDetached(ok
-        ? ["notify-send", "-a", "Caelestia", "-u", "low", "-h", "STRING:image-path:" + src, "Profile picture changed", "Profile picture changed to " + shown]
-        : ["notify-send", "-a", "Caelestia", "-u", "critical", "Unable to change profile picture", "Failed to change profile picture to " + shown])
+        ? ["notify-send", "-a", "Caelestia", "-u", "low", "-h", "STRING:image-path:" + src, Tr.t("Profile picture changed"), Tr.t("Profile picture changed to ") + shown]
+        : ["notify-send", "-a", "Caelestia", "-u", "critical", Tr.t("Unable to change profile picture"), Tr.t("Failed to change profile picture to ") + shown])
     }
 
     onExited: code => notify(code === 0)
@@ -622,7 +622,7 @@ Scope {
     active: scope.settingsWindow
     FloatingWindow {
       visible: true
-      title: "Caelestia Settings"
+      title: Tr.t("Caelestia Settings")
       color: Colours.m3surface
       implicitWidth: winSettings.implicitWidth
       implicitHeight: winSettings.implicitHeight

@@ -22,7 +22,7 @@ Rectangle {
 
     MText {
       visible: !root.dialog.selectFolder
-      text: "Filter:"
+      text: Tr.t("Filter:")
     }
 
     Rectangle {
@@ -61,7 +61,7 @@ Rectangle {
       MText {
         id: selectText
         anchors.centerIn: parent
-        text: root.dialog.selectFolder ? "Select folder" : "Select"
+        text: root.dialog.selectFolder ? Tr.t("Select folder") : Tr.t("Select")
         color: root.dialog.selectionValid ? Colours.m3onSurface : Colours.m3outline
       }
     }
@@ -81,7 +81,7 @@ Rectangle {
       MText {
         id: cancelText
         anchors.centerIn: parent
-        text: "Cancel"
+        text: Tr.t("Cancel")
       }
     }
   }

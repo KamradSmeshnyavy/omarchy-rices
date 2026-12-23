@@ -86,7 +86,7 @@ GlassCard {
     spacing: Tk.spacing.medium
 
     MText {
-      text: "Quick toggles"
+      text: Tr.t("Quick toggles")
       font.pointSize: Tk.body.medium
     }
 

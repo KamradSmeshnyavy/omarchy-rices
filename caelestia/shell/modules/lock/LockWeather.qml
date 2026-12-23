@@ -135,7 +135,7 @@ Rectangle {
         }
 
         MText {
-          text: "Forecast"
+          text: Tr.t("Forecast")
           font.pointSize: Tk.title.medium
           weight: Font.Medium
         }
@@ -191,7 +191,7 @@ Rectangle {
             MText {
               Layout.topMargin: Tk.spacing.extraSmall
               Layout.alignment: Qt.AlignHCenter
-              text: day.index === 0 ? "Today" : Qt.formatDateTime(new Date(day.cond.date + "T12:00:00"), "ddd")
+              text: day.index === 0 ? Tr.t("Today") : Tr.date(new Date(day.cond.date + "T12:00:00"), "ddd")
               color: Colours.m3onSurfaceVariant
               font.pointSize: Tk.body.medium
             }

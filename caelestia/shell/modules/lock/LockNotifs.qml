@@ -16,7 +16,7 @@ ColumnLayout {
 
   MText {
     Layout.fillWidth: true
-    text: !root.hidden && root.groups.length > 0 ? (NotifService.count === 1 ? "1 notification" : `${NotifService.count} notifications`) : "Notifications"
+    text: !root.hidden && root.groups.length > 0 ? Tr.n(NotifService.count, "notification", "notifications") : Tr.t("Notifications")
     color: Colours.m3outline
     font.family: Tk.mono
     font.pointSize: Tk.body.small
@@ -53,7 +53,7 @@ ColumnLayout {
 
       MText {
         Layout.alignment: Qt.AlignHCenter
-        text: root.hidden ? "Unlock for notifications" : "All up to date!"
+        text: root.hidden ? Tr.t("Unlock for notifications") : Tr.t("All up to date!")
         color: Colours.m3outlineVariant
         font.family: Tk.mono
         font.pointSize: Tk.body.large

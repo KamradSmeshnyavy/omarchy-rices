@@ -386,14 +386,14 @@ Item {
           if (!NetService.wifiEnabled) return "wifi_off"
           return Sys.ssid !== "" ? Sys.networkIcon(Sys.strength) : "wifi"
         }
-        title: netCol.ethView ? "Ethernet" : "Wireless"
+        title: netCol.ethView ? Tr.t("Ethernet") : Tr.t("Wireless")
         subtitle: {
           if (netCol.ethView) {
-            if (netCol.activeWired) return "Connected via " + netCol.activeWired.name
-            return netCol.wired.length + (netCol.wired.length === 1 ? " device available" : " devices available")
+            if (netCol.activeWired) return Tr.t("Connected via ") + netCol.activeWired.name
+            return Tr.n(netCol.wired.length, "device available", "devices available")
           }
-          if (!NetService.wifiEnabled) return "Off"
-          return Sys.networks.length + (Sys.networks.length === 1 ? " network" : " networks")
+          if (!NetService.wifiEnabled) return Tr.t("Off")
+          return Tr.n(Sys.networks.length, "network", "networks")
         }
         active: netCol.ethView ? !!netCol.activeWired : NetService.wifiEnabled
         hasToggle: !netCol.ethView
@@ -405,7 +405,7 @@ Item {
         visible: !netCol.ethView
         showList: NetService.wifiEnabled
         placeholderIcon: NetService.wifiEnabled ? "wifi_find" : "signal_wifi_off"
-        placeholderText: NetService.wifiEnabled ? "No networks found" : "Wi-Fi disabled"
+        placeholderText: NetService.wifiEnabled ? Tr.t("No networks found") : Tr.t("Wi-Fi disabled")
         model: ScriptModel { values: netCol.ethView ? [] : Sys.networks.slice(0, 8) }
         delegate: ConnectionRow {
           id: ap
@@ -421,7 +421,7 @@ Item {
           loading: NetService.busy && NetService.actionSsid === modelData.ssid
           icon: Sys.networkIcon(modelData.strength)
           title: modelData.ssid
-          subtitle: modelData.active ? "Connected" : loading ? "Connecting..." : net && net.known ? "Saved" : modelData.secure ? "Secured" : "Open"
+          subtitle: modelData.active ? Tr.t("Connected") : loading ? Tr.t("Connecting...") : net && net.known ? Tr.t("Saved") : modelData.secure ? Tr.t("Secured") : Tr.t("Open")
           IconButton {
             icon: ap.modelData.active ? "link_off" : "link"
             type: "text"
@@ -442,7 +442,7 @@ Item {
       ConnectionList {
         visible: netCol.ethView
         placeholderIcon: "lan"
-        placeholderText: "No devices found"
+        placeholderText: Tr.t("No devices found")
         model: ScriptModel { values: netCol.ethView ? netCol.wired : [] }
         delegate: ConnectionRow {
           id: eth
@@ -453,8 +453,8 @@ Item {
           last: index === ListView.view.count - 1
           active: modelData.connected
           icon: "cable"
-          title: modelData.name || "Unknown"
-          subtitle: modelData.connected ? "Connected" : "Disconnected"
+          title: modelData.name || Tr.t("Unknown")
+          subtitle: modelData.connected ? Tr.t("Connected") : Tr.t("Disconnected")
           IconButton {
             icon: eth.modelData.connected ? "link_off" : "link"
             type: "text"
@@ -475,7 +475,7 @@ Item {
           shapeMorph: true
           disabled: !NetService.wifiEnabled
           icon: "wifi_find"
-          text: "Rescan"
+          text: Tr.t("Rescan")
           onClicked: Sys.run("nmcli device wifi rescan")
         }
         IconTextButton {
@@ -483,7 +483,7 @@ Item {
           type: "tonal"
           shapeMorph: true
           icon: "settings"
-          text: "Settings"
+          text: Tr.t("Settings")
           onClicked: { root.host.toggle("settings", "network"); root.closeRequested() }
         }
       }
@@ -572,13 +572,13 @@ Item {
           }
           MText {
             Layout.alignment: Qt.AlignHCenter
-            text: "Enter password"
+            text: Tr.t("Enter password")
             font.pointSize: Tk.body.large
             weight: Font.Medium
           }
           MText {
             Layout.alignment: Qt.AlignHCenter
-            text: root.passwordSsid ? "Network: " + root.passwordSsid : "Unknown network"
+            text: root.passwordSsid ? Tr.t("Network: ") + root.passwordSsid : Tr.t("Unknown network")
             color: Colours.m3outline
             font.pointSize: Tk.body.small
           }
@@ -587,7 +587,7 @@ Item {
             Layout.topMargin: Tk.spacing.small
             Layout.maximumWidth: parent.width - Tk.padding.extraLargeIncreased
             visible: wp.connecting || wp.hasError
-            text: wp.hasError ? "Connection failed. Please check your password and try again." : wp.connecting ? "Connecting..." : ""
+            text: wp.hasError ? Tr.t("Connection failed. Please check your password and try again.") : wp.connecting ? Tr.t("Connecting...") : ""
             color: wp.hasError ? Colours.m3error : Colours.m3onSurfaceVariant
             font.pointSize: Tk.body.small
             wrapMode: Text.WordWrap
@@ -632,7 +632,7 @@ Item {
             }
             MText {
               anchors.centerIn: parent
-              text: "Password"
+              text: Tr.t("Password")
               color: Colours.m3outline
               font.family: Tk.mono
               font.pointSize: Tk.body.medium
@@ -682,14 +682,14 @@ Item {
               Layout.fillWidth: true
               Layout.minimumHeight: Tk.body.medium + Tk.padding.medium * 2
               type: "tonal"
-              text: "Cancel"
+              text: Tr.t("Cancel")
               onClicked: wp.close()
             }
             IconTextButton {
               Layout.fillWidth: true
               Layout.minimumHeight: Tk.body.medium + Tk.padding.medium * 2
               type: "filled"
-              text: wp.connecting ? "Connecting..." : "Connect"
+              text: wp.connecting ? Tr.t("Connecting...") : Tr.t("Connect")
               // Caelestia's `enabled: false`: it stays primary, it just
               // doesn't take clicks.
               enabled: wp.buffer.length > 0 && !wp.connecting
@@ -731,17 +731,17 @@ Item {
         // A RadioButton: the label selects too, not only the circle.
         MText { Layout.fillWidth: true; text: rb.label; elide: Text.ElideRight; TapHandler { onTapped: rb.clicked() } }
       }
-      Heading { text: "Output device" }
+      Heading { text: Tr.t("Output device") }
       Repeater {
         model: parent.nodes.filter(n => n.isSink)
-        Radio { required property var modelData; label: modelData.description || modelData.name; checked: Pipewire.defaultAudioSink === modelData; onClicked: Pipewire.preferredDefaultAudioSink = modelData }
+        Radio { required property var modelData; label: AudioService.deviceName(modelData); checked: Pipewire.defaultAudioSink === modelData; onClicked: Pipewire.preferredDefaultAudioSink = modelData }
       }
-      Heading { text: "Input device" }
+      Heading { text: Tr.t("Input device") }
       Repeater {
         model: parent.nodes.filter(n => !n.isSink)
-        Radio { required property var modelData; label: modelData.description || modelData.name; checked: Pipewire.defaultAudioSource === modelData; onClicked: Pipewire.preferredDefaultAudioSource = modelData }
+        Radio { required property var modelData; label: AudioService.deviceName(modelData); checked: Pipewire.defaultAudioSource === modelData; onClicked: Pipewire.preferredDefaultAudioSource = modelData }
       }
-      Heading { text: sink && sink.audio ? (sink.audio.muted ? "Volume (muted)" : "Volume (" + Math.round(sink.audio.volume * 100) + "%)") : "Volume" }
+      Heading { text: sink && sink.audio ? (sink.audio.muted ? Tr.t("Volume (muted)") : Tr.t("Volume (") + Math.round(sink.audio.volume * 100) + "%)") : Tr.t("Volume") }
       MSlider {
         Layout.fillWidth: true
         implicitHeight: Tk.padding.medium * 3
@@ -754,7 +754,7 @@ Item {
         }
       }
       // Caelestia pads the audio popout by padding.medium below its layout.
-      WideButton { Layout.bottomMargin: Tk.padding.medium; icon: "settings"; label: "Open settings"; onClicked: { root.host.toggle("settings", "audio"); root.closeRequested() } }
+      WideButton { Layout.bottomMargin: Tk.padding.medium; icon: "settings"; label: Tr.t("Open settings"); onClicked: { root.host.toggle("settings", "audio"); root.closeRequested() } }
     }
   }
 
@@ -774,9 +774,9 @@ Item {
       PopoutHeader {
         icon: !btCol.adapterEnabled ? "bluetooth_disabled" : btCol.conn > 0 ? "bluetooth_connected" : "bluetooth"
         title: "Bluetooth"
-        subtitle: !btCol.adapterEnabled ? "Off"
-          : btCol.conn > 0 ? btCol.conn + " connected"
-          : btCol.devs.length + (btCol.devs.length === 1 ? " device" : " devices")
+        subtitle: !btCol.adapterEnabled ? Tr.t("Off")
+          : btCol.conn > 0 ? btCol.conn + Tr.t(" connected")
+          : Tr.n(btCol.devs.length, "device", "devices")
         active: btCol.adapterEnabled
         hasToggle: true
         checked: btCol.adapterEnabled
@@ -786,7 +786,7 @@ Item {
       ConnectionList {
         showList: btCol.adapterEnabled
         placeholderIcon: btCol.adapterEnabled ? "bluetooth_searching" : "bluetooth_disabled"
-        placeholderText: btCol.adapterEnabled ? "No devices found" : "Bluetooth disabled"
+        placeholderText: btCol.adapterEnabled ? Tr.t("No devices found") : Tr.t("Bluetooth disabled")
         model: ScriptModel {
           values: [...Bluetooth.devices.values].sort((a, b) => (b.connected - a.connected) || (b.paired - a.paired) || a.name.localeCompare(b.name)).slice(0, 5)
         }
@@ -807,10 +807,10 @@ Item {
           icon: Sys.bluetoothIcon(modelData.icon)
           title: modelData.name
           subtitle: {
-            if (connecting) return "Connecting..."
-            if (disconnecting) return "Disconnecting..."
-            if (modelData.connected) return modelData.batteryAvailable ? Math.round(modelData.battery * 100) + "% battery" : "Connected"
-            return modelData.paired ? "Paired" : "Not paired"
+            if (connecting) return Tr.t("Connecting...")
+            if (disconnecting) return Tr.t("Disconnecting...")
+            if (modelData.connected) return modelData.batteryAvailable ? Math.round(modelData.battery * 100) + Tr.t("% battery") : Tr.t("Connected")
+            return modelData.paired ? Tr.t("Paired") : Tr.t("Not paired")
           }
           IconButton {
             icon: dev.modelData.connected ? "link_off" : "link"
@@ -843,7 +843,7 @@ Item {
           checked: btCol.adapter ? btCol.adapter.discovering : false
           disabled: !btCol.adapterEnabled
           icon: "bluetooth_searching"
-          text: "Discover"
+          text: Tr.t("Discover")
           onClicked: { if (btCol.adapter) btCol.adapter.discovering = !btCol.adapter.discovering }
         }
         IconTextButton {
@@ -851,7 +851,7 @@ Item {
           type: "tonal"
           shapeMorph: true
           icon: "settings"
-          text: "Settings"
+          text: Tr.t("Settings")
           onClicked: { root.host.toggle("settings", "bluetooth"); root.closeRequested() }
         }
       }
@@ -872,13 +872,13 @@ Item {
       function fmt(s) {
         const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60
         const c = []
-        if (d) c.push(d + (d === 1 ? " day" : " days"))
-        if (h) c.push(h + (h === 1 ? " hour" : " hours"))
-        if (m) c.push(m + (m === 1 ? " min" : " mins"))
+        if (d) c.push(Tr.n(d, "day", "days"))
+        if (h) c.push(Tr.n(h, "hour", "hours"))
+        if (m) c.push(Tr.n(m, "min", "mins"))
         return c.join(", ")
       }
       function profileName(p) {
-        return p === PowerProfile.PowerSaver ? "Power saver" : p === PowerProfile.Performance ? "Performance" : "Balanced"
+        return p === PowerProfile.PowerSaver ? Tr.t("Power saver") : p === PowerProfile.Performance ? Tr.t("Performance") : Tr.t("Balanced")
       }
       width: Tk.sizes.batteryWidth
       spacing: Tk.spacing.small
@@ -911,7 +911,7 @@ Item {
             }
             MText {
               Layout.fillWidth: true
-              text: "No battery detected"
+              text: Tr.t("No battery detected")
               font.pointSize: Tk.title.small
               weight: Font.Medium
               wrapMode: Text.WordWrap
@@ -964,7 +964,7 @@ Item {
               spacing: 0
               MText {
                 Layout.fillWidth: true
-                text: "Performance degraded"
+                text: Tr.t("Performance degraded")
                 color: Colours.m3onErrorContainer
                 font.pointSize: Tk.title.small
                 weight: Font.Medium
@@ -972,9 +972,9 @@ Item {
               }
               MText {
                 Layout.fillWidth: true
-                text: PowerProfiles.degradationReason === PerformanceDegradationReason.HighTemperature ? "The device is too hot"
-                  : PowerProfiles.degradationReason === PerformanceDegradationReason.LapDetected ? "The device is on a lap"
-                  : "Unknown reason"
+                text: PowerProfiles.degradationReason === PerformanceDegradationReason.HighTemperature ? Tr.t("The device is too hot")
+                  : PowerProfiles.degradationReason === PerformanceDegradationReason.LapDetected ? Tr.t("The device is on a lap")
+                  : Tr.t("Unknown reason")
                 color: Colours.m3onErrorContainer
                 font.pointSize: Tk.body.small
                 wrapMode: Text.WordWrap
@@ -1046,7 +1046,7 @@ Item {
           }
           MText {
             Layout.fillWidth: true
-            text: "Battery"
+            text: Tr.t("Battery")
             color: bc.textColour
             font.pointSize: Tk.title.small
             weight: Font.Medium
@@ -1079,7 +1079,7 @@ Item {
               MText {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: powerChip.hasWatts
-                text: powerChip.watts.toLocaleString(Qt.locale(), "f", 1) + " W"
+                text: powerChip.watts.toLocaleString(Tr.locale, "f", 1) + " W"
                 color: bc.accentColour
                 font.pointSize: Tk.label.large
                 weight: Font.Medium
@@ -1102,13 +1102,13 @@ Item {
           text: {
             const d = bat.dev
             if (!d) return ""
-            if (d.state === UPowerDeviceState.FullyCharged || (bat.charging && Math.round(d.percentage * 100) === 100)) return "Fully charged!"
+            if (d.state === UPowerDeviceState.FullyCharged || (bat.charging && Math.round(d.percentage * 100) === 100)) return Tr.t("Fully charged!")
             if (bat.charging) {
               const t = bat.fmt(d.timeToFull)
-              return t ? t + " until full" : "Calculating time until charged..."
+              return t ? t + Tr.t(" until full") : Tr.t("Calculating time until charged...")
             }
             const t = bat.fmt(d.timeToEmpty)
-            return t ? t + " left" : "Calculating remaining battery life..."
+            return t ? t + Tr.t(" left") : Tr.t("Calculating remaining battery life...")
           }
           color: bc.subTextColour
           font.pointSize: Tk.body.small
@@ -1196,7 +1196,7 @@ Item {
       spacing: Tk.spacing.small
       Component.onCompleted: KbService.refresh()
 
-      Heading { Layout.rightMargin: Tk.padding.extraSmall; text: "Keyboard layouts" }
+      Heading { Layout.rightMargin: Tk.padding.extraSmall; text: Tr.t("Keyboard layouts") }
 
       ListView {
         id: kbList
@@ -1229,7 +1229,7 @@ Item {
           width: kbList.width
           height: Math.max(Tk.px(36), kbRowText.implicitHeight + Tk.padding.small)
           ToolTip.visible: isDisabled && kbHover.hovered
-          ToolTip.text: "XKB limitation: maximum 4 layouts allowed"
+          ToolTip.text: Tr.t("XKB limitation: maximum 4 layouts allowed")
           HoverHandler { id: kbHover }
 
           Item {
@@ -1309,8 +1309,8 @@ Item {
     id: lockstatus
     ColumnLayout {
       spacing: Tk.spacing.small
-      MText { text: root.host.capsLock ? "Caps lock enabled" : "Caps lock disabled" }
-      MText { text: root.host.numLock ? "Num lock enabled" : "Num lock disabled" }
+      MText { text: root.host.capsLock ? Tr.t("Caps lock enabled") : Tr.t("Caps lock disabled") }
+      MText { text: root.host.numLock ? Tr.t("Num lock enabled") : Tr.t("Num lock disabled") }
     }
   }
 
@@ -1321,14 +1321,14 @@ Item {
     id: update
     ColumnLayout {
       spacing: Tk.spacing.small
-      MText { text: "Pending Omarchy updates"; weight: Font.Medium }
+      MText { text: Tr.t("Pending Omarchy updates"); weight: Font.Medium }
       Repeater {
         model: UpdateService.lines
         Sub { required property string modelData; text: modelData }
       }
       WideButton {
         icon: UpdateService.running ? "downloading" : "system_update_alt"
-        label: UpdateService.running ? "Updating..." : "Update"
+        label: UpdateService.running ? Tr.t("Updating...") : Tr.t("Update")
         onClicked: if (!UpdateService.running) UpdateService.update()
       }
     }
@@ -1493,7 +1493,7 @@ Item {
                   id: back
                   anchors.verticalCenter: parent.verticalCenter
                   MIcon { anchors.verticalCenter: parent.verticalCenter; text: "chevron_left"; color: Colours.m3onSecondaryContainer }
-                  MText { anchors.verticalCenter: parent.verticalCenter; text: "Back"; color: Colours.m3onSecondaryContainer }
+                  MText { anchors.verticalCenter: parent.verticalCenter; text: Tr.t("Back"); color: Colours.m3onSecondaryContainer }
                 }
               }
             }

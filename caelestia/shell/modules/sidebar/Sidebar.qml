@@ -143,7 +143,7 @@ Item {
         anchors.left: countText.right
         anchors.right: parent.right
         anchors.leftMargin: Tk.spacing.extraSmall
-        text: dock.notifCount > 0 ? (dock.notifCount === 1 ? "notification" : "notifications") : "Notifications"
+        text: dock.notifCount > 0 ? Tr.noun(dock.notifCount, "notification", "notifications") : Tr.t("Notifications")
         color: Colours.m3outline
         font.pointSize: Tk.label.large
         weight: Font.Medium
@@ -202,7 +202,7 @@ Item {
 
           MText {
             Layout.alignment: Qt.AlignHCenter
-            text: "All up to date!"
+            text: Tr.t("All up to date!")
             color: Colours.m3outlineVariant
             font.pointSize: Tk.headline.small
             weight: Font.Medium

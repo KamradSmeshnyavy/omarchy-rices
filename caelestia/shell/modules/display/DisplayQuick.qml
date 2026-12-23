@@ -21,10 +21,10 @@ PanelWindow {
   anchors { top: true; bottom: true; left: true; right: true }
 
   readonly property var modes: [
-    { id: "extend", icon: "dual_screen", label: "Extend", note: "One desktop across both" },
-    { id: "mirror", icon: "screen_share", label: "Mirror", note: "The same picture on both" },
-    { id: "laptop", icon: "laptop", label: "Only laptop", note: "External display off" },
-    { id: "external", icon: "desktop_windows", label: "Only external", note: "Laptop display off" }
+    { id: "extend", icon: "dual_screen", label: Tr.t("Extend"), note: Tr.t("One desktop across both") },
+    { id: "mirror", icon: "screen_share", label: Tr.t("Mirror"), note: Tr.t("The same picture on both") },
+    { id: "laptop", icon: "laptop", label: Tr.t("Only laptop"), note: Tr.t("External display off") },
+    { id: "external", icon: "desktop_windows", label: Tr.t("Only external"), note: Tr.t("Laptop display off") }
   ].filter(m => m.id !== "laptop" || DisplayService.editable)
   property int cursor: Math.max(0, modes.findIndex(m => m.id === DisplayService.quickCurrent))
 
@@ -64,7 +64,7 @@ PanelWindow {
       spacing: Tk.spacing.large
       MText {
         Layout.alignment: Qt.AlignHCenter
-        text: DisplayService.quickReady ? "Displays" : "Reading your displays…"
+        text: DisplayService.quickReady ? Tr.t("Displays") : Tr.t("Reading your displays…")
         font.pointSize: Tk.title.medium
         weight: Font.Medium
       }

@@ -153,10 +153,10 @@ Rectangle {
         animate: true
         text: {
           if (root.authenticating)
-            return "Loading..."
+            return Tr.t("Loading...")
           if (root.lock.fingerprint)
-            return "Enter your password or touch the sensor"
-          return "Enter your password"
+            return Tr.t("Enter your password or touch the sensor")
+          return Tr.t("Enter your password")
         }
         color: root.authenticating ? Colours.m3secondary : Colours.m3outline
         font.pointSize: Tk.body.medium * root.centerScale

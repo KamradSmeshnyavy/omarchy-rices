@@ -1,4 +1,5 @@
 singleton CaeBus 1.0 services/CaeBus.qml
+singleton Tr 1.0 services/Tr.qml
 CaeBridge 1.0 CaeBridge.qml
 AboutCard 1.0 modules/settings/cards/AboutCard.qml
 ActiveIndicator 1.0 modules/bar/workspaces/ActiveIndicator.qml

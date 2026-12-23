@@ -65,7 +65,7 @@ Item {
     }
 
     MText {
-      text: "This folder is empty"
+      text: Tr.t("This folder is empty")
       color: Colours.m3outline
       font.pointSize: Tk.body.large
       weight: Font.Medium

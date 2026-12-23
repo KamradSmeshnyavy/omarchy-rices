@@ -18,13 +18,13 @@ Item {
   readonly property bool hasThumb: !!row && row.previewImage !== ""
   readonly property string detail: {
     if (!row) return ""
-    if (row.entryType === "image") return "Image · " + row.mime
+    if (row.entryType === "image") return Tr.t("Image · ") + row.mime
     if (row.entryType === "file") return row.path || row.previewText
     const text = row.fullText
     const words = text.trim() ? text.trim().split(/\s+/).length : 0
     // displayRows caps the text it keeps; past that the counts are a floor.
     const more = text.length >= 8192 ? "+" : ""
-    return text.length + more + " characters, " + words + more + " words"
+    return text.length + more + " " + Tr.noun(text.length, "character", "characters") + ", " + words + more + " " + Tr.noun(words, "word", "words")
   }
 
   RowLayout {
