@@ -119,7 +119,7 @@ Item {
         Layout.leftMargin: -Tk.padding.extraSmall
         spacing: Tk.spacing.extraSmall
         MIcon {
-          text: hero.temperature > 90 ? "thermometer_alert" : "thermometer"
+          text: hero.temperature > 90 ? "local_fire_department" : "thermometer"
           color: hero.temperature > 90 ? Colours.m3error : hero.accent
           size: Tk.iconSize.medium
           fill: 1

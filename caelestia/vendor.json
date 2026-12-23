@@ -62,6 +62,12 @@
    "why": "мост: бар выгружен",
    "find": "  Component\\.onDestruction: \\{\\n",
    "with": "  Component.onDestruction: {\n    if (CaeBus.bar === root) CaeBus.bar = null\n"
+  },
+  {
+   "file": "modules/dashboard/PerfTab.qml",
+   "why": "значка thermometer_alert нет в ttf-material-symbols-variable 2.874 — рисовался текстом _ALERT",
+   "find": "\"thermometer_alert\"",
+   "with": "\"local_fire_department\""
   }
  ]
 }
