@@ -1,0 +1,17 @@
+# Caelestia Catppuccin Mocha — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#c2c1ff", bold]
+    inactiveBorderColor: ["#47464f"]
+    searchingActiveBorderColor: ["#ffdcf2", bold]
+    optionsTextColor: ["#99aad8"]
+    selectedLineBgColor: ["#2a292e"]
+    inactiveViewSelectedLineBgColor: ["#1c1b1f"]
+    cherryPickedCommitFgColor: ["#9dceff"]
+    cherryPickedCommitBgColor: ["#2a292e"]
+    markedBaseCommitFgColor: ["#99aad8"]
+    markedBaseCommitBgColor: ["#2a292e"]
+    unstagedChangesColor: ["#ffb4ab"]
+    defaultFgColor: ["#e5e1e7"]
+  authorColors:
+    "*": "#e5e1e7"

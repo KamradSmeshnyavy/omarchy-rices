@@ -1,0 +1,44 @@
+# Caelestia Dark — alacritty
+[colors.primary]
+background = "#0a0f0f"
+foreground = "#dce8e6"
+
+[colors.cursor]
+text = "#0d4845"
+cursor = "#9bd0cc"
+
+[colors.vi_mode_cursor]
+text = "#0a0f0f"
+cursor = "#76b6b3"
+
+[colors.search.matches]
+foreground = "#0a0f0f"
+background = "#81fcce"
+
+[colors.search.focused_match]
+foreground = "#0d4845"
+background = "#9bd0cc"
+
+[colors.selection]
+text = "#dce8e6"
+background = "#27403e"
+
+[colors.normal]
+black = "#343434"
+red = "#769e00"
+green = "#56e2c0"
+yellow = "#81fcce"
+blue = "#76b6b3"
+magenta = "#7aaee9"
+cyan = "#83d8c9"
+white = "#cddcd3"
+
+[colors.bright]
+black = "#9aa59e"
+red = "#85b900"
+green = "#41f7d0"
+yellow = "#cdffe9"
+blue = "#a3c8c3"
+magenta = "#a2c0f7"
+cyan = "#8bedd9"
+white = "#ffffff"

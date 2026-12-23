@@ -1,0 +1,17 @@
+# Caelestia Everblush — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#8ccfb0", bold]
+    inactiveBorderColor: ["#3a4145"]
+    searchingActiveBorderColor: ["#e5c76b", bold]
+    optionsTextColor: ["#67b0e8"]
+    selectedLineBgColor: ["#3a4145"]
+    inactiveViewSelectedLineBgColor: ["#2a3235"]
+    cherryPickedCommitFgColor: ["#6cbfbf"]
+    cherryPickedCommitBgColor: ["#3a4145"]
+    markedBaseCommitFgColor: ["#67b0e8"]
+    markedBaseCommitBgColor: ["#3a4145"]
+    unstagedChangesColor: ["#e57474"]
+    defaultFgColor: ["#e8e8e8"]
+  authorColors:
+    "*": "#e8e8e8"

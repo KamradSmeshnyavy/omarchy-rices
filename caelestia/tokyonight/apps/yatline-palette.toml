@@ -1,0 +1,12 @@
+# Caelestia Tokyo Night — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#7aa2f7"
+magenta = "#7dcfff"
+red = "#f7768e"
+yellow = "#e0af68"
+green = "#9ece6a"
+cyan = "#c0caf5"
+blue = "#7aa2f7"
+foreground = "#c0caf5"
+background = "#24283b"
+dark_background = "#2b3048"
+lighter_background = "#3b4261"

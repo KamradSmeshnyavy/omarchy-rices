@@ -1,0 +1,39 @@
+# Caelestia Gruvbox Hard Light — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#636116"
+cursor = "#636116"
+selection = "#e8e4ba"
+selection_foreground = "#1c1c16"
+selection_background = "#e8e4ba"
+muted = "#777565"
+
+background = "#fdf9ef"
+dark_background = "#f7f3e9"
+darker_background = "#f7f3e9"
+lighter_background = "#ece8de"
+
+foreground = "#1c1c16"
+dark_foreground = "#777565"
+light_foreground = "#494739"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#636116"
+hyprland_inactive_border = "#cac7b4"
+
+red = "#795d00"
+yellow = "#846e00"
+orange = "#846e00"
+green = "#808606"
+cyan = "#6e893e"
+blue = "#948b22"
+magenta = "#8b6300"
+brown = "#baad6c"
+
+bright_red = "#967300"
+bright_yellow = "#a38918"
+bright_green = "#a1a62e"
+bright_cyan = "#8daa5b"
+bright_blue = "#b9ae43"
+bright_magenta = "#ac7b00"

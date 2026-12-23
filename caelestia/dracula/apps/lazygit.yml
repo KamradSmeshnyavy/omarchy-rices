@@ -1,0 +1,17 @@
+# Caelestia Dracula — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#bd93f9", bold]
+    inactiveBorderColor: ["#4d4f66"]
+    searchingActiveBorderColor: ["#f1fa8c", bold]
+    optionsTextColor: ["#bd93f9"]
+    selectedLineBgColor: ["#4d4f66"]
+    inactiveViewSelectedLineBgColor: ["#3c3f4e"]
+    cherryPickedCommitFgColor: ["#8be9fd"]
+    cherryPickedCommitBgColor: ["#4d4f66"]
+    markedBaseCommitFgColor: ["#bd93f9"]
+    markedBaseCommitBgColor: ["#4d4f66"]
+    unstagedChangesColor: ["#ff7a7a"]
+    defaultFgColor: ["#f8f8f2"]
+  authorColors:
+    "*": "#f8f8f2"

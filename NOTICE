@@ -37,6 +37,15 @@ Colours and looks ported from (palettes and forms re-made here; their own files 
                  are Rosé Pine, Catppuccin, Dracula, Everforest, Nord and Tokyo Night (MIT). Some of his landscape
                  wallpapers are downloaded at build time, not redistributed. Globe land mask: Natural Earth (public domain).
 
+  Caelestia    — github.com/caelestia-dots (shell, caelestia, lib; GPL-3.0): colour schemes (caelestia/schemes), btop and
+                 fastfetch templates (caelestia/upstream), window look. The shell in caelestia/shell is
+                 github.com/AyushKr2003/omacale (GPL-3.0-only), its port to omarchy-shell, copied by vendor.py with the
+                 changes listed in vendor.json and adapters/. Parts of it stay under other licences — see
+                 caelestia/shell/THIRD_PARTY.md and LICENSES/: shaders/blob.frag, shaders/glasscard.frag (and their
+                 .qsb), components/GlassCard.qml and GlassMotion.qml are AGPL-3.0-or-later (from Serpantinum);
+                 others MIT (Vitreus, omakit) and BSD-3-Clause (pleamar). Fonts Google Sans Flex and Rubik — SIL OFL 1.1.
+                 Its wallpaper is taken from caelestia-dots/lib at build time, not in git.
+
 Own rices (no upstream): Quest, Cozy Room, Handheld, Fantasy (pixel/kit.py, sprites, scenes and the shell parts are
 own work). Their four-tone (handheld/build.py) and sixteen-colour (fantasy/build.py) palettes come from Lospec
 (lospec.com/palette-list); the author of each is named in PALETTES and in the theme's colors.toml:

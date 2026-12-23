@@ -1,0 +1,17 @@
+# Caelestia Catppuccin Frappe — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#b7c4ff", bold]
+    inactiveBorderColor: ["#45464f"]
+    searchingActiveBorderColor: ["#ffdcf2", bold]
+    optionsTextColor: ["#92acd6"]
+    selectedLineBgColor: ["#292a2e"]
+    inactiveViewSelectedLineBgColor: ["#1b1b1f"]
+    cherryPickedCommitFgColor: ["#9dceff"]
+    cherryPickedCommitBgColor: ["#292a2e"]
+    markedBaseCommitFgColor: ["#92acd6"]
+    markedBaseCommitBgColor: ["#292a2e"]
+    unstagedChangesColor: ["#ffb4ab"]
+    defaultFgColor: ["#e4e1e7"]
+  authorColors:
+    "*": "#e4e1e7"

@@ -1,0 +1,12 @@
+# Caelestia Rosé Pine Moon — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#c6bfff"
+magenta = "#9dceff"
+red = "#ffb4ab"
+yellow = "#ffdcf2"
+green = "#ffbac2"
+cyan = "#e5e1e7"
+blue = "#9ca9d8"
+foreground = "#e5e1e7"
+background = "#141317"
+dark_background = "#1c1b1f"
+lighter_background = "#2a292e"

@@ -1,0 +1,17 @@
+# Caelestia Tokyo Night — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#7aa2f7", bold]
+    inactiveBorderColor: ["#3b4261"]
+    searchingActiveBorderColor: ["#e0af68", bold]
+    optionsTextColor: ["#7aa2f7"]
+    selectedLineBgColor: ["#3b4261"]
+    inactiveViewSelectedLineBgColor: ["#2b3048"]
+    cherryPickedCommitFgColor: ["#7dcfff"]
+    cherryPickedCommitBgColor: ["#3b4261"]
+    markedBaseCommitFgColor: ["#7aa2f7"]
+    markedBaseCommitBgColor: ["#3b4261"]
+    unstagedChangesColor: ["#f7768e"]
+    defaultFgColor: ["#c0caf5"]
+  authorColors:
+    "*": "#c0caf5"

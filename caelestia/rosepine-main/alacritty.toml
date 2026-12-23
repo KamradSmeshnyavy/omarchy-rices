@@ -1,0 +1,44 @@
+# Caelestia Rosé Pine Main — alacritty
+[colors.primary]
+background = "#141317"
+foreground = "#e5e1e7"
+
+[colors.cursor]
+text = "#31285f"
+cursor = "#c9bfff"
+
+[colors.vi_mode_cursor]
+text = "#141317"
+cursor = "#9da8d8"
+
+[colors.search.matches]
+foreground = "#141317"
+background = "#ffdcf2"
+
+[colors.search.focused_match]
+foreground = "#31285f"
+background = "#c9bfff"
+
+[colors.selection]
+text = "#e5e1e7"
+background = "#48445b"
+
+[colors.normal]
+black = "#353434"
+red = "#b96cff"
+green = "#ffbac2"
+yellow = "#ffdcf2"
+blue = "#9da8d8"
+magenta = "#bb9de8"
+cyan = "#9dceff"
+white = "#e8d3de"
+
+[colors.bright]
+black = "#ac9fa9"
+red = "#cb8fff"
+green = "#ffd2d5"
+yellow = "#fff0f6"
+blue = "#b7c0dd"
+magenta = "#cfb3f2"
+cyan = "#bae0ff"
+white = "#ffffff"

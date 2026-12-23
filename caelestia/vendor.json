@@ -1,0 +1,67 @@
+{
+ "_comment": "Список для vendor.py. skip — не переносим; move — переименовать; rewrite — [файл, регулярка, замена], каждая обязана сработать count раз (по умолчанию 1).",
+ "upstream": "https://github.com/AyushKr2003/omacale",
+ "commit": "653e6651f5bba002126355a625c8cc4e032413d0",
+ "skip": [
+  "tests",
+  "docs",
+  "CLAUDE.md",
+  "CHANGELOG.md",
+  "README.md",
+  "install.sh",
+  "uninstall.sh",
+  "keybinds.lua",
+  "preview.webp",
+  "glass-preview.webp",
+  "assets/lock",
+  "scripts/omacale",
+  "scripts/lock-screen",
+  "scripts/notif-popups",
+  "scripts/osd-handover",
+  "scripts/handover.py",
+  "scripts/taskbar-preview.py",
+  "scripts/upstream-check",
+  "scripts/gen-logos.py"
+ ],
+ "move": {
+  "omacale.lua": "caelestia.lua"
+ },
+ "rewrite": [
+  {
+   "file": "services/Wallpapers.qml",
+   "find": "\\n  Component\\.onCompleted: Quickshell\\.execDetached\\(\\[\\\"bash\\\", script, \\\"menu\\\", \\\"off\\\"\\]\\)",
+   "with": "",
+   "why": "чистка старого блока меню omacale — у нас его не было"
+  },
+  {
+   "file": "core/Colours.qml",
+   "why": "точная схема темы (caelestia.json) раньше расчётной",
+   "find": "  function role\\(name, pal, darkTone, lightTone\\) \\{\\n",
+   "with": "  // caelestia: схема, которую везёт сама тема (caelestia.json: {\"mode\", \"roles\": {роль M3: \"#rrggbb\"}}) — цвета Caelestia\n  // один в один. Действует, пока не выбраны свой seed, вариант или режим; у чужих тем файла нет — считаем от акцента.\n  property var exactScheme: null\n  readonly property bool exact: exactScheme !== null && !omarchy && seedSetting === \"\" && variant === \"tonalspot\"\n    && (exactScheme.mode === \"light\") === light\n  readonly property FileView exactFile: FileView {\n    path: Quickshell.env(\"HOME\") + \"/.local/state/omarchy/current/theme/caelestia.json\"\n    printErrors: false\n    onLoaded: {\n      try {\n        const s = JSON.parse(text()), out = {}\n        for (const k in s.roles) out[k] = root.hex(s.roles[k])\n        root.exactScheme = { mode: s.mode, roles: out }\n      } catch (e) {\n        root.exactScheme = null\n      }\n    }\n    onLoadFailed: root.exactScheme = null\n  }\n  // смена темы подменяет каталог current/theme целиком — слежение за файлом внутри него умирает; следим за счётчиком\n  readonly property FileView themeGeneration: FileView {\n    path: Quickshell.env(\"HOME\") + \"/.local/state/omarchy/current/theme.generation\"\n    watchChanges: true\n    printErrors: false\n    onFileChanged: { reload(); root.exactFile.reload(); root.themeColors.reload(); root.themeLightMode.reload() }\n  }\n  function role(name, pal, darkTone, lightTone) {\n    if (exact && !pureBlack && exactScheme.roles[name] !== undefined) return exactScheme.roles[name]\n"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "наш бар сам держит IPC omarchy.bar и флаг bar-off",
+   "find": "  // omarchy-toggle-bar pings this target after flipping its flag\\.\\n  IpcHandler \\{.*?\\n  \\}\\n  Process \\{\\n    id: hiddenProbe.*?\\n  \\}\\n  FileView \\{.*?\\n  \\}\\n",
+   "with": ""
+  },
+  {
+   "file": "qmldir",
+   "why": "синглтон моста",
+   "find": "\\AAboutCard ",
+   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nCaeBridge 1.0 CaeBridge.qml\nAboutCard "
+  },
+  {
+   "file": "Bar.qml",
+   "why": "сообщить мосту, где бар",
+   "find": "  Component\\.onCompleted: \\{\\n    thirdPartyPlugins",
+   "with": "  Component.onCompleted: {\n    CaeBus.bar = root\n    thirdPartyPlugins"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "мост: бар выгружен",
+   "find": "  Component\\.onDestruction: \\{\\n",
+   "with": "  Component.onDestruction: {\n    if (CaeBus.bar === root) CaeBus.bar = null\n"
+  }
+ ]
+}

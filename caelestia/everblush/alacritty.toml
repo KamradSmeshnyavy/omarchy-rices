@@ -1,0 +1,44 @@
+# Caelestia Everblush — alacritty
+[colors.primary]
+background = "#232a2d"
+foreground = "#e8e8e8"
+
+[colors.cursor]
+text = "#141b1e"
+cursor = "#8ccfb0"
+
+[colors.vi_mode_cursor]
+text = "#232a2d"
+cursor = "#67b0e8"
+
+[colors.search.matches]
+foreground = "#232a2d"
+background = "#e5c76b"
+
+[colors.search.focused_match]
+foreground = "#141b1e"
+background = "#8ccfb0"
+
+[colors.selection]
+text = "#e8e8e8"
+background = "#3a4145"
+
+[colors.normal]
+black = "#141b1e"
+red = "#e57474"
+green = "#8ccfb0"
+yellow = "#e5c76b"
+blue = "#67b0e8"
+magenta = "#c47fd5"
+cyan = "#6cbfbf"
+white = "#e8e8e8"
+
+[colors.bright]
+black = "#8a8f94"
+red = "#e57474"
+green = "#8ccfb0"
+yellow = "#e5c76b"
+blue = "#67b0e8"
+magenta = "#c47fd5"
+cyan = "#6cbfbf"
+white = "#e8e8e8"

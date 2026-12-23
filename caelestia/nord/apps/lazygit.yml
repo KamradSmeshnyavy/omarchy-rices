@@ -1,0 +1,17 @@
+# Caelestia Nord — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#88c0d0", bold]
+    inactiveBorderColor: ["#4c566a"]
+    searchingActiveBorderColor: ["#ebcb8b", bold]
+    optionsTextColor: ["#97b1cb"]
+    selectedLineBgColor: ["#4c566a"]
+    inactiveViewSelectedLineBgColor: ["#424a5e"]
+    cherryPickedCommitFgColor: ["#88c0d0"]
+    cherryPickedCommitBgColor: ["#4c566a"]
+    markedBaseCommitFgColor: ["#97b1cb"]
+    markedBaseCommitBgColor: ["#4c566a"]
+    unstagedChangesColor: ["#daa4a9"]
+    defaultFgColor: ["#eceff4"]
+  authorColors:
+    "*": "#eceff4"

@@ -1,0 +1,44 @@
+# Caelestia Gruvbox Soft Light — alacritty
+[colors.primary]
+background = "#fff9ee"
+foreground = "#1d1b15"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#867425"
+
+[colors.vi_mode_cursor]
+text = "#fff9ee"
+cursor = "#857016"
+
+[colors.search.matches]
+foreground = "#fff9ee"
+background = "#8d6a00"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#867425"
+
+[colors.selection]
+text = "#1d1b15"
+background = "#efe2b7"
+
+[colors.normal]
+black = "#9e9a95"
+red = "#815900"
+green = "#8d8200"
+yellow = "#8d6a00"
+blue = "#a0871a"
+magenta = "#926000"
+cyan = "#7a8734"
+white = "#27211d"
+
+[colors.bright]
+black = "#0f0f0e"
+red = "#9f6f00"
+green = "#afa220"
+yellow = "#ae8516"
+blue = "#c5aa3c"
+magenta = "#b47700"
+cyan = "#9aa751"
+white = "#2e2723"

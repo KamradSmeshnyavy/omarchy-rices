@@ -1,0 +1,12 @@
+# Caelestia Oldworld — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#aac7ff"
+magenta = "#95d0fb"
+red = "#ffb4ab"
+yellow = "#ffdcf2"
+green = "#44def5"
+cyan = "#e3e2e7"
+blue = "#8badd4"
+foreground = "#e3e2e7"
+background = "#121317"
+dark_background = "#1a1b1f"
+lighter_background = "#292a2e"

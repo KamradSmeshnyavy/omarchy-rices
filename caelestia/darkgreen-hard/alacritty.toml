@@ -1,0 +1,44 @@
+# Caelestia Dark Green Hard — alacritty
+[colors.primary]
+background = "#050505"
+foreground = "#f5f5f6"
+
+[colors.cursor]
+text = "#091f11"
+cursor = "#24bd5c"
+
+[colors.vi_mode_cursor]
+text = "#050505"
+cursor = "#78c19f"
+
+[colors.search.matches]
+foreground = "#050505"
+background = "#7cfcab"
+
+[colors.search.focused_match]
+foreground = "#091f11"
+background = "#24bd5c"
+
+[colors.selection]
+text = "#f5f5f6"
+background = "#0f1210"
+
+[colors.normal]
+black = "#343434"
+red = "#23b65a"
+green = "#43ff88"
+yellow = "#7cfcab"
+blue = "#78c19f"
+magenta = "#7ae9a7"
+cyan = "#80deb2"
+white = "#ccdcd6"
+
+[colors.bright]
+black = "#9aa59f"
+red = "#cdff9e"
+green = "#00f608"
+yellow = "#c9fff3"
+blue = "#a4c7cd"
+magenta = "#a5f7a2"
+cyan = "#87f1b5"
+white = "#ffffff"

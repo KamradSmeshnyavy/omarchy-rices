@@ -1,0 +1,39 @@
+# Caelestia Catppuccin Latte — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#3e7b9f"
+cursor = "#3e7b9f"
+selection = "#cfe5f8"
+selection_foreground = "#191c1e"
+selection_background = "#cfe5f8"
+muted = "#6e757c"
+
+background = "#f8f9fc"
+dark_background = "#f2f3f7"
+darker_background = "#f2f3f7"
+lighter_background = "#e7e8eb"
+
+foreground = "#191c1e"
+dark_foreground = "#6e757c"
+light_foreground = "#41484e"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#3e7b9f"
+hyprland_inactive_border = "#c0c7ce"
+
+red = "#005bcc"
+yellow = "#7e61b0"
+orange = "#7e61b0"
+green = "#008ca5"
+cyan = "#3389ae"
+blue = "#009993"
+magenta = "#006ac4"
+brown = "#b5a5d2"
+
+bright_red = "#0071fa"
+bright_yellow = "#9a7cce"
+bright_green = "#00afce"
+bright_cyan = "#59a9d1"
+bright_blue = "#3fbdb6"
+bright_magenta = "#1e85ec"

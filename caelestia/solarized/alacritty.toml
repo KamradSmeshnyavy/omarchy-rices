@@ -1,0 +1,44 @@
+# Caelestia Solarized — alacritty
+[colors.primary]
+background = "#073642"
+foreground = "#fdf6e3"
+
+[colors.cursor]
+text = "#002b36"
+cursor = "#268bd2"
+
+[colors.vi_mode_cursor]
+text = "#073642"
+cursor = "#4b9fda"
+
+[colors.search.matches]
+foreground = "#073642"
+background = "#bd971d"
+
+[colors.search.focused_match]
+foreground = "#002b36"
+background = "#268bd2"
+
+[colors.selection]
+text = "#fdf6e3"
+background = "#0d4250"
+
+[colors.normal]
+black = "#002b36"
+red = "#dc322f"
+green = "#859900"
+yellow = "#b58900"
+blue = "#268bd2"
+magenta = "#d33682"
+cyan = "#2aa198"
+white = "#eee8d5"
+
+[colors.bright]
+black = "#586e75"
+red = "#cb4b16"
+green = "#859900"
+yellow = "#b58900"
+blue = "#268bd2"
+magenta = "#6c71c4"
+cyan = "#2aa198"
+white = "#fdf6e3"

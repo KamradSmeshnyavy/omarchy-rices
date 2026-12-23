@@ -1,0 +1,12 @@
+# Caelestia Everforest Medium Light — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#3a94c5"
+magenta = "#257456"
+red = "#b63e3c"
+yellow = "#886200"
+green = "#626f01"
+cyan = "#5c6a72"
+blue = "#2b6d91"
+foreground = "#5c6a72"
+background = "#f3ead3"
+dark_background = "#fdf6e3"
+lighter_background = "#eae4ca"

@@ -1,0 +1,5 @@
+# Caelestia Dracula — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#343746,bg+:#4d4f66,fg:#f8f8f2,fg+:#f8f8f2
+--color=hl:#bd93f9,hl+:#bd93f9,info:#7c8ab3,prompt:#bd93f9
+--color=pointer:#bd93f9,marker:#50fa7b,spinner:#bd93f9,header:#f1fa8c
+--color=border:#4d4f66,label:#f8f8f2,query:#f8f8f2,selected-bg:#4d4f66

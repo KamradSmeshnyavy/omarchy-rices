@@ -1,0 +1,44 @@
+# Caelestia Everforest Medium Dark — alacritty
+[colors.primary]
+background = "#343f44"
+foreground = "#d3c6aa"
+
+[colors.cursor]
+text = "#2d353b"
+cursor = "#7fbbb3"
+
+[colors.vi_mode_cursor]
+text = "#343f44"
+cursor = "#7fbbb3"
+
+[colors.search.matches]
+foreground = "#343f44"
+background = "#dbbc7f"
+
+[colors.search.focused_match]
+foreground = "#2d353b"
+background = "#7fbbb3"
+
+[colors.selection]
+text = "#d3c6aa"
+background = "#475258"
+
+[colors.normal]
+black = "#2d353b"
+red = "#e67e80"
+green = "#a7c080"
+yellow = "#dbbc7f"
+blue = "#7fbbb3"
+magenta = "#d699b6"
+cyan = "#83c092"
+white = "#d3c6aa"
+
+[colors.bright]
+black = "#859289"
+red = "#e67e80"
+green = "#a7c080"
+yellow = "#dbbc7f"
+blue = "#7fbbb3"
+magenta = "#d699b6"
+cyan = "#83c092"
+white = "#d3c6aa"

@@ -1,0 +1,5 @@
+# Caelestia Gruvbox Hard Light — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fdf9ef,bg+:#ece8de,fg:#494739,fg+:#1c1c16
+--color=hl:#636116,hl+:#636116,info:#777565,prompt:#636116
+--color=pointer:#636116,marker:#717606,spinner:#7b741c,header:#846e00
+--color=border:#cac7b4,label:#1c1c16,query:#1c1c16,selected-bg:#e8e4ba

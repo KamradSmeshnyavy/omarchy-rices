@@ -1,0 +1,44 @@
+# Caelestia Rosé Pine Moon — alacritty
+[colors.primary]
+background = "#141317"
+foreground = "#e5e1e7"
+
+[colors.cursor]
+text = "#2e2960"
+cursor = "#c6bfff"
+
+[colors.vi_mode_cursor]
+text = "#141317"
+cursor = "#9ca9d8"
+
+[colors.search.matches]
+foreground = "#141317"
+background = "#ffdcf2"
+
+[colors.search.focused_match]
+foreground = "#2e2960"
+background = "#c6bfff"
+
+[colors.selection]
+text = "#e5e1e7"
+background = "#47445c"
+
+[colors.normal]
+black = "#353434"
+red = "#b56eff"
+green = "#ffbac2"
+yellow = "#ffdcf2"
+blue = "#9ca9d8"
+magenta = "#b89de9"
+cyan = "#9dceff"
+white = "#e8d3de"
+
+[colors.bright]
+black = "#ac9fa9"
+red = "#c791ff"
+green = "#89ecff"
+yellow = "#fff0f6"
+blue = "#b7c0dd"
+magenta = "#cdb4f3"
+cyan = "#bae0ff"
+white = "#ffffff"

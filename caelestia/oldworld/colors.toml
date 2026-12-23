@@ -1,0 +1,39 @@
+# Caelestia Oldworld — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#aac7ff"
+cursor = "#aac7ff"
+selection = "#3d475b"
+selection_foreground = "#e3e2e7"
+selection_background = "#3d475b"
+muted = "#8e909a"
+
+background = "#121317"
+dark_background = "#1a1b1f"
+darker_background = "#121317"
+lighter_background = "#292a2e"
+
+foreground = "#e3e2e7"
+dark_foreground = "#8e909a"
+light_foreground = "#c4c6d0"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#aac7ff"
+hyprland_inactive_border = "#43474f"
+
+red = "#8881ff"
+yellow = "#ffdcf2"
+orange = "#ffdcf2"
+green = "#44def5"
+cyan = "#95d0fb"
+blue = "#8badd4"
+magenta = "#9ea5ef"
+brown = "#94828f"
+
+bright_red = "#a39eff"
+bright_yellow = "#c9fff3"
+bright_green = "#89ecff"
+bright_cyan = "#b7e0ff"
+bright_blue = "#aec3da"
+bright_magenta = "#b7baf8"

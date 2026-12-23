@@ -1,0 +1,5 @@
+# Caelestia Shado — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#131317,bg+:#2a292e,fg:#c7c5d1,fg+:#e5e1e7
+--color=hl:#bfc1ff,hl+:#bfc1ff,info:#918f9a,prompt:#bfc1ff
+--color=pointer:#bfc1ff,marker:#44def5,spinner:#97aad7,header:#ffdcf2
+--color=border:#46464f,label:#e5e1e7,query:#e5e1e7,selected-bg:#44455c

@@ -1,0 +1,12 @@
+# Caelestia Rosé Pine Dawn — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#897324"
+magenta = "#6f762b"
+red = "#ba1a1a"
+yellow = "#906900"
+green = "#7f7200"
+cyan = "#1e1b15"
+blue = "#876f15"
+foreground = "#1e1b15"
+background = "#fff8f0"
+dark_background = "#faf3e8"
+lighter_background = "#eee7dd"

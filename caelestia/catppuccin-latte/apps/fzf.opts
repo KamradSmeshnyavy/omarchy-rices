@@ -1,0 +1,5 @@
+# Caelestia Catppuccin Latte — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f8f9fc,bg+:#e7e8eb,fg:#41484e,fg+:#191c1e
+--color=hl:#3e7b9f,hl+:#3e7b9f,info:#6e757c,prompt:#3e7b9f
+--color=pointer:#3e7b9f,marker:#007c92,spinner:#007f7a,header:#7e61b0
+--color=border:#c0c7ce,label:#191c1e,query:#191c1e,selected-bg:#cfe5f8

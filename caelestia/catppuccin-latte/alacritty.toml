@@ -1,0 +1,44 @@
+# Caelestia Catppuccin Latte — alacritty
+[colors.primary]
+background = "#f8f9fc"
+foreground = "#191c1e"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#3e7b9f"
+
+[colors.vi_mode_cursor]
+text = "#f8f9fc"
+cursor = "#007f7a"
+
+[colors.search.matches]
+foreground = "#f8f9fc"
+background = "#7e61b0"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#3e7b9f"
+
+[colors.selection]
+text = "#191c1e"
+background = "#cfe5f8"
+
+[colors.normal]
+black = "#9a9b9b"
+red = "#005bcc"
+green = "#008ca5"
+yellow = "#7e61b0"
+blue = "#009993"
+magenta = "#006ac4"
+cyan = "#3389ae"
+white = "#202225"
+
+[colors.bright]
+black = "#0f0f0f"
+red = "#0071fa"
+green = "#00afce"
+yellow = "#9a7cce"
+blue = "#3fbdb6"
+magenta = "#1e85ec"
+cyan = "#59a9d1"
+white = "#27282b"

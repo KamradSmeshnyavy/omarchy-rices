@@ -1,0 +1,39 @@
+# Caelestia Everforest Hard — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#7fbbb3"
+cursor = "#7fbbb3"
+selection = "#414b50"
+selection_foreground = "#d3c6aa"
+selection_background = "#414b50"
+muted = "#859289"
+
+background = "#252b2e"
+dark_background = "#2a3338"
+darker_background = "#252b2e"
+lighter_background = "#343e43"
+
+foreground = "#d3c6aa"
+dark_foreground = "#859289"
+light_foreground = "#9da9a0"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#7fbbb3"
+hyprland_inactive_border = "#414b50"
+
+red = "#e67e80"
+yellow = "#dbbc7f"
+orange = "#dbbc7f"
+green = "#a7c080"
+cyan = "#83c092"
+blue = "#7fbbb3"
+magenta = "#d699b6"
+brown = "#897b5b"
+
+bright_red = "#e67e80"
+bright_yellow = "#dbbc7f"
+bright_green = "#a7c080"
+bright_cyan = "#83c092"
+bright_blue = "#7fbbb3"
+bright_magenta = "#d699b6"

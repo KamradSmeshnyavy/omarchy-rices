@@ -1,0 +1,5 @@
+# Caelestia Oldworld — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#121317,bg+:#292a2e,fg:#c4c6d0,fg+:#e3e2e7
+--color=hl:#aac7ff,hl+:#aac7ff,info:#8e909a,prompt:#aac7ff
+--color=pointer:#aac7ff,marker:#44def5,spinner:#8badd4,header:#ffdcf2
+--color=border:#43474f,label:#e3e2e7,query:#e3e2e7,selected-bg:#3d475b

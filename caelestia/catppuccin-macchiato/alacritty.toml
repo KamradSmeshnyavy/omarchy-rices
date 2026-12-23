@@ -1,0 +1,44 @@
+# Caelestia Catppuccin Macchiato — alacritty
+[colors.primary]
+background = "#131317"
+foreground = "#e4e1e7"
+
+[colors.cursor]
+text = "#232c60"
+cursor = "#bac3ff"
+
+[colors.vi_mode_cursor]
+text = "#131317"
+cursor = "#94abd7"
+
+[colors.search.matches]
+foreground = "#131317"
+background = "#ffdcf2"
+
+[colors.search.focused_match]
+foreground = "#232c60"
+background = "#bac3ff"
+
+[colors.selection]
+text = "#e4e1e7"
+background = "#42455c"
+
+[colors.normal]
+black = "#353434"
+red = "#a178ff"
+green = "#44def5"
+yellow = "#ffdcf2"
+blue = "#94abd7"
+magenta = "#ada0ed"
+cyan = "#9dceff"
+white = "#e8d3de"
+
+[colors.bright]
+black = "#ac9fa9"
+red = "#b797ff"
+green = "#89ecff"
+yellow = "#fff0f6"
+blue = "#b2c2dc"
+magenta = "#c4b6f6"
+cyan = "#bae0ff"
+white = "#ffffff"

@@ -1,0 +1,12 @@
+# Caelestia Nord — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#88c0d0"
+magenta = "#88c0d0"
+red = "#daa4a9"
+yellow = "#ebcb8b"
+green = "#a3be8c"
+cyan = "#eceff4"
+blue = "#97b1cb"
+foreground = "#eceff4"
+background = "#3b4252"
+dark_background = "#424a5e"
+lighter_background = "#4c566a"

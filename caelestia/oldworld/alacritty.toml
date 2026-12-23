@@ -1,0 +1,44 @@
+# Caelestia Oldworld — alacritty
+[colors.primary]
+background = "#121317"
+foreground = "#e3e2e7"
+
+[colors.cursor]
+text = "#0b3060"
+cursor = "#aac7ff"
+
+[colors.vi_mode_cursor]
+text = "#121317"
+cursor = "#8badd4"
+
+[colors.search.matches]
+foreground = "#121317"
+background = "#ffdcf2"
+
+[colors.search.focused_match]
+foreground = "#0b3060"
+background = "#aac7ff"
+
+[colors.selection]
+text = "#e3e2e7"
+background = "#3d475b"
+
+[colors.normal]
+black = "#353434"
+red = "#8881ff"
+green = "#44def5"
+yellow = "#ffdcf2"
+blue = "#8badd4"
+magenta = "#9ea5ef"
+cyan = "#95d0fb"
+white = "#e8d3de"
+
+[colors.bright]
+black = "#ac9fa9"
+red = "#a39eff"
+green = "#89ecff"
+yellow = "#c9fff3"
+blue = "#aec3da"
+magenta = "#b7baf8"
+cyan = "#b7e0ff"
+white = "#ffffff"

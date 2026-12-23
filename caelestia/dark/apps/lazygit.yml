@@ -1,0 +1,17 @@
+# Caelestia Dark — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#9bd0cc", bold]
+    inactiveBorderColor: ["#3f4a49"]
+    searchingActiveBorderColor: ["#81fcce", bold]
+    optionsTextColor: ["#76b6b3"]
+    selectedLineBgColor: ["#192120"]
+    inactiveViewSelectedLineBgColor: ["#0e1514"]
+    cherryPickedCommitFgColor: ["#83d8c9"]
+    cherryPickedCommitBgColor: ["#192120"]
+    markedBaseCommitFgColor: ["#76b6b3"]
+    markedBaseCommitBgColor: ["#192120"]
+    unstagedChangesColor: ["#fa746f"]
+    defaultFgColor: ["#dce8e6"]
+  authorColors:
+    "*": "#dce8e6"

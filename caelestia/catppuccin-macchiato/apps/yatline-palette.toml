@@ -1,0 +1,12 @@
+# Caelestia Catppuccin Macchiato — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#bac3ff"
+magenta = "#9dceff"
+red = "#ffb4ab"
+yellow = "#ffdcf2"
+green = "#44def5"
+cyan = "#e4e1e7"
+blue = "#94abd7"
+foreground = "#e4e1e7"
+background = "#131317"
+dark_background = "#1b1b1f"
+lighter_background = "#2a2a2e"

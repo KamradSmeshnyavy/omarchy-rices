@@ -1,0 +1,5 @@
+# Caelestia Everblush — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#232a2d,bg+:#3a4145,fg:#b3b9be,fg+:#e8e8e8
+--color=hl:#8ccfb0,hl+:#8ccfb0,info:#8a8f94,prompt:#8ccfb0
+--color=pointer:#8ccfb0,marker:#8ccfb0,spinner:#67b0e8,header:#e5c76b
+--color=border:#3a4145,label:#e8e8e8,query:#e8e8e8,selected-bg:#3a4145

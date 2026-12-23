@@ -1,0 +1,5 @@
+# Caelestia Solarized — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#073642,bg+:#0d4250,fg:#93a1a1,fg+:#fdf6e3
+--color=hl:#268bd2,hl+:#268bd2,info:#74878c,prompt:#268bd2
+--color=pointer:#268bd2,marker:#93a51d,spinner:#4b9fda,header:#bd971d
+--color=border:#0d4250,label:#fdf6e3,query:#fdf6e3,selected-bg:#0d4250

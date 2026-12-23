@@ -1,0 +1,5 @@
+# Caelestia Dark — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#0a0f0f,bg+:#192120,fg:#a2adac,fg+:#dce8e6
+--color=hl:#9bd0cc,hl+:#9bd0cc,info:#6d7876,prompt:#9bd0cc
+--color=pointer:#9bd0cc,marker:#56e2c0,spinner:#76b6b3,header:#81fcce
+--color=border:#3f4a49,label:#dce8e6,query:#dce8e6,selected-bg:#27403e

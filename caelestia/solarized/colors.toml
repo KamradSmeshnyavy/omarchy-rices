@@ -1,0 +1,39 @@
+# Caelestia Solarized — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#268bd2"
+cursor = "#268bd2"
+selection = "#0d4250"
+selection_foreground = "#fdf6e3"
+selection_background = "#0d4250"
+muted = "#74878c"
+
+background = "#073642"
+dark_background = "#0a404e"
+darker_background = "#073642"
+lighter_background = "#0d4250"
+
+foreground = "#fdf6e3"
+dark_foreground = "#74878c"
+light_foreground = "#93a1a1"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#268bd2"
+hyprland_inactive_border = "#0d4250"
+
+red = "#dc322f"
+yellow = "#b58900"
+orange = "#bd971d"
+green = "#859900"
+cyan = "#2aa198"
+blue = "#268bd2"
+magenta = "#d33682"
+brown = "#6b6b2e"
+
+bright_red = "#cb4b16"
+bright_yellow = "#b58900"
+bright_green = "#859900"
+bright_cyan = "#2aa198"
+bright_blue = "#268bd2"
+bright_magenta = "#6c71c4"

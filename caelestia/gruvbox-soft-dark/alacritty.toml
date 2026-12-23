@@ -1,0 +1,44 @@
+# Caelestia Gruvbox Soft Dark — alacritty
+[colors.primary]
+background = "#18120e"
+foreground = "#ece0d9"
+
+[colors.cursor]
+text = "#4c2700"
+cursor = "#ffb878"
+
+[colors.vi_mode_cursor]
+text = "#18120e"
+cursor = "#b9ab66"
+
+[colors.search.matches]
+foreground = "#18120e"
+background = "#ffe0c6"
+
+[colors.search.focused_match]
+foreground = "#4c2700"
+background = "#ffb878"
+
+[colors.selection]
+text = "#ece0d9"
+background = "#5c412a"
+
+[colors.normal]
+black = "#353433"
+red = "#e17300"
+green = "#ffc071"
+yellow = "#ffe0c6"
+blue = "#b9ab66"
+magenta = "#ed9562"
+cyan = "#f4c16d"
+white = "#ebd4c1"
+
+[colors.bright]
+black = "#b29f91"
+red = "#ff8a20"
+green = "#ffd6a8"
+yellow = "#fff2e8"
+blue = "#d7be91"
+magenta = "#fcad7e"
+cyan = "#ffd497"
+white = "#ffffff"

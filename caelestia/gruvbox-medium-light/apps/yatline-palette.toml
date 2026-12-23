@@ -1,0 +1,12 @@
+# Caelestia Gruvbox Medium Light — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#6b5f10"
+magenta = "#687731"
+red = "#ba1a1a"
+yellow = "#8a6b00"
+green = "#797400"
+cyan = "#1d1c15"
+blue = "#827117"
+foreground = "#1d1c15"
+background = "#fef9ee"
+dark_background = "#f9f3e9"
+lighter_background = "#ede8dd"

@@ -1,0 +1,17 @@
+# Caelestia Everforest Soft — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#7fbbb3", bold]
+    inactiveBorderColor: ["#4d585d"]
+    searchingActiveBorderColor: ["#dbbc7f", bold]
+    optionsTextColor: ["#7fbbb3"]
+    selectedLineBgColor: ["#4d585d"]
+    inactiveViewSelectedLineBgColor: ["#414d54"]
+    cherryPickedCommitFgColor: ["#83c092"]
+    cherryPickedCommitBgColor: ["#4d585d"]
+    markedBaseCommitFgColor: ["#7fbbb3"]
+    markedBaseCommitBgColor: ["#4d585d"]
+    unstagedChangesColor: ["#eb9a9c"]
+    defaultFgColor: ["#d3c6aa"]
+  authorColors:
+    "*": "#d3c6aa"

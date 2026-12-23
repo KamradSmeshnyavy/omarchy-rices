@@ -1,0 +1,5 @@
+# Caelestia Tokyo Night — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#24283b,bg+:#3b4261,fg:#a9b1d6,fg+:#c0caf5
+--color=hl:#7aa2f7,hl+:#7aa2f7,info:#737a9d,prompt:#7aa2f7
+--color=pointer:#7aa2f7,marker:#9ece6a,spinner:#7aa2f7,header:#e0af68
+--color=border:#3b4261,label:#c0caf5,query:#c0caf5,selected-bg:#3b4261

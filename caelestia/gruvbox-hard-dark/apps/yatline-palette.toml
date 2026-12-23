@@ -1,0 +1,12 @@
+# Caelestia Gruvbox Hard Dark — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#85d2e7"
+magenta = "#80d7de"
+red = "#ffb4ab"
+yellow = "#75fcdd"
+green = "#40e1df"
+cyan = "#e0e3e4"
+blue = "#78b4c1"
+foreground = "#e0e3e4"
+background = "#101415"
+dark_background = "#181c1d"
+lighter_background = "#272b2c"

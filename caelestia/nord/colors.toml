@@ -1,0 +1,39 @@
+# Caelestia Nord — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#88c0d0"
+cursor = "#88c0d0"
+selection = "#4c566a"
+selection_foreground = "#eceff4"
+selection_background = "#4c566a"
+muted = "#8a95a8"
+
+background = "#3b4252"
+dark_background = "#424a5e"
+darker_background = "#3b4252"
+lighter_background = "#4c566a"
+
+foreground = "#eceff4"
+dark_foreground = "#8a95a8"
+light_foreground = "#d8dee9"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#88c0d0"
+hyprland_inactive_border = "#4c566a"
+
+red = "#bf616a"
+yellow = "#ebcb8b"
+orange = "#ebcb8b"
+green = "#a3be8c"
+cyan = "#88c0d0"
+blue = "#81a1c1"
+magenta = "#b48ead"
+brown = "#9c8d71"
+
+bright_red = "#bf616a"
+bright_yellow = "#ebcb8b"
+bright_green = "#a3be8c"
+bright_cyan = "#8fbcbb"
+bright_blue = "#81a1c1"
+bright_magenta = "#b48ead"

@@ -1,0 +1,17 @@
+# Caelestia Catppuccin Latte — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#3e7b9f", bold]
+    inactiveBorderColor: ["#c0c7ce"]
+    searchingActiveBorderColor: ["#7e61b0", bold]
+    optionsTextColor: ["#007f7a"]
+    selectedLineBgColor: ["#e7e8eb"]
+    inactiveViewSelectedLineBgColor: ["#f2f3f7"]
+    cherryPickedCommitFgColor: ["#2d799a"]
+    cherryPickedCommitBgColor: ["#e7e8eb"]
+    markedBaseCommitFgColor: ["#007f7a"]
+    markedBaseCommitBgColor: ["#e7e8eb"]
+    unstagedChangesColor: ["#ba1a1a"]
+    defaultFgColor: ["#191c1e"]
+  authorColors:
+    "*": "#191c1e"

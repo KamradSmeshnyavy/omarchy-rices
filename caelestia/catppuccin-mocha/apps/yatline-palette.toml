@@ -1,0 +1,12 @@
+# Caelestia Catppuccin Mocha — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#c2c1ff"
+magenta = "#9dceff"
+red = "#ffb4ab"
+yellow = "#ffdcf2"
+green = "#44def5"
+cyan = "#e5e1e7"
+blue = "#99aad8"
+foreground = "#e5e1e7"
+background = "#131317"
+dark_background = "#1c1b1f"
+lighter_background = "#2a292e"

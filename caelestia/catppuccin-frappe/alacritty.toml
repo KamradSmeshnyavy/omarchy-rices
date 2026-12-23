@@ -1,0 +1,44 @@
+# Caelestia Catppuccin Frappe — alacritty
+[colors.primary]
+background = "#131317"
+foreground = "#e4e1e7"
+
+[colors.cursor]
+text = "#1e2d60"
+cursor = "#b7c4ff"
+
+[colors.vi_mode_cursor]
+text = "#131317"
+cursor = "#92acd6"
+
+[colors.search.matches]
+foreground = "#131317"
+background = "#ffdcf2"
+
+[colors.search.focused_match]
+foreground = "#1e2d60"
+background = "#b7c4ff"
+
+[colors.selection]
+text = "#e4e1e7"
+background = "#41465c"
+
+[colors.normal]
+black = "#353434"
+red = "#9a7bff"
+green = "#44def5"
+yellow = "#ffdcf2"
+blue = "#92acd6"
+magenta = "#a9a2ed"
+cyan = "#9dceff"
+white = "#e8d3de"
+
+[colors.bright]
+black = "#ac9fa9"
+red = "#b299ff"
+green = "#89ecff"
+yellow = "#fff0f6"
+blue = "#b1c2db"
+magenta = "#c1b7f7"
+cyan = "#bae0ff"
+white = "#ffffff"

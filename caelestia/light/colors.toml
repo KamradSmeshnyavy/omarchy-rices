@@ -1,0 +1,39 @@
+# Caelestia Light — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "light"
+
+accent = "#1c6a66"
+cursor = "#1c6a66"
+selection = "#cce8e5"
+selection_foreground = "#2a3433"
+selection_background = "#cce8e5"
+muted = "#727d7c"
+
+background = "#f6faf9"
+dark_background = "#eef5f3"
+darker_background = "#eef5f3"
+lighter_background = "#e1eae8"
+
+foreground = "#2a3433"
+dark_foreground = "#727d7c"
+light_foreground = "#566160"
+bright_foreground = "#000000"
+
+hyprland_active_border = "#1c6a66"
+hyprland_inactive_border = "#a9b4b3"
+
+red = "#005bcc"
+yellow = "#427d3b"
+orange = "#427d3b"
+green = "#00907c"
+cyan = "#128f8d"
+blue = "#269a7a"
+magenta = "#0071a3"
+brown = "#93b590"
+
+bright_red = "#0071fa"
+bright_yellow = "#5d9954"
+bright_green = "#00b49c"
+bright_cyan = "#45b0ae"
+bright_blue = "#52be9c"
+bright_magenta = "#008cca"

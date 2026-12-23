@@ -1,0 +1,39 @@
+# Caelestia Tokyo Night — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#7aa2f7"
+cursor = "#7aa2f7"
+selection = "#3b4261"
+selection_foreground = "#c0caf5"
+selection_background = "#3b4261"
+muted = "#737a9d"
+
+background = "#24283b"
+dark_background = "#2b3048"
+darker_background = "#24283b"
+lighter_background = "#3b4261"
+
+foreground = "#c0caf5"
+dark_foreground = "#737a9d"
+light_foreground = "#a9b1d6"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#7aa2f7"
+hyprland_inactive_border = "#3b4261"
+
+red = "#f7768e"
+yellow = "#e0af68"
+orange = "#e0af68"
+green = "#9ece6a"
+cyan = "#7dcfff"
+blue = "#7aa2f7"
+magenta = "#bb9af7"
+brown = "#8b7254"
+
+bright_red = "#f7768e"
+bright_yellow = "#e0af68"
+bright_green = "#9ece6a"
+bright_cyan = "#7dcfff"
+bright_blue = "#7aa2f7"
+bright_magenta = "#bb9af7"

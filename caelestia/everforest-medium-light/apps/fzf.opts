@@ -1,0 +1,5 @@
+# Caelestia Everforest Medium Light — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#f3ead3,bg+:#eae4ca,fg:#5c676e,fg+:#5c6a72
+--color=hl:#3a94c5,hl+:#3a94c5,info:#7a8478,prompt:#3a94c5
+--color=pointer:#3a94c5,marker:#626f01,spinner:#2b6d91,header:#886200
+--color=border:#e0dcc7,label:#5c6a72,query:#5c6a72,selected-bg:#e0dcc7

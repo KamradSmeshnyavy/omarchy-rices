@@ -68,6 +68,9 @@ space)
   # Super+Space: у райса AngelOS — его «Пуск», иначе — меню Omarchy (как было)
   if grep -q '"rice": *"angelos"' "$HOME/.config/omarchy/style.json" 2>/dev/null; then
     ipc start
+  elif grep -q '"rice": *"caelestia"' "$HOME/.config/omarchy/style.json" 2>/dev/null &&
+    omarchy-shell caelestia menu >/dev/null 2>&1; then
+    : # у Caelestia меню Omarchy живёт в её лаунчере
   else
     omarchy-shell shell toggle omarchy.menu '{"menu":"root"}'
   fi

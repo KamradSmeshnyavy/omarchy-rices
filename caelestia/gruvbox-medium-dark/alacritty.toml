@@ -1,0 +1,44 @@
+# Caelestia Gruvbox Medium Dark — alacritty
+[colors.primary]
+background = "#101415"
+foreground = "#e0e3e4"
+
+[colors.cursor]
+text = "#00363d"
+cursor = "#81d3e0"
+
+[colors.vi_mode_cursor]
+text = "#101415"
+cursor = "#76b4bd"
+
+[colors.search.matches]
+foreground = "#101415"
+background = "#75fcdd"
+
+[colors.search.focused_match]
+foreground = "#00363d"
+background = "#81d3e0"
+
+[colors.selection]
+text = "#e0e3e4"
+background = "#2f4b50"
+
+[colors.normal]
+black = "#343434"
+red = "#8383ff"
+green = "#44e1d5"
+yellow = "#75fcdd"
+blue = "#76b4bd"
+magenta = "#7aaee9"
+cyan = "#80d8d8"
+white = "#ccdcd6"
+
+[colors.bright]
+black = "#9aa59f"
+red = "#a29eff"
+green = "#13f7ea"
+yellow = "#c9fff3"
+blue = "#a3c7ca"
+magenta = "#a2c0f7"
+cyan = "#87ecea"
+white = "#ffffff"

@@ -1,0 +1,17 @@
+# Caelestia Rosé Pine Dawn — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#897324", bold]
+    inactiveBorderColor: ["#cec6b3"]
+    searchingActiveBorderColor: ["#906900", bold]
+    optionsTextColor: ["#876f15"]
+    selectedLineBgColor: ["#eee7dd"]
+    inactiveViewSelectedLineBgColor: ["#faf3e8"]
+    cherryPickedCommitFgColor: ["#6f762b"]
+    cherryPickedCommitBgColor: ["#eee7dd"]
+    markedBaseCommitFgColor: ["#876f15"]
+    markedBaseCommitBgColor: ["#eee7dd"]
+    unstagedChangesColor: ["#ba1a1a"]
+    defaultFgColor: ["#1e1b15"]
+  authorColors:
+    "*": "#1e1b15"

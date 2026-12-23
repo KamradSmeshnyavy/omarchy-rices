@@ -1,0 +1,17 @@
+# Caelestia Gruvbox Medium Light — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#6b5f10", bold]
+    inactiveBorderColor: ["#ccc6b3"]
+    searchingActiveBorderColor: ["#8a6b00", bold]
+    optionsTextColor: ["#827117"]
+    selectedLineBgColor: ["#ede8dd"]
+    inactiveViewSelectedLineBgColor: ["#f9f3e9"]
+    cherryPickedCommitFgColor: ["#687731"]
+    cherryPickedCommitBgColor: ["#ede8dd"]
+    markedBaseCommitFgColor: ["#827117"]
+    markedBaseCommitBgColor: ["#ede8dd"]
+    unstagedChangesColor: ["#ba1a1a"]
+    defaultFgColor: ["#1d1c15"]
+  authorColors:
+    "*": "#1d1c15"

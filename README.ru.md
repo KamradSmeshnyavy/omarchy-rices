@@ -28,6 +28,7 @@
 | **Mono** ([облик KDE](mono/README.ru.md)) | Dark (профили Mono, Размытие, Кадр) | [agridyne/dotfiles-dt](https://github.com/agridyne/dotfiles-dt) (только облик, без лицензии) |
 | **Wired** ([стол из ASCII](wired/README.ru.md)) | Rosé Pine, Catppuccin Mocha, Dracula, Everforest, Nord, Tokyo Night, Tokyo Dracula | [erdajt/hyprdots](https://github.com/erdajt/hyprdots) (только облик, без лицензии; код и персонаж свои) |
 | **HEX** ([рабочее место оператора](hex/README.ru.md)) | Pastel, BlackArch, BlackArch Pastel, CRT, Amber, Mono, Matrix, Red Team, Blue Team, Netrunner, Synthwave, Ice, Paper + своя палитра | свой |
+| **Caelestia** | 29 её собственных схем, светлые и тёмные (Caelestia, Catppuccin, Rosé Pine, Gruvbox, Everforest, Nord, Tokyo Night, …) | [caelestia-dots](https://github.com/caelestia-dots/shell) через [omacale](https://github.com/AyushKr2003/omacale) (GPL-3.0) |
 
 Палитры и формы сделаны здесь заново, каждую тему генерирует `build.py` её райса поверх `nothing/build.py`.
 Оригинальных обоев райсов в репозитории **нет**: `install.sh` скачивает их из исходных репо, и они остаются на условиях

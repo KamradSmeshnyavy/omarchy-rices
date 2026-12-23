@@ -1,0 +1,17 @@
+# Caelestia Solarized — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#268bd2", bold]
+    inactiveBorderColor: ["#0d4250"]
+    searchingActiveBorderColor: ["#bd971d", bold]
+    optionsTextColor: ["#4b9fda"]
+    selectedLineBgColor: ["#0d4250"]
+    inactiveViewSelectedLineBgColor: ["#0a404e"]
+    cherryPickedCommitFgColor: ["#43aca4"]
+    cherryPickedCommitBgColor: ["#0d4250"]
+    markedBaseCommitFgColor: ["#4b9fda"]
+    markedBaseCommitBgColor: ["#0d4250"]
+    unstagedChangesColor: ["#e97a78"]
+    defaultFgColor: ["#fdf6e3"]
+  authorColors:
+    "*": "#fdf6e3"

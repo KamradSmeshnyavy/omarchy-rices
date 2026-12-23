@@ -1,0 +1,12 @@
+# Caelestia Catppuccin Latte — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#3e7b9f"
+magenta = "#2d799a"
+red = "#ba1a1a"
+yellow = "#7e61b0"
+green = "#007c92"
+cyan = "#191c1e"
+blue = "#007f7a"
+foreground = "#191c1e"
+background = "#f8f9fc"
+dark_background = "#f2f3f7"
+lighter_background = "#e7e8eb"

@@ -1,0 +1,17 @@
+# Caelestia Catppuccin Macchiato — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#bac3ff", bold]
+    inactiveBorderColor: ["#46464f"]
+    searchingActiveBorderColor: ["#ffdcf2", bold]
+    optionsTextColor: ["#94abd7"]
+    selectedLineBgColor: ["#2a2a2e"]
+    inactiveViewSelectedLineBgColor: ["#1b1b1f"]
+    cherryPickedCommitFgColor: ["#9dceff"]
+    cherryPickedCommitBgColor: ["#2a2a2e"]
+    markedBaseCommitFgColor: ["#94abd7"]
+    markedBaseCommitBgColor: ["#2a2a2e"]
+    unstagedChangesColor: ["#ffb4ab"]
+    defaultFgColor: ["#e4e1e7"]
+  authorColors:
+    "*": "#e4e1e7"

@@ -1,0 +1,5 @@
+# Caelestia Catppuccin Mocha — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#131317,bg+:#2a292e,fg:#c8c5d1,fg+:#e5e1e7
+--color=hl:#c2c1ff,hl+:#c2c1ff,info:#918f9a,prompt:#c2c1ff
+--color=pointer:#c2c1ff,marker:#44def5,spinner:#99aad8,header:#ffdcf2
+--color=border:#47464f,label:#e5e1e7,query:#e5e1e7,selected-bg:#45455c

@@ -1,0 +1,5 @@
+# Caelestia Catppuccin Macchiato — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#131317,bg+:#2a2a2e,fg:#c6c5d1,fg+:#e4e1e7
+--color=hl:#bac3ff,hl+:#bac3ff,info:#90909a,prompt:#bac3ff
+--color=pointer:#bac3ff,marker:#44def5,spinner:#94abd7,header:#ffdcf2
+--color=border:#46464f,label:#e4e1e7,query:#e4e1e7,selected-bg:#42455c

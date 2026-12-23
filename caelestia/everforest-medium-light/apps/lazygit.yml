@@ -1,0 +1,17 @@
+# Caelestia Everforest Medium Light — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#3a94c5", bold]
+    inactiveBorderColor: ["#e0dcc7"]
+    searchingActiveBorderColor: ["#886200", bold]
+    optionsTextColor: ["#2b6d91"]
+    selectedLineBgColor: ["#eae4ca"]
+    inactiveViewSelectedLineBgColor: ["#fdf6e3"]
+    cherryPickedCommitFgColor: ["#257456"]
+    cherryPickedCommitBgColor: ["#eae4ca"]
+    markedBaseCommitFgColor: ["#2b6d91"]
+    markedBaseCommitBgColor: ["#eae4ca"]
+    unstagedChangesColor: ["#b63e3c"]
+    defaultFgColor: ["#5c6a72"]
+  authorColors:
+    "*": "#5c6a72"

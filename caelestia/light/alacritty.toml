@@ -1,0 +1,44 @@
+# Caelestia Light — alacritty
+[colors.primary]
+background = "#f6faf9"
+foreground = "#2a3433"
+
+[colors.cursor]
+text = "#e1fffc"
+cursor = "#1c6a66"
+
+[colors.vi_mode_cursor]
+text = "#f6faf9"
+cursor = "#208066"
+
+[colors.search.matches]
+foreground = "#f6faf9"
+background = "#427d3b"
+
+[colors.search.focused_match]
+foreground = "#e1fffc"
+background = "#1c6a66"
+
+[colors.selection]
+text = "#2a3433"
+background = "#cce8e5"
+
+[colors.normal]
+black = "#9a9b99"
+red = "#005bcc"
+green = "#00907c"
+yellow = "#427d3b"
+blue = "#269a7a"
+magenta = "#0071a3"
+cyan = "#128f8d"
+white = "#1f2324"
+
+[colors.bright]
+black = "#0f0f0f"
+red = "#0071fa"
+green = "#00b49c"
+yellow = "#5d9954"
+blue = "#52be9c"
+magenta = "#008cca"
+cyan = "#45b0ae"
+white = "#25292a"

@@ -1,0 +1,5 @@
+# Caelestia Rosé Pine Main — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#141317,bg+:#2b292e,fg:#c9c4d0,fg+:#e5e1e7
+--color=hl:#c9bfff,hl+:#c9bfff,info:#938f9a,prompt:#c9bfff
+--color=pointer:#c9bfff,marker:#ffbac2,spinner:#9da8d8,header:#ffdcf2
+--color=border:#48454f,label:#e5e1e7,query:#e5e1e7,selected-bg:#48445b

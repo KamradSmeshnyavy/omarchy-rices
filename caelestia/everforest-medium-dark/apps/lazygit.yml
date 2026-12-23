@@ -1,0 +1,17 @@
+# Caelestia Everforest Medium Dark — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#7fbbb3", bold]
+    inactiveBorderColor: ["#475258"]
+    searchingActiveBorderColor: ["#dbbc7f", bold]
+    optionsTextColor: ["#7fbbb3"]
+    selectedLineBgColor: ["#475258"]
+    inactiveViewSelectedLineBgColor: ["#3b474e"]
+    cherryPickedCommitFgColor: ["#83c092"]
+    cherryPickedCommitBgColor: ["#475258"]
+    markedBaseCommitFgColor: ["#7fbbb3"]
+    markedBaseCommitBgColor: ["#475258"]
+    unstagedChangesColor: ["#ea9496"]
+    defaultFgColor: ["#d3c6aa"]
+  authorColors:
+    "*": "#d3c6aa"

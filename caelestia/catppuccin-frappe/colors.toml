@@ -1,0 +1,39 @@
+# Caelestia Catppuccin Frappe — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#b7c4ff"
+cursor = "#b7c4ff"
+selection = "#41465c"
+selection_foreground = "#e4e1e7"
+selection_background = "#41465c"
+muted = "#8f909a"
+
+background = "#131317"
+dark_background = "#1b1b1f"
+darker_background = "#131317"
+lighter_background = "#292a2e"
+
+foreground = "#e4e1e7"
+dark_foreground = "#8f909a"
+light_foreground = "#c6c5d1"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#b7c4ff"
+hyprland_inactive_border = "#45464f"
+
+red = "#9a7bff"
+yellow = "#ffdcf2"
+orange = "#ffdcf2"
+green = "#44def5"
+cyan = "#9dceff"
+blue = "#92acd6"
+magenta = "#a9a2ed"
+brown = "#95828f"
+
+bright_red = "#b299ff"
+bright_yellow = "#fff0f6"
+bright_green = "#89ecff"
+bright_cyan = "#bae0ff"
+bright_blue = "#b1c2db"
+bright_magenta = "#c1b7f7"

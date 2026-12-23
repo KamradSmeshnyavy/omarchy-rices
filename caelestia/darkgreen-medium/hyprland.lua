@@ -1,0 +1,8 @@
+-- Caelestia Dark Green Medium: рамки и тень окон как в caelestia-dots (hypr/variables.lua). Отступы и скругление — пресет Customizer.
+local active = "rgba(24bd5ce6)"
+local inactive = "rgba(c9c9c911)"
+hl.config({
+	general = { col = { active_border = active, inactive_border = inactive } },
+	group = { col = { border_active = active, border_inactive = inactive } },
+	decoration = { shadow = { enabled = true, range = 15, render_power = 4, color = "rgba(24bd5c10)" } },
+})

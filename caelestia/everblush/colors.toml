@@ -1,0 +1,39 @@
+# Caelestia Everblush — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#8ccfb0"
+cursor = "#8ccfb0"
+selection = "#3a4145"
+selection_foreground = "#e8e8e8"
+selection_background = "#3a4145"
+muted = "#8a8f94"
+
+background = "#232a2d"
+dark_background = "#2a3235"
+darker_background = "#232a2d"
+lighter_background = "#3a4145"
+
+foreground = "#e8e8e8"
+dark_foreground = "#8a8f94"
+light_foreground = "#b3b9be"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#8ccfb0"
+hyprland_inactive_border = "#3a4145"
+
+red = "#e57474"
+yellow = "#e5c76b"
+orange = "#e5c76b"
+green = "#8ccfb0"
+cyan = "#6cbfbf"
+blue = "#67b0e8"
+magenta = "#c47fd5"
+brown = "#8e804f"
+
+bright_red = "#e57474"
+bright_yellow = "#e5c76b"
+bright_green = "#8ccfb0"
+bright_cyan = "#6cbfbf"
+bright_blue = "#67b0e8"
+bright_magenta = "#c47fd5"

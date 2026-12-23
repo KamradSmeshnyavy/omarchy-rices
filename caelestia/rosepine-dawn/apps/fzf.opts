@@ -1,0 +1,5 @@
+# Caelestia Rosé Pine Dawn — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#fff8f0,bg+:#eee7dd,fg:#4c4638,fg+:#1e1b15
+--color=hl:#897324,hl+:#897324,info:#7b7464,prompt:#897324
+--color=pointer:#897324,marker:#7f7200,spinner:#876f15,header:#906900
+--color=border:#cec6b3,label:#1e1b15,query:#1e1b15,selected-bg:#f1e2b6

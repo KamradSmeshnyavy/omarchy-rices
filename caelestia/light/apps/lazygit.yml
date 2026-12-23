@@ -1,0 +1,17 @@
+# Caelestia Light — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#1c6a66", bold]
+    inactiveBorderColor: ["#a9b4b3"]
+    searchingActiveBorderColor: ["#427d3b", bold]
+    optionsTextColor: ["#208066"]
+    selectedLineBgColor: ["#e1eae8"]
+    inactiveViewSelectedLineBgColor: ["#eef5f3"]
+    cherryPickedCommitFgColor: ["#107e7d"]
+    cherryPickedCommitBgColor: ["#e1eae8"]
+    markedBaseCommitFgColor: ["#208066"]
+    markedBaseCommitBgColor: ["#e1eae8"]
+    unstagedChangesColor: ["#a83836"]
+    defaultFgColor: ["#2a3433"]
+  authorColors:
+    "*": "#2a3433"

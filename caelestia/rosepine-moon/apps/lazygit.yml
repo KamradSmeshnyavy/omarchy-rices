@@ -1,0 +1,17 @@
+# Caelestia Rosé Pine Moon — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#c6bfff", bold]
+    inactiveBorderColor: ["#47454f"]
+    searchingActiveBorderColor: ["#ffdcf2", bold]
+    optionsTextColor: ["#9ca9d8"]
+    selectedLineBgColor: ["#2a292e"]
+    inactiveViewSelectedLineBgColor: ["#1c1b1f"]
+    cherryPickedCommitFgColor: ["#9dceff"]
+    cherryPickedCommitBgColor: ["#2a292e"]
+    markedBaseCommitFgColor: ["#9ca9d8"]
+    markedBaseCommitBgColor: ["#2a292e"]
+    unstagedChangesColor: ["#ffb4ab"]
+    defaultFgColor: ["#e5e1e7"]
+  authorColors:
+    "*": "#e5e1e7"

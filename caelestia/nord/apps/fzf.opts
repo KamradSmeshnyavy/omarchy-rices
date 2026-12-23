@@ -1,0 +1,5 @@
+# Caelestia Nord — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#3b4252,bg+:#4c566a,fg:#d8dee9,fg+:#eceff4
+--color=hl:#88c0d0,hl+:#88c0d0,info:#8a95a8,prompt:#88c0d0
+--color=pointer:#88c0d0,marker:#a3be8c,spinner:#97b1cb,header:#ebcb8b
+--color=border:#4c566a,label:#eceff4,query:#eceff4,selected-bg:#4c566a

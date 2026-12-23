@@ -1,0 +1,5 @@
+# Caelestia Gruvbox Hard Dark — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#101415,bg+:#272b2c,fg:#bec8cc,fg+:#e0e3e4
+--color=hl:#85d2e7,hl+:#85d2e7,info:#889296,prompt:#85d2e7
+--color=pointer:#85d2e7,marker:#40e1df,spinner:#78b4c1,header:#75fcdd
+--color=border:#3f484b,label:#e0e3e4,query:#e0e3e4,selected-bg:#304b52

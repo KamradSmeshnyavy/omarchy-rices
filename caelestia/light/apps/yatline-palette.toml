@@ -1,0 +1,12 @@
+# Caelestia Light — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#1c6a66"
+magenta = "#107e7d"
+red = "#a83836"
+yellow = "#427d3b"
+green = "#007f6e"
+cyan = "#2a3433"
+blue = "#208066"
+foreground = "#2a3433"
+background = "#f6faf9"
+dark_background = "#eef5f3"
+lighter_background = "#e1eae8"

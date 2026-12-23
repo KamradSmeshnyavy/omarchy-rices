@@ -1,0 +1,5 @@
+# Caelestia Catppuccin Frappe — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#131317,bg+:#292a2e,fg:#c6c5d1,fg+:#e4e1e7
+--color=hl:#b7c4ff,hl+:#b7c4ff,info:#8f909a,prompt:#b7c4ff
+--color=pointer:#b7c4ff,marker:#44def5,spinner:#92acd6,header:#ffdcf2
+--color=border:#45464f,label:#e4e1e7,query:#e4e1e7,selected-bg:#41465c

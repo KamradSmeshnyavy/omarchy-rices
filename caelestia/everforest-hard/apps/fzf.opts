@@ -1,0 +1,5 @@
+# Caelestia Everforest Hard — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#252b2e,bg+:#343e43,fg:#9da9a0,fg+:#d3c6aa
+--color=hl:#7fbbb3,hl+:#7fbbb3,info:#859289,prompt:#7fbbb3
+--color=pointer:#7fbbb3,marker:#a7c080,spinner:#7fbbb3,header:#dbbc7f
+--color=border:#414b50,label:#d3c6aa,query:#d3c6aa,selected-bg:#414b50

@@ -1,0 +1,5 @@
+# Caelestia Dark Green Medium — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#1e1e24,bg+:#1b1d22,fg:#c9c9c9,fg+:#f5f5f6
+--color=hl:#24bd5c,hl+:#24bd5c,info:#979797,prompt:#24bd5c
+--color=pointer:#24bd5c,marker:#43ff88,spinner:#78c19f,header:#7cfcab
+--color=border:#1e1e25,label:#f5f5f6,query:#f5f5f6,selected-bg:#232c29

@@ -1,0 +1,17 @@
+# Caelestia Oldworld — lazygit
+gui:
+  theme:
+    activeBorderColor: ["#aac7ff", bold]
+    inactiveBorderColor: ["#43474f"]
+    searchingActiveBorderColor: ["#ffdcf2", bold]
+    optionsTextColor: ["#8badd4"]
+    selectedLineBgColor: ["#292a2e"]
+    inactiveViewSelectedLineBgColor: ["#1a1b1f"]
+    cherryPickedCommitFgColor: ["#95d0fb"]
+    cherryPickedCommitBgColor: ["#292a2e"]
+    markedBaseCommitFgColor: ["#8badd4"]
+    markedBaseCommitBgColor: ["#292a2e"]
+    unstagedChangesColor: ["#ffb4ab"]
+    defaultFgColor: ["#e3e2e7"]
+  authorColors:
+    "*": "#e3e2e7"

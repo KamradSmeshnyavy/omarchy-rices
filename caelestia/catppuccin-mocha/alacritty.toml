@@ -1,0 +1,44 @@
+# Caelestia Catppuccin Mocha — alacritty
+[colors.primary]
+background = "#131317"
+foreground = "#e5e1e7"
+
+[colors.cursor]
+text = "#2a2a60"
+cursor = "#c2c1ff"
+
+[colors.vi_mode_cursor]
+text = "#131317"
+cursor = "#99aad8"
+
+[colors.search.matches]
+foreground = "#131317"
+background = "#ffdcf2"
+
+[colors.search.focused_match]
+foreground = "#2a2a60"
+background = "#c2c1ff"
+
+[colors.selection]
+text = "#e5e1e7"
+background = "#45455c"
+
+[colors.normal]
+black = "#353434"
+red = "#ac73ff"
+green = "#44def5"
+yellow = "#ffdcf2"
+blue = "#99aad8"
+magenta = "#b49fea"
+cyan = "#9dceff"
+white = "#e8d3de"
+
+[colors.bright]
+black = "#ac9fa9"
+red = "#c093ff"
+green = "#89ecff"
+yellow = "#fff0f6"
+blue = "#b5c1dd"
+magenta = "#c9b5f4"
+cyan = "#bae0ff"
+white = "#ffffff"

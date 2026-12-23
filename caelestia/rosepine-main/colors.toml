@@ -1,0 +1,39 @@
+# Caelestia Rosé Pine Main — omarchy-themes/rices/caelestia (схема caelestia-dots/lib, GPL-3.0).
+# Слоты совпадают с ролями: green = строки, blue = функции, red = ошибки и т.д.
+mode = "dark"
+
+accent = "#c9bfff"
+cursor = "#c9bfff"
+selection = "#48445b"
+selection_foreground = "#e5e1e7"
+selection_background = "#48445b"
+muted = "#938f9a"
+
+background = "#141317"
+dark_background = "#1c1b1f"
+darker_background = "#141317"
+lighter_background = "#2b292e"
+
+foreground = "#e5e1e7"
+dark_foreground = "#938f9a"
+light_foreground = "#c9c4d0"
+bright_foreground = "#ffffff"
+
+hyprland_active_border = "#c9bfff"
+hyprland_inactive_border = "#48454f"
+
+red = "#b96cff"
+yellow = "#ffdcf2"
+orange = "#ffdcf2"
+green = "#ffbac2"
+cyan = "#9dceff"
+blue = "#9da8d8"
+magenta = "#bb9de8"
+brown = "#95828f"
+
+bright_red = "#cb8fff"
+bright_yellow = "#fff0f6"
+bright_green = "#ffd2d5"
+bright_cyan = "#bae0ff"
+bright_blue = "#b7c0dd"
+bright_magenta = "#cfb3f2"

@@ -1,0 +1,12 @@
+# Caelestia Dracula — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#bd93f9"
+magenta = "#8be9fd"
+red = "#ff7a7a"
+yellow = "#f1fa8c"
+green = "#50fa7b"
+cyan = "#f8f8f2"
+blue = "#bd93f9"
+foreground = "#f8f8f2"
+background = "#343746"
+dark_background = "#3c3f4e"
+lighter_background = "#4d4f66"

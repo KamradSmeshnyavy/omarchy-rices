@@ -25,7 +25,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 themes="$HOME/.config/omarchy/themes"
 bin="$HOME/.local/bin"
-rices=(vitreus unit3 space crt modern quest room handheld fantasy angelos mono wired hex yami bruteon cozytile rumda surface nothing)
+rices=(vitreus unit3 space crt modern quest room handheld fantasy angelos mono wired hex caelestia yami bruteon cozytile rumda surface nothing)
 
 list() {
   [[ -f $here/dot-matrix/colors.toml ]] && printf 'dot-matrix\t%s\n' "$here/dot-matrix"
@@ -97,5 +97,8 @@ link "$here/angelos/shell" "$HOME/.local/share/omarchy-angelos/shell"
 link "$here/bruteon/scripts/omarchy-bruteon" "$bin/omarchy-bruteon"
 mkdir -p "$HOME/.local/share/omarchy-bruteon"
 link "$here/bruteon/shell" "$HOME/.local/share/omarchy-bruteon/shell"
+mkdir -p "$HOME/.local/share/omarchy-caelestia" "$HOME/.local/share/fonts"
+link "$here/caelestia/shell" "$HOME/.local/share/omarchy-caelestia/shell"
+link "$here/caelestia/shell/assets/fonts" "$HOME/.local/share/fonts/caelestia"
 echo "Done: $n themes in $themes, omarchy-rice-dynamic, omarchy-rice-accent, omarchy-space-world, omarchy-crt-filter and omarchy-crt-shader in $bin."
 case ":$PATH:" in *":$bin:"*) ;; *) echo "• add $bin to PATH" >&2 ;; esac

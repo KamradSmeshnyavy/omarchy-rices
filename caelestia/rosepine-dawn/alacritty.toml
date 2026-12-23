@@ -1,0 +1,44 @@
+# Caelestia Rosé Pine Dawn — alacritty
+[colors.primary]
+background = "#fff8f0"
+foreground = "#1e1b15"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#897324"
+
+[colors.vi_mode_cursor]
+text = "#fff8f0"
+cursor = "#876f15"
+
+[colors.search.matches]
+foreground = "#fff8f0"
+background = "#906900"
+
+[colors.search.focused_match]
+foreground = "#ffffff"
+background = "#897324"
+
+[colors.selection]
+text = "#1e1b15"
+background = "#f1e2b6"
+
+[colors.normal]
+black = "#9e9a95"
+red = "#835800"
+green = "#908100"
+yellow = "#906900"
+blue = "#a38618"
+magenta = "#945e00"
+cyan = "#7d8631"
+white = "#27211d"
+
+[colors.bright]
+black = "#100f0e"
+red = "#a26e00"
+green = "#b3a11d"
+yellow = "#b08416"
+blue = "#c8a93b"
+magenta = "#b77600"
+cyan = "#9da74e"
+white = "#2e2723"

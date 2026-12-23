@@ -1,0 +1,44 @@
+# Caelestia Shado — alacritty
+[colors.primary]
+background = "#131317"
+foreground = "#e5e1e7"
+
+[colors.cursor]
+text = "#282b60"
+cursor = "#bfc1ff"
+
+[colors.vi_mode_cursor]
+text = "#131317"
+cursor = "#97aad7"
+
+[colors.search.matches]
+foreground = "#131317"
+background = "#ffdcf2"
+
+[colors.search.focused_match]
+foreground = "#282b60"
+background = "#bfc1ff"
+
+[colors.selection]
+text = "#e5e1e7"
+background = "#44455c"
+
+[colors.normal]
+black = "#353434"
+red = "#a875ff"
+green = "#44def5"
+yellow = "#ffdcf2"
+blue = "#97aad7"
+magenta = "#b29feb"
+cyan = "#9dceff"
+white = "#e8d3de"
+
+[colors.bright]
+black = "#ac9fa9"
+red = "#bd95ff"
+green = "#89ecff"
+yellow = "#fff0f6"
+blue = "#b4c1dc"
+magenta = "#c8b5f5"
+cyan = "#bae0ff"
+white = "#ffffff"

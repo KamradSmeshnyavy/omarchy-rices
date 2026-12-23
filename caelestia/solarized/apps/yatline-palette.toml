@@ -1,0 +1,12 @@
+# Caelestia Solarized — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#268bd2"
+magenta = "#43aca4"
+red = "#e97a78"
+yellow = "#bd971d"
+green = "#93a51d"
+cyan = "#fdf6e3"
+blue = "#4b9fda"
+foreground = "#fdf6e3"
+background = "#073642"
+dark_background = "#0a404e"
+lighter_background = "#0d4250"

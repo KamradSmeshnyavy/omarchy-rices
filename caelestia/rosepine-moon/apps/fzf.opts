@@ -1,0 +1,5 @@
+# Caelestia Rosé Pine Moon — fzf: совпадения в сигнальном цвете, выбранная строка — приподнятый фон
+--color=bg:#141317,bg+:#2a292e,fg:#c9c5d0,fg+:#e5e1e7
+--color=hl:#c6bfff,hl+:#c6bfff,info:#928f9a,prompt:#c6bfff
+--color=pointer:#c6bfff,marker:#ffbac2,spinner:#9ca9d8,header:#ffdcf2
+--color=border:#47454f,label:#e5e1e7,query:#e5e1e7,selected-bg:#47445c

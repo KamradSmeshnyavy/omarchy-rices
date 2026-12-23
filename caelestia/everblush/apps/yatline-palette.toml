@@ -1,0 +1,12 @@
+# Caelestia Everblush — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#8ccfb0"
+magenta = "#6cbfbf"
+red = "#e57474"
+yellow = "#e5c76b"
+green = "#8ccfb0"
+cyan = "#e8e8e8"
+blue = "#67b0e8"
+foreground = "#e8e8e8"
+background = "#232a2d"
+dark_background = "#2a3235"
+lighter_background = "#3a4145"

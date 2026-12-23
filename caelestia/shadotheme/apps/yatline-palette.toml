@@ -1,0 +1,12 @@
+# Caelestia Shado — палитра yatline (scripts/omarchy-yatline-theme)
+accent = "#bfc1ff"
+magenta = "#9dceff"
+red = "#ffb4ab"
+yellow = "#ffdcf2"
+green = "#44def5"
+cyan = "#e5e1e7"
+blue = "#97aad7"
+foreground = "#e5e1e7"
+background = "#131317"
+dark_background = "#1b1b1f"
+lighter_background = "#2a292e"
