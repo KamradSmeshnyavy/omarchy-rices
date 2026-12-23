@@ -120,6 +120,23 @@ QtObject {
       }
     }
   }
+  readonly property bool themesLoading: themeProc.running
+  readonly property string themeCache: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/omarchy-caelestia/themes.tsv"
+  property FileView themeCacheFile: FileView {
+    path: root.themeCache
+    printErrors: false
+    onLoaded: if (!root.themes.length) root.readThemes(text())
+  }
+  function readThemes(text) {
+    const out = []
+    for (const line of text.split("\n")) {
+      if (line.startsWith("current:")) continue
+      const [name, lbl, preview] = line.split("\t")
+      if (name) out.push({ key: name, thumb: preview || "", label: lbl || name })
+    }
+    if (JSON.stringify(out) !== JSON.stringify(root.themes)) root.themes = out
+  }
+
   property Process themeProc: Process {
     command: ["bash", root.script, "themes"]
     onExited: root.reloadDone()
@@ -128,10 +145,8 @@ QtObject {
         const out = []
         for (const line of text.split("\n")) {
           if (line.startsWith("current:")) { root.currentTheme = line.slice(8); continue }
-          const [name, lbl, preview] = line.split("\t")
-          if (name) out.push({ key: name, thumb: preview || "", label: lbl || name })
         }
-        if (JSON.stringify(out) !== JSON.stringify(root.themes)) root.themes = out
+        if (text.indexOf("\t") > 0) root.readThemes(text)
       }
     }
   }

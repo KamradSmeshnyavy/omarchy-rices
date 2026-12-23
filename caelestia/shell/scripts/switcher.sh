@@ -52,6 +52,21 @@ preview_for() {
 themes() {
   local dir name preview seen=" "
   echo "current:$(cat "$state/theme.name" 2>/dev/null)"
+  # список самой Omarchy: с кэшем и готовыми миниатюрами — обход 350 тем занимал 2,4 с и грузил обои целиком
+  if grep -q -- --print-rows "$(command -v omarchy-theme-switcher)" 2>/dev/null; then
+    local rows image thumb words label
+    rows=$(omarchy-theme-switcher --print-rows 2>/dev/null)
+    if [[ $rows == *$'\t'* ]]; then
+      while IFS=$'\t' read -r image thumb _; do
+        name=${image##*/}; name=${name%.*}
+        IFS=- read -ra words <<<"$name"
+        label="${words[*]^}"
+        [[ -s $thumb ]] || thumb=$image
+        printf '%s\t%s\t%s\n' "$name" "$label" "$thumb"
+      done <<<"$rows"
+      return
+    fi
+  fi
   for dir in "$HOME/.config/omarchy/themes"/* "$omarchy/themes"/*; do
     [[ -d $dir ]] || continue
     name=${dir##*/}
@@ -87,7 +102,13 @@ menu_off() {
 
 case "${1:-}" in
   walls) walls ;;
-  themes) themes ;;
+  themes)
+    # прошлый список — для мгновенного открытия (services/Wallpapers.qml: themeCache)
+    out="${XDG_CACHE_HOME:-$HOME/.cache}/omarchy-caelestia"
+    mkdir -p "$out"
+    themes | tee "$out/themes.$$"
+    if [[ $(wc -l <"$out/themes.$$") -gt 1 ]]; then mv -f "$out/themes.$$" "$out/themes.tsv"; else rm -f "$out/themes.$$"; fi
+    ;;
   menu) [[ ${2:-} == off ]] && menu_off || exit 2 ;;
   *) sed -n '9,13p' "$0"; exit 2 ;;
 esac

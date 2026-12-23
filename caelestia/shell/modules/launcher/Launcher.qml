@@ -589,7 +589,7 @@ Item {
       Column {
         anchors.verticalCenter: parent.verticalCenter
         MText {
-          text: root.animState === "wallpapers" ? Tr.t("No wallpapers found") : root.animState === "themes" ? Tr.t("No themes found")
+          text: root.animState === "wallpapers" ? Tr.t("No wallpapers found") : root.animState === "themes" ? (Wallpapers.themesLoading && !Wallpapers.themes.length ? Tr.t("Loading...") : Tr.t("No themes found"))
             : root.menuMode && !MenuService.available ? Tr.t("Omarchy menu unavailable")
             : root.menuMode && !MenuService.ready ? Tr.t("Reading the Omarchy menu…")
             : root.clipShown && !ClipboardService.available ? Tr.t("Omarchy clipboard unavailable")
@@ -603,7 +603,7 @@ Item {
             : root.clipShown && !ClipboardService.available ? Tr.t("Omarchy's clipboard engine was not found in ") + ClipboardService.omarchyPath
             : emptyState.clipEmpty && !ClipboardService.recording ? Tr.t("Enable the omarchy.clipboard plugin to record history")
             : emptyState.clipEmpty ? Tr.t("Copy something and it shows up here")
-            : Tr.t("Try searching for something else")
+            : root.animState === "themes" && Wallpapers.themesLoading && !Wallpapers.themes.length ? Tr.t("Omarchy is refreshing its list of themes") : Tr.t("Try searching for something else")
           color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.medium
         }
       }
@@ -763,6 +763,10 @@ Item {
         if (e.key === Qt.Key_Escape) { root.dismissed(); e.accepted = true }
         else if (e.key === Qt.Key_Down || (e.key === Qt.Key_Tab && !(e.modifiers & Qt.ShiftModifier))
                  || (root.cfg.vimKeybinds && (e.modifiers & Qt.ControlModifier) && (e.key === Qt.Key_J || e.key === Qt.Key_N))) { root.stepList(1); e.accepted = true }
+        else if ((root.mode === "wallpapers" || root.mode === "themes") && (e.key === Qt.Key_Left || e.key === Qt.Key_Right)) {
+          root.stepList(e.key === Qt.Key_Right ? 1 : -1)
+          e.accepted = true
+        }
         else if (e.key === Qt.Key_Up || e.key === Qt.Key_Backtab
                  || (root.cfg.vimKeybinds && (e.modifiers & Qt.ControlModifier) && (e.key === Qt.Key_K || e.key === Qt.Key_P))) { root.stepList(-1); e.accepted = true }
         // Omarchy's menu keys: Backspace and Left climb back out of a submenu

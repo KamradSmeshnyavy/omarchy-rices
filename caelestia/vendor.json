@@ -742,6 +742,48 @@
    "why": "блокировка: волны шагают общим таймером 20 раз в секунду — на 120 Гц они занимали видеокарту на 70 %",
    "find": "(?=  implicitHeight: layout\\.implicitHeight \\+ Tk\\.padding\\.large \\* 2)",
    "with": "  property real wavePhase: 0\n  Timer {\n    interval: 50\n    repeat: true\n    running: root.onScreen && !root.controlsShown\n    onTriggered: root.wavePhase = (root.wavePhase + interval / 2000) % 1\n  }\n\n"
+  },
+  {
+   "file": "scripts/switcher.sh",
+   "why": "темы: быстрый список Omarchy с миниатюрами",
+   "find": "(  local dir name preview seen=\" \"\\n  echo \"current:[^\\n]*\\n)(?=  for dir in \"\\$HOME)",
+   "with": "@1  # список самой Omarchy: с кэшем и готовыми миниатюрами — обход 350 тем занимал 2,4 с и грузил обои целиком\n  if grep -q -- --print-rows \"$(command -v omarchy-theme-switcher)\" 2>/dev/null; then\n    local rows image thumb words label\n    rows=$(omarchy-theme-switcher --print-rows 2>/dev/null)\n    if [[ $rows == *$'\\t'* ]]; then\n      while IFS=$'\\t' read -r image thumb _; do\n        name=${image##*/}; name=${name%.*}\n        IFS=- read -ra words <<<\"$name\"\n        label=\"${words[*]^}\"\n        [[ -s $thumb ]] || thumb=$image\n        printf '%s\\t%s\\t%s\\n' \"$name\" \"$label\" \"$thumb\"\n      done <<<\"$rows\"\n      return\n    fi\n  fi\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "карусель лежит горизонтально — листается и стрелками влево / вправо",
+   "find": "(?=        else if \\(e\\.key === Qt\\.Key_Up \\|\\| e\\.key === Qt\\.Key_Backtab\\n)",
+   "with": "        else if ((root.mode === \"wallpapers\" || root.mode === \"themes\") && (e.key === Qt.Key_Left || e.key === Qt.Key_Right)) {\n          root.stepList(e.key === Qt.Key_Right ? 1 : -1)\n          e.accepted = true\n        }\n"
+  },
+  {
+   "file": "services/Wallpapers.qml",
+   "why": "темы: пока Omarchy пересобирает свой список (после новых картинок — до 20 с), показываем прошлый",
+   "find": "  property Process themeProc: Process \\{",
+   "with": "  readonly property bool themesLoading: themeProc.running\n  readonly property string themeCache: (Quickshell.env(\"XDG_CACHE_HOME\") || Quickshell.env(\"HOME\") + \"/.cache\") + \"/omarchy-caelestia/themes.tsv\"\n  property FileView themeCacheFile: FileView {\n    path: root.themeCache\n    printErrors: false\n    onLoaded: if (!root.themes.length) root.readThemes(text())\n  }\n  function readThemes(text) {\n    const out = []\n    for (const line of text.split(\"\\n\")) {\n      if (line.startsWith(\"current:\")) continue\n      const [name, lbl, preview] = line.split(\"\\t\")\n      if (name) out.push({ key: name, thumb: preview || \"\", label: lbl || name })\n    }\n    if (JSON.stringify(out) !== JSON.stringify(root.themes)) root.themes = out\n  }\n\n  property Process themeProc: Process {"
+  },
+  {
+   "file": "services/Wallpapers.qml",
+   "why": "темы: пока Omarchy пересобирает свой список (после новых картинок — до 20 с), показываем прошлый",
+   "find": "(?<=if \\(line\\.startsWith\\(\"current:\"\\)\\) \\{ root\\.currentTheme = line\\.slice\\(8\\); continue \\}\\n)          const \\[name, lbl, preview\\][^\\n]*\\n[^\\n]*\\n        \\}\\n        if \\(JSON[^\\n]*themes = out\\n",
+   "with": "        }\n        if (text.indexOf(\"\\t\") > 0) root.readThemes(text)\n"
+  },
+  {
+   "file": "scripts/switcher.sh",
+   "why": "темы: пока Omarchy пересобирает свой список (после новых картинок — до 20 с), показываем прошлый",
+   "find": "  themes\\) themes ;;",
+   "with": "  themes)\n    # прошлый список — для мгновенного открытия (services/Wallpapers.qml: themeCache)\n    out=\"${XDG_CACHE_HOME:-$HOME/.cache}/omarchy-caelestia\"\n    mkdir -p \"$out\"\n    themes | tee \"$out/themes.$$\"\n    if [[ $(wc -l <\"$out/themes.$$\") -gt 1 ]]; then mv -f \"$out/themes.$$\" \"$out/themes.tsv\"; else rm -f \"$out/themes.$$\"; fi\n    ;;"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "темы: список ещё читается",
+   "find": "root\\.animState === \"themes\" \\? \"No themes found\"",
+   "with": "root.animState === \"themes\" ? (Wallpapers.themesLoading && !Wallpapers.themes.length ? \"Loading...\" : \"No themes found\")"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "темы: список ещё читается",
+   "find": "(?=: \"Try searching for something else\"\\n)",
+   "with": ": root.animState === \"themes\" && Wallpapers.themesLoading && !Wallpapers.themes.length ? \"Omarchy is refreshing its list of themes\" "
   }
  ],
  "i18n": {

@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(HERE, "..", "nothing"))
 import build as nb  # noqa: E402
 import originals  # noqa: E402
+import preview  # noqa: E402
 from palettes import contrast  # noqa: E402
 
 REPO, BRANCH = "caelestia-dots/lib", "main"
@@ -140,6 +141,7 @@ def make(name, title, mode, c, out):
     w("hyprland.lua", hypr_lua(c, title))
     roles = {k: v for k, v in c.items() if not re.match(r"term\d+$", k)}
     w("caelestia.json", json.dumps({"mode": mode, "roles": roles}, indent=1) + "\n")
+    preview.draw(c, out)
 
 
 def sync():

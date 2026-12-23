@@ -29,3 +29,5 @@ wired/*/wired/face.png
 wired/*/backgrounds/1-*
 # HEX: обои рисует hex/hexart.py при сборке
 hex/*/backgrounds/
+# Caelestia: картинка для выбора тем — на её обоях, собирает caelestia/preview.py
+caelestia/*/preview.jpg

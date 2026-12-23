@@ -1,6 +1,6 @@
 import QtQuick
 
-// Мост для kamradsmeshnyavy.widgets: клавиши Omarchy (дашборд, плеер, питание, обзор, буфер, настройки) у райса
+// Мост для kamradsmeshnyavy.widgets и .image-picker: клавиши Omarchy (дашборд, плеер, питание, обзор, буфер, настройки) у райса
 // Caelestia открывают его же панели. true — забрал; false — бар ещё не поднялся, пусть откроется обычная панель.
 Item {
   function call(name) {
@@ -15,6 +15,9 @@ Item {
     case "settings": bar.toggle("control"); return true
     case "sidebar": bar.toggle("sidebar"); return true
     case "prefs": bar.toggle("settings"); return true
+    // карусели лаунчера — из kamradsmeshnyavy.image-picker (вид caelestia)
+    case "wallpapers": bar.toggle("launcher", "wallpaper"); return true
+    case "themes": bar.toggle("launcher", "theme"); return true
     case "wifi": return bar.summonBarWidget("omarchy.network")
     case "bluetooth": return bar.summonBarWidget("omarchy.bluetooth")
     }
