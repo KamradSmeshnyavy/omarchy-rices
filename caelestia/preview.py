@@ -20,8 +20,8 @@ def font(name, size, **axes):
     return f
 
 
-def draw(c, out_dir):
-    wall = glob.glob(os.path.join(out_dir, "backgrounds", "0-original.*"))
+def draw(c, out_dir, picture=None):
+    wall = [picture] if picture else glob.glob(os.path.join(out_dir, "backgrounds", "0-original.*"))
     img = Image.new("RGB", (W * S, H * S), c["surfaceContainerHighest"])
     if wall:
         pic = Image.open(wall[0]).convert("RGB")
