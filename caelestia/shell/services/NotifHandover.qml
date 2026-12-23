@@ -14,7 +14,7 @@ Handover {
   script: String(Qt.resolvedUrl("../scripts/notif-popups")).replace("file://", "")
   installArgs: ["install", "--no-restart"]
   configKey: "notifs"
-  title: "Notification popups"
+  title: Tr.t("Notification popups")
   stockPaths: [Quickshell.env("OMARCHY_PATH") + "/shell/plugins/notifications/Service.qml"]
 
   readonly property bool installed: clone !== "" && fields.patched === "yes"

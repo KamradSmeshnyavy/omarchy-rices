@@ -44,9 +44,9 @@ ColumnLayout {
     readonly property var dev: NetService.wiredDevice
     icon: dev && dev.connected ? "lan" : "cable"
     iconColour: dev && dev.connected ? Colours.m3primary : Colours.m3onSurfaceVariant
-    text: "Ethernet"
-    subtext: !dev ? "" : dev.connected ? "Connected" + (dev.linkSpeed > 0 ? " • " + dev.linkSpeed + " Mb/s" : "")
-      : "Not connected"
+    text: Tr.t("Ethernet")
+    subtext: !dev ? "" : dev.connected ? Tr.t("Connected", "NetworkPage") + (dev.linkSpeed > 0 ? " • " + dev.linkSpeed + Tr.t(" Mb/s") : "")
+      : Tr.t("Not connected")
     trailingIcon: dev && dev.connected ? "chevron_right" : ""
     disabled: !(dev && dev.connected)
     onClicked: root.openDetails("ethernet", "")
@@ -58,8 +58,8 @@ ColumnLayout {
     first: true
     text: "Wi-Fi"
     labelSize: Tk.body.medium
-    subtext: !NetService.available ? "NetworkManager is not running"
-      : !NetService.wifiHardwareEnabled ? "Blocked by the hardware switch" : ""
+    subtext: !NetService.available ? Tr.t("NetworkManager is not running")
+      : !NetService.wifiHardwareEnabled ? Tr.t("Blocked by the hardware switch") : ""
     disabled: !NetService.available || !NetService.wifiHardwareEnabled
     checked: NetService.wifiEnabled
     onToggled: c => NetService.setWifiEnabled(c)
@@ -70,7 +70,7 @@ ColumnLayout {
     showList: NetService.wifiEnabled
     scanning: NetService.wifiEnabled && NetService.scanning
     placeholderIcon: NetService.wifiEnabled ? "wifi_find" : "signal_wifi_off"
-    placeholderText: NetService.wifiEnabled ? "No networks found" : "Wi-Fi disabled"
+    placeholderText: NetService.wifiEnabled ? Tr.t("No networks found") : Tr.t("Wi-Fi disabled")
 
     model: ScriptModel { values: NetService.sorted(root.showAll ? 0 : root.maxShown) }
 
@@ -124,11 +124,11 @@ ColumnLayout {
             Layout.fillWidth: true
             text: {
               if (net.failed) return NetService.failureReason
-              if (net.loading) return NetService.actionKind === "connect" ? "Connecting…" : NetService.actionKind === "forget" ? "Forgetting…" : "Disconnecting…"
-              const sec = "Security: " + NetService.securityLabel(net.modelData.security)
-              return net.active ? sec + " • Connected" : net.modelData.known ? sec + " • Saved" : sec
+              if (net.loading) return NetService.actionKind === "connect" ? Tr.t("Connecting…") : NetService.actionKind === "forget" ? Tr.t("Forgetting…") : Tr.t("Disconnecting…")
+              const sec = Tr.t("Security: ") + NetService.securityLabel(net.modelData.security)
+              return net.active ? sec + Tr.t(" • Connected", "NetworkPage") : net.modelData.known ? sec + Tr.t(" • Saved", "NetworkPage") : sec
             }
-            color: net.failed ? Colours.m3error : Colours.m3outline
+            color: net.failed ? Colours.m3error : Colours.m3subtext
             font.pointSize: Tk.label.small
             elide: Text.ElideRight
             animate: true
@@ -166,8 +166,8 @@ ColumnLayout {
         // Opened from the bar popout with the prompt already up.
         Component.onCompleted: if (net.prompting) Qt.callLater(() => (net.enterprise ? identity : password).focusInput())
 
-        CredentialField { id: identity; visible: net.enterprise; Layout.fillWidth: true; placeholder: "Username"; onAccepted: password.focusInput() }
-        CredentialField { id: password; Layout.fillWidth: true; placeholder: "Password"; secret: true; onAccepted: net.enterprise ? domain.focusInput() : connectBtn.submit() }
+        CredentialField { id: identity; visible: net.enterprise; Layout.fillWidth: true; placeholder: Tr.t("Username"); onAccepted: password.focusInput() }
+        CredentialField { id: password; Layout.fillWidth: true; placeholder: Tr.t("Password"); secret: true; onAccepted: net.enterprise ? domain.focusInput() : connectBtn.submit() }
         // 802.1X profiles validate the server (NetService.enterpriseScript):
         // the certificate has to name a host under this domain, defaulting
         // to the username's realm, and chain to the CA file or, without
@@ -177,20 +177,20 @@ ColumnLayout {
           readonly property string value: text.trim() || NetService.eapDomain(identity.text)
           visible: net.enterprise
           Layout.fillWidth: true
-          placeholder: NetService.eapDomain(identity.text) ? "Server domain: " + NetService.eapDomain(identity.text) : "Server domain (e.g. example.edu)"
+          placeholder: NetService.eapDomain(identity.text) ? Tr.t("Server domain: ") + NetService.eapDomain(identity.text) : Tr.t("Server domain (e.g. example.edu)")
           onAccepted: caCert.focusInput()
         }
-        CredentialField { id: caCert; visible: net.enterprise; Layout.fillWidth: true; placeholder: "CA certificate file (optional, else system CAs)"; onAccepted: connectBtn.submit() }
+        CredentialField { id: caCert; visible: net.enterprise; Layout.fillWidth: true; placeholder: Tr.t("CA certificate file (optional, else system CAs)"); onAccepted: connectBtn.submit() }
         RowLayout {
           Layout.fillWidth: true
           Layout.bottomMargin: Tk.padding.small
           spacing: Tk.spacing.small
           Item { Layout.fillWidth: true }
-          TextButton { text: "Cancel"; onClicked: { NetService.passwordSsid = ""; password.text = ""; identity.text = ""; domain.text = ""; caCert.text = "" } }
+          TextButton { text: Tr.t("Cancel"); onClicked: { NetService.passwordSsid = ""; password.text = ""; identity.text = ""; domain.text = ""; caCert.text = "" } }
           TextButton {
             id: connectBtn
             filled: true
-            text: "Connect"
+            text: Tr.t("Connect")
             disabled: password.text === "" || (net.enterprise && (identity.text === "" || domain.value === ""))
             function submit() {
               if (disabled) return
@@ -209,14 +209,14 @@ ColumnLayout {
     readonly property int total: NetService.networks.length
     visible: NetService.wifiEnabled && total > root.maxShown
     icon: root.showAll ? "collapse_content" : "expand_content"
-    text: root.showAll ? "Show fewer networks" : "Show all networks (" + total + ")"
+    text: root.showAll ? Tr.t("Show fewer networks") : Tr.t("Show all networks (") + total + ")"
     onClicked: root.showAll = !root.showAll
   }
   RowButton {
     last: true
     icon: "qr_code_2"
-    text: "Share Wi-Fi"
-    subtext: NetService.connectedNetwork ? "QR code for " + NetService.connectedNetwork.name : "Connect to a network to share it"
+    text: Tr.t("Share Wi-Fi")
+    subtext: NetService.connectedNetwork ? Tr.t("QR code for ") + NetService.connectedNetwork.name : Tr.t("Connect to a network to share it")
     disabled: !NetService.connectedNetwork
     onClicked: NetService.share()
   }
@@ -249,7 +249,7 @@ ColumnLayout {
       clip: true
       onAccepted: field.accepted()
       Keys.onEscapePressed: NetService.passwordSsid = ""
-      MText { anchors.verticalCenter: parent.verticalCenter; visible: !input.text; text: field.placeholder; color: Colours.m3outline }
+      MText { anchors.verticalCenter: parent.verticalCenter; visible: !input.text; text: field.placeholder; color: Colours.m3subtext }
     }
     IconButton {
       id: eye

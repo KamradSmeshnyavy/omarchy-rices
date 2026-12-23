@@ -37,20 +37,20 @@ Item {
         MIcon {
           Layout.alignment: Qt.AlignHCenter
           text: "web_asset_off"
-          color: Colours.m3outline
+          color: Colours.m3subtext
           size: Tk.iconSize.extraLarge * 3
         }
         MText {
           Layout.alignment: Qt.AlignHCenter
           text: Tr.t("No active client")
-          color: Colours.m3outline
+          color: Colours.m3subtext
           font.pointSize: Tk.font(28)
           weight: Font.Medium
         }
         MText {
           Layout.alignment: Qt.AlignHCenter
           text: Tr.t("Try switching to a window")
-          color: Colours.m3outline
+          color: Colours.m3subtext
           font.pointSize: Tk.body.large
         }
       }

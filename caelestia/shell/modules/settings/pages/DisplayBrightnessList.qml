@@ -39,7 +39,7 @@ ColumnLayout {
         anchors.leftMargin: Tk.padding.largeIncreased; anchors.rightMargin: Tk.padding.medium
         spacing: Tk.spacing.medium
         MIcon { text: "brightness_6"; size: Tk.iconSize.medium; color: Colours.m3onSurfaceVariant }
-        MText { Layout.preferredWidth: Tk.px(90); text: br.modelData || "All screens"; elide: Text.ElideRight }
+        MText { Layout.preferredWidth: Tk.px(90); text: br.modelData || Tr.t("All screens"); elide: Text.ElideRight }
         MSlider {
           Layout.fillWidth: true
           implicitHeight: Tk.px(30)

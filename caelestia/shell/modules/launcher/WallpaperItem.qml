@@ -57,7 +57,7 @@ Item {
     MIcon {
       anchors.centerIn: parent
       text: "image"
-      color: Colours.m3outline
+      color: Colours.m3subtext
       size: Tk.iconSize.extraLarge * 2
       weight: Font.DemiBold
     }

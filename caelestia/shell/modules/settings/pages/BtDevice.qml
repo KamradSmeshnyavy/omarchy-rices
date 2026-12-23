@@ -42,7 +42,7 @@ ColumnLayout {
       Layout.fillWidth: true
       textSize: Tk.title.medium
       text: BtService.label(root.dev)
-      subtext: root.action !== "" ? root.action.charAt(0).toUpperCase() + root.action.slice(1) + "…" : root.connected ? "Connected" : "Saved"
+      subtext: root.action !== "" ? root.action.charAt(0).toUpperCase() + root.action.slice(1) + "…" : root.connected ? Tr.t("Connected") : Tr.t("Saved")
     }
   }
 
@@ -52,7 +52,7 @@ ColumnLayout {
     spacing: Tk.spacing.small
     BigButton {
       icon: "delete"
-      text: "Forget"
+      text: Tr.t("Forget")
       bg: Colours.m3errorContainer
       fg: Colours.m3onErrorContainer
       disabled: root.action !== ""
@@ -60,7 +60,7 @@ ColumnLayout {
     }
     BigButton {
       icon: root.connected ? "link_off" : "link"
-      text: root.connected ? "Disconnect" : "Connect"
+      text: root.connected ? Tr.t("Disconnect") : Tr.t("Connect")
       bg: Colours.m3primaryContainer
       fg: Colours.m3onPrimaryContainer
       disabled: root.action !== ""
@@ -72,16 +72,16 @@ ColumnLayout {
     verticalPadding: Tk.padding.large
     Layout.fillWidth: true
     first: true
-    text: "Trusted"
-    subtext: "Allow this device to connect automatically"
+    text: Tr.t("Trusted")
+    subtext: Tr.t("Allow this device to connect automatically")
     checked: !!(root.dev && root.dev.trusted)
     onToggled: c => { if (root.dev) root.dev.trusted = c }
   }
   RowToggle {
     verticalPadding: Tk.padding.large
     Layout.fillWidth: true
-    text: "Blocked"
-    subtext: "Prevent this device from connecting"
+    text: Tr.t("Blocked", "BtDevice")
+    subtext: Tr.t("Prevent this device from connecting")
     checked: !!(root.dev && root.dev.blocked)
     onToggled: c => { if (root.dev) root.dev.blocked = c }
   }
@@ -89,25 +89,25 @@ ColumnLayout {
     verticalPadding: Tk.padding.large
     Layout.fillWidth: true
     last: true
-    text: "Wake allowed"
-    subtext: "Allow this device to wake the system"
+    text: Tr.t("Wake allowed")
+    subtext: Tr.t("Allow this device to wake the system")
     checked: !!(root.dev && root.dev.wakeAllowed)
     onToggled: c => { if (root.dev) root.dev.wakeAllowed = c }
   }
 
-  SectionHeader { Layout.fillWidth: true; row: ({ text: "Information" }) }
+  SectionHeader { Layout.fillWidth: true; row: ({ text: Tr.t("Information") }) }
   InfoRow {
     first: true
     visible: !!(root.dev && root.dev.batteryAvailable)
     icon: "battery_full"
-    label: "Battery"
+    label: Tr.t("Battery")
     value: root.dev && root.dev.batteryAvailable ? Math.round(root.dev.battery * 100) + "%" : ""
   }
   InfoRow {
     first: !(root.dev && root.dev.batteryAvailable)
     last: true
     icon: "memory"
-    label: "Address"
+    label: Tr.t("Address", "BtDevice")
     value: root.dev ? root.dev.address : "—"
   }
 }

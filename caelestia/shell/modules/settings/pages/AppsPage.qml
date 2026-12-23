@@ -19,14 +19,14 @@ ColumnLayout {
 
   // Choices and the binary each needs, as listed in the Omarchy scripts.
   readonly property var kinds: [
-    { kind: "terminal", icon: "terminal", label: "Terminal", choices: [
+    { kind: "terminal", icon: "terminal", label: Tr.t("Terminal"), choices: [
       ["alacritty", "Alacritty", "alacritty"], ["foot", "Foot", "foot"],
       ["ghostty", "Ghostty", "ghostty"], ["kitty", "Kitty", "kitty"]] },
-    { kind: "browser", icon: "language", label: "Browser", choices: [
+    { kind: "browser", icon: "language", label: Tr.t("Browser"), choices: [
       ["chromium", "Chromium", "chromium"], ["chrome", "Chrome", "google-chrome-stable"],
       ["brave", "Brave", "brave"], ["brave-origin", "Brave Origin", "brave-origin"],
       ["edge", "Edge", "microsoft-edge-stable"], ["firefox", "Firefox", "firefox"], ["zen", "Zen", "zen-browser"]] },
-    { kind: "editor", icon: "edit_note", label: "Editor", choices: [
+    { kind: "editor", icon: "edit_note", label: Tr.t("Editor"), choices: [
       ["code", "VSCode", "code"], ["cursor", "Cursor", "cursor"], ["zed", "Zed", "zeditor"],
       ["sublime_text", "Sublime Text", "sublime_text"], ["helix", "Helix", "helix"],
       ["vim", "Vim", "vim"], ["emacs", "Emacs", "emacs"], ["nvim", "Neovim", "nvim"]] }
@@ -37,7 +37,7 @@ ColumnLayout {
   function options(k) {
     return k.choices.map(c => ({
       value: c[0],
-      label: root.installed[c[2]] === false ? c[1] + " · install" : c[1],
+      label: root.installed[c[2]] === false ? c[1] + Tr.t(" · install") : c[1],
       icon: root.installed[c[2]] === false ? "download" : k.icon
     }))
   }
@@ -69,7 +69,7 @@ ColumnLayout {
   }
   Timer { id: reprobe; interval: 1500; onTriggered: probe.running = true }
 
-  SectionHeader { first: true; row: ({ text: "Default applications" }) }
+  SectionHeader { first: true; row: ({ text: Tr.t("Default applications") }) }
   Repeater {
     model: root.kinds
     // Caelestia AppsPage DefaultRow: the current app under the label, and a
@@ -123,12 +123,12 @@ ColumnLayout {
     }
   }
 
-  SectionHeader { row: ({ text: "Library" }) }
+  SectionHeader { row: ({ text: Tr.t("Library") }) }
   RowNav {
     Layout.fillWidth: true
     first: true
     last: true
     settings: root.settings
-    row: ({ icon: "apps", label: "All apps", subtext: "Browse installed apps, set favourites and hidden", page: "allApps" })
+    row: ({ icon: "apps", label: Tr.t("All apps"), subtext: Tr.t("Browse installed apps, set favourites and hidden"), page: "allApps" })
   }
 }

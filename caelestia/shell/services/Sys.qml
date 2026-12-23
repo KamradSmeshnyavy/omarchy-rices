@@ -462,7 +462,7 @@ QtObject {
     if (manualPlayer && ps.indexOf(manualPlayer) >= 0) return manualPlayer
     return ps.find(p => p.isPlaying) || ps[0] || null
   }
-  function playerName(p) { return p ? (p.identity || p.desktopEntry || "Player") : "" }
+  function playerName(p) { return p ? (p.identity || p.desktopEntry || Tr.t("Player")) : "" }
 
   // -------------------------------------------------------------- lyrics
   // Synced lyrics from lrclib.net (scripts/lyrics.sh), parsed from LRC.

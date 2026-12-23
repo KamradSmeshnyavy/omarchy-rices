@@ -21,7 +21,7 @@ Handover {
   // A clone that failed to load keeps the lock service down until the shell
   // restarts, so a repair of one restarts it (scripts/lock-screen --heal).
   installArgs: ["install", "--heal"]
-  title: "Lock screen"
+  title: Tr.t("Lock screen")
   stockPaths: [
     Quickshell.env("OMARCHY_PATH") + "/shell/plugins/lock/Service.qml",
     Quickshell.env("OMARCHY_PATH") + "/shell/plugins/lock/LockView.qml"

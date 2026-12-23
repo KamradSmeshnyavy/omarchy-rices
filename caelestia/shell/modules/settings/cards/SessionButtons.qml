@@ -18,13 +18,13 @@ ColumnLayout {
   readonly property var cfg: Config.o.session
   readonly property var order: Items.order(cfg.order)
   readonly property var info: ({
-    logout: { label: "Logout", icon: root.cfg.icons.logout || "logout" },
-    shutdown: { label: "Shutdown", icon: root.cfg.icons.shutdown || "power_settings_new" },
-    gif: { label: "Animation", icon: "animated_images", subtext: "The spinning character, or your own picture" },
-    hibernate: { label: "Sleep", icon: root.cfg.icons.hibernate || (root.cfg.sleepAction === "suspend" ? "bedtime" : "downloading"), subtext: "Folds away when Omarchy says neither sleep is available" },
-    reboot: { label: "Reboot", icon: root.cfg.icons.reboot || "cached" },
-    lock: { label: "Lock", icon: root.cfg.icons.lock || "lock" },
-    screensaver: { label: "Screensaver", icon: root.cfg.icons.screensaver || "slideshow" }
+    logout: { label: Tr.t("Logout"), icon: root.cfg.icons.logout || "logout" },
+    shutdown: { label: Tr.t("Shutdown"), icon: root.cfg.icons.shutdown || "power_settings_new" },
+    gif: { label: Tr.t("Animation", "SessionButtons"), icon: "animated_images", subtext: Tr.t("The spinning character, or your own picture") },
+    hibernate: { label: Tr.t("Sleep", "SessionButtons"), icon: root.cfg.icons.hibernate || (root.cfg.sleepAction === "suspend" ? "bedtime" : "downloading"), subtext: Tr.t("Folds away when Omarchy says neither sleep is available") },
+    reboot: { label: Tr.t("Reboot"), icon: root.cfg.icons.reboot || "cached" },
+    lock: { label: Tr.t("Lock", "SessionButtons"), icon: root.cfg.icons.lock || "lock" },
+    screensaver: { label: Tr.t("Screensaver"), icon: root.cfg.icons.screensaver || "slideshow" }
   })
 
   function setShown(id, on) {
@@ -69,7 +69,7 @@ ColumnLayout {
           text: item.meta.icon
           size: Tk.iconSize.medium
           fill: 1
-          color: item.on ? Colours.m3onSurface : Colours.m3outline
+          color: item.on ? Colours.m3onSurface : Colours.m3subtext
         }
         RowLabel {
           Layout.fillWidth: true
@@ -104,7 +104,7 @@ ColumnLayout {
     visible: Array.from(root.cfg.order).join() !== Items.IDS.join() || root.cfg.hidden.length > 0 || !root.cfg.gif || !root.cfg.extraButtons
     type: "text"
     icon: "restart_alt"
-    text: "Reset"
+    text: Tr.t("Reset")
     onClicked: {
       Config.set("session.order", Items.IDS)
       Config.set("session.hidden", [])

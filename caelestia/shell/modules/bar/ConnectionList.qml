@@ -93,13 +93,13 @@ Item {
       animate: true
       text: root.placeholderIcon
       size: Tk.iconSize.large
-      color: Colours.m3outline
+      color: Colours.m3subtext
     }
     MText {
       Layout.alignment: Qt.AlignHCenter
       animate: true
       text: root.placeholderText
-      color: Colours.m3outline
+      color: Colours.m3subtext
       font.pointSize: Tk.body.medium
     }
 

@@ -19,7 +19,7 @@ GlassCard {
   signal linkOpened()
 
   readonly property var items: groupData && groupData.items ? groupData.items : []
-  readonly property string appName: groupData ? String(groupData.app || "System") : "System"
+  readonly property string appName: groupData ? String(groupData.app || Tr.t("System")) : Tr.t("System")
   readonly property string appIcon: groupData ? String(groupData.appIcon || "") : ""
   readonly property string image: groupData ? String(groupData.image || "") : ""
   readonly property bool expanded: NotifService.isExpanded(appName)
@@ -156,7 +156,7 @@ GlassCard {
         MText {
           animate: true
           text: NotifService.timeStr(root.items[0])
-          color: Colours.m3outline
+          color: Colours.m3subtext
           font.pointSize: Tk.body.small
         }
 

@@ -20,10 +20,10 @@ Item {
     first: root.first
     last: root.last
     row: ({
-      key: root.row.key, label: root.row.label || "Screen", subtext: root.row.subtext || "",
+      key: root.row.key, label: root.row.label || Tr.t("Screen"), subtext: root.row.subtext || "",
       options: [
-        { value: "all", label: "All screens", icon: "select_all" },
-        { value: "focused", label: "Focused screen", icon: "center_focus_strong" }
+        { value: "all", label: Tr.t("All screens"), icon: "select_all" },
+        { value: "focused", label: Tr.t("Focused screen"), icon: "center_focus_strong" }
       ].concat(Quickshell.screens.map(s => ({ value: s.name, label: s.name, icon: "monitor" })))
     })
   }

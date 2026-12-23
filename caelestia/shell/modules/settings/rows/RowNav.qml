@@ -11,9 +11,9 @@ ConnectedRect {
     if (row.subtext) return row.subtext
     // "fn:<id>": a live line from DisplayService (Settings › Display's rows).
     if (String(row.status || "").startsWith("fn:")) return DisplayService.navStatus(row.status.slice(3))
-    if (row.status === "bar") return Config.o.bar.persistent ? "Always visible" : Config.o.bar.showOnHover ? "Reveal on hover" : "Hidden until toggled"
-    if (row.status === "motion") return Liquid.enabled ? "Liquid" : Morph.enabled ? "Morph" : "Caelestia"
-    if (row.status) return Config.get(row.status) ? "Enabled" : "Disabled"
+    if (row.status === "bar") return Config.o.bar.persistent ? Tr.t("Always visible") : Config.o.bar.showOnHover ? Tr.t("Reveal on hover") : Tr.t("Hidden until toggled")
+    if (row.status === "motion") return Liquid.enabled ? Tr.t("Liquid", "RowNav") : Morph.enabled ? Tr.t("Morph", "RowNav") : "Caelestia"
+    if (row.status) return Config.get(row.status) ? Tr.t("Enabled", "RowNav") : Tr.t("Disabled", "RowNav")
     return ""
   }
 

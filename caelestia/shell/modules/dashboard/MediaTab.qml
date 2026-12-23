@@ -356,8 +356,8 @@ Item {
               opacity: Sys.lyricsState === "none" ? 1 : 0
               visible: opacity > 0
               Behavior on opacity { Anim { type: "slowEffects" } }
-              MIcon { Layout.alignment: Qt.AlignHCenter; text: Config.o.dashboard.lyrics ? "sentiment_sad" : "lyrics"; size: Tk.iconSize.large * 2; color: Colours.m3outline }
-              MText { Layout.alignment: Qt.AlignHCenter; text: Config.o.dashboard.lyrics ? Tr.t("No lyrics found") : Tr.t("Lyrics are off"); color: Colours.m3outline; font.pointSize: Tk.title.medium; weight: Font.Medium }
+              MIcon { Layout.alignment: Qt.AlignHCenter; text: Config.o.dashboard.lyrics ? "sentiment_sad" : "lyrics"; size: Tk.iconSize.large * 2; color: Colours.m3subtext }
+              MText { Layout.alignment: Qt.AlignHCenter; text: Config.o.dashboard.lyrics ? Tr.t("No lyrics found") : Tr.t("Lyrics are off"); color: Colours.m3subtext; font.pointSize: Tk.title.medium; weight: Font.Medium }
             }
 
             // Lines
@@ -410,7 +410,7 @@ Item {
                   text: modelData.text || ". . ."
                   wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                   font.pointSize: Tk.body.medium
-                  color: isCur ? Colours.m3primary : lm.containsMouse ? Colours.m3onSurface : Colours.m3outline
+                  color: isCur ? Colours.m3primary : lm.containsMouse ? Colours.m3onSurface : Colours.m3subtext
                   layer.enabled: glow > 0
                   layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Colours.m3primary; shadowOpacity: 0.5 * line.glow; shadowBlur: 0.6 * line.glow; blurEnabled: true; blur: 0.4 * line.glow * 0 }
                   MouseArea {

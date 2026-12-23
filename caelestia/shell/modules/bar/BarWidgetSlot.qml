@@ -674,7 +674,7 @@ Item {
       text: root.proxyIcon
       // Dimmed while the widget itself has nothing to show, as Omarchy dims
       // an indicator that is not active.
-      color: root.placeholder ? Colours.m3outline : Colours.m3secondary
+      color: root.placeholder ? Colours.m3subtext : Colours.m3secondary
     }
     MouseArea {
       anchors.fill: parent

@@ -24,10 +24,10 @@ ConnectedRect {
       Layout.fillWidth: true
       RowLabel {
         Layout.fillWidth: true
-        text: "Seed colour"
+        text: Tr.t("Seed colour")
         readonly property string from: Config.o.appearance.seedTheme
-        subtext: root.seed === "" ? "Following the Omarchy theme accent"
-          : "Custom " + root.seed.toUpperCase() + (from && from !== Colours.themeName ? ", picked under " + from : !from ? ", from before this theme" : "")
+        subtext: root.seed === "" ? Tr.t("Following the Omarchy theme accent")
+          : Tr.t("Custom ") + root.seed.toUpperCase() + (from && from !== Colours.themeName ? Tr.t(", picked under ") + from : !from ? Tr.t(", from before this theme") : "")
       }
       Rectangle {
         width: Tk.px(132); height: Tk.px(36); radius: height / 2
@@ -48,7 +48,7 @@ ConnectedRect {
             font.family: Tk.mono; font.pointSize: Tk.body.small
             validator: RegularExpressionValidator { regularExpression: /[0-9a-fA-F]{0,6}/ }
             onEditingFinished: Colours.setSeed(text.length === 6 ? "#" + text.toLowerCase() : "")
-            MText { visible: !hex.text; text: "auto"; color: Colours.m3outline; anchors.verticalCenter: parent.verticalCenter }
+            MText { visible: !hex.text; text: "auto"; color: Colours.m3subtext; anchors.verticalCenter: parent.verticalCenter }
           }
         }
       }
@@ -57,7 +57,7 @@ ConnectedRect {
     Flow {
       Layout.fillWidth: true
       spacing: Tk.spacing.medium
-      Swatch { colour: Commons.Color.accent; value: ""; label: "Theme"; icon: "auto_awesome" }
+      Swatch { colour: Commons.Color.accent; value: ""; label: Tr.t("Theme"); icon: "auto_awesome" }
       Repeater {
         model: Colours.themeSwatches
         Swatch { required property var modelData; colour: modelData.color; value: modelData.color.toLowerCase(); label: modelData.name }
@@ -70,12 +70,12 @@ ConnectedRect {
       spacing: 2
       Repeater {
         model: [
-          { c: Colours.m3primary, on: Colours.m3onPrimary, n: "Primary" },
-          { c: Colours.m3primaryContainer, on: Colours.m3onPrimaryContainer, n: "Container" },
-          { c: Colours.m3secondary, on: Colours.m3onSecondary, n: "Secondary" },
-          { c: Colours.m3tertiary, on: Colours.m3onTertiary, n: "Tertiary" },
-          { c: Colours.m3surfaceContainerHighest, on: Colours.m3onSurface, n: "Surface" },
-          { c: Colours.m3error, on: Colours.m3onError, n: "Error" }
+          { c: Colours.m3primary, on: Colours.m3onPrimary, n: Tr.t("Primary") },
+          { c: Colours.m3primaryContainer, on: Colours.m3onPrimaryContainer, n: Tr.t("Container") },
+          { c: Colours.m3secondary, on: Colours.m3onSecondary, n: Tr.t("Secondary") },
+          { c: Colours.m3tertiary, on: Colours.m3onTertiary, n: Tr.t("Tertiary") },
+          { c: Colours.m3surfaceContainerHighest, on: Colours.m3onSurface, n: Tr.t("Surface") },
+          { c: Colours.m3error, on: Colours.m3onError, n: Tr.t("Error") }
         ]
         Rectangle {
           required property var modelData

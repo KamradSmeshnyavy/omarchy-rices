@@ -130,7 +130,7 @@ Item {
         anchors.leftMargin: dock.notifCount > 0 ? 0 : -width - titleText.anchors.leftMargin
         opacity: dock.notifCount > 0 ? 1 : 0
         text: dock.notifCount
-        color: Colours.m3outline
+        color: Colours.m3subtext
         font.pointSize: Tk.label.large
         weight: Font.Medium
         Behavior on anchors.leftMargin { Anim {} }
@@ -144,7 +144,7 @@ Item {
         anchors.right: parent.right
         anchors.leftMargin: Tk.spacing.extraSmall
         text: dock.notifCount > 0 ? Tr.noun(dock.notifCount, "notification", "notifications") : Tr.t("Notifications")
-        color: Colours.m3outline
+        color: Colours.m3subtext
         font.pointSize: Tk.label.large
         weight: Font.Medium
         elide: Text.ElideRight

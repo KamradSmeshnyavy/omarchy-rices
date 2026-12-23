@@ -40,8 +40,8 @@ ColumnLayout {
     return "extension"
   }
   function subtitle(p) {
-    if (p.managed) return "Managed by Caelestia · " + (p.clonedFrom === "omarchy.lock" ? "Panels › Lock screen" : p.clonedFrom === "omarchy.osd" ? "Panels › OSD" : "Services › Notifications")
-    if (p.isBar) return p.active ? "The bar in use" : "Bar · pick it with omarchy bar"
+    if (p.managed) return Tr.t("Managed by Caelestia · ") + (p.clonedFrom === "omarchy.lock" ? Tr.t("Panels › Lock screen") : p.clonedFrom === "omarchy.osd" ? Tr.t("Panels › OSD") : Tr.t("Services › Notifications"))
+    if (p.isBar) return p.active ? Tr.t("The bar in use") : Tr.t("Bar · pick it with omarchy bar")
     return p.description || p.id
   }
 
@@ -64,13 +64,13 @@ ColumnLayout {
       ColumnLayout {
         Layout.fillWidth: true
         spacing: 0
-        MText { text: "Omarchy plugins"; font.pointSize: Tk.body.large; weight: Font.Medium }
+        MText { text: Tr.t("Omarchy plugins"); font.pointSize: Tk.body.large; weight: Font.Medium }
         MText {
           Layout.fillWidth: true
           text: PluginService.loaded
-            ? root.all.length + " installed · " + root.enabledCount + " enabled · " + root.thirdCount + " third-party"
-            : "Reading plugins…"
-          color: Colours.m3outline
+            ? root.all.length + Tr.t(" installed · ") + root.enabledCount + Tr.t(" enabled · ") + root.thirdCount + Tr.t(" third-party")
+            : Tr.t("Reading plugins…")
+          color: Colours.m3subtext
           font.pointSize: Tk.label.medium
           elide: Text.ElideRight
         }
@@ -85,7 +85,7 @@ ColumnLayout {
         isRound: true
         fontSize: Tk.body.medium
         icon: "update"
-        text: "Update"
+        text: Tr.t("Update")
         type: "tonal"
         horizontalPadding: Tk.padding.large
         verticalPadding: Tk.padding.small
@@ -96,7 +96,7 @@ ColumnLayout {
         isRound: true
         fontSize: Tk.body.medium
         icon: root.adding ? "close" : "add"
-        text: root.adding ? "Cancel" : "Add"
+        text: root.adding ? Tr.t("Cancel") : Tr.t("Add", "PluginsPage")
         type: root.adding ? "tonal" : "filled"
         horizontalPadding: Tk.padding.large
         verticalPadding: Tk.padding.small
@@ -126,7 +126,7 @@ ColumnLayout {
         OutlinedField {
           id: urlField
           Layout.fillWidth: true
-          placeholderText: "Git URL, e.g. https://github.com/user/omarchy-plugin"
+          placeholderText: Tr.t("Git URL, e.g. https://github.com/user/omarchy-plugin")
           onTextChanged: trustNew.checked = false
           onAccepted: if (text.trim() && trustNew.checked) { PluginService.add(text, enableNew.checked); root.adding = false }
         }
@@ -134,7 +134,7 @@ ColumnLayout {
           isRound: true
           fontSize: Tk.body.medium
           icon: "download"
-          text: "Install"
+          text: Tr.t("Install")
           horizontalPadding: Tk.padding.large
           verticalPadding: Tk.padding.small
           disabled: urlField.text.trim() === "" || !trustNew.checked
@@ -147,7 +147,7 @@ ColumnLayout {
         MIcon { Layout.alignment: Qt.AlignTop; text: "warning"; color: Colours.m3error }
         MText {
           Layout.fillWidth: true
-          text: "Plugins run as arbitrary, unsandboxed code inside your long-lived omarchy-shell process. Only add repos you trust, and review the code before you enable it."
+          text: Tr.t("Plugins run as arbitrary, unsandboxed code inside your long-lived omarchy-shell process. Only add repos you trust, and review the code before you enable it.")
           color: Colours.m3onSurfaceVariant
           font.pointSize: Tk.label.medium
           wrapMode: Text.WordWrap
@@ -158,7 +158,7 @@ ColumnLayout {
         spacing: Tk.spacing.medium
         MText {
           Layout.fillWidth: true
-          text: "I trust this repository"
+          text: Tr.t("I trust this repository")
           color: Colours.m3onSurface
           font.pointSize: Tk.label.large
           wrapMode: Text.WordWrap
@@ -170,8 +170,8 @@ ColumnLayout {
         spacing: Tk.spacing.medium
         MText {
           Layout.fillWidth: true
-          text: "Enable after installing. The shell reloads its plugins, so Settings closes and comes back here."
-          color: Colours.m3outline
+          text: Tr.t("Enable after installing. The shell reloads its plugins, so Settings closes and comes back here.")
+          color: Colours.m3subtext
           font.pointSize: Tk.label.medium
           wrapMode: Text.WordWrap
         }
@@ -208,10 +208,10 @@ ColumnLayout {
     spacing: Tk.spacing.small
     Repeater {
       model: [
-        { id: "all", label: "All", icon: "apps" },
-        { id: "enabled", label: "Enabled", icon: "toggle_on" },
-        { id: "third", label: "Third-party", icon: "extension" },
-        { id: "builtin", label: "Built-in", icon: "inventory_2" }
+        { id: "all", label: Tr.t("All", "PluginsPage"), icon: "apps" },
+        { id: "enabled", label: Tr.t("Enabled", "PluginsPage"), icon: "toggle_on" },
+        { id: "third", label: Tr.t("Third-party", "PluginsPage"), icon: "extension" },
+        { id: "builtin", label: Tr.t("Built-in", "PluginsPage"), icon: "inventory_2" }
       ]
       IconTextButton {
         isRound: true
@@ -255,7 +255,7 @@ ColumnLayout {
       MText {
         anchors.verticalCenter: parent.verticalCenter
         visible: !search.text
-        text: "Search plugins"
+        text: Tr.t("Search plugins")
         color: Colours.m3onSurfaceVariant
       }
     }
@@ -285,7 +285,7 @@ ColumnLayout {
       MIcon {
         text: root.kindIcon(pr.modelData)
         size: Tk.iconSize.medium
-        color: pr.modelData.enabled ? Colours.m3primary : Colours.m3outline
+        color: pr.modelData.enabled ? Colours.m3primary : Colours.m3subtext
         fill: pr.modelData.enabled ? 1 : 0
       }
       ColumnLayout {
@@ -295,7 +295,7 @@ ColumnLayout {
         MText {
           Layout.fillWidth: true
           text: root.subtitle(pr.modelData)
-          color: Colours.m3outline
+          color: Colours.m3subtext
           font.pointSize: Tk.label.small
           elide: Text.ElideRight
         }
@@ -316,7 +316,7 @@ ColumnLayout {
 
   SectionHeader {
     visible: root.thirdParty.length > 0
-    row: ({ text: "Third-party · " + root.thirdParty.length })
+    row: ({ text: Tr.t("Third-party · ") + root.thirdParty.length })
   }
   Repeater {
     id: thirdRep
@@ -326,7 +326,7 @@ ColumnLayout {
 
   SectionHeader {
     visible: root.builtIn.length > 0
-    row: ({ text: "Built-in · " + root.builtIn.length })
+    row: ({ text: Tr.t("Built-in · ") + root.builtIn.length })
   }
   Repeater {
     id: builtRep
@@ -340,6 +340,6 @@ ColumnLayout {
     Layout.topMargin: Tk.spacing.extraLargeIncreased
     spacing: Tk.spacing.small
     MIcon { Layout.alignment: Qt.AlignHCenter; text: "extension_off"; size: Tk.iconSize.extraLarge; color: Colours.m3onSurfaceVariant }
-    MText { Layout.alignment: Qt.AlignHCenter; text: "No matching plugins"; font.pointSize: Tk.body.large; weight: Font.Medium; color: Colours.m3onSurfaceVariant }
+    MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("No matching plugins"); font.pointSize: Tk.body.large; weight: Font.Medium; color: Colours.m3onSurfaceVariant }
   }
 }

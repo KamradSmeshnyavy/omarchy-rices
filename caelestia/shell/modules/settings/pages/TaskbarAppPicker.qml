@@ -18,8 +18,8 @@ ColumnLayout {
   readonly property bool valid: groupId === "" || !!group
   readonly property var chosen: groupId === "" ? TaskbarApps.pins.filter(i => i.type === "app").map(i => i.app) : group ? group.apps : []
   spacing: Tk.spacing.extraSmall / 2
-  MText { Layout.fillWidth: true; text: root.group ? "Apps in “" + root.group.name + "”" : root.valid ? "Apps pinned individually to the taskbar" : "This group was removed. Go back to create another."; color: Colours.m3onSurfaceVariant; wrapMode: Text.WordWrap }
-  OutlinedField { Layout.fillWidth: true; Layout.bottomMargin: Tk.spacing.small; placeholderText: "Search installed apps"; onTextChanged: root.query = text }
+  MText { Layout.fillWidth: true; text: root.group ? Tr.t("Apps in “") + root.group.name + "”" : root.valid ? Tr.t("Apps pinned individually to the taskbar") : Tr.t("This group was removed. Go back to create another."); color: Colours.m3onSurfaceVariant; wrapMode: Text.WordWrap }
+  OutlinedField { Layout.fillWidth: true; Layout.bottomMargin: Tk.spacing.small; placeholderText: Tr.t("Search installed apps"); onTextChanged: root.query = text }
   Repeater {
     id: apps
     // Stable while toggling a pin; updating only membership cannot destroy
@@ -51,5 +51,5 @@ ColumnLayout {
       }
     }
   }
-  MText { visible: apps.count === 0; text: "No matching apps"; color: Colours.m3outline }
+  MText { visible: apps.count === 0; text: Tr.t("No matching apps"); color: Colours.m3subtext }
 }

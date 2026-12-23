@@ -51,7 +51,7 @@ ColumnLayout {
             Layout.fillWidth: true
             visible: text !== ""
             text: app.modelData.comment || app.modelData.genericName || ""
-            color: Colours.m3outline
+            color: Colours.m3subtext
             font.pointSize: Tk.label.small
             elide: Text.ElideRight
           }
@@ -59,7 +59,7 @@ ColumnLayout {
         MIcon {
           visible: Config.o.launcher.hiddenApps.indexOf(app.modelData.id) >= 0
           text: "visibility_off"
-          color: Colours.m3outline
+          color: Colours.m3subtext
         }
         MIcon {
           visible: Config.o.launcher.favouriteApps.indexOf(app.modelData.id) >= 0

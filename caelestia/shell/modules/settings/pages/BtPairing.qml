@@ -26,7 +26,7 @@ ColumnLayout {
   SectionHeader {
     Layout.fillWidth: true
     first: true
-    row: ({ text: BtService.adapter && BtService.adapter.discovering ? "Available devices · searching…" : "Available devices" })
+    row: ({ text: BtService.adapter && BtService.adapter.discovering ? Tr.t("Available devices · searching…") : Tr.t("Available devices") })
   }
 
   ItemList {
@@ -35,7 +35,7 @@ ColumnLayout {
     showList: BtService.enabled
     scanning: BtService.enabled && !!BtService.adapter && BtService.adapter.discovering
     placeholderIcon: BtService.enabled ? "bluetooth_searching" : "bluetooth_disabled"
-    placeholderText: BtService.enabled ? "Looking for devices…" : "Bluetooth disabled"
+    placeholderText: BtService.enabled ? Tr.t("Looking for devices…") : Tr.t("Bluetooth disabled")
     model: ScriptModel { values: BtService.discovered }
     delegate: BtDeviceRow { showSettings: false }
   }
@@ -44,8 +44,8 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.topMargin: Tk.spacing.medium
     leftPadding: Tk.padding.small
-    text: "Make sure the device is in pairing mode. It moves to your saved devices once it's paired."
-    color: Colours.m3outline
+    text: Tr.t("Make sure the device is in pairing mode. It moves to your saved devices once it's paired.")
+    color: Colours.m3subtext
     font.pointSize: Tk.label.medium
     wrapMode: Text.WordWrap
   }

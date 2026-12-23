@@ -20,8 +20,8 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.leftMargin: Tk.padding.small
     Layout.bottomMargin: Tk.spacing.medium
-    text: "Adjust the volume of individual apps currently playing audio."
-    color: Colours.m3outline
+    text: Tr.t("Adjust the volume of individual apps currently playing audio.")
+    color: Colours.m3subtext
     wrapMode: Text.WordWrap
   }
 
@@ -31,7 +31,7 @@ ColumnLayout {
     last: true
     showList: true
     placeholderIcon: "music_off"
-    placeholderText: "No apps playing audio"
+    placeholderText: Tr.t("No apps playing audio")
     color: list.count === 0 ? Colours.m3surfaceContainer : "transparent"
     list.spacing: Tk.spacing.extraSmall / 2
     model: ScriptModel { values: AudioService.streams }

@@ -46,12 +46,12 @@ ColumnLayout {
       }
       RowLabel {
         Layout.fillWidth: true
-        text: DisplayService.backend === "hyprmoncfg" ? "Managed by hyprmoncfg" + (DisplayService.activeProfile ? " · " + DisplayService.activeProfile : "")
-          : DisplayService.backend === "unmanaged" ? "hyprmoncfg is installed but not managing the displays"
-          : "Read from Hyprland"
-        subtext: DisplayService.backend === "hyprmoncfg" ? "Layouts follow your displays on hotplug, lid and resume"
-          : DisplayService.backend === "unmanaged" ? "Let it manage them to save layouts per set of displays"
-          : "Arranging displays, modes and profiles need hyprmoncfg"
+        text: DisplayService.backend === "hyprmoncfg" ? Tr.t("Managed by hyprmoncfg") + (DisplayService.activeProfile ? " · " + DisplayService.activeProfile : "")
+          : DisplayService.backend === "unmanaged" ? Tr.t("hyprmoncfg is installed but not managing the displays")
+          : Tr.t("Read from Hyprland")
+        subtext: DisplayService.backend === "hyprmoncfg" ? Tr.t("Layouts follow your displays on hotplug, lid and resume")
+          : DisplayService.backend === "unmanaged" ? Tr.t("Let it manage them to save layouts per set of displays")
+          : Tr.t("Arranging displays, modes and profiles need hyprmoncfg")
       }
       IconTextButton {
         visible: DisplayService.backend === "unmanaged"
@@ -61,14 +61,14 @@ ColumnLayout {
         horizontalPadding: Tk.padding.medium
         verticalPadding: Tk.padding.extraSmall
         icon: "play_arrow"
-        text: "Manage"
+        text: Tr.t("Manage", "DisplayPage")
         onClicked: DisplayService.manage()
       }
     }
   }
 
   // ---- the arrangement
-  SectionHeader { row: ({ text: "Arrangement" }) }
+  SectionHeader { row: ({ text: Tr.t("Arrangement") }) }
   ConnectedRect {
     id: canvasCard
     Layout.fillWidth: true
@@ -114,7 +114,7 @@ ColumnLayout {
               type: root.selected === modelData || (root.sel && root.sel.name === modelData) ? "filled" : "tonal"
               isRound: true
               icon: "screen_share"
-              text: modelData + " mirrors this"
+              text: modelData + Tr.t(" mirrors this")
               fontSize: Tk.label.small
               verticalPadding: Tk.padding.extraSmall
               onClicked: DisplayService.selected = modelData
@@ -148,7 +148,7 @@ ColumnLayout {
       horizontalPadding: Tk.padding.medium
       verticalPadding: Tk.padding.extraSmall
       icon: "badge"
-      text: "Identify"
+      text: Tr.t("Identify")
       onClicked: DisplayService.identify()
     }
   }
@@ -176,19 +176,19 @@ ColumnLayout {
       RowLabel {
         Layout.fillWidth: true
         text: DisplayService.lastError ? DisplayService.lastError
-          : DisplayService.previewBusy ? "Waiting for you to keep or revert"
-          : "Changes not applied yet"
-        subtext: DisplayService.previewBusy ? "" : "Applied for 30 seconds first; kept in profile " + (DisplayService.sourceProfile || "Caelestia") + " if you keep them"
+          : DisplayService.previewBusy ? Tr.t("Waiting for you to keep or revert")
+          : Tr.t("Changes not applied yet")
+        subtext: DisplayService.previewBusy ? "" : Tr.t("Applied for 30 seconds first; kept in profile ") + (DisplayService.sourceProfile || "Caelestia") + Tr.t(" if you keep them")
       }
       IconTextButton {
         visible: DisplayService.dirty && !DisplayService.previewBusy
-        type: "text"; isRound: true; icon: "undo"; text: "Reset"
+        type: "text"; isRound: true; icon: "undo"; text: Tr.t("Reset")
         fontSize: Tk.body.small
         onClicked: DisplayService.reset()
       }
       IconTextButton {
         visible: DisplayService.dirty && !DisplayService.previewBusy
-        type: "filled"; isRound: true; icon: "check"; text: "Apply"
+        type: "filled"; isRound: true; icon: "check"; text: Tr.t("Apply")
         fontSize: Tk.body.small
         disabled: DisplayService.editPending
         onClicked: DisplayService.apply()
@@ -201,10 +201,10 @@ ColumnLayout {
   Repeater {
     id: infoRows
     model: root.sel && !DisplayService.editable ? [
-      { label: "Model", value: root.sel.label },
-      { label: "Resolution", value: root.sel.width + " × " + root.sel.height + " @ " + Math.round(root.sel.refresh) + " Hz" },
-      { label: "Scale", value: Model.scaleLabel(root.sel.scale) + " · " + root.sel.lw + " × " + root.sel.lh + " logical" },
-      { label: "Position", value: root.sel.x + ", " + root.sel.y + (root.sel.mirrorOf ? " · mirrors " + root.sel.mirrorOf : "") }
+      { label: Tr.t("Model"), value: root.sel.label },
+      { label: Tr.t("Resolution"), value: root.sel.width + " × " + root.sel.height + " @ " + Math.round(root.sel.refresh) + Tr.t(" Hz") },
+      { label: Tr.t("Scale", "DisplayPage"), value: Model.scaleLabel(root.sel.scale) + " · " + root.sel.lw + " × " + root.sel.lh + Tr.t(" logical") },
+      { label: Tr.t("Position", "DisplayPage"), value: root.sel.x + ", " + root.sel.y + (root.sel.mirrorOf ? Tr.t(" · mirrors ") + root.sel.mirrorOf : "") }
     ] : []
     ConnectedRect {
       required property var modelData
@@ -245,7 +245,7 @@ ColumnLayout {
       anchors.leftMargin: Tk.padding.largeIncreased; anchors.rightMargin: Tk.padding.largeIncreased
       spacing: Tk.spacing.medium
       MIcon { text: "brightness_6"; size: Tk.iconSize.medium; color: Colours.m3onSurfaceVariant }
-      MText { text: "Brightness"; Layout.preferredWidth: Tk.px(90) }
+      MText { text: Tr.t("Brightness", "DisplayPage"); Layout.preferredWidth: Tk.px(90) }
       MSlider {
         Layout.fillWidth: true
         implicitHeight: Tk.px(30)
@@ -273,15 +273,15 @@ ColumnLayout {
       MIcon { text: offRow.off ? "monitor" : "desktop_access_disabled"; size: Tk.iconSize.medium; color: Colours.m3onSurfaceVariant }
       RowLabel {
         Layout.fillWidth: true
-        text: offRow.off ? (root.sel ? root.sel.name : "") + " is off" : "Turn off for now"
-        subtext: offRow.off ? "It stays dark until you turn it on here, lock the screen or resume"
-          : root.sel && !DisplayService.canBlank(root.sel.name) ? "Another screen has to stay on"
-          : "The screen goes dark; your layout and windows stay as they are"
+        text: offRow.off ? (root.sel ? root.sel.name : "") + Tr.t(" is off") : Tr.t("Turn off for now")
+        subtext: offRow.off ? Tr.t("It stays dark until you turn it on here, lock the screen or resume")
+          : root.sel && !DisplayService.canBlank(root.sel.name) ? Tr.t("Another screen has to stay on")
+          : Tr.t("The screen goes dark; your layout and windows stay as they are")
       }
       IconTextButton {
         type: offRow.off ? "filled" : "tonal"; isRound: true
         icon: "power_settings_new"
-        text: offRow.off ? "Turn on" : "Turn off"
+        text: offRow.off ? Tr.t("Turn on") : Tr.t("Turn off")
         fontSize: Tk.body.small
         disabled: !offRow.off && !(root.sel && DisplayService.canBlank(root.sel.name))
         onClicked: offRow.off ? DisplayService.wake(root.sel.name) : DisplayService.blank(root.sel.name)
@@ -295,8 +295,8 @@ ColumnLayout {
     Layout.topMargin: Tk.spacing.small
     visible: DisplayService.hasInternal && DisplayService.hasExternal && !DisplayService.editable
     first: true
-    text: "Laptop screen"
-    subtext: "Turn off to use only the external screens"
+    text: Tr.t("Laptop screen")
+    subtext: Tr.t("Turn off to use only the external screens")
     checked: root.monitors.some(m => m.internal && m.enabled)
     onToggled: c => DisplayService.setInternal(c)
   }
@@ -304,22 +304,22 @@ ColumnLayout {
     Layout.fillWidth: true
     visible: DisplayService.hasInternal && DisplayService.hasExternal && !DisplayService.editable
     last: true
-    text: "Mirror the laptop screen"
-    subtext: "Show the same picture on the external screen"
+    text: Tr.t("Mirror the laptop screen")
+    subtext: Tr.t("Show the same picture on the external screen")
     checked: root.monitors.some(m => !!m.mirrorOf)
     onToggled: c => DisplayService.setMirror(c)
   }
 
   // ---- everything else, one sub-page each (SettingsModel.js display*)
-  SectionHeader { row: ({ text: "More" }) }
+  SectionHeader { row: ({ text: Tr.t("More") }) }
   Repeater {
     model: [
-      { icon: "bookmarks", label: "Profiles", page: "displayProfiles", status: "fn:profiles", managed: true },
-      { icon: "space_dashboard", label: "Workspaces", page: "displayWorkspaces", status: "fn:workspaces", managed: true },
-      { icon: "brightness_6", label: "Brightness", page: "displayBrightness", status: "fn:brightness" },
-      { icon: "nightlight", label: "Night light", page: "displayNight", status: "fn:night" },
-      { icon: "dock_to_bottom", label: "Shell on each screen", page: "displayShell", status: "fn:shell" },
-      { icon: "format_size", label: "Text and cursor", page: "displayText", status: "fn:text" }
+      { icon: "bookmarks", label: Tr.t("Profiles"), page: "displayProfiles", status: "fn:profiles", managed: true },
+      { icon: "space_dashboard", label: Tr.t("Workspaces"), page: "displayWorkspaces", status: "fn:workspaces", managed: true },
+      { icon: "brightness_6", label: Tr.t("Brightness", "DisplayPage"), page: "displayBrightness", status: "fn:brightness" },
+      { icon: "nightlight", label: Tr.t("Night light"), page: "displayNight", status: "fn:night" },
+      { icon: "dock_to_bottom", label: Tr.t("Shell on each screen"), page: "displayShell", status: "fn:shell" },
+      { icon: "format_size", label: Tr.t("Text and cursor"), page: "displayText", status: "fn:text" }
     ].filter(r => !r.managed || DisplayService.editable)
     RowNav {
       required property var modelData

@@ -37,7 +37,7 @@ Rectangle {
         id: upIcon
         anchors.centerIn: parent
         text: "drive_folder_upload"
-        color: root.dialog.cwd.length === 1 ? Colours.m3outline : Colours.m3onSurface
+        color: root.dialog.cwd.length === 1 ? Colours.m3subtext : Colours.m3onSurface
         size: Tk.iconSize.medium
         grade: 200
       }

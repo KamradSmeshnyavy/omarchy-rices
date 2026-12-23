@@ -67,29 +67,57 @@ def collect(src, cfg):
     for i, r in enumerate(cfg["rewrite"]):
         rel = r["file"]
         text = out.get(rel, b"").decode("utf-8")
-        new, n = re.subn(r["find"], lambda m, r=r: r["with"], text, count=0, flags=re.M | re.S)
+        # @1, @2 в замене — группы find; обычные \\1 не берём: в коде QML полно обратных косых
+        new, n = re.subn(r["find"], lambda m, r=r: re.sub(r"@(\d)", lambda g: m[int(g[1])], r["with"]), text, count=0, flags=re.M | re.S)
         if n != r.get("count", 1):
             bad.append(f"{rel}: правка №{i + 1} сработала {n} раз вместо {r.get('count', 1)} — {r.get('why', '')}")
         out[rel] = new.encode("utf-8")
+    for r in cfg["everywhere"]:
+        total = 0
+        for rel in out:
+            if rel.endswith(".qml") and rel.startswith(tuple(r["in"])):
+                new, n = re.subn(r["find"], r["with"], out[rel].decode("utf-8"))
+                out[rel], total = new.encode("utf-8"), total + n
+        if total < r["min"]:
+            bad.append(f"общая правка сработала {total} раз, ждали не меньше {r['min']} — {r['why']}")
     if bad:
         sys.exit("vendor: автор изменил код, поправьте vendor.json:\n  " + "\n  ".join(bad))
     return out
 
 
 # --- перевод -------------------------------------------------------------------------------------------------------
-I18N = os.path.join(ADAPTERS, "i18n", "ru.json")
+I18N = [os.path.join(ADAPTERS, "i18n", f) for f in ("ru.json", "ru.settings.json")]
 # Комментарии и regex-литералы — чтобы кавычки в них не сбивали разбор строк
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"
   |(?<=[(,=:\[!&|?{};])\s*/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/[a-z]*""", re.S | re.X)
 COMPARED = re.compile(r"(?:[=!]==?|\bcase|indexOf\(|includes\(|startsWith\(|import|console\.\w+\()\s*$")
 KEY = re.compile(r"\s*(?:[=!]==?|\]?\s*\+?=[^=])")
 PLURAL = re.compile(r'([\w.]+) \+ \((\1) === 1 \? " ([^"]+)" : " ([^"]+)"\)')
+JS_LABEL = re.compile(r'\b(?:label|subtext|text|title|description|placeholder): ("(?:\\.|[^"\\])*")')
 UI = re.compile(r'"(?:[A-Z][a-z]+(?: [^"]*)?|[^"]*[a-z] [a-z][^"]*)"')
+
+
+def dictionary():
+    """ru.json и ru.settings.json — один словарь; одинаковая строка с разным переводом — ошибка (нужен раздел files)."""
+    d, bad = {"strings": {}, "files": {}, "plurals": {}}, []
+    for path in I18N:
+        part = json.load(open(path))
+        for s, t in part["strings"].items():
+            if d["strings"].setdefault(s, t) != t:
+                bad.append(f"«{s}»: {d['strings'][s]} / {t}")
+        d["plurals"].update(part["plurals"])
+        for name, own in part["files"].items():
+            d["files"].setdefault(name, {}).update(own)
+    if bad:
+        sys.exit("vendor: разные переводы одной строки — разведите через files:\n  " + "\n  ".join(bad))
+    return d
 
 
 def translate(out, cfg):
     """Надписи QML → Tr.t("…"). Сравнения, ключи объектов и импорты не трогаем: там строка — не надпись."""
-    d = json.load(open(I18N))
+    d = dictionary()
+    out.pop("i18n/ru.settings.json")
+    out["i18n/ru.json"] = json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     used, left = {("strings", x) for x in cfg["dynamic"]}, []
     for rel in sorted(out):
         if not rel.endswith(".qml") or rel == "services/Tr.qml" or any(rel.startswith(s) for s in cfg["skip"]):
@@ -105,7 +133,7 @@ def translate(out, cfg):
             return f'Tr.n({m[1]}, "{m[3]}", "{m[4]}")'
 
         text = PLURAL.sub(plural, text)
-        used.update(("plurals", x) for x in re.findall(r'Tr\.noun\([^,]+, "([^"]+)"', text))
+        used.update(("plurals", x) for x in re.findall(r'Tr\.(?:noun|n)\([^,]+, "([^"]+)"', text))
 
         def one(m):
             tok = m[0]
@@ -131,8 +159,33 @@ def translate(out, cfg):
         if new != out[rel].decode("utf-8") and "Tr." in new and not re.search(r'^import "(?:\.|(?:\.\./)*\.\.)"', new, re.M) and "/" in rel:
             sys.exit(f"vendor: {rel}: есть перевод, но файл не импортирует корень оболочки — Tr не найдётся")
         out[rel] = new.encode("utf-8")
+    for rel, name in cfg["js"].items():
+        for m in JS_LABEL.finditer(out[rel].decode("utf-8")):
+            s = json.loads(m[1])
+            if s in d["files"].get(name, {}):
+                used.add((name, s))
+            elif s in d["strings"]:
+                used.add(("strings", s))
+            elif UI.fullmatch(m[1]):
+                left.append(f"{rel}: {m[1]}")
     idle = [f"{k}: {s}" for k, part in (("strings", d["strings"]), ("plurals", d["plurals"]), *d["files"].items()) for s in part if (k, s) not in used]
     return idle, left
+
+
+def unregistered(out):
+    """Живая оболочка (qs://) ищет типы только через qmldir, даже соседний файл; test/compile грузит file:// и не заметит."""
+    known = set(re.findall(r"^(?:singleton )?(\w+) ", out["qmldir"].decode("utf-8"), re.M))
+    names = {os.path.basename(r)[:-4] for r in out if r.endswith(".qml")} - known
+    bad = []
+    for rel in out:
+        if rel.endswith(".qml"):
+            code = TOKEN.sub(lambda m: "" if m[0].startswith("/") else m[0], out[rel].decode("utf-8"))
+            for n in set(re.findall(r"(?:^|[\s:])([A-Z]\w*)\s*\{", code)) & names:
+                # папку, импортированную явно (omakit), движок читает и без qmldir
+                own = [os.path.normpath(os.path.join(os.path.dirname(rel), i)) for i in re.findall(r'^import "([^"]+)"', code, re.M)]
+                if f"component {n}:" not in code and not any(os.path.normpath(f"{d}/{n}.qml") in out for d in own):
+                    bad.append(f"{n} (в {rel})")
+    return sorted(bad)
 
 
 def shaders(out, cfg):
@@ -201,6 +254,9 @@ def main():
     if a.untranslated:
         print("\n".join(left))
         return
+    bad = unregistered(files)
+    if bad:
+        sys.exit("vendor: типов нет в qmldir — в живой оболочке не загрузятся:\n  " + "\n  ".join(bad))
     shaders(files, cfg)
     changed, removed = sync(files, a.check)
     print(f"shell/: {len(files)} файлов, изменено {len(changed)}, удалено {len(removed)}" + (" (проверка)" if a.check else ""))

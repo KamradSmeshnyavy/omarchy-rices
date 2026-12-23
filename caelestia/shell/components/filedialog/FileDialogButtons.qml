@@ -62,7 +62,7 @@ Rectangle {
         id: selectText
         anchors.centerIn: parent
         text: root.dialog.selectFolder ? Tr.t("Select folder") : Tr.t("Select")
-        color: root.dialog.selectionValid ? Colours.m3onSurface : Colours.m3outline
+        color: root.dialog.selectionValid ? Colours.m3onSurface : Colours.m3subtext
       }
     }
 

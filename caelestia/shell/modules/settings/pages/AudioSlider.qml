@@ -33,7 +33,7 @@ ConnectedRect {
         Layout.fillWidth: true
         spacing: Tk.spacing.small
         MText { Layout.fillWidth: true; text: root.label; elide: Text.ElideRight }
-        MText { text: Math.round(root.value * 100) + "%"; color: Colours.m3outline }
+        MText { text: Math.round(root.value * 100) + "%"; color: Colours.m3subtext }
       }
       MSlider {
         Layout.fillWidth: true

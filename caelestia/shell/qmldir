@@ -10,6 +10,7 @@ ControlRow 1.0 modules/control/ControlRow.qml
 ControlSegments 1.0 modules/control/ControlSegments.qml
 ControlSlider 1.0 modules/control/ControlSlider.qml
 ControlTile 1.0 modules/control/ControlTile.qml
+DrawnCard 1.0 modules/settings/cards/DrawnCard.qml
 AboutCard 1.0 modules/settings/cards/AboutCard.qml
 ActiveIndicator 1.0 modules/bar/workspaces/ActiveIndicator.qml
 Anim 1.0 components/Anim.qml

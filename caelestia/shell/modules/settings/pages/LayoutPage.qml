@@ -67,16 +67,16 @@ Item {
       const err = PluginService.widgetErrors[pid] || ""
       return {
         label: p ? p.name : pid, icon: BarLayout.categoryIcon(p ? p.category : ""), source: p && p.firstParty ? "omarchy" : "plugin",
-        note: err ? "Couldn't load: " + err : "", error: err !== "", key: "", page: "", plugin: true, pluginId: pid,
+        note: err ? Tr.t("Couldn't load: ") + err : "", error: err !== "", key: "", page: "", plugin: true, pluginId: pid,
         inPill: root.pillIds.indexOf(pid) >= 0, fresh: Config.o.bar.layout.fresh.indexOf(pid) >= 0
       }
     }
     const it = BarLayout.ITEMS[id] || { label: id, icon: "help", key: "" }
     const behind = root.layout.drawer.length + root.limitFolded.length
     return {
-      label: id === "plugins" ? "Plugin pill" : id === "overflow" ? "Chevron" : it.label, icon: it.icon, source: "",
-      note: id === "overflow" ? (behind ? behind + " behind it" : "nothing behind it yet")
-        : id === "plugins" ? (root.pillMembers.length ? root.pillMembers.length + " widgets" : "empty") : "",
+      label: id === "plugins" ? Tr.t("Plugin pill") : id === "overflow" ? Tr.t("Chevron") : Tr.t(it.label, "BarLayout"), icon: it.icon, source: "",
+      note: id === "overflow" ? (behind ? behind + Tr.t(" behind it", "LayoutPage") : Tr.t("nothing behind it yet"))
+        : id === "plugins" ? (root.pillMembers.length ? Tr.n(root.pillMembers.length, "widget", "widgets") : Tr.t("empty")) : "",
       error: false, key: it.key, page: BarLayout.PAGES[id] || "", plugin: false, pluginId: "", inPill: false, fresh: false
     }
   }
@@ -97,16 +97,16 @@ Item {
   // while there is something to say.
   function whenShown(id) {
     const why = {
-      keepAwake: "shows only while keep awake is on",
-      update: "shows only when an update is waiting",
-      recording: "shows only while recording",
-      lockStatus: "shows only while Caps or Num Lock is on",
-      microphone: "shows only while an app uses the microphone",
-      bluetooth: "shows only while a device is connected",
-      tray: "shows only when an app is in the tray",
-      plugins: "shows only when the pill has widgets"
+      keepAwake: Tr.t("shows only while keep awake is on"),
+      update: Tr.t("shows only when an update is waiting"),
+      recording: Tr.t("shows only while recording"),
+      lockStatus: Tr.t("shows only while Caps or Num Lock is on"),
+      microphone: Tr.t("shows only while an app uses the microphone"),
+      bluetooth: Tr.t("shows only while a device is connected"),
+      tray: Tr.t("shows only when an app is in the tray"),
+      plugins: Tr.t("shows only when the pill has widgets")
     }
-    return why[id] || "nothing to show now"
+    return why[id] || Tr.t("nothing to show now")
   }
   // The items the "at most N icons" limit puts behind the chevron, worked out
   // by the bar's own BarLayout.render.
@@ -128,7 +128,7 @@ Item {
   function place(id, list, index) { PluginService.placeItem(id, list, index) }
   // "Add to" menu for a row: every section but the one it is in.
   function addOptions(from) {
-    return BarLayout.SECTIONS.filter(s => s !== from).map(s => ({ value: s, label: BarLayout.sectionLabel(s, vertical), icon: s === "start" ? "first_page" : s === "end" ? "last_page" : "horizontal_distribute" }))
+    return BarLayout.SECTIONS.filter(s => s !== from).map(s => ({ value: s, label: Tr.t(BarLayout.sectionLabel(s, vertical)), icon: s === "start" ? "first_page" : s === "end" ? "last_page" : "horizontal_distribute" }))
   }
 
   // Every row of a list, wherever its card put it, in page order.
@@ -159,7 +159,7 @@ Item {
   readonly property var addGroups: {
     const by = {}
     for (const p of root.addable) {
-      const c = p.category || "Other"
+      const c = p.category || Tr.t("Other", "LayoutPage")
       ;(by[c] = by[c] || []).push(p)
     }
     return Object.keys(by).sort().map(c => ({ category: c, items: by[c].sort((a, b) => a.name.localeCompare(b.name)) }))
@@ -292,7 +292,7 @@ Item {
         onPositionChanged: m => { if (pressed) root.moveDrag(mapToItem(root, m.x, m.y).y) }
         onReleased: root.endDrag()
         onCanceled: root.cancelDrag()
-        MIcon { anchors.centerIn: parent; text: "drag_indicator"; size: Tk.iconSize.small; color: Colours.m3outline }
+        MIcon { anchors.centerIn: parent; text: "drag_indicator"; size: Tk.iconSize.small; color: Colours.m3subtext }
       }
       MIcon {
         text: r.it.error ? "error" : r.it.icon
@@ -310,13 +310,13 @@ Item {
         MText {
           Layout.fillWidth: true
           readonly property string note: r.it.error ? r.it.note
-            : !r.off && !r.isShown ? "hidden" : r.child && r.mode === "overflow" ? "behind the pill's chevron"
-            : r.list !== "drawer" && root.limitFolded.indexOf(r.modelData) >= 0 ? "behind the chevron (icon limit)"
+            : !r.off && !r.isShown ? Tr.t("hidden from the bar") : r.child && r.mode === "overflow" ? Tr.t("behind the pill's chevron")
+            : r.list !== "drawer" && root.limitFolded.indexOf(r.modelData) >= 0 ? Tr.t("behind the chevron (icon limit)")
             : !r.off && !r.child && r.list !== "removed" && !r.it.plugin && !root.drawnOnBar(r.modelData) ? root.whenShown(r.modelData)
             : r.it.note
           visible: note !== ""
           text: "· " + note
-          color: r.it.error ? Colours.m3error : Colours.m3outline
+          color: r.it.error ? Colours.m3error : Colours.m3subtext
           font.pointSize: Tk.label.small
           elide: Text.ElideRight
         }
@@ -338,10 +338,10 @@ Item {
           if (r.foldable) { r.toggleFold(); return }
           if (!r.child) { root.openSettings(r.it); return }
           root.settings.openMenu(moreBtn, moreBtn, [
-            { value: "pinned", label: "Always in the pill", icon: "push_pin" },
-            { value: "drawer", label: "Behind the chevron", icon: "expand_more" },
-            { value: "out", label: "A place of its own", icon: "open_in_new" },
-            { value: "info", label: "About this plugin", icon: "info" }
+            { value: "pinned", label: Tr.t("Always in the pill"), icon: "push_pin" },
+            { value: "drawer", label: Tr.t("Behind the chevron"), icon: "expand_more" },
+            { value: "out", label: Tr.t("A place of its own"), icon: "open_in_new" },
+            { value: "info", label: Tr.t("About this plugin"), icon: "info" }
           ], r.mode, v => {
             if (v === "out") PluginService.takeOutWidget(r.it.pluginId)
             else if (v === "drawer") root.place(r.modelData, "drawer", root.layout.drawer.length)
@@ -389,8 +389,8 @@ Item {
     property string source
     readonly property var look: ({
       omarchy: { text: "Omarchy", bg: Colours.m3tertiaryContainer, fg: Colours.m3onTertiaryContainer },
-      plugin: { text: "Plugin", bg: Colours.m3secondaryContainer, fg: Colours.m3onSecondaryContainer },
-      "new": { text: "New", bg: Colours.m3primary, fg: Colours.m3onPrimary }
+      plugin: { text: Tr.t("Plugin"), bg: Colours.m3secondaryContainer, fg: Colours.m3onSecondaryContainer },
+      "new": { text: Tr.t("New", "LayoutPage"), bg: Colours.m3primary, fg: Colours.m3onPrimary }
     })[source] || { text: source, bg: Colours.m3surfaceContainerHigh, fg: Colours.m3onSurface }
     implicitWidth: chipText.implicitWidth + Tk.padding.small * 2
     implicitHeight: chipText.implicitHeight + Tk.padding.extraSmall / 2
@@ -455,15 +455,15 @@ Item {
         Component.onDestruction: root.unregister(modelData, sec)
         function emptyItem() { return empty }
 
-        Heading { text: BarLayout.sectionLabel(sec.modelData, root.vertical) }
+        Heading { text: Tr.t(BarLayout.sectionLabel(sec.modelData, root.vertical)) }
         MText {
           id: empty
           Layout.fillWidth: true
           Layout.leftMargin: Tk.padding.small
           // Also the drop target of an empty section, so it keeps its room while dragging.
           visible: sec.ids.length === 0 || (sec.ids.length === 1 && sec.ids[0] === root.dragId)
-          text: "Empty. Drag an item here."
-          color: Colours.m3outline
+          text: Tr.t("Empty. Drag an item here.")
+          color: Colours.m3subtext
           font.pointSize: Tk.label.small
         }
 
@@ -528,8 +528,8 @@ Item {
                       Layout.fillWidth: true
                       Layout.leftMargin: Tk.padding.small
                       visible: root.layout.drawer.length === 0 || (root.layout.drawer.length === 1 && root.layout.drawer[0] === root.dragId)
-                      text: "Drag items here to fold them behind the chevron."
-                      color: Colours.m3outline
+                      text: Tr.t("Drag items here to fold them behind the chevron.")
+                      color: Colours.m3subtext
                       font.pointSize: Tk.label.small
                     }
                     Repeater {
@@ -547,8 +547,8 @@ Item {
                       first: false
                       last: entry.index === cardRows.count - 1
                       settings: root.settings
-                      row: ({ key: "bar.layout.maxShown", label: "Show at most this many icons",
-                        subtext: Config.o.bar.layout.maxShown > 0 ? "The rest fold behind the chevron too" : "Off: only the items above",
+                      row: ({ key: "bar.layout.maxShown", label: Tr.t("Show at most this many icons"),
+                        subtext: Config.o.bar.layout.maxShown > 0 ? Tr.t("The rest fold behind the chevron too") : Tr.t("Off: only the items above"),
                         from: 0, to: 20, step: 1 })
                     }
                   }
@@ -585,7 +585,7 @@ Item {
       Layout.fillWidth: true
       Layout.leftMargin: Tk.padding.small
       visible: root.chevronOff && root.layout.drawer.length > 0
-      text: "The chevron is under Not shown, so what is behind it isn't on the bar."
+      text: Tr.t("The chevron is under Not shown, so what is behind it isn't on the bar.")
       color: Colours.m3error
       font.pointSize: Tk.label.small
       wrapMode: Text.WordWrap
@@ -601,7 +601,7 @@ Item {
       function emptyItem() { return removedHead }
       Heading {
         id: removedHead
-        text: "Not shown"
+        text: Tr.t("Not shown")
         count: root.layout.removed.length
         foldable: true
         open: root.removedOpen
@@ -611,8 +611,8 @@ Item {
         Layout.fillWidth: true
         Layout.leftMargin: Tk.padding.small
         visible: root.removedOpen && root.layout.removed.length === 0
-        text: "Everything is on the bar. Drag an item here to take it off."
-        color: Colours.m3outline
+        text: Tr.t("Everything is on the bar. Drag an item here to take it off.")
+        color: Colours.m3subtext
         font.pointSize: Tk.label.small
       }
       Repeater {
@@ -629,7 +629,7 @@ Item {
 
     // ----------------------------------------------------------- add list
     Heading {
-      text: "Add a widget"
+      text: Tr.t("Add a widget")
       count: root.addable.length
       foldable: true
       open: root.addOpen
@@ -639,8 +639,8 @@ Item {
       Layout.fillWidth: true
       Layout.leftMargin: Tk.padding.small
       visible: root.addOpen && root.addGroups.length === 0
-      text: PluginService.loaded ? "Every widget is on the bar or under Not shown." : "Reading the widgets..."
-      color: Colours.m3outline
+      text: PluginService.loaded ? Tr.t("Every widget is on the bar or under Not shown.") : Tr.t("Reading the widgets...")
+      color: Colours.m3subtext
       font.pointSize: Tk.label.small
     }
     Repeater {
@@ -654,7 +654,7 @@ Item {
           Layout.topMargin: Tk.spacing.small
           Layout.leftMargin: Tk.padding.small
           text: grp.modelData.category
-          color: Colours.m3outline
+          color: Colours.m3subtext
           font.pointSize: Tk.label.small
           weight: Font.Medium
         }
@@ -684,8 +684,8 @@ Item {
               SourceChip { source: ar.modelData.source }
               MText {
                 Layout.fillWidth: true
-                text: "· " + (ar.modelData.duplicateOf !== null ? "Omarchy's version of an Caelestia item" : ar.modelData.enabled ? (ar.modelData.description || "") : "off; adding turns it on")
-                color: Colours.m3outline
+                text: "· " + (ar.modelData.duplicateOf !== null ? Tr.t("Omarchy's version of an Caelestia item") : ar.modelData.enabled ? (ar.modelData.description || "") : Tr.t("off; adding turns it on"))
+                color: Colours.m3subtext
                 font.pointSize: Tk.label.small
                 elide: Text.ElideRight
               }
@@ -701,8 +701,8 @@ Item {
       visible: root.addOpen && (root.duplicateCount > 0 || Config.o.bar.layout.showDuplicates)
       first: true
       last: true
-      text: "Show Omarchy's versions of Caelestia items"
-      subtext: "Its own volume, network, clock, ... to use instead of or beside Caelestia's"
+      text: Tr.t("Show Omarchy's versions of Caelestia items")
+      subtext: Tr.t("Its own volume, network, clock, ... to use instead of or beside Caelestia's")
       checked: Config.o.bar.layout.showDuplicates
       onToggled: c => Config.set("bar.layout.showDuplicates", c)
     }
@@ -740,8 +740,8 @@ Item {
         MIcon { text: root.confirmReset ? "warning" : "restart_alt"; size: Tk.iconSize.medium; fill: 1; color: Colours.m3error }
         RowLabel {
           Layout.fillWidth: true
-          text: root.confirmReset ? "Click again to reset the bar" : "Reset the bar"
-          subtext: "Every item back where it was, plugins back in the pill, Omarchy's widgets as on its own bar"
+          text: root.confirmReset ? Tr.t("Click again to reset the bar") : Tr.t("Reset the bar")
+          subtext: Tr.t("Every item back where it was, plugins back in the pill, Omarchy's widgets as on its own bar")
         }
       }
     }

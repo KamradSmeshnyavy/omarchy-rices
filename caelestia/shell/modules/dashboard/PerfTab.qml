@@ -222,7 +222,7 @@ Item {
           line2: Sys.downHistory
           historyLength: Sys.netHistory
         }
-        MText { anchors.centerIn: parent; text: Tr.t("Collecting data..."); color: Colours.m3outline; visible: Sys.downHistory.length < 2 }
+        MText { anchors.centerIn: parent; text: Tr.t("Collecting data..."); color: Colours.m3subtext; visible: Sys.downHistory.length < 2 }
       }
       NetRow { icon: "download"; label: Tr.t("Download"); value: Sys.fmtBytes(Sys.downSpeed, true); colour: Colours.m3tertiary }
       NetRow { icon: "upload"; label: Tr.t("Upload"); value: Sys.fmtBytes(Sys.upSpeed, true); colour: Colours.m3secondary }

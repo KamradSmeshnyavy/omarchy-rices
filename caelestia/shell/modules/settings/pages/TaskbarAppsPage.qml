@@ -17,11 +17,11 @@ ColumnLayout {
   spacing: Tk.spacing.extraSmall / 2
   function choose(group) { settings.taskbarGroup = group; settings.push("taskbarAppPicker") }
 
-  SectionHeader { first: true; row: ({ text: "Pinned items" }) }
+  SectionHeader { first: true; row: ({ text: Tr.t("Pinned items") }) }
   MText {
     Layout.fillWidth: true
     Layout.margins: Tk.padding.medium
-    text: "Arrange apps, app groups and directory shortcuts below. The Apps section itself can be moved in Taskbar › Bar."
+    text: Tr.t("Arrange apps, app groups and directory shortcuts below. The Apps section itself can be moved in Taskbar › Bar.")
     color: Colours.m3onSurfaceVariant
     wrapMode: Text.WordWrap
   }
@@ -56,28 +56,28 @@ ColumnLayout {
             MText { Layout.fillWidth: true; text: TaskbarApps.label(pin.item); elide: Text.ElideRight }
             MText {
               Layout.fillWidth: true
-              text: !pin.item ? "" : pin.item.type === "folder" ? pin.item.path : pin.item.type === "group" ? pin.item.apps.length + " apps" : TaskbarApps.entry(pin.item.app) ? "Pinned app" : "Unavailable · kept for when it returns"
-              color: Colours.m3outline
+              text: !pin.item ? "" : pin.item.type === "folder" ? pin.item.path : pin.item.type === "group" ? pin.item.apps.length + Tr.t(" apps") : TaskbarApps.entry(pin.item.app) ? Tr.t("Pinned app") : Tr.t("Unavailable · kept for when it returns")
+              color: Colours.m3subtext
               font.pointSize: Tk.label.small
               elide: Text.ElideMiddle
             }
           }
-          IconButton { type: "text"; icon: "arrow_upward"; disabled: pin.index === 0; onClicked: TaskbarApps.save(Model.move(TaskbarApps.pins, pin.modelData, -1)); Accessible.name: "Move up" }
-          IconButton { type: "text"; icon: "arrow_downward"; disabled: pin.index === pins.count - 1; onClicked: TaskbarApps.save(Model.move(TaskbarApps.pins, pin.modelData, 1)); Accessible.name: "Move down" }
-          IconButton { type: "text"; icon: "close"; onClicked: TaskbarApps.save(Model.remove(TaskbarApps.pins, pin.modelData)); Accessible.name: "Remove item" }
+          IconButton { type: "text"; icon: "arrow_upward"; disabled: pin.index === 0; onClicked: TaskbarApps.save(Model.move(TaskbarApps.pins, pin.modelData, -1)); Accessible.name: Tr.t("Move up") }
+          IconButton { type: "text"; icon: "arrow_downward"; disabled: pin.index === pins.count - 1; onClicked: TaskbarApps.save(Model.move(TaskbarApps.pins, pin.modelData, 1)); Accessible.name: Tr.t("Move down") }
+          IconButton { type: "text"; icon: "close"; onClicked: TaskbarApps.save(Model.remove(TaskbarApps.pins, pin.modelData)); Accessible.name: Tr.t("Remove item") }
         }
         RowLayout {
           visible: !!pin.item && pin.item.type !== "app"
           OutlinedField {
             Layout.fillWidth: true
             text: pin.item ? pin.item.name || "" : ""
-            placeholderText: "Name"
+            placeholderText: Tr.t("Name")
             onEditingFinished: TaskbarApps.rename(pin.modelData, text)
           }
           IconTextButton {
             visible: !!pin.item && pin.item.type === "group"
             icon: "edit"
-            text: "Choose apps"
+            text: Tr.t("Choose apps")
             type: "tonal"
             onClicked: root.choose(pin.modelData)
           }
@@ -88,15 +88,15 @@ ColumnLayout {
   RowButton {
     first: true
     icon: "add"
-    text: "Pin apps"
-    subtext: "Choose from installed apps"
+    text: Tr.t("Pin apps")
+    subtext: Tr.t("Choose from installed apps")
     onClicked: root.choose("")
   }
   RowButton {
     last: true
     icon: "favorite"
-    text: "Import launcher favourites"
-    subtext: "Copy current favourites; later edits are independent"
+    text: Tr.t("Import launcher favourites")
+    subtext: Tr.t("Copy current favourites; later edits are independent")
     onClicked: {
       const current = TaskbarApps.pins
       const known = current.filter(i => i.type === "app").map(i => i.app)
@@ -104,14 +104,14 @@ ColumnLayout {
     }
   }
 
-  SectionHeader { row: ({ text: "Add a group" }) }
+  SectionHeader { row: ({ text: Tr.t("Add a group") }) }
   RowLayout {
     Layout.fillWidth: true
-    OutlinedField { id: groupName; Layout.fillWidth: true; placeholderText: "Group name, e.g. Work"; onAccepted: addGroup.clicked() }
+    OutlinedField { id: groupName; Layout.fillWidth: true; placeholderText: Tr.t("Group name, e.g. Work"); onAccepted: addGroup.clicked() }
     IconTextButton {
       id: addGroup
       icon: "add"
-      text: "Add group"
+      text: Tr.t("Add group")
       type: "tonal"
       disabled: !groupName.text.trim()
       onClicked: { TaskbarApps.newGroup(groupName.text); groupName.text = "" }
@@ -123,8 +123,8 @@ ColumnLayout {
     first: true
     last: true
     icon: "folder_open"
-    text: "Add folder"
-    subtext: "Choose a directory to pin"
-    onClicked: root.settings.folderRequested("Choose a folder", p => TaskbarApps.newFolder("", p))
+    text: Tr.t("Add folder")
+    subtext: Tr.t("Choose a directory to pin")
+    onClicked: root.settings.folderRequested(Tr.t("Choose a folder"), p => TaskbarApps.newFolder("", p))
   }
 }

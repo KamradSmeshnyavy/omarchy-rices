@@ -204,10 +204,10 @@ ColumnLayout {
       color: Colours.m3onSurfaceVariant
       elide: Text.ElideRight
       // Settle time of an underdamped unit-mass spring: ~4 / (zeta * omega) = 8 / c.
-      text: Morph.enabled ? "Morph: out in " + (Morph.slideIn / 1000).toFixed(2) + " s, the content rising in · away in " + (Morph.slideOut / 1000).toFixed(2) + " s"
-        : !Liquid.enabled ? "Caelestia: drawers move on its curves"
-        : "Overshoot " + Math.round(M.overshoot(Liquid.stiffness, Liquid.damping) * 100) + "% · settles in "
-          + (8 / Math.max(0.1, Liquid.damping)).toFixed(2) + " s · " + (Liquid.drop ? "drops" : "slides")
+      text: Morph.enabled ? Tr.t("Morph: out in ") + (Morph.slideIn / 1000).toFixed(2) + Tr.t(" s, the content rising in · away in ") + (Morph.slideOut / 1000).toFixed(2) + Tr.t(" s")
+        : !Liquid.enabled ? Tr.t("Caelestia: drawers move on its curves")
+        : Tr.t("Overshoot ") + Math.round(M.overshoot(Liquid.stiffness, Liquid.damping) * 100) + Tr.t("% · settles in ")
+          + (8 / Math.max(0.1, Liquid.damping)).toFixed(2) + Tr.t(" s · ") + (Liquid.drop ? Tr.t("drops", "LiquidPreview") : Tr.t("slides", "LiquidPreview"))
     }
     IconButton {
       type: "tonal"

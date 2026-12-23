@@ -21,7 +21,8 @@
   "scripts/handover.py",
   "scripts/taskbar-preview.py",
   "scripts/upstream-check",
-  "scripts/gen-logos.py"
+  "scripts/gen-logos.py",
+  "modules/settings/cards/BindParse.js"
  ],
  "move": {
   "omacale.lua": "caelestia.lua"
@@ -49,7 +50,7 @@
    "file": "qmldir",
    "why": "синглтон моста",
    "find": "\\AAboutCard ",
-   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nAboutCard "
+   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nDrawnCard 1.0 modules/settings/cards/DrawnCard.qml\nAboutCard "
   },
   {
    "file": "Bar.qml",
@@ -462,12 +463,163 @@
    "why": "панель Super+M (modules/control): IPC",
    "find": "    function utilities\\(\\): void \\{ root\\.toggle\\(\"utilities\"\\) \\}\\n",
    "with": "    function utilities(): void { root.toggle(\"utilities\") }\n    // Super+M: control(\"\"), или сразу раздел: wifi bluetooth vpn audio display power look\n    function control(page: string): void { root.toggle(\"control\", page) }\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: перевод модели (JS-библиотека не видит Tr)",
+   "find": "function pageById\\(id\\) \\{.*?\\n\\}\\n",
+   "with": "// caelestia: модель на языке оболочки — копия страниц с переведёнными надписями; en — для поиска по-английски\nfunction localize(dict, own) {\n  var t = function (s) { return typeof s !== \"string\" ? s : own && own[s] !== undefined ? own[s] : dict[s] !== undefined ? dict[s] : s }\n  var row = function (r) {\n    var o = Object.assign({}, r, { en: (r.label || \"\") + \" \" + (r.subtext || \"\") })\n    for (var k of [\"label\", \"subtext\", \"text\", \"placeholder\"]) if (o[k]) o[k] = t(o[k])\n    if (r.options) o.options = r.options.map(function (x) { return Object.assign({}, x, { label: t(x.label) }) })\n    return o\n  }\n  var out = { pages: pages.map(function (p) { return Object.assign({}, p, { label: t(p.label), description: t(p.description), rows: p.rows.map(row) }) }), subpages: {} }\n  for (var id in subpages) out.subpages[id] = { title: t(subpages[id].title), rows: subpages[id].rows.map(row) }\n  return out\n}\n\nfunction pageById(id, loc) {\n  var pages = loc.pages, subpages = loc.subpages\n  for (var i = 0; i < pages.length; i++) if (pages[i].id === id) return pages[i]\n  return subpages[id] ? { id: id, label: subpages[id].title, rows: subpages[id].rows, isSub: true } : null\n}\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: поиск — по переводу и по-английски",
+   "find": "function searchRows\\(query\\) \\{\\n",
+   "with": "function searchRows(query, loc) {\n  var pages = loc.pages, subpages = loc.subpages\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: поиск — по переводу и по-английски",
+   "find": "\\(r\\.label \\+ \" \" \\+ \\(r\\.subtext \\|\\| \"\"\\) \\+ \" \" \\+ where\\)",
+   "with": "(r.label + \" \" + (r.subtext || \"\") + \" \" + (r.en || \"\") + \" \" + where)"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: клавиши — свои, а не «предложения» автора",
+   "find": "label: \"Keybinds\", icon: \"keyboard\", category: \"system\",\\n    description: \"[^\"]*\"",
+   "with": "label: \"Keybinds\", icon: \"keyboard\", category: \"system\",\n    description: \"What opens what\""
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: окнами управляет Customizer",
+   "find": "label: \"Look'n'feel\", icon: \"auto_awesome\", category: \"system\",\\n    description: \"[^\"]*\"",
+   "with": "label: \"Windows\", icon: \"select_window\", category: \"system\",\n    description: \"Animations, blur, rounding — in Customizer\""
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: у нас нет страницы с дополнительными клавишами",
+   "find": " \\(also the optional display key, Settings › Keybinds\\)",
+   "with": ""
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: у нас нет страницы с дополнительными клавишами",
+   "find": "; the brightness keys too with their optional binds \\(Settings › Keybinds\\)",
+   "with": ""
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: у нас нет страницы с дополнительными клавишами",
+   "find": " \\(Settings › Keybinds has the optional Super\\+Esc and power-key binds\\)",
+   "with": ""
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: у нас нет страницы с дополнительными клавишами",
+   "find": "Bind it from Settings \\\\u203a Keybinds",
+   "with": "Opened with Super+`"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: блокировку рисует наш плагин: переключатели автора ничего не меняют",
+   "find": "(?<=title: \"Lock screen\",\\n    rows: \\[\\n).*?(?=\\n    \\]\\n  \\},\\n  // Caelestia osdconfig)",
+   "with": "      { type: \"custom\", comp: \"lock\" }"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: блокировку рисует наш плагин: статус «включено» был бы неправдой",
+   "find": "page: \"lock\", status: \"lock.enabled\"",
+   "with": "page: \"lock\""
+  },
+  {
+   "file": "modules/settings/Settings.qml",
+   "why": "окно настроек: перевод модели",
+   "find": "  readonly property string viewId: ",
+   "with": "  readonly property var loc: Model.localize(Tr.strings, Tr.files.SettingsModel)\n  readonly property string viewId: "
+  },
+  {
+   "file": "modules/settings/Settings.qml",
+   "why": "окно настроек: перевод модели",
+   "find": "Model\\.searchRows\\(search\\)",
+   "with": "Model.searchRows(search, loc)"
+  },
+  {
+   "file": "modules/settings/Settings.qml",
+   "why": "окно настроек: перевод модели",
+   "find": "Model\\.pageById\\(viewId\\)",
+   "with": "Model.pageById(viewId, loc)"
+  },
+  {
+   "file": "modules/settings/Settings.qml",
+   "why": "окно настроек: перевод модели",
+   "find": "Model\\.pages\\b",
+   "with": "root.loc.pages",
+   "count": 5
+  },
+  {
+   "file": "modules/settings/pages/LayoutPage.qml",
+   "why": "окно настроек: перевод имён частей бара (BarLayout.js)",
+   "find": ": it\\.label, icon: it\\.icon",
+   "with": ": Tr.t(it.label, \"BarLayout\"), icon: it.icon"
+  },
+  {
+   "file": "modules/settings/pages/LayoutPage.qml",
+   "why": "окно настроек: перевод имён частей бара (BarLayout.js)",
+   "find": "BarLayout\\.sectionLabel\\((s|sec\\.modelData), (vertical|root\\.vertical)\\)",
+   "with": "Tr.t(BarLayout.sectionLabel(@1, @2))",
+   "count": 2
+  },
+  {
+   "file": "modules/settings/pages/LayoutPage.qml",
+   "why": "окно настроек: число со словом",
+   "find": "root\\.pillMembers\\.length \\+ \" widgets\"",
+   "with": "Tr.n(root.pillMembers.length, \"widget\", \"widgets\")"
+  },
+  {
+   "file": "modules/settings/cards/AboutCard.qml",
+   "why": "окно настроек: авторы: что чьё",
+   "find": "\"Made by AyushKr2003\"",
+   "with": "\"Port to Omarchy: AyushKr2003\""
+  },
+  {
+   "file": "core/Colours.qml",
+   "why": "окно настроек: читаемые подписи: у Nord, Solarized, Tokyo Night и Dracula outline на карточке — контраст 1,7–2,1",
+   "find": "  readonly property color m3outlineVariant: ",
+   "with": "  // caelestia: второстепенный текст. Это outline, подтянутый к onSurfaceVariant, пока контраст с карточкой не станет 4:1\n  function luma(c) {\n    const f = x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)\n    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b)\n  }\n  function contrast(a, b) {\n    const x = luma(a), y = luma(b)\n    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)\n  }\n  readonly property color m3subtext: {\n    for (let f = 0; f < 1; f += 0.1) {\n      const c = mix(m3outline, m3onSurfaceVariant, f)\n      if (contrast(c, m3surfaceContainer) >= 4) return c\n    }\n    return m3onSurfaceVariant\n  }\n  readonly property color m3outlineVariant: "
+  },
+  {
+   "file": "modules/settings/common/RowLabel.qml",
+   "why": "окно настроек: пояснение — до двух строк: у автора длинные обрезались",
+   "find": "    font\\.pointSize: Tk\\.label\\.small\\n    elide: Text\\.ElideRight",
+   "with": "    font.pointSize: Tk.label.small\n    wrapMode: Text.WordWrap\n    maximumLineCount: 2\n    elide: Text.ElideRight"
+  },
+  {
+   "file": "modules/settings/Settings.qml",
+   "why": "окно настроек: список разделов прокручивается к открытому",
+   "find": "            StateLayer \\{ id: st; onClicked: root\\.go\\(item\\.modelData\\.id\\) \\}",
+   "with": "            StateLayer { id: st; onClicked: root.go(item.modelData.id) }\n            // caelestia: раздел открыли снаружи (Super+M, IPC) — он может быть ниже видимой части списка\n            onCurrentChanged: if (current) Qt.callLater(reveal)\n            Component.onCompleted: if (current) Qt.callLater(reveal)\n            function reveal() {\n              const pad = navFlick.fadeSize, top = item.y - pad, bottom = item.y + item.height + pad - navFlick.height\n              const max = Math.max(-navFlick.topMargin, navFlick.contentHeight + navFlick.bottomMargin - navFlick.height)\n              if (navFlick.contentY > top) navFlick.contentY = Math.max(-navFlick.topMargin, top)\n              else if (navFlick.contentY < bottom) navFlick.contentY = Math.min(max, bottom)\n            }"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: «Compact» здесь — про размер кнопок, у заголовка окна — про длину",
+   "find": "value: \"compact\", label: \"Compact\"",
+   "with": "value: \"compact\", label: \"Small\""
+  },
+  {
+   "file": "modules/settings/pages/LayoutPage.qml",
+   "why": "окно настроек: надпись отдельно от ключа \"hidden\" — иначе перевод попал бы и в ключ",
+   "find": "\\? \"hidden\" : r\\.child",
+   "with": "? \"hidden from the bar\" : r.child"
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "окно настроек: карточка «кто рисует» — часть группы строк",
+   "find": "r\\.comp === \"seeds\" \\|\\|",
+   "with": "r.comp === \"seeds\" || r.comp === \"notifs\" || r.comp === \"osd\" ||"
   }
  ],
  "i18n": {
-  "_comment": "skip — файлы без перевода (настройки — позже), raw — строка → файлы, где она не надпись, а имя папки или ключ; dynamic — переводы для строк, которых нет в коде (имена устройств)",
+  "_comment": "skip — файлы без перевода, js — библиотеки, чьи надписи переводит вызывающий код (файл → раздел словаря), raw — строка → файлы, где она не надпись, а имя папки или ключ; dynamic — переводы для строк, которых нет в коде (имена устройств)",
   "skip": [
-   "modules/settings/",
    "services/IconFiles.qml",
    "services/IconFontCheck.qml"
   ],
@@ -488,10 +640,32 @@
    "Speaker",
    "Headphones",
    "Digital Microphone",
-   "Headset Microphone"
-  ]
+   "Headset Microphone",
+   "Left",
+   "Right",
+   "Top",
+   "Bottom",
+   "Center",
+   "Middle"
+  ],
+  "js": {
+   "modules/settings/SettingsModel.js": "SettingsModel",
+   "core/BarLayout.js": "BarLayout"
+  }
  },
  "qsb": [
   "shaders/blob.frag"
+ ],
+ "everywhere": [
+  {
+   "why": "второстепенный текст — m3subtext (core/Colours.qml), рамки остаются m3outline",
+   "in": [
+    "modules/",
+    "components/filedialog/"
+   ],
+   "find": "(?m)(?<![.\\w])(color: [^\\n]*?)Colours\\.m3outline\\b",
+   "with": "\\1Colours.m3subtext",
+   "min": 40
+  }
  ]
 }

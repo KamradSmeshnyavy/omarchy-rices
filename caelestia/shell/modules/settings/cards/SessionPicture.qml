@@ -32,8 +32,8 @@ ConnectedRect {
     }
     RowLabel {
       Layout.fillWidth: true
-      text: "Picture"
-      subtext: root.path ? root.path.slice(root.path.lastIndexOf("/") + 1) : "The bundled animation"
+      text: Tr.t("Picture")
+      subtext: root.path ? root.path.slice(root.path.lastIndexOf("/") + 1) : Tr.t("The bundled animation")
     }
     IconButton {
       visible: root.path !== ""
@@ -44,7 +44,7 @@ ConnectedRect {
     IconButton {
       type: "tonal"
       icon: "folder_open"
-      onClicked: root.settings.fileRequested("Select a session picture", ["gif", "png", "jpg", "jpeg", "webp"],
+      onClicked: root.settings.fileRequested(Tr.t("Select a session picture"), ["gif", "png", "jpg", "jpeg", "webp"],
         p => Config.set("session.gifPath", p))
     }
   }

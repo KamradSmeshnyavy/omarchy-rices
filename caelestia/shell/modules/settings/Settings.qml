@@ -31,10 +31,11 @@ Item {
   property var selectedApp: null   // Apps › All apps › <app>
   property string selectedPlugin: ""  // Plugins › <plugin id>
   property string search: ""
+  readonly property var loc: Model.localize(Tr.strings, Tr.files.SettingsModel)
   readonly property string viewId: search.trim() !== "" ? "__search" : (stack.length ? stack[stack.length - 1] : pageId)
   readonly property var view: viewId === "__search"
-    ? { id: "__search", label: "Search results", rows: Model.searchRows(search) }
-    : Model.pageById(viewId)
+    ? { id: "__search", label: Tr.t("Search results"), rows: Model.searchRows(search, loc) }
+    : Model.pageById(viewId, loc)
 
   function go(id) { searchField.text = ""; stack = []; pageId = id }
   function push(id) { stack = stack.concat([id]) }
@@ -192,7 +193,7 @@ Item {
         Keys.onReturnPressed: root.forceActiveFocus()
         MText {
           anchors.verticalCenter: parent.verticalCenter
-          text: "Search settings"
+          text: Tr.t("Search settings")
           color: Colours.m3onSurfaceVariant
           font.pointSize: Tk.body.large
           opacity: searchField.text ? 0 : 1
@@ -230,14 +231,14 @@ Item {
         width: navFlick.width
         spacing: Tk.spacing.extraSmall
         Repeater {
-          model: Model.pages
+          model: root.loc.pages
           Rectangle {
             id: item
             required property var modelData
             required property int index
             readonly property bool current: root.search.trim() === "" && root.pageId === modelData.id
-            readonly property bool catStart: index === 0 || Model.pages[index - 1].category !== modelData.category
-            readonly property bool catEnd: index === Model.pages.length - 1 || Model.pages[index + 1].category !== modelData.category
+            readonly property bool catStart: index === 0 || root.loc.pages[index - 1].category !== modelData.category
+            readonly property bool catEnd: index === root.loc.pages.length - 1 || root.loc.pages[index + 1].category !== modelData.category
             readonly property real r: st.pressed ? Tk.rounding.medium : current ? Tk.rounding.extraLargeIncreased : 0
             Layout.fillWidth: true
             Layout.topMargin: index !== 0 && catStart ? Tk.spacing.medium : 0
@@ -252,6 +253,15 @@ Item {
             Behavior on color { CAnim {} }
 
             StateLayer { id: st; onClicked: root.go(item.modelData.id) }
+            // caelestia: раздел открыли снаружи (Super+M, IPC) — он может быть ниже видимой части списка
+            onCurrentChanged: if (current) Qt.callLater(reveal)
+            Component.onCompleted: if (current) Qt.callLater(reveal)
+            function reveal() {
+              const pad = navFlick.fadeSize, top = item.y - pad, bottom = item.y + item.height + pad - navFlick.height
+              const max = Math.max(-navFlick.topMargin, navFlick.contentHeight + navFlick.bottomMargin - navFlick.height)
+              if (navFlick.contentY > top) navFlick.contentY = Math.max(-navFlick.topMargin, top)
+              else if (navFlick.contentY < bottom) navFlick.contentY = Math.min(max, bottom)
+            }
             RowLayout {
               id: il
               anchors.fill: parent
@@ -336,7 +346,7 @@ Item {
         swap.dirX = horizontal ? (newDepth > pagesArea.depth ? 1 : -1) * Tk.padding.extraExtraLarge * 2 : 0
         // Caelestia Pages: a new page rises from below when it is further
         // down the nav list, and drops from above when it is further up.
-        const idx = id => Model.pages.findIndex(p => p.id === id)
+        const idx = id => root.loc.pages.findIndex(p => p.id === id)
         swap.dirY = horizontal ? 0 : Tk.padding.extraLarge * (idx(root.pageId) >= pagesArea.lastIdx ? 1 : -1)
         pagesArea.lastIdx = idx(root.pageId)
         pagesArea.depth = newDepth

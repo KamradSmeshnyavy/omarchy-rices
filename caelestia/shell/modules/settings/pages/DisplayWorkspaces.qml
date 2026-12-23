@@ -40,12 +40,12 @@ ColumnLayout {
     Layout.fillWidth: true
     first: true
     settings: root.settings
-    row: ({ label: "Placement", icon: "space_dashboard",
-      subtext: root.strategy === "off" ? "hyprmoncfg leaves workspaces where Hyprland puts them"
-        : root.strategy === "manual" ? "Click a workspace to move it to the next screen"
-        : root.strategy === "sequential" ? "In order: a group on the first screen, the next group on the next"
-        : "Taking turns: one group at a time per screen",
-      options: [{ value: "off", label: "Off" }, { value: "manual", label: "Manual" }, { value: "sequential", label: "Sequential" }, { value: "interleave", label: "Interleaved" }] })
+    row: ({ label: Tr.t("Placement"), icon: "space_dashboard",
+      subtext: root.strategy === "off" ? Tr.t("hyprmoncfg leaves workspaces where Hyprland puts them")
+        : root.strategy === "manual" ? Tr.t("Click a workspace to move it to the next screen")
+        : root.strategy === "sequential" ? Tr.t("In order: a group on the first screen, the next group on the next")
+        : Tr.t("Taking turns: one group at a time per screen"),
+      options: [{ value: "off", label: Tr.t("Off", "DisplayWorkspaces") }, { value: "manual", label: Tr.t("Manual") }, { value: "sequential", label: Tr.t("Sequential") }, { value: "interleave", label: Tr.t("Interleaved") }] })
     value: root.strategy
     onPicked: v => root.edit(Model.wsStrategyEdit(root.ws, v, DisplayService.workspacePlan))
   }
@@ -53,8 +53,8 @@ ColumnLayout {
   // Sequential / interleaved: how many, in groups of how many.
   Repeater {
     model: root.strategy === "sequential" || root.strategy === "interleave" ? [
-      { key: "max_workspaces", label: "Workspaces", min: 1, max: 30, fallback: 9 },
-      { key: "group_size", label: "Group size", min: 1, max: 10, fallback: 3 }
+      { key: "max_workspaces", label: Tr.t("Workspaces"), min: 1, max: 30, fallback: 9 },
+      { key: "group_size", label: Tr.t("Group size"), min: 1, max: 10, fallback: 3 }
     ] : []
     ConnectedRect {
       required property var modelData
@@ -98,7 +98,7 @@ ColumnLayout {
           Column {
             anchors.centerIn: parent
             MText { anchors.horizontalCenter: parent.horizontalCenter; text: chip.num; weight: Font.Medium; color: root.onTone(chip.key) }
-            MText { anchors.horizontalCenter: parent.horizontalCenter; text: chip.scr ? chip.scr.name : "Any"; font.pointSize: Tk.label.small; color: root.onTone(chip.key) }
+            MText { anchors.horizontalCenter: parent.horizontalCenter; text: chip.scr ? chip.scr.name : Tr.t("Any", "DisplayWorkspaces"); font.pointSize: Tk.label.small; color: root.onTone(chip.key) }
           }
           StateLayer { onClicked: root.edit(Model.wsCycle(root.ws, chip.num, root.outputs)) }
         }
@@ -133,20 +133,20 @@ ColumnLayout {
       MText {
         Layout.fillWidth: true
         text: DisplayService.lastError ? "hyprmoncfg: " + DisplayService.lastError
-          : DisplayService.dirty ? "Changes not applied yet" : "Kept in profile " + (DisplayService.sourceProfile || "–")
+          : DisplayService.dirty ? Tr.t("Changes not applied yet") : Tr.t("Kept in profile ") + (DisplayService.sourceProfile || "–")
         color: DisplayService.lastError ? Colours.m3error : Colours.m3onSurfaceVariant
         font.pointSize: Tk.body.small
         wrapMode: Text.WordWrap
       }
       IconTextButton {
         visible: DisplayService.dirty && !DisplayService.previewBusy
-        type: "text"; isRound: true; icon: "undo"; text: "Reset"
+        type: "text"; isRound: true; icon: "undo"; text: Tr.t("Reset")
         fontSize: Tk.body.small
         onClicked: DisplayService.reset()
       }
       IconTextButton {
         visible: DisplayService.dirty && !DisplayService.previewBusy
-        type: "filled"; isRound: true; icon: "check"; text: "Apply"
+        type: "filled"; isRound: true; icon: "check"; text: Tr.t("Apply")
         fontSize: Tk.body.small
         disabled: DisplayService.editPending
         onClicked: DisplayService.apply()

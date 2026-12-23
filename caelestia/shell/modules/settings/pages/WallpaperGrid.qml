@@ -30,7 +30,7 @@ ColumnLayout {
     IconTextButton {
       id: randomBtn
       icon: "shuffle"
-      text: "Random"
+      text: Tr.t("Random")
       type: "tonal"
       isRound: true
       shapeMorph: true
@@ -54,7 +54,7 @@ ColumnLayout {
 
   MText {
     Layout.topMargin: Tk.spacing.large
-    text: root.themes ? "Omarchy themes" : "Theme backgrounds"
+    text: root.themes ? Tr.t("Omarchy themes") : Tr.t("Theme backgrounds")
     font.pointSize: Tk.title.small
   }
 
@@ -114,7 +114,7 @@ ColumnLayout {
               visible: !!wi.modelData && !wi.modelData.thumb
               text: root.themes ? "format_paint" : "image"
               size: Tk.iconSize.extraLarge
-              color: Colours.m3outline
+              color: Colours.m3subtext
             }
             Image {
               id: im
@@ -160,8 +160,8 @@ ColumnLayout {
       id: empty
       anchors.centerIn: parent
       spacing: Tk.spacing.extraSmall
-      MIcon { Layout.alignment: Qt.AlignHCenter; text: "hide_image"; color: Colours.m3outline; size: Tk.iconSize.extraLarge }
-      MText { Layout.alignment: Qt.AlignHCenter; text: root.themes ? "No themes found" : "No backgrounds for this theme"; color: Colours.m3outline; font.pointSize: Tk.title.small }
+      MIcon { Layout.alignment: Qt.AlignHCenter; text: "hide_image"; color: Colours.m3subtext; size: Tk.iconSize.extraLarge }
+      MText { Layout.alignment: Qt.AlignHCenter; text: root.themes ? Tr.t("No themes found") : Tr.t("No backgrounds for this theme"); color: Colours.m3subtext; font.pointSize: Tk.title.small }
     }
   }
 }

@@ -44,9 +44,9 @@ ColumnLayout {
   RowToggle {
     Layout.fillWidth: true
     first: true
-    text: "Switch automatically"
-    subtext: DisplayService.auto.auto ? "hyprmoncfg picks the profile that fits the displays you connect"
-      : "Kept on " + DisplayService.auto.pinned + " until you turn this back on"
+    text: Tr.t("Switch automatically")
+    subtext: DisplayService.auto.auto ? Tr.t("hyprmoncfg picks the profile that fits the displays you connect")
+      : Tr.t("Kept on ") + DisplayService.auto.pinned + Tr.t(" until you turn this back on")
     checked: DisplayService.auto.auto
     disabled: root.busy
     onToggled: c => DisplayService.setAuto(c)
@@ -73,14 +73,14 @@ ColumnLayout {
         }
         RowLabel {
           Layout.fillWidth: true
-          text: pr.asking ? "Delete " + pr.modelData.name + "?" : pr.modelData.name
-          subtext: pr.asking ? "hyprmoncfg removes the saved layout"
-            : [pr.modelData.active ? "In use" : "", pr.modelData.recommended ? "Recommended" : "",
-               pr.modelData.fits ? "Fits these displays" : "", pr.modelData.shown + " of " + pr.modelData.total + " displays"].filter(x => x).join(" · ")
+          text: pr.asking ? Tr.t("Delete ") + pr.modelData.name + "?" : pr.modelData.name
+          subtext: pr.asking ? Tr.t("hyprmoncfg removes the saved layout")
+            : [pr.modelData.active ? Tr.t("In use") : "", pr.modelData.recommended ? Tr.t("Recommended") : "",
+               pr.modelData.fits ? Tr.t("Fits these displays") : "", pr.modelData.shown + Tr.t(" of ") + pr.modelData.total + Tr.t(" displays")].filter(x => x).join(" · ")
         }
         IconTextButton {
           visible: !pr.asking && !pr.modelData.active
-          type: "tonal"; isRound: true; icon: "play_arrow"; text: "Apply"
+          type: "tonal"; isRound: true; icon: "play_arrow"; text: Tr.t("Apply")
           fontSize: Tk.body.small
           disabled: root.busy
           onClicked: DisplayService.applyProfile(pr.modelData.name)
@@ -93,13 +93,13 @@ ColumnLayout {
         }
         IconTextButton {
           visible: pr.asking
-          type: "text"; isRound: true; text: "Cancel"
+          type: "text"; isRound: true; text: Tr.t("Cancel")
           fontSize: Tk.body.small
           onClicked: root.confirmDelete = ""
         }
         IconTextButton {
           visible: pr.asking
-          type: "filled"; isRound: true; icon: "delete"; text: "Delete"
+          type: "filled"; isRound: true; icon: "delete"; text: Tr.t("Delete")
           fontSize: Tk.body.small
           disabled: root.busy
           onClicked: { DisplayService.deleteProfile(pr.modelData.name); root.confirmDelete = "" }
@@ -136,14 +136,14 @@ ColumnLayout {
           font.pointSize: Tk.body.small
           clip: true
           onAccepted: saveBtn.clicked()
-          MText { anchors.verticalCenter: parent.verticalCenter; visible: !nameField.text; text: "Save this layout as…"; color: Colours.m3outline }
+          MText { anchors.verticalCenter: parent.verticalCenter; visible: !nameField.text; text: Tr.t("Save this layout as…"); color: Colours.m3subtext }
         }
       }
       IconTextButton {
         id: saveBtn
         type: saveRow.taken ? "tonal" : "filled"; isRound: true
         icon: saveRow.taken ? "sync" : "save"
-        text: saveRow.taken ? "Replace" : "Save"
+        text: saveRow.taken ? Tr.t("Replace") : Tr.t("Save")
         fontSize: Tk.body.small
         disabled: root.busy || !nameField.text.trim()
         onClicked: { if (disabled) return; DisplayService.saveAs(nameField.text); nameField.text = "" }

@@ -27,8 +27,8 @@ ConnectedRect {
       spacing: Tk.spacing.medium
       RowLabel {
         Layout.fillWidth: true
-        text: "Logo icon"
-        subtext: Logos.byId(root.current).label + (Config.o.bar.logo ? "" : " · turn on Logo to show it")
+        text: Tr.t("Logo icon")
+        subtext: Logos.byId(root.current).label + (Config.o.bar.logo ? "" : Tr.t(" · turn on Logo to show it"))
       }
       LogoIcon { value: root.current; size: Tk.iconSize.large; colour: Colours.m3tertiary }
     }

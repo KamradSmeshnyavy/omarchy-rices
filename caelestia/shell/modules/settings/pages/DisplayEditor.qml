@@ -30,7 +30,7 @@ ColumnLayout {
       id: ml
       anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
       anchors.leftMargin: Tk.padding.largeIncreased; anchors.rightMargin: Tk.padding.largeIncreased
-      MText { Layout.fillWidth: true; text: "Model" }
+      MText { Layout.fillWidth: true; text: Tr.t("Model") }
       MText { Layout.maximumWidth: parent.width * 0.6; horizontalAlignment: Text.AlignRight; elide: Text.ElideRight; text: root.sel ? root.sel.label : ""; color: Colours.m3onSurfaceVariant }
     }
   }
@@ -46,20 +46,20 @@ ColumnLayout {
       id: dl
       anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
       anchors.leftMargin: Tk.padding.largeIncreased; anchors.rightMargin: Tk.padding.medium
-      MText { Layout.fillWidth: true; text: "Details" }
+      MText { Layout.fillWidth: true; text: Tr.t("Details") }
       MIcon { text: root.details ? "expand_less" : "expand_more"; color: Colours.m3onSurfaceVariant }
     }
     StateLayer { onClicked: root.details = !root.details }
   }
   Repeater {
     model: root.details && root.sel ? [
-      { label: "Connector", value: root.sel.name + (root.sel.internal ? " (built in)" : "") },
-      { label: "Serial", value: root.info.serial || "–" },
-      { label: "Size", value: root.wmm && root.hmm ? Model.diagonalInches(root.wmm, root.hmm) + "″ · " + root.wmm + " × " + root.hmm + " mm" : "–" },
-      { label: "Pixel density", value: root.wmm ? Model.ppi(root.sel.width, root.wmm) + " ppi" : "–" },
-      { label: "Colour format", value: root.info.format || "–" },
-      { label: "Workspace", value: root.info.workspace || "–" },
-      { label: "Mirrored by", value: root.monitors.filter(m => m.mirrorOf === root.key || m.mirrorOf === root.sel.name).map(m => m.name).join(", ") || "–" }
+      { label: Tr.t("Connector"), value: root.sel.name + (root.sel.internal ? Tr.t(" (built in)") : "") },
+      { label: Tr.t("Serial"), value: root.info.serial || "–" },
+      { label: Tr.t("Size"), value: root.wmm && root.hmm ? Model.diagonalInches(root.wmm, root.hmm) + "″ · " + root.wmm + " × " + root.hmm + Tr.t(" mm") : "–" },
+      { label: Tr.t("Pixel density"), value: root.wmm ? Model.ppi(root.sel.width, root.wmm) + Tr.t(" ppi") : "–" },
+      { label: Tr.t("Colour format"), value: root.info.format || "–" },
+      { label: Tr.t("Workspace"), value: root.info.workspace || "–" },
+      { label: Tr.t("Mirrored by"), value: root.monitors.filter(m => m.mirrorOf === root.key || m.mirrorOf === root.sel.name).map(m => m.name).join(", ") || "–" }
     ] : []
     ConnectedRect {
       required property var modelData
@@ -76,8 +76,8 @@ ColumnLayout {
   }
   RowToggle {
     Layout.fillWidth: true
-    text: "Use this screen"
-    subtext: root.sel && !Model.canDisable(root.monitors, root.key) ? "The only screen in use can't be turned off" : ""
+    text: Tr.t("Use this screen")
+    subtext: root.sel && !Model.canDisable(root.monitors, root.key) ? Tr.t("The only screen in use can't be turned off") : ""
     checked: !!root.sel && root.sel.enabled
     disabled: !!root.sel && root.sel.enabled && !Model.canDisable(root.monitors, root.key)
     onToggled: c => root.set({ enabled: c })
@@ -86,7 +86,7 @@ ColumnLayout {
     Layout.fillWidth: true
     visible: !!root.sel && root.sel.enabled && root.groups.length > 0
     settings: root.settings
-    row: ({ label: "Resolution", icon: "aspect_ratio", options: root.groups.map(g => ({ value: g.res, label: g.w + " × " + g.h })) })
+    row: ({ label: Tr.t("Resolution"), icon: "aspect_ratio", options: root.groups.map(g => ({ value: g.res, label: g.w + " × " + g.h })) })
     value: root.curMode
     onPicked: v => root.set({ mode: Model.modeFor(root.sel.modes, v, root.sel.refresh) })
   }
@@ -95,7 +95,7 @@ ColumnLayout {
     readonly property var group: root.groups.find(g => g.res === root.curMode)
     visible: !!root.sel && root.sel.enabled && !!group
     settings: root.settings
-    row: ({ label: "Refresh rate", icon: "speed", options: group ? group.rates.map(r => ({ value: r.mode, label: Model.refreshLabel(r.hz) })) : [] })
+    row: ({ label: Tr.t("Refresh rate"), icon: "speed", options: group ? group.rates.map(r => ({ value: r.mode, label: Model.refreshLabel(r.hz) })) : [] })
     value: root.sel ? root.sel.mode || "" : ""
     onPicked: v => root.set({ mode: v })
   }
@@ -112,9 +112,9 @@ ColumnLayout {
       return v.sort((a, b) => a - b)
     }
     row: ({
-      label: "Scale", icon: "zoom_in",
-      subtext: root.sel ? root.sel.lw + " × " + root.sel.lh + " logical · recommended " + Model.scaleLabel(root.recommended) : "",
-      options: values.map(x => ({ value: String(x), label: Model.scaleLabel(x) + (Math.abs(x - root.recommended) < 1e-4 ? " · recommended" : "") }))
+      label: Tr.t("Scale"), icon: "zoom_in",
+      subtext: root.sel ? root.sel.lw + " × " + root.sel.lh + Tr.t(" logical · recommended ") + Model.scaleLabel(root.recommended) : "",
+      options: values.map(x => ({ value: String(x), label: Model.scaleLabel(x) + (Math.abs(x - root.recommended) < 1e-4 ? Tr.t(" · recommended") : "") }))
     })
     value: root.sel ? String(values.find(x => Math.abs(x - root.sel.scale) < 1e-4) ?? root.sel.scale) : ""
     onPicked: v => root.set({ scale: Number(v) })
@@ -123,8 +123,8 @@ ColumnLayout {
     Layout.fillWidth: true
     visible: !!root.sel && root.sel.enabled
     settings: root.settings
-    row: ({ label: "Rotation", icon: "screen_rotation", options: [
-      { value: "0", label: "Normal" }, { value: "1", label: "90°" }, { value: "2", label: "180°" }, { value: "3", label: "270°" }
+    row: ({ label: Tr.t("Rotation"), icon: "screen_rotation", options: [
+      { value: "0", label: Tr.t("Normal", "DisplayEditor") }, { value: "1", label: "90°" }, { value: "2", label: "180°" }, { value: "3", label: "270°" }
     ] })
     value: root.sel ? String(Model.rotationOf(root.sel.transform)) : "0"
     onPicked: v => root.set({ transform: Model.transformOf(Number(v), Model.flippedOf(root.sel.transform)) })
@@ -132,8 +132,8 @@ ColumnLayout {
   RowToggle {
     Layout.fillWidth: true
     visible: !!root.sel && root.sel.enabled
-    text: "Flipped"
-    subtext: "Mirror the picture left to right"
+    text: Tr.t("Flipped")
+    subtext: Tr.t("Mirror the picture left to right")
     checked: !!root.sel && Model.flippedOf(root.sel.transform)
     onToggled: c => root.set({ transform: Model.transformOf(Model.rotationOf(root.sel.transform), c) })
   }
@@ -141,7 +141,7 @@ ColumnLayout {
     Layout.fillWidth: true
     visible: !!root.sel && root.sel.enabled && root.monitors.length > 1
     settings: root.settings
-    row: ({ label: "Mirror", icon: "screen_share", subtext: "Show another screen's picture here", options: [{ value: "", label: "Off" }].concat(
+    row: ({ label: Tr.t("Mirror", "DisplayEditor"), icon: "screen_share", subtext: Tr.t("Show another screen's picture here"), options: [{ value: "", label: Tr.t("Off", "DisplayEditor") }].concat(
       root.monitors.filter(m => m.key !== root.key && m.enabled).map(m => ({ value: m.key, label: m.name }))) })
     value: root.sel ? root.sel.mirrorOf : ""
     onPicked: v => root.set(v ? { mirror_of: v } : Object.assign({ mirror_of: "" }, Model.unmirrorAt(root.monitors, root.key) || {}))
@@ -157,8 +157,8 @@ ColumnLayout {
       id: al
       anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
       anchors.leftMargin: Tk.padding.largeIncreased; anchors.rightMargin: Tk.padding.medium
-      MText { Layout.fillWidth: true; text: "Advanced" }
-      MText { text: root.sel ? ["VRR " + (["off", "on", "fullscreen"][root.sel.vrr] || "off"), root.sel.cm || "srgb", root.sel.bitdepth + "-bit"].join(" · ") : ""; color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.small }
+      MText { Layout.fillWidth: true; text: Tr.t("Advanced") }
+      MText { text: root.sel ? ["VRR " + ([Tr.t("off", "DisplayEditor"), Tr.t("on", "DisplayEditor"), Tr.t("fullscreen", "DisplayEditor")][root.sel.vrr] || Tr.t("off", "DisplayEditor")), root.sel.cm || "srgb", root.sel.bitdepth + "-bit"].join(" · ") : ""; color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.small }
       MIcon { text: root.advanced ? "expand_less" : "expand_more"; color: Colours.m3onSurfaceVariant }
     }
     StateLayer { onClicked: root.advanced = !root.advanced }
@@ -167,8 +167,8 @@ ColumnLayout {
     Layout.fillWidth: true
     visible: !!root.sel && root.sel.enabled && root.advanced
     settings: root.settings
-    row: ({ label: "Variable refresh rate", icon: "sync", options: [
-      { value: "0", label: "Off" }, { value: "1", label: "On" }, { value: "2", label: "Fullscreen" }
+    row: ({ label: Tr.t("Variable refresh rate"), icon: "sync", options: [
+      { value: "0", label: Tr.t("Off", "DisplayEditor") }, { value: "1", label: Tr.t("On", "DisplayEditor") }, { value: "2", label: Tr.t("Fullscreen", "DisplayEditor") }
     ] })
     value: root.sel ? String(root.sel.vrr) : "0"
     onPicked: v => root.set({ vrr: Number(v) })
@@ -177,10 +177,10 @@ ColumnLayout {
     Layout.fillWidth: true
     visible: !!root.sel && root.sel.enabled && root.advanced
     settings: root.settings
-    row: ({ label: "Colour", icon: "palette", options: [
-      { value: "srgb", label: "sRGB (SDR)" }, { value: "auto", label: "Automatic" }, { value: "wide", label: "BT.2020 (SDR)" },
-      { value: "hdr", label: "HDR (BT.2020 + PQ)" }, { value: "hdredid", label: "HDR (EDID primaries)" }, { value: "dcip3", label: "DCI-P3" },
-      { value: "dp3", label: "Display P3" }, { value: "adobe", label: "Adobe RGB" }, { value: "edid", label: "EDID primaries (SDR)" }
+    row: ({ label: Tr.t("Colour", "DisplayEditor"), icon: "palette", options: [
+      { value: "srgb", label: "sRGB (SDR)" }, { value: "auto", label: Tr.t("Automatic", "DisplayEditor") }, { value: "wide", label: "BT.2020 (SDR)" },
+      { value: "hdr", label: "HDR (BT.2020 + PQ)" }, { value: "hdredid", label: Tr.t("HDR (EDID primaries)") }, { value: "dcip3", label: "DCI-P3" },
+      { value: "dp3", label: "Display P3" }, { value: "adobe", label: "Adobe RGB" }, { value: "edid", label: Tr.t("EDID primaries (SDR)") }
     ] })
     value: root.sel ? (root.sel.cm || "srgb") : "srgb"
     onPicked: v => root.set({ cm: v })
@@ -190,7 +190,7 @@ ColumnLayout {
     visible: !!root.sel && root.sel.enabled && root.advanced
     last: root.last
     settings: root.settings
-    row: ({ label: "Bit depth", icon: "gradient", options: [{ value: "8", label: "8-bit" }, { value: "10", label: "10-bit" }] })
+    row: ({ label: Tr.t("Bit depth"), icon: "gradient", options: [{ value: "8", label: "8-bit" }, { value: "10", label: "10-bit" }] })
     value: root.sel ? String(root.sel.bitdepth) : "8"
     onPicked: v => root.set({ bitdepth: Number(v) })
   }

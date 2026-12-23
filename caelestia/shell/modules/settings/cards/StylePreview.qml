@@ -180,16 +180,16 @@ ColumnLayout {
       // The pickers follow Settings › Keybinds › Picker, as the binds do.
       onClicked: picker ? root.settings.pickerRequested(picker) : Sys.run(cmd)
     }
-    Action { icon: "wallpaper"; text: "Wallpaper"; picker: "wallpaper" }
-    Action { icon: "skip_next"; text: "Next wallpaper"; cmd: "omarchy-theme-bg-next" }
-    Action { icon: "palette"; text: "Theme"; picker: "theme" }
+    Action { icon: "wallpaper"; text: Tr.t("Wallpaper"); picker: "wallpaper" }
+    Action { icon: "skip_next"; text: Tr.t("Next wallpaper"); cmd: "omarchy-theme-bg-next" }
+    Action { icon: "palette"; text: Tr.t("Theme"); picker: "theme" }
     // A whole Omarchy theme from the wallpaper (aether, when installed), so
     // the apps, borders, GTK and the shell all change together. Light or dark
     // as the shell is now.
     Action {
       visible: root.hasAether && Wallpapers.currentWall !== "" && !Wallpapers.isVideo(Wallpapers.currentWall)
       icon: "auto_awesome"
-      text: "From wallpaper"
+      text: Tr.t("From wallpaper")
       onClicked: Quickshell.execDetached(["aether", "--generate", Wallpapers.currentWall].concat(Colours.light ? ["--light-mode"] : []))
     }
   }

@@ -16,8 +16,8 @@ ColumnLayout {
   RowToggle {
     Layout.fillWidth: true
     first: true
-    text: "Night light"
-    subtext: "Warmer colours on every screen (hyprsunset can't tint one screen alone)"
+    text: Tr.t("Night light")
+    subtext: Tr.t("Warmer colours on every screen (hyprsunset can't tint one screen alone)")
     checked: NightLight.on
     onToggled: c => NightLight.set(c)
   }
@@ -31,7 +31,7 @@ ColumnLayout {
       anchors.leftMargin: Tk.padding.largeIncreased; anchors.rightMargin: Tk.padding.largeIncreased
       spacing: Tk.spacing.medium
       MIcon { text: "thermostat"; size: Tk.iconSize.medium; color: Colours.m3onSurfaceVariant }
-      MText { text: "Warmth"; Layout.preferredWidth: Tk.px(70) }
+      MText { text: Tr.t("Warmth"); Layout.preferredWidth: Tk.px(70) }
       MSlider {
         Layout.fillWidth: true
         implicitHeight: Tk.px(30)

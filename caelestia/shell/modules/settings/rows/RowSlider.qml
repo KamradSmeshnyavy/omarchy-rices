@@ -12,7 +12,7 @@ ConnectedRect {
   function fmt(v) {
     if (row.unit === "%") return Math.round(v * 100) + "%"
     if (row.unit === "x") return v.toFixed(2).replace(/0$/, "") + "×"
-    if (row.unit === "px") return Math.round(v) + " px"
+    if (row.unit === "px") return Math.round(v) + Tr.t(" px")
     return String(v)
   }
   function valueAt(f) {
@@ -45,7 +45,7 @@ ConnectedRect {
         Layout.fillWidth: true
         spacing: Tk.spacing.small
         MText { Layout.fillWidth: true; text: root.row.where ? root.row.where + " · " + root.row.label : root.row.label; elide: Text.ElideRight }
-        MText { text: root.fmt(root.shown); color: Colours.m3outline }
+        MText { text: root.fmt(root.shown); color: Colours.m3subtext }
       }
       MSlider {
         id: slider

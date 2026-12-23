@@ -57,39 +57,39 @@ ColumnLayout {
       }
       // Caelestia AboutPage: the name in headline.large, widened (wdth 110).
       MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: Tk.spacing.small; text: "Caelestia"; font.pointSize: Tk.headline.large; weight: Font.Medium; axes: ({ "ROND": 25, "wdth": 110 }) }
-      MText { Layout.alignment: Qt.AlignHCenter; text: "Caelestia's look, Omarchy's engine · v" + (root.settings ? root.settings.version : ""); color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.medium }
+      MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("Caelestia's look, Omarchy's engine · v") + (root.settings ? root.settings.version : ""); color: Colours.m3onSurfaceVariant; font.pointSize: Tk.body.medium }
     }
   }
 
-  Header { text: "System" }
-  Info { first: true; label: "Hostname"; value: root.info.host || "" }
-  Info { label: "Device"; value: root.info.model || "" }
+  Header { text: Tr.t("System") }
+  Info { first: true; label: Tr.t("Hostname"); value: root.info.host || "" }
+  Info { label: Tr.t("Device"); value: root.info.model || "" }
   Info { label: "Omarchy"; value: root.info.omarchy || "" }
-  Info { label: "Kernel"; value: root.info.kernel || "" }
+  Info { label: Tr.t("Kernel"); value: root.info.kernel || "" }
   Info { label: "Hyprland"; value: root.info.hypr || "" }
   Info { last: true; label: "Quickshell"; value: root.info.qs || "" }
 
-  Header { text: "Settings" }
+  Header { text: Tr.t("Settings") }
   Action {
     first: true
-    icon: "description"; label: "Open settings file"; sub: Config.path.replace(Quickshell.env("HOME"), "~")
+    icon: "description"; label: Tr.t("Open settings file"); sub: Config.path.replace(Quickshell.env("HOME"), "~")
     onClicked: Quickshell.execDetached(["bash", "-c", 'mkdir -p "$1"; [ -f "$2" ] || echo "{}" > "$2"; omarchy-launch-editor "$2"', "edit-settings", Config.dir, Config.path])
   }
   Action {
     last: true
     danger: true
     icon: root.confirmReset ? "warning" : "restart_alt"
-    label: root.confirmReset ? "Click again to reset everything" : "Reset all settings"
-    sub: "Restore every Caelestia option to its default"
+    label: root.confirmReset ? Tr.t("Click again to reset everything") : Tr.t("Reset all settings")
+    sub: Tr.t("Restore every Caelestia option to its default")
     onClicked: {
       if (root.confirmReset) { Config.resetAll(); root.confirmReset = false }
       else { root.confirmReset = true; confirmTimer.restart() }
     }
   }
 
-  Header { text: "Credits" }
-  Action { first: true; icon: "code"; label: "Made by AyushKr2003"; sub: "github.com/AyushKr2003"; onClicked: Qt.openUrlExternally("https://github.com/AyushKr2003") }
-  Action { last: true; icon: "favorite"; label: "Design by Caelestia"; sub: "github.com/caelestia-dots/shell · GPL-3.0"; onClicked: Qt.openUrlExternally("https://github.com/caelestia-dots/shell") }
+  Header { text: Tr.t("Credits") }
+  Action { first: true; icon: "code"; label: Tr.t("Port to Omarchy: AyushKr2003"); sub: "github.com/AyushKr2003"; onClicked: Qt.openUrlExternally("https://github.com/AyushKr2003") }
+  Action { last: true; icon: "favorite"; label: Tr.t("Design by Caelestia"); sub: "github.com/caelestia-dots/shell · GPL-3.0"; onClicked: Qt.openUrlExternally("https://github.com/caelestia-dots/shell") }
 
   // The shared section header (Caelestia nexus/common/SectionHeader).
   component Header: SectionHeader {

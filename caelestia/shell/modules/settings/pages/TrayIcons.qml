@@ -30,8 +30,8 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.bottomMargin: Tk.spacing.small
     visible: root.items.length === 0 && root.offline.length === 0
-    text: "Nothing is in the tray right now."
-    color: Colours.m3outline
+    text: Tr.t("Nothing is in the tray right now.")
+    color: Colours.m3subtext
     wrapMode: Text.WordWrap
   }
 
@@ -110,8 +110,8 @@ ColumnLayout {
         anchors.leftMargin: Tk.padding.largeIncreased
         anchors.rightMargin: Tk.padding.largeIncreased
         spacing: Tk.spacing.medium
-        MIcon { text: "visibility_off"; size: Tk.iconSize.medium; color: Colours.m3outline }
-        RowLabel { Layout.fillWidth: true; text: modelData; subtext: "Hidden · not running" }
+        MIcon { text: "visibility_off"; size: Tk.iconSize.medium; color: Colours.m3subtext }
+        RowLabel { Layout.fillWidth: true; text: modelData; subtext: Tr.t("Hidden · not running") }
         MSwitch { checked: false; onToggled: root.setHidden(modelData, false) }
       }
     }

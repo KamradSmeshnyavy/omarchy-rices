@@ -158,7 +158,7 @@ Rectangle {
             return Tr.t("Enter your password or touch the sensor")
           return Tr.t("Enter your password")
         }
-        color: root.authenticating ? Colours.m3secondary : Colours.m3outline
+        color: root.authenticating ? Colours.m3secondary : Colours.m3subtext
         font.pointSize: Tk.body.medium * root.centerScale
         axes: ({ "ROND": 25, "wdth": 110 })
 

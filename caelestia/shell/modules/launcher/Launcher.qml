@@ -522,7 +522,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: "chevron_right"
             size: Tk.iconSize.medium
-            color: Colours.m3outline
+            color: Colours.m3subtext
           }
           // Caelestia items/AppItem.qml: a heart for favourites.
           MIcon {
@@ -547,7 +547,7 @@ Item {
               width: parent.width
               text: item.app ? (item.app.comment || item.app.genericName || item.app.name)
                 : item.menuRow ? item.menuRow.detail : item.action ? item.action.comment : ""
-              color: Colours.m3outline
+              color: Colours.m3subtext
               elide: Text.ElideRight
               visible: text !== ""
             }

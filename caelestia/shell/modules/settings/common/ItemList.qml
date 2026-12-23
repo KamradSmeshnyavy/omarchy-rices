@@ -63,14 +63,14 @@ ConnectedRect {
       MIcon {
         Layout.alignment: Qt.AlignHCenter
         text: root.placeholderIcon
-        color: Colours.m3outline
+        color: Colours.m3subtext
         size: Tk.iconSize.large
         animate: true
       }
       MText {
         Layout.alignment: Qt.AlignHCenter
         text: root.placeholderText
-        color: Colours.m3outline
+        color: Colours.m3subtext
         font.pointSize: Tk.body.large
         animate: true
       }

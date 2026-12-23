@@ -19,14 +19,14 @@ ColumnLayout {
   AudioSlider {
     first: true
     icon: AudioService.volumeIcon(AudioService.volume, AudioService.muted)
-    label: "Output"
+    label: Tr.t("Output")
     value: AudioService.volume
     muted: AudioService.muted
     onMoved: v => AudioService.setVolume(v)
   }
   RowToggle {
     Layout.fillWidth: true
-    text: "Muted"
+    text: Tr.t("Muted")
     checked: AudioService.muted
     onToggled: c => AudioService.setMuted(c)
   }
@@ -35,7 +35,7 @@ ColumnLayout {
     current: AudioService.sink
     iconName: "speaker"
     placeholderIcon: "speaker"
-    placeholderText: "No output devices"
+    placeholderText: Tr.t("No output devices")
     onSelected: n => AudioService.setAudioSink(n)
   }
 
@@ -44,14 +44,14 @@ ColumnLayout {
     Layout.topMargin: Tk.spacing.large - root.spacing
     first: true
     icon: AudioService.micIcon(AudioService.sourceVolume, AudioService.sourceMuted)
-    label: "Input"
+    label: Tr.t("Input")
     value: AudioService.sourceVolume
     muted: AudioService.sourceMuted
     onMoved: v => AudioService.setSourceVolume(v)
   }
   RowToggle {
     Layout.fillWidth: true
-    text: "Muted"
+    text: Tr.t("Muted")
     checked: AudioService.sourceMuted
     onToggled: c => AudioService.setSourceMuted(c)
   }
@@ -60,7 +60,7 @@ ColumnLayout {
     current: AudioService.source
     iconName: "mic"
     placeholderIcon: "mic_off"
-    placeholderText: "No input devices"
+    placeholderText: Tr.t("No input devices")
     onSelected: n => AudioService.setAudioSource(n)
   }
 
@@ -72,9 +72,9 @@ ColumnLayout {
     last: true
     settings: root.settings
     row: ({
-      icon: "tune", label: "App volumes", page: "appVolumes",
-      subtext: AudioService.streams.length === 0 ? "No apps playing audio"
-        : AudioService.streams.length + (AudioService.streams.length === 1 ? " app playing audio" : " apps playing audio")
+      icon: "tune", label: Tr.t("App volumes"), page: "appVolumes",
+      subtext: AudioService.streams.length === 0 ? Tr.t("No apps playing audio")
+        : Tr.n(AudioService.streams.length, "app playing audio", "apps playing audio")
     })
   }
 }

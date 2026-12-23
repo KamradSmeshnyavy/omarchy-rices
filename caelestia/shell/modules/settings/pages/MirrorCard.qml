@@ -21,11 +21,11 @@ ConnectedRect {
     MIcon { text: "screen_share"; size: Tk.iconSize.medium; color: Colours.m3error }
     RowLabel {
       Layout.fillWidth: true
-      text: "Omarchy is mirroring the laptop screen"
-      subtext: "Its mirror overrides every layout and profile hyprmoncfg applies"
+      text: Tr.t("Omarchy is mirroring the laptop screen")
+      subtext: Tr.t("Its mirror overrides every layout and profile hyprmoncfg applies")
     }
     IconTextButton {
-      type: "filled"; isRound: true; icon: "close"; text: "Stop mirroring"
+      type: "filled"; isRound: true; icon: "close"; text: Tr.t("Stop mirroring")
       fontSize: Tk.body.small
       onClicked: DisplayService.setMirror(false)
     }

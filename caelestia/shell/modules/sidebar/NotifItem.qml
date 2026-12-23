@@ -72,7 +72,7 @@ Rectangle {
 
     sourceComponent: MText {
       text: NotifService.bodyLine(root.modelData)
-      color: root.isCritical ? Colours.m3secondary : Colours.m3outline
+      color: root.isCritical ? Colours.m3secondary : Colours.m3subtext
       elide: Text.ElideRight
     }
   }
@@ -87,7 +87,7 @@ Rectangle {
     sourceComponent: MText {
       animate: true
       text: NotifService.timeStr(root.modelData)
-      color: Colours.m3outline
+      color: Colours.m3subtext
       font.pointSize: Tk.body.small
     }
   }
@@ -110,7 +110,7 @@ Rectangle {
         // Markdown, so showing a body fetches nothing.
         textFormat: NotifService.bodyFormat
         text: root.bodyText ? NotifService.bodyMarkup(root.modelData) : Tr.t("No body here! :/")
-        color: root.isCritical ? Colours.m3secondary : Colours.m3outline
+        color: root.isCritical ? Colours.m3secondary : Colours.m3subtext
         wrapMode: Text.WordWrap
         onLinkActivated: link => { if (NotifService.openLink(link)) root.linkOpened() }
         HoverHandler { cursorShape: NotifService.linkAllowed(parent.hoveredLink) ? Qt.PointingHandCursor : undefined }

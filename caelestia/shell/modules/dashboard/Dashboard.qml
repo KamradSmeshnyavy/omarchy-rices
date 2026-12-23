@@ -606,7 +606,7 @@ Item {
       MText { width: parent.width - Tk.padding.extraLargeIncreased; anchors.horizontalCenter: parent.horizontalCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; animate: true
         text: root.player ? (root.player.trackTitle || Tr.t("Unknown title")) : Tr.t("No media"); color: Colours.m3primary; font.pointSize: Tk.title.small; weight: Font.Medium }
       MText { width: parent.width - Tk.padding.extraLargeIncreased; anchors.horizontalCenter: parent.horizontalCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; animate: true
-        text: root.player ? (root.player.trackAlbum || Tr.t("Unknown album")) : Tr.t("No media"); color: Colours.m3outline }
+        text: root.player ? (root.player.trackAlbum || Tr.t("Unknown album")) : Tr.t("No media"); color: Colours.m3subtext }
       MText { width: parent.width - Tk.padding.extraLargeIncreased; anchors.horizontalCenter: parent.horizontalCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; animate: true
         text: root.player ? (root.player.trackArtist || Tr.t("Unknown artist")) : Tr.t("No media"); color: Colours.m3secondary }
     }

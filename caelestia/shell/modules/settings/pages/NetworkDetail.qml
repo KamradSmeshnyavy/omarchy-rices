@@ -59,8 +59,8 @@ ColumnLayout {
     RowLabel {
       Layout.fillWidth: true
       textSize: Tk.title.medium
-      text: root.wired ? "Ethernet" : NetService.detailSsid
-      subtext: root.isActive ? "Connected" : root.net && root.net.known ? "Saved, not connected" : "Not connected"
+      text: root.wired ? Tr.t("Ethernet") : NetService.detailSsid
+      subtext: root.isActive ? Tr.t("Connected") : root.net && root.net.known ? Tr.t("Saved, not connected") : Tr.t("Not connected")
     }
   }
 
@@ -72,7 +72,7 @@ ColumnLayout {
     BigButton {
       visible: !root.wired && !!root.net && root.net.known
       icon: "delete"
-      text: "Forget"
+      text: Tr.t("Forget")
       bg: Colours.m3errorContainer
       fg: Colours.m3onErrorContainer
       onClicked: { NetService.forget(root.net); root.settings.back() }
@@ -80,7 +80,7 @@ ColumnLayout {
     BigButton {
       visible: root.isActive
       icon: "link_off"
-      text: "Disconnect"
+      text: Tr.t("Disconnect")
       bg: Colours.m3primaryContainer
       fg: Colours.m3onPrimaryContainer
       onClicked: {
@@ -92,7 +92,7 @@ ColumnLayout {
     BigButton {
       visible: !root.wired && !root.isActive && !!root.net
       icon: "link"
-      text: "Connect"
+      text: Tr.t("Connect")
       bg: Colours.m3primaryContainer
       fg: Colours.m3onPrimaryContainer
       onClicked: { NetService.activate(root.net); root.settings.back() }
@@ -100,57 +100,57 @@ ColumnLayout {
   }
 
   // ---- Connection info (Caelestia shows it only for the active network)
-  SectionHeader { Layout.fillWidth: true; first: true; visible: root.isActive; row: ({ text: "Connection" }) }
+  SectionHeader { Layout.fillWidth: true; first: true; visible: root.isActive; row: ({ text: Tr.t("Connection") }) }
   InfoRow {
     first: true
     visible: root.isActive && (!root.wired)
     icon: "signal_wifi_4_bar"
-    label: "Signal"
+    label: Tr.t("Signal")
     value: root.net ? NetService.strength(root.net) + "%" : "—"
   }
   InfoRow {
     first: root.wired
     visible: root.isActive && (!root.wired)
     icon: "lock"
-    label: "Security"
+    label: Tr.t("Security")
     value: root.net ? NetService.securityLabel(root.net.security) : "—"
   }
   InfoRow {
     visible: root.isActive && (!root.wired && !!root.info.freq)
     icon: "graphic_eq"
-    label: "Frequency"
+    label: Tr.t("Frequency")
     value: NetService.bandLabel(root.info.freq)
   }
   InfoRow {
     first: root.wired
     visible: root.isActive && (!!(root.info.bitrate || (root.wired && root.dev && root.dev.linkSpeed > 0)))
     icon: "speed"
-    label: "Link speed"
-    value: root.wired ? (root.dev ? root.dev.linkSpeed + " Mb/s" : "") : (root.info.bitrate || "")
+    label: Tr.t("Link speed")
+    value: root.wired ? (root.dev ? root.dev.linkSpeed + Tr.t(" Mb/s") : "") : (root.info.bitrate || "")
   }
   InfoRow {
     visible: root.isActive
     icon: "lan"
-    label: "IP address"
+    label: Tr.t("IP address")
     value: root.info.ip ? root.info.ip + (root.info.prefix ? "/" + root.info.prefix : "") : "—"
   }
   InfoRow {
     visible: root.isActive
     icon: "router"
-    label: "Gateway"
+    label: Tr.t("Gateway")
     value: root.info.gateway || "—"
   }
   InfoRow {
     visible: root.isActive
     icon: "settings_ethernet"
-    label: "Interface"
+    label: Tr.t("Interface")
     value: root.info.iface || (root.dev ? root.dev.name : "—")
   }
   InfoRow {
     visible: root.isActive
     last: true
     icon: "memory"
-    label: "MAC address"
+    label: Tr.t("MAC address")
     value: root.dev && root.dev.address ? root.dev.address : "—"
   }
 
@@ -160,8 +160,8 @@ ColumnLayout {
     first: true
     last: true
     icon: "qr_code_2"
-    text: "Share this network"
-    subtext: "Show a QR code other devices can scan"
+    text: Tr.t("Share this network")
+    subtext: Tr.t("Show a QR code other devices can scan")
     onClicked: NetService.share()
   }
 }

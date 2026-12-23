@@ -167,7 +167,7 @@ Rectangle {
             x: bar.vertical ? (entry.cell - width) / 2 : wrapper.lead / 2
             y: bar.vertical ? wrapper.lead / 2 : (entry.cell - height) / 2
             radius: Tk.px(1)
-            color: Colours.m3outline
+            color: Colours.m3subtext
           }
           Rectangle {
             id: slot

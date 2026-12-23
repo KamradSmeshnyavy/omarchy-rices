@@ -57,13 +57,13 @@ Item {
       MText { Layout.fillWidth: true; text: BtService.label(root.dev); elide: Text.ElideRight }
       MText {
         Layout.fillWidth: true
-        text: root.action === "connecting" ? (BtService.remembered(root.dev) ? "Connecting…" : "Pairing…")
-          : root.action === "disconnecting" ? "Disconnecting…"
-          : root.action === "forgetting" ? "Forgetting…"
-          : !root.connected ? (BtService.remembered(root.dev) ? "Saved" : "Tap to pair")
-          : root.dev.batteryAvailable ? "Connected • " + Math.round(root.dev.battery * 100) + "%"
-          : "Connected"
-        color: Colours.m3outline
+        text: root.action === "connecting" ? (BtService.remembered(root.dev) ? Tr.t("Connecting…") : Tr.t("Pairing…"))
+          : root.action === "disconnecting" ? Tr.t("Disconnecting…")
+          : root.action === "forgetting" ? Tr.t("Forgetting…")
+          : !root.connected ? (BtService.remembered(root.dev) ? Tr.t("Saved", "BtDeviceRow") : Tr.t("Tap to pair"))
+          : root.dev.batteryAvailable ? Tr.t("Connected • ") + Math.round(root.dev.battery * 100) + "%"
+          : Tr.t("Connected")
+        color: Colours.m3subtext
         font.pointSize: Tk.label.small
         elide: Text.ElideRight
         animate: true

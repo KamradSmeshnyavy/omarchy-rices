@@ -20,7 +20,7 @@ ColumnLayout {
     first: true
     text: "Bluetooth"
     labelSize: Tk.body.medium
-    subtext: root.adapter ? "" : "No Bluetooth adapter found"
+    subtext: root.adapter ? "" : Tr.t("No Bluetooth adapter found")
     disabled: !root.adapter
     checked: BtService.enabled
     onToggled: c => BtService.setEnabled(c)
@@ -29,7 +29,7 @@ ColumnLayout {
   ItemList {
     showList: BtService.enabled
     placeholderIcon: BtService.enabled ? "devices_other" : "bluetooth_disabled"
-    placeholderText: BtService.enabled ? "No saved devices" : "Bluetooth disabled"
+    placeholderText: BtService.enabled ? Tr.t("No saved devices") : Tr.t("Bluetooth disabled")
     model: ScriptModel { values: BtService.saved }
     delegate: BtDeviceRow {
       onOpenSettings: { BtService.selectedAddress = modelData.address; root.settings.push("btDevice") }
@@ -39,7 +39,7 @@ ColumnLayout {
   RowButton {
     last: true
     icon: "add"
-    text: "Pair new device"
+    text: Tr.t("Pair new device")
     disabled: !BtService.enabled
     onClicked: root.settings.push("btPair")
   }
@@ -48,8 +48,8 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.topMargin: Tk.spacing.large - root.spacing
     first: true
-    text: "Discoverable"
-    subtext: "Allow nearby devices to find this one"
+    text: Tr.t("Discoverable")
+    subtext: Tr.t("Allow nearby devices to find this one")
     disabled: !BtService.enabled
     checked: !!(root.adapter && root.adapter.discoverable)
     onToggled: c => { if (root.adapter) root.adapter.discoverable = c }
@@ -57,8 +57,8 @@ ColumnLayout {
   RowToggle {
     Layout.fillWidth: true
     last: true
-    text: "Pairable"
-    subtext: "Allow nearby devices to pair with this one"
+    text: Tr.t("Pairable")
+    subtext: Tr.t("Allow nearby devices to pair with this one")
     disabled: !BtService.enabled
     checked: !!(root.adapter && root.adapter.pairable)
     onToggled: c => { if (root.adapter) root.adapter.pairable = c }

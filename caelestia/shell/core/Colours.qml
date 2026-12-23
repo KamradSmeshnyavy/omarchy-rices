@@ -352,6 +352,22 @@ QtObject {
     onSurfaceVariantRole.g + (m3onSurface.g - onSurfaceVariantRole.g) * 0.4,
     onSurfaceVariantRole.b + (m3onSurface.b - onSurfaceVariantRole.b) * 0.4, 1) : onSurfaceVariantRole
   readonly property color m3outline: role("outline", pNV, 60, 50)
+  // caelestia: второстепенный текст. Это outline, подтянутый к onSurfaceVariant, пока контраст с карточкой не станет 4:1
+  function luma(c) {
+    const f = x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b)
+  }
+  function contrast(a, b) {
+    const x = luma(a), y = luma(b)
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+  }
+  readonly property color m3subtext: {
+    for (let f = 0; f < 1; f += 0.1) {
+      const c = mix(m3outline, m3onSurfaceVariant, f)
+      if (contrast(c, m3surfaceContainer) >= 4) return c
+    }
+    return m3onSurfaceVariant
+  }
   readonly property color m3outlineVariant: role("outlineVariant", pNV, 30, 80)
   readonly property color m3inverseSurface: role("inverseSurface", pN, 90, 20)
   readonly property color m3inverseOnSurface: role("inverseOnSurface", pN, 20, 95)

@@ -59,14 +59,14 @@ Item {
     MIcon {
       Layout.alignment: Qt.AlignHCenter
       text: "scan_delete"
-      color: Colours.m3outline
+      color: Colours.m3subtext
       size: Tk.iconSize.extraLarge * 2
       weight: Font.Medium
     }
 
     MText {
       text: Tr.t("This folder is empty")
-      color: Colours.m3outline
+      color: Colours.m3subtext
       font.pointSize: Tk.body.large
       weight: Font.Medium
     }

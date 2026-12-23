@@ -18,9 +18,9 @@ ConnectedRect {
     anchors.leftMargin: Tk.padding.largeIncreased; anchors.rightMargin: Tk.padding.medium
     spacing: Tk.spacing.medium
     MIcon { text: "format_size"; size: Tk.iconSize.medium; color: Colours.m3onSurfaceVariant }
-    RowLabel { Layout.fillWidth: true; text: "Text size"; subtext: "Omarchy's text size for the shell, GTK and the terminal" }
+    RowLabel { Layout.fillWidth: true; text: Tr.t("Text size"); subtext: Tr.t("Omarchy's text size for the shell, GTK and the terminal") }
     IconButton { type: "text"; icon: "remove"; disabled: DisplayService.textSize <= 9; onClicked: DisplayService.setTextSize(DisplayService.textSize - 1) }
-    MText { Layout.preferredWidth: Tk.px(48); horizontalAlignment: Text.AlignHCenter; text: DisplayService.textSize ? DisplayService.textSize + " px" : "–" }
+    MText { Layout.preferredWidth: Tk.px(48); horizontalAlignment: Text.AlignHCenter; text: DisplayService.textSize ? DisplayService.textSize + Tr.t(" px") : "–" }
     IconButton { type: "text"; icon: "add"; disabled: DisplayService.textSize >= 20; onClicked: DisplayService.setTextSize(DisplayService.textSize + 1) }
   }
 }

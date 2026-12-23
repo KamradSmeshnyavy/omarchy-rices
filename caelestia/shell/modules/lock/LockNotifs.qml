@@ -17,7 +17,7 @@ ColumnLayout {
   MText {
     Layout.fillWidth: true
     text: !root.hidden && root.groups.length > 0 ? Tr.n(NotifService.count, "notification", "notifications") : Tr.t("Notifications")
-    color: Colours.m3outline
+    color: Colours.m3subtext
     font.family: Tk.mono
     font.pointSize: Tk.body.small
     weight: Font.Medium

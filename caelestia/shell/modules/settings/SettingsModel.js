@@ -235,7 +235,7 @@ var pages = [
       { type: "nav", icon: "construction", label: "Utilities", page: "utilities", status: "utilities.enabled" },
       { type: "nav", icon: "grid_view", label: "Overview", page: "overview", status: "overview.enabled" },
       { type: "nav", icon: "power_settings_new", label: "Session", page: "session", status: "session.enabled" },
-      { type: "nav", icon: "lock", label: "Lock screen", page: "lock", status: "lock.enabled" },
+      { type: "nav", icon: "lock", label: "Lock screen", page: "lock" },
       { type: "nav", icon: "volume_up", label: "OSD", page: "osd", status: "osd.enabled" },
       { type: "nav", icon: "wallpaper", label: "Desktop", page: "desktop", subtext: "Clock and audio visualiser on the wallpaper" }
     ]
@@ -281,12 +281,12 @@ var pages = [
   },
   {
     id: "keybinds", label: "Keybinds", icon: "keyboard", category: "system",
-    description: "Omarchy-style bindings to copy",
+    description: "What opens what",
     rows: [ { type: "custom", comp: "keybinds" } ]
   },
   {
-    id: "looknfeel", label: "Look'n'feel", icon: "auto_awesome", category: "system",
-    description: "Caelestia's Hyprland styling to load",
+    id: "looknfeel", label: "Windows", icon: "select_window", category: "system",
+    description: "Animations, blur, rounding — in Customizer",
     rows: [ { type: "custom", comp: "looknfeel" } ]
   },
   {
@@ -302,13 +302,13 @@ var subpages = {
   displayProfiles: { title: "Profiles", rows: [
     { type: "custom", comp: "displayProfiles" },
     { type: "section", text: "Connecting a screen" },
-    { type: "toggle", key: "display.quickOnConnect", label: "Ask what to do", subtext: "Extend / Mirror / Only laptop / Only external when a screen is plugged in (also the optional display key, Settings › Keybinds)" }
+    { type: "toggle", key: "display.quickOnConnect", label: "Ask what to do", subtext: "Extend / Mirror / Only laptop / Only external when a screen is plugged in" }
   ] },
   displayWorkspaces: { title: "Workspaces", rows: [ { type: "custom", comp: "displayWorkspaces" } ] },
   displayBrightness: { title: "Brightness", rows: [
     { type: "custom", comp: "displayBrightnessList" },
     { type: "section", text: "Together" },
-    { type: "toggle", key: "display.linkBrightness", label: "Same brightness on every screen", subtext: "One slider and the bar's scroll move every screen; the brightness keys too with their optional binds (Settings › Keybinds)" },
+    { type: "toggle", key: "display.linkBrightness", label: "Same brightness on every screen", subtext: "One slider and the bar's scroll move every screen" },
     { type: "section", text: "Scrolling on the bar" },
     { type: "toggle", key: "bar.scroll.brightness", label: "Scroll to change brightness", subtext: "The bottom half of the bar changes the brightness of the screen it is on" },
     { type: "stepper", key: "services.brightnessStep", label: "Brightness step", subtext: "How much one scroll changes it (%)", from: 1, to: 50, step: 1 }
@@ -445,7 +445,7 @@ var subpages = {
   overview: {
     title: "Overview",
     rows: [
-      { type: "toggle", key: "overview.enabled", label: "Enabled", subtext: "A grid of the workspaces on this monitor, with live window previews. Bind it from Settings \u203a Keybinds" },
+      { type: "toggle", key: "overview.enabled", label: "Enabled", subtext: "A grid of the workspaces on this monitor, with live window previews. Opened with Super+`" },
       { type: "select", key: "overview.position", label: "Position", subtext: "Float in the middle of the screen, or grow out of the top or bottom edge", options: [
         { value: "top", label: "Top", icon: "vertical_align_top" },
         { value: "middle", label: "Middle", icon: "vertical_align_center" },
@@ -566,12 +566,12 @@ var subpages = {
     title: "Session",
     rows: [
       { type: "toggle", key: "session.enabled", label: "Enabled" },
-      { type: "select", key: "session.menu", label: "Menu", subtext: "What the session key opens (Settings › Keybinds has the optional Super+Esc and power-key binds)", options: [
+      { type: "select", key: "session.menu", label: "Menu", subtext: "What the session key opens", options: [
         { value: "caelestia", label: "Caelestia session", icon: "power_settings_new" },
         { value: "omarchy", label: "Omarchy menu", icon: "menu" }
       ] },
       { type: "select", key: "session.extraStyle", label: "Lock & screensaver style", subtext: "Lock and Screensaver offer everything Omarchy's System menu does: as two small buttons side by side, or full size like the others", options: [
-        { value: "compact", label: "Compact", icon: "view_column" },
+        { value: "compact", label: "Small", icon: "view_column" },
         { value: "full", label: "Full size", icon: "crop_square" }
       ] },
       { type: "custom", comp: "sessionPicture", when: { key: "session.gif", value: true } },
@@ -602,31 +602,7 @@ var subpages = {
   lock: {
     title: "Lock screen",
     rows: [
-      { type: "toggle", key: "lock.enabled", label: "Caelestia lock screen", subtext: "Draw Omarchy's lock screen the way Caelestia does; Omarchy keeps the session lock and the password check" },
-      { type: "custom", comp: "lock" },
-      { type: "section", text: "Cards" },
-      { type: "toggle", key: "lock.weather", when: { key: "lock.enabled", value: true }, label: "Weather", subtext: "Conditions, temperature and today's high and low" },
-      { type: "toggle", key: "lock.fetch", when: { key: "lock.enabled", value: true }, label: "Fetch", subtext: "Uptime, session and battery beside the logo" },
-      { type: "toggle", key: "lock.media", when: { key: "lock.enabled", value: true }, label: "Media", subtext: "What is playing, with skip and pause" },
-      { type: "toggle", key: "lock.resources", when: { key: "lock.enabled", value: true }, label: "Resources", subtext: "CPU, memory and disk" },
-      { type: "toggle", key: "lock.notifs", when: { key: "lock.enabled", value: true }, label: "Notifications", subtext: "The notification dock, grouped as in the sidebar" },
-      { type: "section", text: "Privacy" },
-      { type: "toggle", key: "lock.hideNotifs", when: { key: "lock.enabled", value: true }, label: "Hide notification contents", subtext: "Show \"Unlock for notifications\" instead of the notifications themselves" },
-      { type: "toggle", key: "lock.sessionControls", when: [{ key: "lock.enabled", value: true }, { key: "lock.resources", value: true }], label: "Session buttons", subtext: "Hover the resources card for logout, shutdown, sleep and reboot. They work without the password" },
-      { type: "toggle", key: "lock.revealPassword", when: { key: "lock.enabled", value: true }, label: "Show password button", subtext: "Let the icon in the password field show the characters typed" },
-      { type: "section", text: "Screen" },
-      { type: "select", key: "lock.blankAfter", when: { key: "lock.enabled", value: true }, label: "Screen off after locking", subtext: "How long the locked screen stays lit when idle before it goes black. Never keeps the panel on until you unlock (burn-in and power draw)", options: [
-        { value: "5", label: "5 seconds" },
-        { value: "15", label: "15 seconds" },
-        { value: "30", label: "30 seconds" },
-        { value: "60", label: "1 minute" },
-        { value: "300", label: "5 minutes" },
-        { value: "0", label: "Never" }
-      ] },
-      { type: "section", text: "Appearance" },
-      { type: "toggle", key: "lock.useWallpaper", when: { key: "lock.enabled", value: true }, label: "Use the wallpaper", subtext: "Show the wallpaper behind the lock instead of a blurred copy of the screen" },
-      { type: "toggle", key: "lock.blur", when: { key: "lock.enabled", value: true }, label: "Blur the wallpaper", subtext: "Blur the wallpaper behind the lock card; the screen copy is always blurred" },
-      { type: "toggle", key: "lock.recolourLogo", when: { key: "lock.enabled", value: true }, label: "Recolour the logo", subtext: "Tint the fetch card's logo with the scheme" }
+      { type: "custom", comp: "lock" }
     ]
   },
   // Caelestia osdconfig.hpp; Caelestia has no Nexus page for it.
@@ -704,13 +680,29 @@ var subpages = {
   }
 }
 
-function pageById(id) {
+// caelestia: модель на языке оболочки — копия страниц с переведёнными надписями; en — для поиска по-английски
+function localize(dict, own) {
+  var t = function (s) { return typeof s !== "string" ? s : own && own[s] !== undefined ? own[s] : dict[s] !== undefined ? dict[s] : s }
+  var row = function (r) {
+    var o = Object.assign({}, r, { en: (r.label || "") + " " + (r.subtext || "") })
+    for (var k of ["label", "subtext", "text", "placeholder"]) if (o[k]) o[k] = t(o[k])
+    if (r.options) o.options = r.options.map(function (x) { return Object.assign({}, x, { label: t(x.label) }) })
+    return o
+  }
+  var out = { pages: pages.map(function (p) { return Object.assign({}, p, { label: t(p.label), description: t(p.description), rows: p.rows.map(row) }) }), subpages: {} }
+  for (var id in subpages) out.subpages[id] = { title: t(subpages[id].title), rows: subpages[id].rows.map(row) }
+  return out
+}
+
+function pageById(id, loc) {
+  var pages = loc.pages, subpages = loc.subpages
   for (var i = 0; i < pages.length; i++) if (pages[i].id === id) return pages[i]
   return subpages[id] ? { id: id, label: subpages[id].title, rows: subpages[id].rows, isSub: true } : null
 }
 
 // Every searchable row, tagged with where it lives.
-function searchRows(query) {
+function searchRows(query, loc) {
+  var pages = loc.pages, subpages = loc.subpages
   var q = String(query || "").trim().toLowerCase()
   if (!q) return []
   var out = []
@@ -718,7 +710,7 @@ function searchRows(query) {
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i]
       if (r.type === "section" || r.type === "custom" || r.type === "nav") continue
-      var hay = (r.label + " " + (r.subtext || "") + " " + where).toLowerCase()
+      var hay = (r.label + " " + (r.subtext || "") + " " + (r.en || "") + " " + where).toLowerCase()
       if (hay.indexOf(q) >= 0) out.push(Object.assign({ where: where }, r))
     }
   }

@@ -39,7 +39,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: text !== ""
         text: root.app ? (root.app.comment || root.app.genericName || "") : ""
-        color: Colours.m3outline
+        color: Colours.m3subtext
         wrapMode: Text.WordWrap
       }
     }
@@ -47,7 +47,7 @@ ColumnLayout {
       isRound: true
       fontSize: Tk.body.medium
       icon: "open_in_new"
-      text: "Open"
+      text: Tr.t("Open")
       type: "tonal"
       horizontalPadding: Tk.padding.large
       verticalPadding: Tk.padding.small
@@ -55,44 +55,44 @@ ColumnLayout {
     }
   }
 
-  SectionHeader { first: true; row: ({ text: "Launcher" }) }
+  SectionHeader { first: true; row: ({ text: Tr.t("Launcher") }) }
   RowToggle {
     Layout.fillWidth: true
     first: true
-    text: "Favourite"
-    subtext: "Pin to the top of the launcher"
+    text: Tr.t("Favourite")
+    subtext: Tr.t("Pin to the top of the launcher")
     checked: root.inList("launcher.favouriteApps")
     onToggled: c => root.setIn("launcher.favouriteApps", c)
   }
   RowToggle {
     Layout.fillWidth: true
     last: true
-    text: "Hidden"
-    subtext: "Hide from the launcher"
+    text: Tr.t("Hidden")
+    subtext: Tr.t("Hide from the launcher")
     checked: root.inList("launcher.hiddenApps")
     onToggled: c => root.setIn("launcher.hiddenApps", c)
   }
 
-  SectionHeader { row: ({ text: "Taskbar" }) }
+  SectionHeader { row: ({ text: Tr.t("Taskbar") }) }
   RowToggle {
     Layout.fillWidth: true
     first: true
     last: true
-    text: "Pin in the taskbar"
-    subtext: "Shown when Taskbar › Apps is enabled"
+    text: Tr.t("Pin in the taskbar")
+    subtext: Tr.t("Shown when Taskbar › Apps is enabled")
     checked: !!root.app && TaskbarApps.isPinned(root.app.id)
     onToggled: c => { if (root.app) TaskbarApps.pin(root.app.id, c) }
   }
 
-  SectionHeader { row: ({ text: "Details" }) }
+  SectionHeader { row: ({ text: Tr.t("Details") }) }
   Repeater {
     id: details
     model: root.app ? [
       ["ID", root.app.id],
-      ["Command", (root.app.command || []).join(" ")],
-      ["Categories", (root.app.categories || []).join(", ")],
-      ["Runs in terminal", root.app.runInTerminal ? "Yes" : "No"],
-      ["Working directory", root.app.workingDirectory || ""]
+      [Tr.t("Command"), (root.app.command || []).join(" ")],
+      [Tr.t("Categories"), (root.app.categories || []).join(", ")],
+      [Tr.t("Runs in terminal"), root.app.runInTerminal ? Tr.t("Yes") : Tr.t("No")],
+      [Tr.t("Working directory"), root.app.workingDirectory || ""]
     ].filter(d => d[1] !== "") : []
     ConnectedRect {
       required property var modelData

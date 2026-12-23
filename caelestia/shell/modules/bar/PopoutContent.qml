@@ -579,7 +579,7 @@ Item {
           MText {
             Layout.alignment: Qt.AlignHCenter
             text: root.passwordSsid ? Tr.t("Network: ") + root.passwordSsid : Tr.t("Unknown network")
-            color: Colours.m3outline
+            color: Colours.m3subtext
             font.pointSize: Tk.body.small
           }
           MText {
@@ -633,7 +633,7 @@ Item {
             MText {
               anchors.centerIn: parent
               text: Tr.t("Password")
-              color: Colours.m3outline
+              color: Colours.m3subtext
               font.family: Tk.mono
               font.pointSize: Tk.body.medium
               opacity: wp.buffer ? 0 : 1
@@ -1455,7 +1455,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: entry.modelData.text
                     elide: Text.ElideRight
-                    color: entry.modelData.enabled ? Colours.m3onSurface : Colours.m3outline
+                    color: entry.modelData.enabled ? Colours.m3onSurface : Colours.m3subtext
                   }
                   // Caelestia draws only the submenu chevron; a checked entry
                   // also gets its mark here, so the state isn't lost.
@@ -1465,7 +1465,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: entry.modelData.hasChildren || entry.modelData.checkState === Qt.Checked
                     text: entry.modelData.hasChildren ? "chevron_right" : "check"
-                    color: entry.modelData.enabled ? Colours.m3onSurface : Colours.m3outline
+                    color: entry.modelData.enabled ? Colours.m3onSurface : Colours.m3subtext
                   }
                 }
               }

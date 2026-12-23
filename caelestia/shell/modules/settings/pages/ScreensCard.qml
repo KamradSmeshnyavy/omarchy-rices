@@ -26,11 +26,11 @@ ColumnLayout {
     return named.filter((n, i) => named.indexOf(n) === i && connected.indexOf(n) < 0)
   }
   readonly property var edges: [
-    { value: "", label: "Follows the bar", icon: "sync_alt" },
-    { value: "left", label: "Left", icon: "align_horizontal_left" },
-    { value: "right", label: "Right", icon: "align_horizontal_right" },
-    { value: "top", label: "Top", icon: "vertical_align_top" },
-    { value: "bottom", label: "Bottom", icon: "vertical_align_bottom" }
+    { value: "", label: Tr.t("Follows the bar"), icon: "sync_alt" },
+    { value: "left", label: Tr.t("Left"), icon: "align_horizontal_left" },
+    { value: "right", label: Tr.t("Right"), icon: "align_horizontal_right" },
+    { value: "top", label: Tr.t("Top"), icon: "vertical_align_top" },
+    { value: "bottom", label: Tr.t("Bottom"), icon: "vertical_align_bottom" }
   ]
 
   function setShown(name, on) {
@@ -73,7 +73,7 @@ ColumnLayout {
           Layout.fillWidth: true
           opacity: sr.shown ? 1 : 0.45
           text: sr.modelData
-          subtext: !sr.scr ? "Not connected"
+          subtext: !sr.scr ? Tr.t("Not connected")
             : [sr.scr.model, sr.scr.width + "×" + sr.scr.height].filter(x => !!x).join(" · ")
         }
         IconTextButton {

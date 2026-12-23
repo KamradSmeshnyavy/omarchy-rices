@@ -393,7 +393,7 @@ QtObject {
     const keys = []
     const next = []
     for (let i = 0; i < notifications.length; i++) {
-      if ((notifications[i].app || "System") === appName) {
+      if ((notifications[i].app || Tr.t("System")) === appName) {
         if (notifications[i]._file) toDelete.push(String(notifications[i]._file))
         if (notifications[i]._key) keys.push(String(notifications[i]._key))
       } else {
@@ -420,7 +420,7 @@ QtObject {
     const map = new Map()
     for (let i = 0; i < notifications.length; i++) {
       const n = notifications[i]
-      const app = n.app || "System"
+      const app = n.app || Tr.t("System")
       if (!map.has(app)) {
         map.set(app, {
           app: app,

@@ -117,7 +117,7 @@ ColumnLayout {
         MIcon {
           Layout.alignment: Qt.AlignHCenter
           text: "scan_delete"
-          color: Colours.m3outline
+          color: Colours.m3subtext
           size: Tk.iconSize.extraLarge
           opacity: RecordService.listExpanded ? 1 : 0
           scale: RecordService.listExpanded ? 1 : 0
@@ -133,7 +133,7 @@ ColumnLayout {
           MIcon {
             Layout.alignment: Qt.AlignHCenter
             text: "scan_delete"
-            color: Colours.m3outline
+            color: Colours.m3subtext
             opacity: !RecordService.listExpanded ? 1 : 0
             scale: !RecordService.listExpanded ? 1 : 0
             Layout.preferredWidth: !RecordService.listExpanded ? implicitWidth : 0
@@ -141,7 +141,7 @@ ColumnLayout {
             Behavior on scale { Anim {} }
             Behavior on Layout.preferredWidth { Anim {} }
           }
-          MText { text: Tr.t("No screenshots found"); color: Colours.m3outline }
+          MText { text: Tr.t("No screenshots found"); color: Colours.m3subtext }
         }
       }
     }

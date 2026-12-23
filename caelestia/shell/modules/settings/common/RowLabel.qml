@@ -14,8 +14,10 @@ ColumnLayout {
     Layout.fillWidth: true
     visible: text !== ""
     text: root.subtext
-    color: Colours.m3outline
+    color: Colours.m3subtext
     font.pointSize: Tk.label.small
+    wrapMode: Text.WordWrap
+    maximumLineCount: 2
     elide: Text.ElideRight
   }
 }

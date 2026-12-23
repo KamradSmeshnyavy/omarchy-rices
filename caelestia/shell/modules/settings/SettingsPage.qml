@@ -16,7 +16,7 @@ ColumnLayout {
   // sub-page opened from the bottom of a long one scrolled out of view.
   onPageChanged: flick.contentY = -flick.topMargin
 
-  function groupable(r) { return r.type !== "section" && (r.type !== "custom" || r.comp === "seeds" || r.comp === "logoPicker" || r.comp === "sessionPicture" || r.comp === "screenSelect" || r.comp === "liquidPreset" || r.comp === "motionStyle") }
+  function groupable(r) { return r.type !== "section" && (r.type !== "custom" || r.comp === "seeds" || r.comp === "notifs" || r.comp === "osd" || r.comp === "logoPicker" || r.comp === "sessionPicture" || r.comp === "screenSelect" || r.comp === "liquidPreset" || r.comp === "motionStyle") }
   function isFirst(i) { return i === 0 || !groupable(rows[i - 1]) }
   function isLast(i) { return i === rows.length - 1 || !groupable(rows[i + 1]) }
   function holds(r) { return Model.whenHolds(r.when, k => Config.get(k)) }
@@ -101,8 +101,8 @@ ColumnLayout {
         Layout.topMargin: Tk.spacing.extraLargeIncreased
         spacing: Tk.spacing.small
         MIcon { Layout.alignment: Qt.AlignHCenter; text: "manage_search"; size: Tk.iconSize.extraLarge * 1.3; color: Colours.m3onSurfaceVariant }
-        MText { Layout.alignment: Qt.AlignHCenter; text: "No matching settings"; font.pointSize: Tk.body.large; weight: Font.Medium; color: Colours.m3onSurfaceVariant }
-        MText { Layout.alignment: Qt.AlignHCenter; text: "Try another word, like “blur” or “clock”"; color: Colours.m3outline }
+        MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("No matching settings"); font.pointSize: Tk.body.large; weight: Font.Medium; color: Colours.m3onSurfaceVariant }
+        MText { Layout.alignment: Qt.AlignHCenter; text: Tr.t("Try another word, like “blur” or “clock”"); color: Colours.m3subtext }
       }
     }
   }
