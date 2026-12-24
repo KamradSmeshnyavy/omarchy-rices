@@ -112,6 +112,7 @@ QtObject {
   property string dynSettings       // всё, от чего зависят цвета, — чтобы пересчитать палитры в карусели
   property string dynLead: "bright"     // главный цвет: самый заметный на обоях | second — следующий
   property string dynPanels: "dark"     // фон панелей: почти чёрный | colour — цвет самих обоев
+  property string dynCode: "classic"    // цвета в коде: как у автора | accent — по важности | calm — сдержанно
   property FileView dynFile: FileView {
     path: Quickshell.env("HOME") + "/.config/omarchy/dynamic.json"
     watchChanges: true
@@ -123,6 +124,7 @@ QtObject {
         root.dynScheme = d.scheme || "wallpaper"
         root.dynLead = d.lead || "bright"
         root.dynPanels = d.panels || "dark"
+        root.dynCode = d.code || "classic"
         root.dynSettings = JSON.stringify(d)
       } catch (e) {}
     }
@@ -149,6 +151,7 @@ QtObject {
   function setDynScheme(id) { if (id !== dynScheme) { dynScheme = id; dynCall(["set", "caelestia", "--scheme", id]) } }
   function setDynLead(id) { if (id !== dynLead) { dynLead = id; dynCall(["set", "caelestia", "--lead", id]) } }
   function setDynPanels(id) { if (id !== dynPanels) { dynPanels = id; dynCall(["set", "caelestia", "--panels", id]) } }
+  function setDynCode(id) { if (id !== dynCode) { dynCode = id; dynCall(["set", "caelestia", "--code", id]) } }
   function setMode(id) {
     if (dynamic) dynCall(["set", "caelestia", "--mode", id])
     else if (themeNow && themeNow.mode !== id) setTheme(themePair)

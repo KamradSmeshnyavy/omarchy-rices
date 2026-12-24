@@ -32,6 +32,7 @@ import logo  # noqa: E402
 import originals  # noqa: E402
 import numpy as np  # noqa: E402
 import preview  # noqa: E402
+import syntax  # noqa: E402
 import wallpaper_colors as wc  # noqa: E402
 from palettes import contrast  # noqa: E402
 
@@ -80,7 +81,7 @@ def readable(c, bg, need):
     return c
 
 
-def palette(name, title, mode, c, out):
+def palette(name, title, mode, c, out, code="classic"):
     bg = c["surface"]
     t = [c[f"term{i}"] for i in range(16)]
     r = lambda x, need=4.5: readable(x, bg, need)  # noqa: E731
@@ -98,6 +99,7 @@ def palette(name, title, mode, c, out):
         "ansi16": t, "ansi_yellow": t[3],
         "wallpapers": walls,
     }
+    p.update(syntax.roles(c, mode, code))
     if mode == "light":
         p["light_mode_file"] = True
     return p
@@ -152,8 +154,8 @@ hl.config({{
 """
 
 
-def make(name, title, mode, c, out, picture=None):
-    p = palette(name, title, mode, c, out)
+def make(name, title, mode, c, out, picture=None, code="classic"):
+    p = palette(name, title, mode, c, out, code)
     nb.PALETTES[name] = p
     nb.build(name)
     w = lambda rel, text: open(os.path.join(out, rel), "w").write(text)  # noqa: E731
@@ -412,10 +414,10 @@ def swatches(image, mode=None, **kw):
     return swatch_row(c, ground=True)
 
 
-def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False, lead="bright", panels="dark"):
+def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False, lead="bright", panels="dark", code="classic"):
     c = colours(s["image"], s["mode"], base, scheme, lead, panels)
     with tempfile.TemporaryDirectory() as tmp:
-        make(name, "Caelestia Dynamic", s["mode"], c, out, wc.still(s["image"], tmp))
+        make(name, "Caelestia Dynamic", s["mode"], c, out, wc.still(s["image"], tmp), code)
 
 
 def sync():
