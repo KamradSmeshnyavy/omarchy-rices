@@ -26,6 +26,20 @@ Item {
 
   implicitHeight: col.implicitHeight + Tk.padding.large + edgePad
 
+  // caelestia: файл можно отпустить над любым местом панели
+  DropArea {
+    anchors.fill: parent
+    enabled: Config.o.utilities.cards.shelf
+    keys: ["text/uri-list"]
+    onEntered: ShelfService.over = true
+    onExited: ShelfService.over = false
+    onDropped: drop => {
+      if (!ShelfService.dragging) ShelfService.addUrls(drop.urls)
+      ShelfService.over = false
+      drop.accept(Qt.CopyAction)
+    }
+  }
+
   ColumnLayout {
     id: col
     x: root.mirror ? root.edgePad : Tk.padding.large
@@ -40,6 +54,15 @@ Item {
       z: 1
       host: root.host
       scope: root.scope
+    }
+    ScanCard {
+      visible: Config.o.utilities.cards.scan
+      Layout.fillWidth: true
+      scope: root.scope
+    }
+    ShelfCard {
+      visible: Config.o.utilities.cards.shelf
+      Layout.fillWidth: true
     }
     QuickToggles {
       Layout.fillWidth: true

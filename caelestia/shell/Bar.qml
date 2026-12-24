@@ -670,6 +670,10 @@ Item {
     function menu(): void { root.toggle("launcher", "menu") }
     // Omarchy's clipboard history, in the launcher (">clipboard ").
     function clipboard(): void { root.toggle("launcher", "clipboard") }
+    // caelestia
+    function files(): void { root.toggle("launcher", "files") }
+    function keys(): void { root.toggle("launcher", "keys") }
+    function shelfAdd(path: string): void { ShelfService.add([path]) }
     // UI scale: "omarchy" follows shell.toml, a number (0.5-2) sets a custom
     // one. Also the way back from a size too broken to use Settings at.
     // Prints the effective scale.

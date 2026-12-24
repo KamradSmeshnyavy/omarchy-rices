@@ -390,7 +390,7 @@ Scope {
       if (name === "launcher" && scope.cfg.launcher.enabled) {
         // With a mode ("wallpaper" / "theme" / "menu" / "clipboard") it opens
         // onto it, and only closes if that mode is already showing.
-        const mode = arg === "wallpaper" ? "wallpapers" : arg === "theme" ? "themes" : arg === "menu" ? "menu" : arg === "clipboard" ? "clipboard" : ""
+        const mode = arg === "wallpaper" ? "wallpapers" : arg === "theme" ? "themes" : arg === "menu" ? "menu" : arg === "clipboard" || arg === "files" || arg === "keys" ? arg : ""
         if (mode && !(scope.launcher && launch && launch.mode === mode)) { scope.launcher = true; launch.openMode(arg) }
         else scope.launcher = !scope.launcher
       }
@@ -1460,7 +1460,7 @@ Scope {
         if (scope.osdHovered) { scope.osd = false; scope.osdHovered = false }
         bar.hoverAt(-1, false)
         if (!scope.dashShortcut) scope.dashboard = false
-        if (!scope.utilShortcut) scope.utilities = false
+        if (!scope.utilShortcut && !ShelfService.hold) scope.utilities = false
         if (scope.hostedShown) return
         if (!scope.popoutSticky) scope.popout = ""
         scope.barHover = false
@@ -1859,6 +1859,28 @@ Scope {
           host: screenScope.host
           scope: screenScope
           active: screenScope.sidebar
+        }
+      }
+
+      // ---- caelestia: файл поднесли к боковому краю или к углу нижней панели — открываем её, там полка
+      Connections {
+        target: ShelfService
+        function onHoldChanged() { if (!ShelfService.hold && !scope.utilShortcut && !interactions.containsMouse) scope.utilities = false }
+      }
+      Repeater {
+        model: scope.cfg.utilities.enabled && scope.cfg.utilities.cards.shelf && win.fs === 0 ? ["side", "end"] : []
+        DropArea {
+          required property string modelData
+          readonly property bool side: modelData === "side"
+          readonly property real band: Math.max(Tk.border, 4)
+          width: side ? band : win.uw
+          height: side ? win.height * 0.6 : band
+          x: scope.mirror ? 0 : win.width - width
+          y: side ? (scope.flipV ? 0 : win.height - height) : (scope.flipV ? 0 : win.height - height)
+          keys: ["text/uri-list"]
+          onEntered: { if (ShelfService.dragging) return; ShelfService.over = true; scope.utilities = true }
+          onExited: ShelfService.over = false
+          onDropped: drop => { ShelfService.addUrls(drop.urls); ShelfService.over = false; drop.accept(Qt.CopyAction) }
         }
       }
 

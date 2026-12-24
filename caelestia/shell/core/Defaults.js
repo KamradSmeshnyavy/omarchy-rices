@@ -97,6 +97,8 @@ var values = {
     // Caelestia utilities.maxToasts and utilities.toasts (utilitiesconfig.hpp),
     // for the toasts Omacale raises (services/Toaster.qml).
     maxToasts: 4,
+    // caelestia: считывание с экрана и полка для файлов
+    cards: { scan: true, shelf: true },
     toasts: { chargingChanged: true, gameModeChanged: true, dndChanged: true, audioOutputChanged: true, audioInputChanged: true, nowPlaying: false },
     // Caelestia's default quick toggles (utilitiesconfig.hpp), plus Omarchy's
     // night light, off by default so the card keeps Caelestia's single row.

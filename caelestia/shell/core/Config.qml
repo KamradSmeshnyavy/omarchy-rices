@@ -346,6 +346,10 @@ QtObject {
         property bool enabled: true
         property int width: 430
         property int maxToasts: 4
+        property JsonObject cards: JsonObject {
+          property bool scan: true
+          property bool shelf: true
+        }
         property JsonObject toasts: JsonObject {
           property bool chargingChanged: true
           property bool gameModeChanged: true

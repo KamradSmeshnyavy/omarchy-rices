@@ -50,7 +50,7 @@
    "file": "qmldir",
    "why": "синглтон моста",
    "find": "\\AAboutCard ",
-   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nsingleton SheetStore 1.0 services/SheetStore.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nCountRing 1.0 modules/session/CountRing.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nDrawnCard 1.0 modules/settings/cards/DrawnCard.qml\nAboutCard "
+   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nsingleton SheetStore 1.0 services/SheetStore.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nCountRing 1.0 modules/session/CountRing.qml\nFileItem 1.0 modules/launcher/FileItem.qml\nKeysView 1.0 modules/launcher/KeysView.qml\nScanCard 1.0 modules/utilities/ScanCard.qml\nShelfCard 1.0 modules/utilities/ShelfCard.qml\nsingleton FileService 1.0 services/FileService.qml\nsingleton KeysService 1.0 services/KeysService.qml\nsingleton ShelfService 1.0 services/ShelfService.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nDrawnCard 1.0 modules/settings/cards/DrawnCard.qml\nAboutCard "
   },
   {
    "file": "Bar.qml",
@@ -212,7 +212,7 @@
    "file": "modules/launcher/Launcher.qml",
    "why": "перевод: составные фразы",
    "find": "a\\.name\\.toLowerCase\\(\\)\\.indexOf\\(q\\) >= 0\\)\\)",
-   "with": "Tr.has(a.name, q)))"
+   "with": "Tr.has(a.name, q) || a.comment.toLowerCase().indexOf(q) >= 0))"
   },
   {
    "file": "modules/launcher/ClipboardItem.qml",
@@ -1422,6 +1422,180 @@
    "why": "отсчёт перед выключением",
    "find": "function go\\(b, key\\) \\{ const t = step\\(b, key\\); if \\(t\\) t\\.forceActiveFocus\\(\\); return !!t \\}",
    "with": "function go(b, key) { const t = step(b, key); if (t) { if (armed) disarm(); t.forceActiveFocus() } return !!t }"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ readonly\\ property\\ string\\ clipPrefix:\\ prefix\\ \\+\\ \"clipboard\\ \"\\\n)",
+   "with": "@1  readonly property string filesPrefix: prefix + \"files \"\n  readonly property string keysPrefix: prefix + \"keys \"\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ :\\ search\\.text\\.startsWith\\(menuPrefix\\)\\ \\?\\ \"menu\"\\ :\\ \"apps\")",
+   "with": "                               : search.text.startsWith(filesPrefix) ? \"files\"\n                               : search.text.startsWith(keysPrefix) ? \"keys\"\n@1"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ readonly\\ property\\ bool\\ clipMode:\\ mode\\ ===\\ \"clipboard\"\\\n)",
+   "with": "@1  readonly property bool fileMode: mode === \"files\"\n  readonly property bool keysShown: animState === \"keys\"\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "animState\\ ===\\ \"calc\"\\ \\|\\|\\ animState\\ ===\\ \"clipboard\"\\\n",
+   "with": "animState === \"calc\" || animState === \"clipboard\" || animState === \"files\"\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ readonly\\ property\\ bool\\ previewWanted:\\ active\\ \\&\\&\\ clipShown\\ \\&\\&\\ results\\.length\\ >\\ 0",
+   "with": "  readonly property bool previewWanted: active && results.length > 0 && (clipShown || animState === \"files\" && FileService.preview !== null)\n  // caelestia: предпросмотр выбранного файла\n  readonly property string peekPath: active && fileMode && list.currentItem && list.currentItem.modelData && list.currentItem.modelData.file === true ? list.currentItem.modelData.path : \"\"\n  onPeekPathChanged: FileService.peek(peekPath)\n  readonly property string fileQuery: fileMode ? query.trim() : \"\"\n  onFileQueryChanged: if (fileMode) FileService.find(fileQuery)"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ readonly\\ property\\ var\\ clipRow:\\ clipMode\\ \\&\\&\\ list\\.currentItem",
+   "with": "  readonly property var clipRow: fileMode ? FileService.preview : clipMode && list.currentItem"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ \\ \\ if\\ \\(mode\\ ===\\ \"menu\"\\)\\ \\{\\ menuReset\\(\\);\\ MenuService\\.open\\(\"root\"\\)\\ \\}\\\n)",
+   "with": "@1    if (mode === \"files\") FileService.find(fileQuery)\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(    \\{ name: \"Settings\", comment: )",
+   "with": "    { name: Tr.t(\"Files\"), comment: Tr.t(\"Find a file by name\"), icon: \"folder_open\", autocomplete: \"files\" },\n    { name: Tr.t(\"Keyboard shortcuts\"), comment: Tr.t(\"Every key, by topic\"), icon: \"keyboard\", autocomplete: \"keys\" },\n@1"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(    \\{ name: \"Update\", comment: )",
+   "with": "    { name: Tr.t(\"Text from the screen\"), comment: Tr.t(\"Select an area, the text goes to the clipboard\"), icon: \"match_case\", cmd: \"sleep 0.7; omarchy capture text\" },\n    { name: Tr.t(\"QR code from the screen\"), comment: Tr.t(\"Select it, the contents go to the clipboard\"), icon: \"qr_code_scanner\", cmd: \"sleep 0.7; omarchy capture qr\" },\n    { name: Tr.t(\"Colour from the screen\"), comment: Tr.t(\"Click a point, its code goes to the clipboard\"), icon: \"colorize\", cmd: \"sleep 0.7; hyprpicker -a\" },\n@1"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ \\ \\ if\\ \\(clipMode\\)\\ return\\ ClipboardService\\.rows\\(query\\)\\\n)",
+   "with": "@1    if (fileMode) return FileService.rows\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ \\ \\ return\\ scored\\.map\\(x\\ =>\\ x\\.e\\)",
+   "with": "    // программы с таким именем нет — предложим поискать файл\n    if (scored.length === 0 && !actionMode) return [{ name: Tr.t(\"Find in files\"), comment: search.text.trim(), icon: \"folder_open\", autocomplete: \"files \" + search.text.trim() }]\n    return scored.map(x => x.e)"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ function\\ isMenuRow\\(r\\))",
+   "with": "  function isFileRow(r) { return !!r && r.file === true }\n  function activateFile(r, mods) {\n    if (mods & Qt.ControlModifier) { shelve(r); return }\n    if (mods & Qt.ShiftModifier) FileService.copyPath(r)\n    else if (mods & Qt.AltModifier) FileService.reveal(r)\n    else FileService.open(r)\n    root.dismissed()\n  }\n  function shelve(r) {\n    const n = ShelfService.add([r.path])\n    Toaster.toast(n ? Tr.t(\"On the shelf\") : Tr.t(\"Already on the shelf\"), r.name, \"inventory_2\", \"success\")\n  }\n@1"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ \\ \\ if\\ \\(isClipRow\\(r\\)\\)\\ \\{\\ activateClip\\(r,\\ mods\\ \\|\\|\\ 0\\);\\ return\\ \\}\\\n)",
+   "with": "@1    if (isFileRow(r)) { activateFile(r, mods || 0); return }\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ \\ \\ :\\ Math\\.max\\(Tk\\.sizes\\.launcherItemWidth\\ \\*\\ 1\\.2,\\ carouselView",
+   "with": "    : keysShown ? (carouselView ? carouselView.implicitWidth : Tk.sizes.launcherItemWidth) : Math.max(Tk.sizes.launcherItemWidth * 1.2, carouselView"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ readonly\\ property\\ real\\ contentH:\\ listMode\\ \\?\\ listH\\ :\\ ",
+   "with": "  readonly property real contentH: listMode ? listH : keysShown ? (carouselView ? carouselView.implicitHeight : Tk.sizes.launcherWallpaperHeight) : "
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ \\ \\ \\ \\ \\ \\ readonly\\ property\\ bool\\ isClip:\\ root\\.isClipRow\\(modelData\\)\\\n\\ \\ \\ \\ \\ \\ \\ \\ readonly\\ property\\ var\\ action:\\ app\\ \\|\\|\\ menuRow\\ \\|\\|\\ isCalc\\ \\|\\|\\ isClip\\ \\?\\ null\\ :\\ modelData",
+   "with": "        readonly property bool isClip: root.isClipRow(modelData)\n        readonly property bool isFile: root.isFileRow(modelData)\n        readonly property var action: app || menuRow || isCalc || isClip || isFile ? null : modelData"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ \\ \\ \\ \\ \\ \\ Item\\ \\{\\\n\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ visible:\\ !item\\.isCalc\\ \\&\\&\\ !item\\.isClip\\\n",
+   "with": "        FileItem {\n          visible: item.isFile\n          row: item.isFile ? item.modelData : null\n          current: visible && list.currentIndex === item.index\n          onCopyPath: root.activateFile(item.modelData, Qt.ShiftModifier)\n          onReveal: root.activateFile(item.modelData, Qt.AltModifier)\n          onShelve: root.shelve(item.modelData)\n          anchors.fill: parent\n          anchors.leftMargin: Tk.padding.medium\n          anchors.rightMargin: Tk.padding.medium\n          anchors.topMargin: Tk.padding.small\n          anchors.bottomMargin: Tk.padding.small\n        }\n        Item {\n          visible: !item.isCalc && !item.isClip && !item.isFile\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "\\ \\ \\ \\ \\ \\ sourceComponent:\\ WallpaperList\\ \\{\\\n\\ \\ \\ \\ \\ \\ \\ \\ kind:\\ root\\.animState\\\n",
+   "with": "      sourceComponent: root.keysShown ? keysView : wallView\n    }\n    Component {\n      id: keysView\n      KeysView {\n        search: root.query\n        screenWidth: root.screenWidth\n        maxHeight: root.maxHeight - searchBox.height - root.padding * 3\n        onPicked: root.dismissed()\n      }\n    }\n    Component {\n      id: wallView\n      WallpaperList {\n        kind: root.animState === \"themes\" ? \"themes\" : \"wallpapers\"\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "text:\\ emptyState\\.carouselMode\\ \\?\\ \"wallpaper_slideshow\"",
+   "with": "text: emptyState.carouselMode && !root.keysShown ? \"wallpaper_slideshow\""
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ \\ \\ \\ \\ \\ \\ else\\ if\\ \\(root\\.clipMode\\ \\&\\&\\ \\(e\\.key\\ ===\\ Qt\\.Key_PageDown)",
+   "with": "        else if (root.keysShown && (e.key === Qt.Key_PageDown || e.key === Qt.Key_PageUp)) {\n          if (root.carouselView) root.carouselView.page(e.key === Qt.Key_PageDown ? 1 : -1)\n          e.accepted = true\n        }\n@1"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "(\\ \\ \\ \\ function\\ clipboard\\(\\):\\ void\\ \\{\\ root\\.toggle\\(\"launcher\",\\ \"clipboard\"\\)\\ \\}\\\n)",
+   "with": "@1    // caelestia\n    function files(): void { root.toggle(\"launcher\", \"files\") }\n    function keys(): void { root.toggle(\"launcher\", \"keys\") }\n    function shelfAdd(path: string): void { ShelfService.add([path]) }\n"
+  },
+  {
+   "file": "modules/utilities/Utilities.qml",
+   "why": "полка для файлов и считывание с экрана",
+   "find": "(\\ \\ \\ \\ QuickToggles\\ \\{\\\n)",
+   "with": "    ScanCard {\n      visible: Config.o.utilities.cards.scan\n      Layout.fillWidth: true\n      scope: root.scope\n    }\n    ShelfCard {\n      visible: Config.o.utilities.cards.shelf\n      Layout.fillWidth: true\n    }\n@1"
+  },
+  {
+   "file": "modules/utilities/Utilities.qml",
+   "why": "полка для файлов и считывание с экрана",
+   "find": "(\\ \\ implicitHeight:\\ col\\.implicitHeight\\ \\+\\ Tk\\.padding\\.large\\ \\+\\ edgePad\\\n)",
+   "with": "@1\n  // caelestia: файл можно отпустить над любым местом панели\n  DropArea {\n    anchors.fill: parent\n    enabled: Config.o.utilities.cards.shelf\n    keys: [\"text/uri-list\"]\n    onEntered: ShelfService.over = true\n    onExited: ShelfService.over = false\n    onDropped: drop => {\n      if (!ShelfService.dragging) ShelfService.addUrls(drop.urls)\n      ShelfService.over = false\n      drop.accept(Qt.CopyAction)\n    }\n  }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "полка для файлов и считывание с экрана",
+   "find": "\\ \\ \\ \\ \\ \\ \\ \\ if\\ \\(!scope\\.utilShortcut\\)\\ scope\\.utilities\\ =\\ false\\\n\\ \\ \\ \\ \\ \\ \\ \\ if\\ \\(scope\\.hostedShown\\)\\ return",
+   "with": "        if (!scope.utilShortcut && !ShelfService.hold) scope.utilities = false\n        if (scope.hostedShown) return"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "полка для файлов и считывание с экрана",
+   "find": "(\\ \\ \\ \\ \\ \\ //\\ \\-\\-\\-\\-\\ utilities\\\n\\ \\ \\ \\ \\ \\ Loader\\ \\{\\\n\\ \\ \\ \\ \\ \\ \\ \\ id:\\ utilLoader)",
+   "with": "      // ---- caelestia: файл поднесли к боковому краю или к углу нижней панели — открываем её, там полка\n      Connections {\n        target: ShelfService\n        function onHoldChanged() { if (!ShelfService.hold && !scope.utilShortcut && !interactions.containsMouse) scope.utilities = false }\n      }\n      Repeater {\n        model: scope.cfg.utilities.enabled && scope.cfg.utilities.cards.shelf && win.fs === 0 ? [\"side\", \"end\"] : []\n        DropArea {\n          required property string modelData\n          readonly property bool side: modelData === \"side\"\n          readonly property real band: Math.max(Tk.border, 4)\n          width: side ? band : win.uw\n          height: side ? win.height * 0.6 : band\n          x: scope.mirror ? 0 : win.width - width\n          y: side ? (scope.flipV ? 0 : win.height - height) : (scope.flipV ? 0 : win.height - height)\n          keys: [\"text/uri-list\"]\n          onEntered: { if (ShelfService.dragging) return; ShelfService.over = true; scope.utilities = true }\n          onExited: ShelfService.over = false\n          onDropped: drop => { ShelfService.addUrls(drop.urls); ShelfService.over = false; drop.accept(Qt.CopyAction) }\n        }\n      }\n\n@1"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "полка для файлов и считывание с экрана",
+   "find": "(\\ \\ \\ \\ maxToasts:\\ 4,\\\n)",
+   "with": "@1    // caelestia: считывание с экрана и полка для файлов\n    cards: { scan: true, shelf: true },\n"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "полка для файлов и считывание с экрана",
+   "find": "(\\ \\ \\ \\ \\ \\ \\ \\ property\\ int\\ maxToasts:\\ 4\\\n)",
+   "with": "@1        property JsonObject cards: JsonObject {\n          property bool scan: true\n          property bool shelf: true\n        }\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "полка для файлов и считывание с экрана",
+   "find": "(\\ \\ \\ \\ \\ \\ \\{\\ type:\\ \"slider\",\\ key:\\ \"utilities\\.width\",)",
+   "with": "      { type: \"toggle\", key: \"utilities.cards.scan\", label: \"Read from the screen\", subtext: \"Text, QR code or colour\" },\n      { type: \"toggle\", key: \"utilities.cards.shelf\", label: \"File shelf\", subtext: \"Bring a file to the side of the screen, take it back later\" },\n@1"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "поиск файлов и шпаргалка клавиш",
+   "find": "arg\\ ===\\ \"clipboard\"\\ \\?\\ \"clipboard\"\\ :\\ \"\"",
+   "with": "arg === \"clipboard\" || arg === \"files\" || arg === \"keys\" ? arg : \"\""
   }
  ],
  "i18n": {

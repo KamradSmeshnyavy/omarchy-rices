@@ -231,7 +231,7 @@ QtObject {
   }
 
   function fmtBytes(b, perSecond) {
-    const u = ["B", "KiB", "MiB", "GiB", "TiB"]
+    const u = [Tr.t("B"), "KiB", "MiB", "GiB", "TiB"]
     let i = 0
     b = Math.max(0, b || 0)
     while (b >= 1024 && i < u.length - 1) { b /= 1024; i++ }
@@ -240,7 +240,7 @@ QtObject {
   // Caelestia Units.formatKibUsage: both halves scaled to the total's unit,
   // one decimal with a trailing .0 dropped ("3.4 / 16 GiB").
   function fmtUsage(used, total) {
-    const u = ["B", "KiB", "MiB", "GiB", "TiB"]
+    const u = [Tr.t("B"), "KiB", "MiB", "GiB", "TiB"]
     let i = 0
     let t = Math.max(0, total || 0)
     let d = 1

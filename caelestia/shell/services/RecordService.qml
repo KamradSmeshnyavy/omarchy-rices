@@ -134,7 +134,7 @@ QtObject {
   }
 
   function fmtBytes(b) {
-    const u = ["B", "KB", "MB", "GB"]
+    const u = [Tr.t("B"), Tr.t("KB"), Tr.t("MB"), Tr.t("GB")]
     let i = 0
     b = Math.max(0, b || 0)
     while (b >= 1024 && i < u.length - 1) { b /= 1024; i++ }

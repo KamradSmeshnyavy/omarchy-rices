@@ -33,17 +33,23 @@ Item {
   readonly property string themePrefix: prefix + "theme "
   readonly property string calcPrefix: prefix + "calc "
   readonly property string clipPrefix: prefix + "clipboard "
+  readonly property string filesPrefix: prefix + "files "
+  readonly property string keysPrefix: prefix + "keys "
   readonly property string mode: search.text.startsWith(wallPrefix) ? "wallpapers"
                                : search.text.startsWith(themePrefix) ? "themes"
                                : search.text.startsWith(calcPrefix) ? "calc"
                                : search.text.startsWith(clipPrefix) ? "clipboard"
+                               : search.text.startsWith(filesPrefix) ? "files"
+                               : search.text.startsWith(keysPrefix) ? "keys"
                                : search.text.startsWith(menuPrefix) ? "menu" : "apps"
   readonly property bool actionMode: mode === "apps" && search.text.startsWith(prefix)
   readonly property bool menuMode: mode === "menu"
   readonly property bool calcMode: mode === "calc"
   readonly property bool clipMode: mode === "clipboard"
+  readonly property bool fileMode: mode === "files"
+  readonly property bool keysShown: animState === "keys"
   // The modes that draw into the results list, as opposed to the carousel.
-  readonly property bool listMode: animState === "apps" || animState === "menu" || animState === "calc" || animState === "clipboard"
+  readonly property bool listMode: animState === "apps" || animState === "menu" || animState === "calc" || animState === "clipboard" || animState === "files"
   readonly property bool clipShown: animState === "clipboard"
   // Sizes lag `mode` behind a fade, as Caelestia's animState.
   property string animState: mode
@@ -130,8 +136,13 @@ Item {
   // removeDisplayIndex keeps it, instead of going back to the top.
   property int keepIndex: -1
   // ScreenScope slides the preview panel out while this holds.
-  readonly property bool previewWanted: active && clipShown && results.length > 0
-  readonly property var clipRow: clipMode && list.currentItem && list.currentItem.modelData
+  readonly property bool previewWanted: active && results.length > 0 && (clipShown || animState === "files" && FileService.preview !== null)
+  // caelestia: предпросмотр выбранного файла
+  readonly property string peekPath: active && fileMode && list.currentItem && list.currentItem.modelData && list.currentItem.modelData.file === true ? list.currentItem.modelData.path : ""
+  onPeekPathChanged: FileService.peek(peekPath)
+  readonly property string fileQuery: fileMode ? query.trim() : ""
+  onFileQueryChanged: if (fileMode) FileService.find(fileQuery)
+  readonly property var clipRow: fileMode ? FileService.preview : clipMode && list.currentItem && list.currentItem.modelData
     && list.currentItem.modelData.entryType !== undefined ? list.currentItem.modelData : null
 
   function isClipRow(r) { return !!r && r.entryType !== undefined && r.fullText !== undefined }
@@ -158,12 +169,15 @@ Item {
   onModeChanged: {
     if (mode === "wallpapers") { WallLibrary.openTab(wantTab); wantTab = "" }
     if (mode === "menu") { menuReset(); MenuService.open("root") }
+    if (mode === "files") FileService.find(fileQuery)
     clipConfirm = false
   }
 
   readonly property var actions: [
     { name: Tr.t("Calculator"), comment: Tr.t("Do simple maths equations"), icon: "calculate", autocomplete: "calc" },
     { name: Tr.t("Clipboard"), comment: Tr.t("Browse the clipboard history"), icon: "content_paste", autocomplete: "clipboard" },
+    { name: Tr.t("Files"), comment: Tr.t("Find a file by name"), icon: "folder_open", autocomplete: "files" },
+    { name: Tr.t("Keyboard shortcuts"), comment: Tr.t("Every key, by topic"), icon: "keyboard", autocomplete: "keys" },
     { name: Tr.t("Settings"), comment: Tr.t("Open Caelestia settings"), icon: "settings", settings: true },
     { name: Tr.t("Lock"), comment: Tr.t("Lock the screen"), icon: "lock", cmd: "omarchy system lock", dangerous: true },
     { name: Tr.t("Logout"), comment: Tr.t("End this session"), icon: "logout", cmd: "omarchy system logout", dangerous: true, session: "logout" },
@@ -178,6 +192,9 @@ Item {
     { name: Tr.t("Nightlight"), comment: Tr.t("Toggle night light"), icon: "nightlight", cmd: "omarchy toggle nightlight" },
     // The launcher slides out and is destroyed first (~500ms), or it is in the shot.
     { name: Tr.t("Screenshot"), comment: Tr.t("Capture a region"), icon: "screenshot_region", cmd: "sleep 0.7; omarchy capture screenshot" },
+    { name: Tr.t("Text from the screen"), comment: Tr.t("Select an area, the text goes to the clipboard"), icon: "match_case", cmd: "sleep 0.7; omarchy capture text" },
+    { name: Tr.t("QR code from the screen"), comment: Tr.t("Select it, the contents go to the clipboard"), icon: "qr_code_scanner", cmd: "sleep 0.7; omarchy capture qr" },
+    { name: Tr.t("Colour from the screen"), comment: Tr.t("Click a point, its code goes to the clipboard"), icon: "colorize", cmd: "sleep 0.7; hyprpicker -a" },
     { name: Tr.t("Update"), comment: Tr.t("Update the system"), icon: "system_update_alt", cmd: "omarchy launch floating-terminal-with-presentation omarchy update" }
   ]
 
@@ -185,8 +202,9 @@ Item {
     if (menuMode) return MenuService.rows(menuPath, menuQuery)
     if (calcMode) return [calcRow]
     if (clipMode) return ClipboardService.rows(query)
+    if (fileMode) return FileService.rows
     const q = (actionMode ? search.text.slice(prefix.length) : search.text).trim().toLowerCase()
-    if (actionMode) return actions.filter(a => (cfg.dangerousActions || !a.dangerous) && (!q || Tr.has(a.name, q)))
+    if (actionMode) return actions.filter(a => (cfg.dangerousActions || !a.dangerous) && (!q || Tr.has(a.name, q) || a.comment.toLowerCase().indexOf(q) >= 0))
     const favs = Config.o.launcher.favouriteApps
     const fav = e => favs.indexOf(e.id) >= 0 ? 0 : 1
     const apps = AppService.launchable
@@ -204,17 +222,32 @@ Item {
       if (s >= 0) scored.push({ e: e, s: s })
     }
     scored.sort((a, b) => a.s - b.s || fav(a.e) - fav(b.e) || a.e.name.localeCompare(b.e.name))
+    // программы с таким именем нет — предложим поискать файл
+    if (scored.length === 0 && !actionMode) return [{ name: Tr.t("Find in files"), comment: search.text.trim(), icon: "folder_open", autocomplete: "files " + search.text.trim() }]
     return scored.map(x => x.e)
   }
 
   // Results are DesktopEntry objects, entries of `actions`, or menu rows.
   function isApp(r) { return !!r && typeof r.execute === "function" }
+  function isFileRow(r) { return !!r && r.file === true }
+  function activateFile(r, mods) {
+    if (mods & Qt.ControlModifier) { shelve(r); return }
+    if (mods & Qt.ShiftModifier) FileService.copyPath(r)
+    else if (mods & Qt.AltModifier) FileService.reveal(r)
+    else FileService.open(r)
+    root.dismissed()
+  }
+  function shelve(r) {
+    const n = ShelfService.add([r.path])
+    Toaster.toast(n ? Tr.t("On the shelf") : Tr.t("Already on the shelf"), r.name, "inventory_2", "success")
+  }
   function isMenuRow(r) { return !!r && r.itemId !== undefined }
   property string wantTab: ""
   function activate(r, mods) {
     if (!r) return
     if (isMenuRow(r)) { activateMenuRow(r); return }
     if (isClipRow(r)) { activateClip(r, mods || 0); return }
+    if (isFileRow(r)) { activateFile(r, mods || 0); return }
     // Caelestia CalcItem: copy the answer (qalc's raw result) and close.
     if (r.calc) {
       if (!calcResult || calcResult.error) return
@@ -308,8 +341,8 @@ Item {
   readonly property real listH: results.length ? (itemH + Tk.spacing.small) * shownRows - Tk.spacing.small : emptyState.implicitHeight
 
   readonly property real contentW: listMode ? Tk.sizes.launcherItemWidth
-    : Math.max(Tk.sizes.launcherItemWidth * 1.2, carouselView ? carouselView.implicitWidth : 0)
-  readonly property real contentH: listMode ? listH : Tk.sizes.launcherWallpaperHeight + tabsH + wallPalette.implicitHeight
+    : keysShown ? (carouselView ? carouselView.implicitWidth : Tk.sizes.launcherItemWidth) : Math.max(Tk.sizes.launcherItemWidth * 1.2, carouselView ? carouselView.implicitWidth : 0)
+  readonly property real contentH: listMode ? listH : keysShown ? (carouselView ? carouselView.implicitHeight : Tk.sizes.launcherWallpaperHeight) : Tk.sizes.launcherWallpaperHeight + tabsH + wallPalette.implicitHeight
   // caelestia: вкладки «Тема / Библиотека / Живые» — только у обоев
   readonly property real tabsH: animState === "wallpapers" ? wallTabs.implicitHeight + Tk.spacing.small : 0
 
@@ -394,7 +427,8 @@ Item {
         readonly property var menuRow: root.isMenuRow(modelData) ? modelData : null
         readonly property bool isCalc: !!modelData && modelData.calc === true
         readonly property bool isClip: root.isClipRow(modelData)
-        readonly property var action: app || menuRow || isCalc || isClip ? null : modelData
+        readonly property bool isFile: root.isFileRow(modelData)
+        readonly property var action: app || menuRow || isCalc || isClip || isFile ? null : modelData
         width: list.width
         height: root.itemH
 
@@ -483,8 +517,21 @@ Item {
           anchors.topMargin: Tk.padding.small
           anchors.bottomMargin: Tk.padding.small
         }
+        FileItem {
+          visible: item.isFile
+          row: item.isFile ? item.modelData : null
+          current: visible && list.currentIndex === item.index
+          onCopyPath: root.activateFile(item.modelData, Qt.ShiftModifier)
+          onReveal: root.activateFile(item.modelData, Qt.AltModifier)
+          onShelve: root.shelve(item.modelData)
+          anchors.fill: parent
+          anchors.leftMargin: Tk.padding.medium
+          anchors.rightMargin: Tk.padding.medium
+          anchors.topMargin: Tk.padding.small
+          anchors.bottomMargin: Tk.padding.small
+        }
         Item {
-          visible: !item.isCalc && !item.isClip
+          visible: !item.isCalc && !item.isClip && !item.isFile
           anchors.fill: parent
           anchors.leftMargin: Tk.padding.medium
           anchors.rightMargin: Tk.padding.medium
@@ -591,8 +638,21 @@ Item {
       anchors.topMargin: root.tabsH
       anchors.bottomMargin: wallPalette.implicitHeight
       anchors.horizontalCenter: parent.horizontalCenter
-      sourceComponent: WallpaperList {
-        kind: root.animState
+      sourceComponent: root.keysShown ? keysView : wallView
+    }
+    Component {
+      id: keysView
+      KeysView {
+        search: root.query
+        screenWidth: root.screenWidth
+        maxHeight: root.maxHeight - searchBox.height - root.padding * 3
+        onPicked: root.dismissed()
+      }
+    }
+    Component {
+      id: wallView
+      WallpaperList {
+        kind: root.animState === "themes" ? "themes" : "wallpapers"
         search: root.query
         screenWidth: root.screenWidth
         sideMargin: root.sideMargin
@@ -613,7 +673,7 @@ Item {
       Behavior on opacity { Anim { type: "effects" } }
       Behavior on scale { Anim {} }
       readonly property bool clipEmpty: root.clipShown && ClipboardService.history.length === 0
-      MIcon { anchors.verticalCenter: parent.verticalCenter; text: emptyState.carouselMode ? "wallpaper_slideshow" : root.menuMode && !MenuService.available ? "error" : emptyState.clipEmpty ? "content_paste_off" : "manage_search"; size: Tk.iconSize.extraLarge; color: Colours.m3onSurfaceVariant }
+      MIcon { anchors.verticalCenter: parent.verticalCenter; text: emptyState.carouselMode && !root.keysShown ? "wallpaper_slideshow" : root.menuMode && !MenuService.available ? "error" : emptyState.clipEmpty ? "content_paste_off" : "manage_search"; size: Tk.iconSize.extraLarge; color: Colours.m3onSurfaceVariant }
       Column {
         anchors.verticalCenter: parent.verticalCenter
         MText {
@@ -814,6 +874,10 @@ Item {
         // left to delete, so it still edits the query in the middle of it.
         else if (root.clipMode && e.key === Qt.Key_Delete && (e.modifiers & Qt.ShiftModifier)) { root.clipClear(); e.accepted = true }
         else if (root.clipMode && e.key === Qt.Key_Delete && search.cursorPosition === search.text.length) { root.clipDelete(); e.accepted = true }
+        else if (root.keysShown && (e.key === Qt.Key_PageDown || e.key === Qt.Key_PageUp)) {
+          if (root.carouselView) root.carouselView.page(e.key === Qt.Key_PageDown ? 1 : -1)
+          e.accepted = true
+        }
         else if (root.clipMode && (e.key === Qt.Key_PageDown || e.key === Qt.Key_PageUp)) {
           list.currentIndex = Math.max(0, Math.min(root.results.length - 1, list.currentIndex + (e.key === Qt.Key_PageDown ? 6 : -6)))
           e.accepted = true

@@ -10,6 +10,13 @@ ZenScene 1.0 modules/background/ZenScene.qml
 Island 1.0 modules/island/Island.qml
 ControlDrawer 1.0 modules/control/ControlDrawer.qml
 CountRing 1.0 modules/session/CountRing.qml
+FileItem 1.0 modules/launcher/FileItem.qml
+KeysView 1.0 modules/launcher/KeysView.qml
+ScanCard 1.0 modules/utilities/ScanCard.qml
+ShelfCard 1.0 modules/utilities/ShelfCard.qml
+singleton FileService 1.0 services/FileService.qml
+singleton KeysService 1.0 services/KeysService.qml
+singleton ShelfService 1.0 services/ShelfService.qml
 ControlHead 1.0 modules/control/ControlHead.qml
 ControlPage 1.0 modules/control/ControlPage.qml
 ControlPages 1.0 modules/control/ControlPages.qml

@@ -685,6 +685,8 @@ var subpages = {
     rows: [
       { type: "section", text: "General" },
       { type: "toggle", key: "utilities.enabled", label: "Enabled", subtext: "Enable quick toggles and utilities drawer" },
+      { type: "toggle", key: "utilities.cards.scan", label: "Read from the screen", subtext: "Text, QR code or colour" },
+      { type: "toggle", key: "utilities.cards.shelf", label: "File shelf", subtext: "Bring a file to the side of the screen, take it back later" },
       { type: "slider", key: "utilities.width", label: "Utilities width (at 100% scale)", icon: "tune", from: 320, to: 600, step: 10, unit: "px" },
       { type: "section", text: "Quick toggles" },
       { type: "toggle", key: "utilities.toggles.wifi", label: "Wi-Fi" },
