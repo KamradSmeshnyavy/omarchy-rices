@@ -2,6 +2,11 @@
   "_comment": "Перевод окна настроек (modules/settings). vendor.py складывает его с ru.json в один словарь. files.SettingsModel — модель страниц (SettingsModel.js), files.BarLayout — имена частей бара, strings — сами страницы",
   "files": {
     "SettingsModel": {
+      "Font": "Шрифт",
+      "Same as the system": "Как в системе",
+      "Pixel": "Пиксельный",
+      "Google Sans": "Google Sans",
+      "The line being sung instead of the title": "Строка, которую сейчас поют, вместо названия",
       "Windows flush with the bar": "Окна вплотную к бару",
       "No gaps and no borders: windows touch the bar, the frame and each other": "Без зазоров и обводки: окна касаются бара, рамки и друг друга",
       "Distance from the screen edges": "Отступ от краёв экрана",
@@ -21,7 +26,7 @@
       "Line thickness": "Толщина линии",
       "The line runs along the frame and around every open panel": "Линия идёт по рамке и огибает открытую панель",
       "Large text in dots": "Крупный текст точками",
-      "Clock, headings, big numbers": "Часы, заголовки, большие числа",
+      "Clock and big numbers": "Часы и большие числа",
       "Variant": "Вариант",
       "Shape of the shell, the bar and the frame": "Форма оболочки, бар и рамка",
       "Where the bar is": "Где стоит бар",

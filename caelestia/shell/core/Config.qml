@@ -88,6 +88,7 @@ QtObject {
         property string accents: "theme"
         property JsonObject island: JsonObject {
           property bool media: true
+          property bool lyrics: true
           property bool timer: true
           property bool notes: true
         }
@@ -103,6 +104,7 @@ QtObject {
           property string palette: "theme"   // theme | mono
           property real line: 1.5
           property bool dots: true
+          property string font: "system"   // system | pixel | caelestia
         }
         property JsonObject zen: JsonObject {
           property bool clock: true

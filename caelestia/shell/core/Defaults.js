@@ -4,13 +4,13 @@
 // from these values, and "reset" writes them back.
 var values = {
   look: { variant: "classic", themeBefore: "", accents: "theme",
-    island: { media: true, timer: true, notes: true },
+    island: { media: true, lyrics: true, timer: true, notes: true },
     zen: { clock: true, depth: true, scale: 1.0, lyrics: true },
     flush: false,
     floating: { gap: 10 },
     solo: { reserve: true },
     duo: { persistent: true, reserve: true, magnify: 1.4 },
-    matrix: { palette: "theme", line: 1.5, dots: true } },   // caelestia: classic | glass | notch | zen | slate
+    matrix: { palette: "theme", line: 1.5, dots: true, font: "system" } },   // caelestia: classic | glass | notch | zen | slate
   appearance: {
     palette: "material",     // material (M3 scheme from the seed) | omarchy (the theme's own colours)
     mode: "auto",            // auto | dark | light

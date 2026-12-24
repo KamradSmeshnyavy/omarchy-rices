@@ -1655,13 +1655,13 @@
    "file": "core/Defaults.js",
    "why": "страница «Вариант»: свои настройки вариантов",
    "find": "accents: \"theme\" \\},",
-   "with": "accents: \"theme\",\n    island: { media: true, timer: true, notes: true },\n    zen: { clock: true, depth: true, scale: 1.0, lyrics: true },\n    flush: false,\n    floating: { gap: 10 },\n    solo: { reserve: true },\n    duo: { persistent: true, reserve: true, magnify: 1.4 },\n    matrix: { palette: \"theme\", line: 1.5, dots: true } },"
+   "with": "accents: \"theme\",\n    island: { media: true, lyrics: true, timer: true, notes: true },\n    zen: { clock: true, depth: true, scale: 1.0, lyrics: true },\n    flush: false,\n    floating: { gap: 10 },\n    solo: { reserve: true },\n    duo: { persistent: true, reserve: true, magnify: 1.4 },\n    matrix: { palette: \"theme\", line: 1.5, dots: true, font: \"system\" } },"
   },
   {
    "file": "core/Config.qml",
    "why": "страница «Вариант»: свои настройки вариантов",
    "find": "        property string accents: \"theme\"\\n",
-   "with": "        property string accents: \"theme\"\n        property JsonObject island: JsonObject {\n          property bool media: true\n          property bool timer: true\n          property bool notes: true\n        }\n        property bool flush: false\n        property JsonObject floating: JsonObject { property int gap: 10 }\n        property JsonObject solo: JsonObject { property bool reserve: true }\n        property JsonObject duo: JsonObject {\n          property bool persistent: true\n          property bool reserve: true\n          property real magnify: 1.4\n        }\n        property JsonObject matrix: JsonObject {\n          property string palette: \"theme\"   // theme | mono\n          property real line: 1.5\n          property bool dots: true\n        }\n        property JsonObject zen: JsonObject {\n          property bool clock: true\n          property bool depth: true\n          property real scale: 1.0\n          property bool lyrics: true\n        }\n"
+   "with": "        property string accents: \"theme\"\n        property JsonObject island: JsonObject {\n          property bool media: true\n          property bool lyrics: true\n          property bool timer: true\n          property bool notes: true\n        }\n        property bool flush: false\n        property JsonObject floating: JsonObject { property int gap: 10 }\n        property JsonObject solo: JsonObject { property bool reserve: true }\n        property JsonObject duo: JsonObject {\n          property bool persistent: true\n          property bool reserve: true\n          property real magnify: 1.4\n        }\n        property JsonObject matrix: JsonObject {\n          property string palette: \"theme\"   // theme | mono\n          property real line: 1.5\n          property bool dots: true\n          property string font: \"system\"   // system | pixel | caelestia\n        }\n        property JsonObject zen: JsonObject {\n          property bool clock: true\n          property bool depth: true\n          property real scale: 1.0\n          property bool lyrics: true\n        }\n"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -1691,13 +1691,13 @@
    "file": "core/Tk.qml",
    "why": "вариант Matrix (точки и контур): шрифты",
    "find": "  readonly property string sans: \"Google Sans Flex\"\\n  readonly property string clock: \"Rubik\"\\n",
-   "with": "  // caelestia: у Matrix текст пиксельный, крупный — точками (MText); шрифты свои, см. assets/fonts\n  readonly property string dot: \"DotMatrix Dot\"\n  readonly property string sans: matrix ? \"Caelestia Pixel\" : \"Google Sans Flex\"\n  readonly property string clock: dots ? dot : matrix ? sans : \"Rubik\"\n"
+   "with": "  // caelestia: у Matrix текст — шрифтом системы (omarchy font) или пиксельный, крупный — точками (MText); см. assets/fonts\n  readonly property string dot: \"DotMatrix Dot\"\n  readonly property string sans: !matrix || Config.o.look.matrix.font === \"caelestia\" ? \"Google Sans Flex\" : Config.o.look.matrix.font === \"pixel\" ? \"Caelestia Pixel\" : Style.fontFamily || \"monospace\"\n  readonly property string clock: dots ? dot : matrix ? sans : \"Rubik\"\n"
   },
   {
    "file": "components/MText.qml",
    "why": "вариант Matrix (точки и контур): крупный текст точками",
    "find": "  font\\.family: Tk\\.sans\\n",
-   "with": "  // caelestia: Matrix — крупный текст точками; тонкие точки бледные, поэтому он жирный\n  readonly property bool dotted: Tk.dots && opsz >= Tk.title.small\n  font.family: dotted ? Tk.dot : Tk.sans\n"
+   "with": "  // caelestia: Matrix — часы и большие числа точками (заголовки — нет: мелкие точки плохо читаются); тонкие точки бледные, поэтому он жирный\n  readonly property bool dotted: Tk.dots && opsz >= Tk.headline.small\n  font.family: dotted ? Tk.dot : Tk.sans\n"
   },
   {
    "file": "components/MText.qml",
@@ -1709,7 +1709,7 @@
    "file": "components/MText.qml",
    "why": "вариант Matrix (точки и контур): крупный текст точками",
    "find": "Object\\.assign\\(\\{ \"wght\": weight, \"opsz\": opsz \\}, axes\\)",
-   "with": "Tk.matrix && font.family !== Tk.icon ? ({ \"wght\": Tk.dots && font.family === Tk.dot ? 900 : weight }) : Object.assign({ \"wght\": weight, \"opsz\": opsz }, axes)"
+   "with": "Tk.matrix && font.family !== Tk.icon && font.family !== \"Google Sans Flex\" ? ({ \"wght\": Tk.dots && font.family === Tk.dot ? 900 : weight }) : Object.assign({ \"wght\": weight, \"opsz\": opsz }, axes)"
   },
   {
    "file": "shaders/blob.frag",
@@ -1853,7 +1853,7 @@
    "file": "modules/bar/workspaces/Workspaces.qml",
    "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
    "find": "  readonly property bool windowsOn: cfg\\.showWindows",
-   "with": "  // caelestia: светодиоды — точка на стол, у текущего три; окон не показывают\n  readonly property bool leds: cfg.display === \"leds\"\n  readonly property real led: Tk.px(8)\n  readonly property real ledGap: Tk.px(4)\n  readonly property bool windowsOn: !leds && cfg.showWindows"
+   "with": "  // caelestia: светодиоды — точка на стол, у текущего она вытянута (как в DOT-MATRIX); окон не показывают\n  readonly property bool leds: cfg.display === \"leds\"\n  readonly property real led: Tk.px(8)\n  readonly property bool windowsOn: !leds && cfg.showWindows"
   },
   {
    "file": "modules/bar/workspaces/Workspaces.qml",
@@ -1865,13 +1865,13 @@
    "file": "modules/bar/workspaces/Workspaces.qml",
    "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
    "find": "(  function lenFor\\(id\\) \\{\\n)",
-   "with": "@1    if (leds) return cellLen + (id === activeId ? 2 * (led + ledGap) : 0)\n"
+   "with": "@1    if (leds) return cellLen + (id === activeId ? 2 * led : 0)\n"
   },
   {
    "file": "modules/bar/workspaces/Workspaces.qml",
    "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
    "find": "(  readonly property real bareSize: shown \\* cellLen)",
-   "with": "@1 + (leds ? 2 * (led + ledGap) : 0)"
+   "with": "@1 + (leds ? 2 * led : 0)"
   },
   {
    "file": "modules/bar/workspaces/Workspaces.qml",
@@ -1889,7 +1889,7 @@
    "file": "modules/bar/workspaces/Workspaces.qml",
    "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
    "find": "(          // The shape cell, full size and anchored at the start \\(AlignTop\\)\\.\\n)",
-   "with": "          Repeater {\n            model: root.leds ? 3 : 0\n            Rectangle {\n              required property int index\n              readonly property real off: (index - 1) * (root.led + root.ledGap)\n              width: root.led; height: root.led; radius: root.led / 2\n              x: Math.round((ws.width - width) / 2) + (root.vertical ? 0 : off)\n              y: Math.round((ws.height - height) / 2) + (root.vertical ? off : 0)\n              color: ws.focused ? Colours.signal : ws.occupied ? Colours.m3onSurface : Colours.m3surfaceContainerHighest\n              scale: index === 1 || ws.focused ? 1 : 0\n              Behavior on scale { Anim { type: \"fastSpatial\" } }\n              Behavior on color { CAnim {} }\n            }\n          }\n@1"
+   "with": "          Rectangle {\n            visible: root.leds\n            property real len: root.led * (ws.focused ? 3 : 1)\n            width: root.vertical ? root.led : len; height: root.vertical ? len : root.led; radius: root.led / 2\n            x: (ws.width - width) / 2\n            y: (ws.height - height) / 2\n            color: ws.focused ? Colours.signal : ws.occupied ? Colours.m3onSurface : Colours.m3surfaceContainerHighest\n            Behavior on len { Anim { type: \"fastSpatial\" } }\n            Behavior on color { CAnim {} }\n          }\n@1"
   },
   {
    "file": "modules/settings/SettingsModel.js",

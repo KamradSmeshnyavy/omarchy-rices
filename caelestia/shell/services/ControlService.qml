@@ -168,8 +168,14 @@ QtObject {
   function applyVariant(how, id) { Quickshell.execDetached(["/usr/bin/python3", "-I", customizer, "apply", how, Variants.byId(id).preset]) }
 
   // Окна вплотную к бару и друг к другу (Classic, Glass, Matrix): отступы и углы Hyprland ставит Customizer
-  readonly property bool flush: Config.o.look.flush
-  onFlushChanged: Quickshell.execDetached(["/usr/bin/python3", "-I", customizer, "apply", "variant-windows", "sync"])
+  // Значение передаём сами: файл настроек сохраняется позже, и в нём ещё прежнее. При запуске тоже — вдруг разошлись.
+  readonly property string flush: !Config.loaded ? "" : Config.o.look.flush && ["classic", "glass", "matrix"].indexOf(Config.o.look.variant) >= 0 ? "on" : "off"
+  onFlushChanged: flushLater.restart()
+  Component.onCompleted: flushLater.restart()
+  property Timer flushLater: Timer {
+    interval: 80
+    onTriggered: if (root.flush) Quickshell.execDetached(["/usr/bin/python3", "-I", root.customizer, "apply", "variant-windows", root.flush])
+  }
 
   // ------------------------------------------------------- режим чтения
   readonly property string readingScript: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.customizer/scripts/reading-mode.sh"

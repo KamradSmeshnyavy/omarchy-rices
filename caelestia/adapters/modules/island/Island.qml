@@ -76,6 +76,15 @@ Item {
   onDeskChanged: if (Tk.solo) { deskShown = true; deskHide.restart() }
   Timer { id: deskHide; interval: 1100; onTriggered: root.deskShown = false }
 
+  // Строка песни вместо названия, пока её поют; в проигрыше и без текста — название. Место в песне спрашиваем
+  // дважды в секунду и только пока строка видна.
+  readonly property bool singing: kind === "media" && on.lyrics && !wide && !covered && Sys.lyricsState === "ready"
+  property int line: -1
+  readonly property string sung: singing && line >= 0 && Sys.lyrics[line] ? String(Sys.lyrics[line].text || "").trim() : ""
+  function follow() { if (player) { player.positionChanged(); line = Sys.lyricIndexAt(player.position) } }
+  onSingingChanged: { line = -1; if (singing) follow() }
+  Timer { interval: 500; repeat: true; running: root.singing; onTriggered: root.follow() }
+
   // Islands и Skew: громкость — своей панелью сбоку
   readonly property string kind: scope.osd && scope.cfg.osd.enabled && !Tk.segs ? "osd" : note ? "note" : deskShown && !scope.barHover ? "desk" : timing && on.timer ? "timer" : playing && on.media ? "media" : "clock"
 
@@ -170,8 +179,15 @@ Item {
     ColumnLayout {
       spacing: 0
       MText {
-        Layout.maximumWidth: root.wide ? Tk.px(240) : Tk.px(180)
-        text: root.player ? String(root.player.trackTitle || "") || Tr.t("Unknown title") : ""
+        id: titleText
+        // Остров под песню только растёт: иначе он дёргался бы на каждой строке
+        property real room: 0
+        readonly property real most: root.wide ? Tk.px(240) : root.sung ? Tk.px(320) : Math.max(Tk.px(180), room)
+        onImplicitWidthChanged: if (root.sung) room = Math.max(room, Math.min(Tk.px(320), implicitWidth))
+        Connections { target: Sys; function onLyricsKeyChanged() { titleText.room = 0 } }
+        Layout.maximumWidth: most
+        Layout.preferredWidth: root.singing && room > 0 ? room : -1
+        text: root.sung || (root.player ? String(root.player.trackTitle || "") || Tr.t("Unknown title") : "")
         elide: Text.ElideRight
         animate: true
         weight: Font.Medium

@@ -7,6 +7,8 @@ function not(v) { return { key: "look.variant", not: v } }
 // у кого рамка есть и у кого вместо неё отступ
 var FRAMED = ["classic", "glass", "notch", "zen", "slate", "matrix", "duo"]
 var FLOATY = ["islands", "solo", "skew"]
+// у кого вверху остров
+var ISLE = ["classic", "glass", "zen", "slate", "matrix", "duo"].map(not)
 // окна вплотную: где бар и рамка сплошные
 var FLUSH = ["notch", "zen", "slate", "duo", "islands", "solo", "skew"].map(not)
 function row(type, key, label, extra) { return Object.assign({ type: type, key: key, label: label }, extra) }
@@ -53,11 +55,12 @@ var page = {
     row("slider", "glass.lensFrost", "Frost", { when: only("glass"), hide: true, icon: "blur_on", from: 0, to: 1, step: 0.05, unit: "%" }),
     row("slider", "glass.refraction", "Refraction", { when: only("glass"), hide: true, icon: "lens_blur", from: 0, to: 2, step: 0.05, unit: "x" }),
 
-    section("Island", only("solo")),
+    section("Island", ISLE),
     row("toggle", "look.solo.reserve", "Keep its row free", { when: only("solo"), hide: true, subtext: "Off, the island hangs over the windows" }),
-    row("toggle", "look.island.media", "Music", { when: only("solo"), hide: true, subtext: "The track while something is playing" }),
-    row("toggle", "look.island.timer", "Timer", { when: only("solo"), hide: true, subtext: "Time left of the timer or the focus session" }),
-    row("toggle", "look.island.notes", "Notifications", { when: only("solo"), hide: true, subtext: "Off, they come as ordinary cards" }),
+    row("toggle", "look.island.media", "Music", { when: ISLE, hide: true, subtext: "The track while something is playing" }),
+    row("toggle", "look.island.lyrics", "Song line", { when: ISLE.concat({ key: "look.island.media", value: true }, { key: "dashboard.lyrics", value: true }), hide: true, subtext: "The line being sung instead of the title" }),
+    row("toggle", "look.island.timer", "Timer", { when: ISLE, hide: true, subtext: "Time left of the timer or the focus session" }),
+    row("toggle", "look.island.notes", "Notifications", { when: ISLE, hide: true, subtext: "Off, they come as ordinary cards" }),
 
     section("Dock", only("duo")),
     row("slider", "look.duo.magnify", "Magnification under the pointer", { when: only("duo"), hide: true, icon: "zoom_in", from: 1, to: 1.5, step: 0.05, unit: "x" }),
@@ -65,16 +68,13 @@ var page = {
     row("toggle", "look.duo.reserve", "Windows stay above the dock", { when: only("duo"), hide: true }),
     { type: "nav", when: only("duo"), hide: true, icon: "apps", label: "Apps in the dock", subtext: "Pinned, groups, folders", page: "taskbarApps" },
 
-    section("Island", only("notch")),
-    row("toggle", "look.island.media", "Music", { when: only("notch"), hide: true, subtext: "The track while something is playing" }),
-    row("toggle", "look.island.timer", "Timer", { when: only("notch"), hide: true, subtext: "Time left of the timer or the focus session" }),
-    row("toggle", "look.island.notes", "Notifications", { when: only("notch"), hide: true, subtext: "Off, they come as ordinary cards" }),
-
     section("Dots and line", only("matrix")),
     row("select", "look.matrix.palette", "Colours", { when: only("matrix"), hide: true, options: [
       { value: "theme", label: "From the theme", icon: "palette" }, { value: "mono", label: "Black and white", icon: "contrast" }] }),
     row("slider", "look.matrix.line", "Line thickness", { when: only("matrix"), hide: true, icon: "line_weight", from: 0, to: 4, step: 0.5, unit: "px", subtext: "The line runs along the frame and around every open panel" }),
-    row("toggle", "look.matrix.dots", "Large text in dots", { when: only("matrix"), hide: true, subtext: "Clock, headings, big numbers" }),
+    row("select", "look.matrix.font", "Font", { when: only("matrix"), hide: true, options: [
+      { value: "system", label: "Same as the system", icon: "terminal" }, { value: "pixel", label: "Pixel", icon: "grid_on" }, { value: "caelestia", label: "Google Sans", icon: "text_fields" }] }),
+    row("toggle", "look.matrix.dots", "Large text in dots", { when: only("matrix"), hide: true, subtext: "Clock and big numbers" }),
 
     section("Desktop", only("zen")),
     row("toggle", "look.zen.clock", "Large clock", { when: only("zen"), hide: true }),

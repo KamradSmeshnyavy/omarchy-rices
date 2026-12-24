@@ -79,9 +79,9 @@ QtObject {
   }
 
   // Families (bundled fonts are loaded by Bar.qml).
-  // caelestia: у Matrix текст пиксельный, крупный — точками (MText); шрифты свои, см. assets/fonts
+  // caelestia: у Matrix текст — шрифтом системы (omarchy font) или пиксельный, крупный — точками (MText); см. assets/fonts
   readonly property string dot: "DotMatrix Dot"
-  readonly property string sans: matrix ? "Caelestia Pixel" : "Google Sans Flex"
+  readonly property string sans: !matrix || Config.o.look.matrix.font === "caelestia" ? "Google Sans Flex" : Config.o.look.matrix.font === "pixel" ? "Caelestia Pixel" : Style.fontFamily || "monospace"
   readonly property string clock: dots ? dot : matrix ? sans : "Rubik"
   readonly property string icon: "Material Symbols Rounded"
   readonly property string mono: "JetBrainsMono Nerd Font"
