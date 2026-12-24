@@ -441,7 +441,11 @@ Item {
   // with the icon off still opens).
   function popoutCenterFor(name) {
     const c = ask("popoutCenterFor", name)
-    return c !== null ? c : vertical ? height / 2 : width / 2
+    if (c !== null) return c
+    // caelestia: значок скрыт — окно растёт из группы статуса, а не из середины бара
+    const near = ["audio", "network", "bluetooth", "battery", "kblayout"].indexOf(name) < 0 ? undefined : statusPopouts()[0]
+    const n = near === undefined ? null : ask("popoutCenterFor", near)
+    return n !== null ? n : vertical ? height / 2 : width / 2
   }
 
   // Which collapsible group the pointer is over, from ScreenScope (Caelestia

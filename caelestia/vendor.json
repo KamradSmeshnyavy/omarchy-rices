@@ -174,6 +174,18 @@
   },
   {
    "file": "Bar.qml",
+   "find": "\\{ popout: \"audio\", onBar: true \\}",
+   "with": "{ popout: \"audio\" }",
+   "why": "Super+Alt+A и Super+Ctrl+A открывают окно звука и тогда, когда его значок скрыт с бара (как у сети и Bluetooth)"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "find": "    return c !== null \\? c : vertical \\? height / 2 : width / 2\\n",
+   "with": "    if (c !== null) return c\n    // caelestia: значок скрыт — окно растёт из группы статуса, а не из середины бара\n    const near = [\"audio\", \"network\", \"bluetooth\", \"battery\", \"kblayout\"].indexOf(name) < 0 ? undefined : statusPopouts()[0]\n    const n = near === undefined ? null : ask(\"popoutCenterFor\", near)\n    return n !== null ? n : vertical ? height / 2 : width / 2\n",
+   "why": "место окна без значка на баре"
+  },
+  {
+   "file": "Bar.qml",
    "why": "клавиши календаря и погоды Omarchy — дашборд",
    "find": "    var t = widgetTargets\\[id\\]\\n    var s = scopeFor\\(screenName\\)\\n",
    "with": "    var t = widgetTargets[id]\n    var s = scopeFor(screenName)\n    // caelestia: календарь и погода Omarchy живут здесь на дашборде\n    if (s && (id === \"omarchy.clock\" || id === \"omarchy.weather\")) {\n      toggleRequested(\"dashboard\", s.screen.name, id === \"omarchy.weather\" ? \"weather\" : \"\")\n      return true\n    }\n"

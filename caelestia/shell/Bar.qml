@@ -304,7 +304,7 @@ Item {
   readonly property var widgetTargets: ({
     "omarchy.network": { popout: "network" },
     "omarchy.bluetooth": { popout: "bluetooth" },
-    "omarchy.audio": { popout: "audio", onBar: true },
+    "omarchy.audio": { popout: "audio" },
     "omarchy.power": { popout: "battery" },
     "omarchy.keyboard-layout": { popout: "kblayout" },
     "omarchy.system-update": { popout: "update" },
