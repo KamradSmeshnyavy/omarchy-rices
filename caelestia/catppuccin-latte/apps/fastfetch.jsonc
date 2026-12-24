@@ -1,7 +1,15 @@
 // Caelestia Catppuccin Latte: omarchy-themes/rices/caelestia/build.py (fastfetch/config.jsonc автора)
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-    "logo": null,
+    "logo": {
+        "type": "command-raw",
+        "source": "sh \"${OMARCHY_APP_THEME_DIR:-$HOME/.local/state/omarchy/current/theme}/apps/fastfetch-logo.sh\" logo",
+        "padding": {
+            "top": 2,
+            "left": 2,
+            "right": 3
+        }
+    },
     "display": {
         "separator": "  ",
         "color": "white",
@@ -13,7 +21,12 @@
         ]
     },
     "modules": [
-        "break",
+        {
+            "type": "command",
+            "key": " ",
+            "text": "sh \"${OMARCHY_APP_THEME_DIR:-$HOME/.local/state/omarchy/current/theme}/apps/fastfetch-logo.sh\" picture",
+            "format": "{}"
+        },
         {
             "type": "custom",
             "key": "╭───────────────────────────────────╮"
@@ -65,6 +78,10 @@
         {
             "type": "custom",
             "key": "╰───────────────────────────────────╯"
+        },
+        {
+            "type": "custom",
+            "key": " \u001b[48;2;62;123;159m     \u001b[48;2;76;97;112m     \u001b[48;2;143;101;154m     \u001b[48;2;126;97;176m     \u001b[48;2;0;140;165m     \u001b[48;2;51;137;174m     \u001b[48;2;0;153;147m     \u001b[0m"
         },
         "break"
     ]

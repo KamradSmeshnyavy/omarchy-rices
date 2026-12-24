@@ -93,6 +93,39 @@ QtObject {
     stdout: StdioCollector { onStreamFinished: { const f = text.trim(); if (f && clipProc.path === root.clipFor) root.clip = f } }
   }
 
+  // Палитры карточек: что поставят обои при нынешних настройках «Цвета из обоев». Считаются от выбранной карточки к
+  // дальним; разбор картинок omarchy-rice-dynamic хранит, так что долго — только в первый раз.
+  property var palettes: ({})
+  property string palettesFor: ""
+  function wantPalettes(wall) {
+    if (ControlService.dynSettings !== palettesFor) { palettes = {}; palettesFor = ControlService.dynSettings }
+    const all = values.map(w => w.key), at = Math.max(0, all.indexOf(wall))
+    const near = i => Math.min(Math.abs(i - at), all.length - Math.abs(i - at))
+    const todo = all.map((k, i) => [near(i), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]).filter(k => !palettes[k])
+    // прошлый счёт ещё идёт — остановить и начать заново, когда он выйдет
+    paletteProc.todo = todo
+    paletteProc.again = todo.length > 0
+    if (paletteProc.running) paletteProc.running = false
+    else paletteProc.start()
+  }
+  function stopPalettes() { paletteProc.again = false; paletteProc.running = false }
+  property Process paletteProc: Process {
+    property var todo: []
+    property bool again: false
+    function start() { if (again) { again = false; running = true } }
+    onExited: start()
+    command: ["omarchy-rice-dynamic", "palette", "caelestia"].concat(todo)
+    stdout: SplitParser {
+      onRead: line => {
+        const [path, colours] = line.split("\t")
+        if (!colours) return
+        const next = Object.assign({}, root.palettes)
+        next[path] = colours.split(" ")
+        root.palettes = next
+      }
+    }
+  }
+
   // ------------------------------------------------------ живые обои на столе
   readonly property bool playing: isLive(Wallpapers.currentWall)
   // owe.json — общие настройки живых обоев (Customizer → Wallpaper FX); звук ведёт плагин обоев (LiveSound.qml)

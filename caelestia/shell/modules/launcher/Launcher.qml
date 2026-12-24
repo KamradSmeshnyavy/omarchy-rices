@@ -302,7 +302,7 @@ Item {
 
   readonly property real contentW: listMode ? Tk.sizes.launcherItemWidth
     : Math.max(Tk.sizes.launcherItemWidth * 1.2, carouselView ? carouselView.implicitWidth : 0)
-  readonly property real contentH: listMode ? listH : Tk.sizes.launcherWallpaperHeight + tabsH
+  readonly property real contentH: listMode ? listH : Tk.sizes.launcherWallpaperHeight + tabsH + wallPalette.implicitHeight
   // caelestia: вкладки «Тема / Библиотека / Живые» — только у обоев
   readonly property real tabsH: animState === "wallpapers" ? wallTabs.implicitHeight + Tk.spacing.small : 0
 
@@ -567,14 +567,22 @@ Item {
       anchors.top: parent.top
       anchors.horizontalCenter: parent.horizontalCenter
     }
+    WallPalette {
+      id: wallPalette
+      active: root.active && root.animState === "wallpapers" && ControlService.dynamic
+      wall: root.animState === "wallpapers" && root.carouselView && root.carouselView.currentItem ? root.carouselView.currentItem.modelData.key : ""
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+    }
 
     Loader {
       id: carousel
       active: !root.listMode
       asynchronous: true
       anchors.top: parent.top
-      anchors.topMargin: root.tabsH
       anchors.bottom: parent.bottom
+      anchors.topMargin: root.tabsH
+      anchors.bottomMargin: wallPalette.implicitHeight
       anchors.horizontalCenter: parent.horizontalCenter
       sourceComponent: WallpaperList {
         kind: root.animState

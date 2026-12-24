@@ -993,7 +993,7 @@
    "file": "qmldir",
    "why": "вариант Zen (стол), вкладки обоев: новые типы",
    "find": "^Island 1\\.0 ",
-   "with": "singleton WallLibrary 1.0 services/WallLibrary.qml\nWallTabs 1.0 modules/launcher/WallTabs.qml\nZenScene 1.0 modules/background/ZenScene.qml\nIsland 1.0 "
+   "with": "singleton WallLibrary 1.0 services/WallLibrary.qml\nWallPalette 1.0 modules/launcher/WallPalette.qml\nWallTabs 1.0 modules/launcher/WallTabs.qml\nZenScene 1.0 modules/background/ZenScene.qml\nIsland 1.0 "
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -1083,13 +1083,13 @@
    "file": "modules/launcher/Launcher.qml",
    "why": "вкладки над каруселью обоев",
    "find": ": Tk\\.sizes\\.launcherWallpaperHeight\\n",
-   "with": ": Tk.sizes.launcherWallpaperHeight + tabsH\n  // caelestia: вкладки «Тема / Библиотека / Живые» — только у обоев\n  readonly property real tabsH: animState === \"wallpapers\" ? wallTabs.implicitHeight + Tk.spacing.small : 0\n"
+   "with": ": Tk.sizes.launcherWallpaperHeight + tabsH + wallPalette.implicitHeight\n  // caelestia: вкладки «Тема / Библиотека / Живые» — только у обоев\n  readonly property real tabsH: animState === \"wallpapers\" ? wallTabs.implicitHeight + Tk.spacing.small : 0\n"
   },
   {
    "file": "modules/launcher/Launcher.qml",
-   "why": "вкладки над каруселью обоев",
-   "find": "(    Loader \\{\\n      id: carousel\\n.*?      anchors\\.top: parent\\.top\\n)",
-   "with": "    WallTabs {\n      id: wallTabs\n      visible: root.animState === \"wallpapers\"\n      anchors.top: parent.top\n      anchors.horizontalCenter: parent.horizontalCenter\n    }\n\n@1      anchors.topMargin: root.tabsH\n"
+   "why": "вкладки над каруселью обоев, палитра под ней",
+   "find": "(    Loader \\{\\n      id: carousel\\n.*?      anchors\\.top: parent\\.top\\n      anchors\\.bottom: parent\\.bottom\\n)",
+   "with": "    WallTabs {\n      id: wallTabs\n      visible: root.animState === \"wallpapers\"\n      anchors.top: parent.top\n      anchors.horizontalCenter: parent.horizontalCenter\n    }\n    WallPalette {\n      id: wallPalette\n      active: root.active && root.animState === \"wallpapers\" && ControlService.dynamic\n      wall: root.animState === \"wallpapers\" && root.carouselView && root.carouselView.currentItem ? root.carouselView.currentItem.modelData.key : \"\"\n      anchors.bottom: parent.bottom\n      anchors.horizontalCenter: parent.horizontalCenter\n    }\n\n@1      anchors.topMargin: root.tabsH\n      anchors.bottomMargin: wallPalette.implicitHeight\n"
   },
   {
    "file": "modules/launcher/Launcher.qml",

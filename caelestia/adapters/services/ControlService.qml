@@ -109,6 +109,7 @@ QtObject {
   // включить, выбрать схему и светлую / тёмную. themeBefore — куда вернуться.
   readonly property bool dynamic: theme === "dynamic-caelestia"
   property string dynScheme: "wallpaper"
+  property string dynSettings       // всё, от чего зависят цвета, — чтобы пересчитать палитры в карусели
   property string dynLead: "bright"     // главный цвет: самый заметный на обоях | second — следующий
   property string dynPanels: "dark"     // фон панелей: почти чёрный | colour — цвет самих обоев
   property FileView dynFile: FileView {
@@ -122,6 +123,7 @@ QtObject {
         root.dynScheme = d.scheme || "wallpaper"
         root.dynLead = d.lead || "bright"
         root.dynPanels = d.panels || "dark"
+        root.dynSettings = JSON.stringify(d)
       } catch (e) {}
     }
   }

@@ -12,6 +12,7 @@ fastfetch/config.jsonc, рамки окон — hypr/variables.lua. Цветна
   python3 build.py                     все темы
   python3 build.py caelestia-dark …    выбранные
 """
+import hashlib
 import json
 import os
 import re
@@ -27,6 +28,7 @@ sys.path.append(HERE)  # в конце: иначе import build нашёл бы 
 import build as nb  # noqa: E402
 import eye  # noqa: E402
 import hct  # noqa: E402
+import logo  # noqa: E402
 import originals  # noqa: E402
 import numpy as np  # noqa: E402
 import preview  # noqa: E402
@@ -113,12 +115,28 @@ def btop(c, title):
 
 
 def fastfetch(c, title):
-    """Её config.jsonc; индексы 16 / 17 / 18 (primary / secondary / tertiary её терминала) — truecolor, работает везде."""
+    """Её config.jsonc; индексы 16 / 17 / 18 (primary / secondary / tertiary её терминала) — truecolor, работает везде.
+    Наше: логотип Caelestia слева (logo.py) и полоса цветов темы под рамкой."""
     d = json.load(open(os.path.join(UPSTREAM, "fastfetch.jsonc")))
     rgb = lambda h: "\x1b[38;2;%d;%d;%dm" % nb.hex2rgb(h)  # noqa: E731
     d["display"]["constants"] = ["\x1b[39m", rgb(c["primary"]), rgb(c["secondary"]), rgb(c["tertiary"])]
+    script = 'sh "${OMARCHY_APP_THEME_DIR:-$HOME/.local/state/omarchy/current/theme}/apps/fastfetch-logo.sh" '
+    d["logo"] = {"type": "command-raw", "source": script + "logo", "padding": {"top": 2, "left": 2, "right": 3}}
+    assert d["modules"][0] == "break"  # вместо пустой строки сверху — картинка (scripts/fastfetch-logo.sh)
+    d["modules"][0] = {"type": "command", "key": " ", "text": script + "picture", "format": "{}"}
+    row, width = swatch_row(c), 35
+    bar = "".join("\x1b[48;2;%d;%d;%dm" % nb.hex2rgb(x) + " " * (width * (i + 1) // len(row) - width * i // len(row))
+                  for i, x in enumerate(row))
+    d["modules"].insert(-1, {"type": "custom", "key": f" {bar}\x1b[0m"})
     return f"// {title}: omarchy-themes/rices/caelestia/build.py (fastfetch/config.jsonc автора)\n" + \
         json.dumps(d, indent=4, ensure_ascii=False) + "\n"
+
+
+def swatch_row(c, ground=False):
+    """Главные цвета темы без повторов: три акцента и терминал (ground — ещё и фон первым)."""
+    every = [c["surface"]] * ground + [c[k] for k in ("primary", "secondary", "tertiary")] + \
+        [c[f"term{i}"] for i in (3, 2, 6, 4, 5, 1)]
+    return list(dict.fromkeys(every))[:7 + ground]
 
 
 def hypr_lua(c, title):
@@ -145,6 +163,9 @@ def make(name, title, mode, c, out, picture=None):
     open(f, "w").write("\n".join(lines))
     w("btop.theme", btop(c, title))
     w("apps/fastfetch.jsonc", fastfetch(c, title))
+    for ext, text in zip(("kitty", "txt"), logo.draw(c["secondary"], c["primary"])):
+        w(f"apps/fastfetch-logo.{ext}", text)
+    shutil.copyfile(os.path.join(HERE, "scripts", "fastfetch-logo.sh"), os.path.join(out, "apps", "fastfetch-logo.sh"))
     w("hyprland.lua", hypr_lua(c, title))
     roles = {k: v for k, v in c.items() if not re.match(r"term\d+$", k)}
     w("caelestia.json", json.dumps({"mode": mode, "roles": roles}, indent=1) + "\n")
@@ -199,6 +220,56 @@ SEEN = {"wallpaper": (1.0, 0, 100, 1.0, 12, (55, 86), (28, 46)), "pure": (1.0, 0
         "pure-soft": (0.8, 0, 60, 1.0, 12, (60, 90), (28, 47)), "pure-vivid": (1.2, 0, 150, 1.4, 24, (55, 86), (28, 47)),
         "grey": (0, 0, 0, 0, 0, (72, 88), (28, 44))}
 SEEN.update(mono=SEEN["wallpaper"], accent=SEEN["wallpaper"], vitreus=SEEN["wallpaper"])
+# Режимы только этого райса, в общем списке dynamic_map.SCHEMES их нет. pywal — цвета, как в Modern (pywal16 --cols16,
+# акценты — его ячейки 9, 13, 14), поднятые до читаемой светлоты
+EXTRA_SCHEMES = ("pywal",)
+SEEN["pywal"] = (1.0, 0, 150, 1.0, 20, (62, 92), (20, 46))
+
+# ── разбор картинки с кэшем: карусель обоев показывает палитру каждой карточки (swatches) ──
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "omarchy-caelestia", "looks")
+
+
+def look(image, what="eye"):
+    """Что прочитано с обоев: eye — цвета (eye.look), pywal — то же из 16 цветов pywal, dark — тёмные ли они (Iris)."""
+    st = os.stat(image)
+    code = "".join(open(os.path.join(HERE, f)).read() for f in ("eye.py", "hct.py"))
+    ident = f"{os.path.realpath(image)}\0{st.st_size}\0{st.st_mtime_ns}\0{what}\0{code}"
+    f = os.path.join(CACHE, hashlib.sha1(ident.encode()).hexdigest()[:24] + ".json")
+    try:
+        with open(f) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        pass
+    if what == "dark":
+        got = bool(wc.iris(image)["dark"])
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            picture = str(wc.still(image, tmp))
+            got = eye.look(picture) if what == "eye" else wal_look(picture)
+    os.makedirs(CACHE, exist_ok=True)
+    tmp = f"{f}.{os.getpid()}.tmp"
+    with open(tmp, "w") as fh:
+        json.dump(got, fh, default=float)
+    os.replace(tmp, f)
+    with open(f) as fh:  # одинаковые типы и из кэша, и сразу
+        return json.load(fh)
+
+
+def wal_look(picture):
+    """16 цветов pywal в том же виде, что eye.look. Без pywal — приблизительно (crt/colors.py quantize)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("crt_colors", os.path.join(HERE, "..", "crt", "colors.py"))
+    crt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(crt)
+    got = crt.cb.pywal(picture)
+    cols = [got["colors"][f"color{i}"] for i in range(16)] if got else crt.quantize(picture)
+    if not cols:
+        raise wc.Error("pywal не прочитал картинку")
+    x = [hct.from_hex(c) for c in cols]
+    # у светлой темы фон — самый светлый из его цветов, а не 15-й: тот подмешан к белому
+    light = max(x[9:15], key=lambda v: v[2])
+    return {"accents": [(*x[i], 1) for i in (9, 13, 14)], "dark": x[0][:2], "light": light[:2],
+            "colours": [(*v, 1 / (i + 2)) for i, v in enumerate(x[9:15] + x[1:7])]}
 
 
 def away(a, b):
@@ -216,13 +287,13 @@ def common(colours, but, dark):
     return max((y for y in pool if like(best, y)), key=lambda y: (y[1] + 4) * y[3] ** 0.35)
 
 
-def seen(picture, mode, scheme, lead="bright", panels="dark"):
+def seen(image, mode, scheme, lead="bright", panels="dark"):
     """Тема из цветов, которые видны на картинке (eye.py): акценты — её самые заметные цвета с их насыщенностью и
     светлотой (в пределах читаемого), панели — оттенка её же тёмных или светлых мест. Цвета
     терминала — тоже только её (terminal)."""
     dark = mode == "dark"
     gain, least, most, ground_gain, ground_most, on_dark, on_light = SEEN[scheme]
-    got = eye.look(picture)
+    got = look(image, "pywal" if scheme == "pywal" else "eye")
     ground = got["dark" if dark else "light"]
     found = got["accents"] or [(ground[0], ground[1], 60, 0)]
     if lead == "second":
@@ -310,32 +381,41 @@ def terminal(found, acc, c, lo, hi, gain, scheme, dark):
     return out
 
 
-def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False, lead="bright", panels="dark"):
-    mode = s["mode"]
+def colours(image, mode, base=DYNAMIC_BASE, scheme="wallpaper", lead="bright", panels="dark"):
+    """Все роли темы из обоев image."""
     dark = mode == "dark"
     every = {n.removeprefix("caelestia-"): x for n, x in schemes().items()}
+    c = seen(image, mode, scheme, lead, panels)
+    if scheme == "accent":
+        # палитра схемы облика, с обоев — только три акцентных семейства; в другом режиме — та же схема, если она в нём есть
+        src = every.get(base, every[DYNAMIC_BASE])
+        same = [x for x in every.values() if x[:2] == src[:2] and x[2] == mode] or \
+               [x for x in every.values() if x[0] == src[0] and x[2] == mode] or [every["dark" if dark else "light"]]
+        own = read_scheme(same[0][3])
+        own.update({k: v for k, v in c.items() if re.search(r"primary|secondary|tertiary", k, re.I)})
+        return own
+    # именованные цвета оболочки — те же шесть слотов, а не свои
+    slot = {k: c[f"term{i}"] for i, (k, _) in enumerate(SLOTS, 1)}
+    for k, v in NAMED.items():
+        c[k] = slot[v]
+    for k, v in KDE.items():
+        c[k], c[k + "Selection"] = slot[v], c["primaryContainer"]
+    h, ch, _ = hct.from_hex(slot["green"])
+    for k, (d, l) in SUCCESS.items():
+        c[k] = hct.to_hex(h, min(ch, 40), d if dark else l)
+    return c
+
+
+def swatches(image, mode=None, **kw):
+    """Палитра, которую поставят эти обои: фон, три акцента и цвета терминала без повторов. mode None — решают обои."""
+    c = colours(image, mode or ("dark" if look(image, "dark") else "light"), **kw)
+    return swatch_row(c, ground=True)
+
+
+def dynamic(s, out, name, base=DYNAMIC_BASE, scheme="wallpaper", flip=False, lead="bright", panels="dark"):
+    c = colours(s["image"], s["mode"], base, scheme, lead, panels)
     with tempfile.TemporaryDirectory() as tmp:
-        picture = wc.still(s["image"], tmp)
-        c = seen(picture, mode, scheme, lead, panels)
-        if scheme == "accent":
-            # палитра схемы облика, с обоев — только три акцентных семейства; в другом режиме — та же схема, если она в нём есть
-            src = every.get(base, every[DYNAMIC_BASE])
-            same = [x for x in every.values() if x[:2] == src[:2] and x[2] == mode] or \
-                   [x for x in every.values() if x[0] == src[0] and x[2] == mode] or [every["dark" if dark else "light"]]
-            own = read_scheme(same[0][3])
-            own.update({k: v for k, v in c.items() if re.search(r"primary|secondary|tertiary", k, re.I)})
-            c = own
-        else:
-            # именованные цвета оболочки — те же шесть слотов, а не свои
-            slot = {k: c[f"term{i}"] for i, (k, _) in enumerate(SLOTS, 1)}
-            for k, v in NAMED.items():
-                c[k] = slot[v]
-            for k, v in KDE.items():
-                c[k], c[k + "Selection"] = slot[v], c["primaryContainer"]
-            h, ch, _ = hct.from_hex(slot["green"])
-            for k, (d, l) in SUCCESS.items():
-                c[k] = hct.to_hex(h, min(ch, 40), d if dark else l)
-        make(name, "Caelestia Dynamic", mode, c, out, picture)
+        make(name, "Caelestia Dynamic", s["mode"], c, out, wc.still(s["image"], tmp))
 
 
 def sync():

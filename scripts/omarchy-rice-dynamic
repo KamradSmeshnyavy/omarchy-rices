@@ -9,6 +9,8 @@
   omarchy-rice-dynamic set РАЙС [--engine …] [--scheme …] [--mode …] [--base …]   запомнить настройки и пересобрать
                                          [--lead bright|second] [--panels dark|colour]   какой цвет обоев главный и фон панелей
                                          (райсам, чей build.py это умеет: caelestia)
+  omarchy-rice-dynamic palette РАЙС ОБОИ…     какие цвета поставят обои при нынешних настройках: «путь<TAB>#… #…» по строке
+                                         (райсам с swatches в build.py: caelestia)
   omarchy-rice-dynamic on-wallpaper ОБОИ      хук смены обоев: пересобрать текущую dynamic-* под них
   omarchy-rice-dynamic wallhaven search РАЙС ЗАПРОС [--page N]   миниатюры с wallhaven.cc (SFW) в кэш, печатает каталог
   omarchy-rice-dynamic wallhaven get РАЙС ID… [--local | --repo]  скачать выбранные в пул (по умолчанию локально)
@@ -234,6 +236,50 @@ def theme_key(rice, theme, strip=True):
     return t
 
 
+def check_scheme(s, gen):
+    extra = getattr(gen, "EXTRA_SCHEMES", ()) if s["engine"] == "rice" else ()  # режимы, которые умеет только этот райс
+    if s["scheme"] not in dm.SCHEMES and s["scheme"] not in extra:
+        die(f"нет режима {s['scheme']} (есть: {', '.join([*dm.SCHEMES, *extra])})")
+
+
+def base_of(rice, s, gen, modes):
+    """Облик (пресет Customizer) и вариант райса, на который опирается тема: (имя пресета, пресет, вариант)."""
+    look = s.get("look") or default_look(rice)
+    preset = {}
+    if look:
+        try:
+            preset = json.loads((PRESETS / f"{look}.json").read_text())
+        except (OSError, ValueError):
+            preset = {}
+    look_base = None
+    for cand in (preset.get("base"), theme_key(rice, preset.get("theme") or "", strip=False),
+                 theme_key(rice, preset.get("theme") or "")):
+        if cand and cand in modes:
+            look_base = cand  # у Glass основа glass — палитры нет, берётся вариант по умолчанию
+            break
+    return look, preset, s["base"] or look_base or (getattr(gen, "DYNAMIC_BASE", None) if gen else None)
+
+
+def palette(rice, images, **over):
+    """Цвета, которые поставят обои, — без сборки темы. Режим и вариант — как в build."""
+    s = settings(rice, **over)
+    gen = generator(rice)
+    if s["engine"] != "rice" or not hasattr(gen, "swatches"):
+        die(f"у {rice} нет палитры обоев")
+    check_scheme(s, gen)
+    modes = gen.base_modes()
+    base = base_of(rice, s, gen, modes)[2]
+    mode = s["mode"] or getattr(gen, "DYNAMIC_MODE", None) or (modes[base] if s["scheme"] == "accent" else None)
+    kw = {k: s[k] for k in ("lead", "panels") if s.get(k)}
+    os.nice(10)
+    for image in images:
+        try:
+            got = gen.swatches(str(Path(image).expanduser().resolve()), mode, base=base, scheme=s["scheme"], **kw)
+            print(image, " ".join(got), sep="\t", flush=True)
+        except (OSError, wc.Error, ValueError) as e:
+            print(f"{image}: {e}", file=sys.stderr)
+
+
 def build(rice, image=None, apply=True, **over):
     s = settings(rice, **over)
     name = theme_of(rice)
@@ -243,8 +289,7 @@ def build(rice, image=None, apply=True, **over):
     if s["engine"] == "rice" and gen is None:
         print(f"{rice}: у build.py нет dynamic — движок colors", file=sys.stderr)
         s["engine"] = "colors"
-    if s["scheme"] not in dm.SCHEMES:
-        die(f"нет режима {s['scheme']} (есть: {', '.join(dm.SCHEMES)})")
+    check_scheme(s, gen)
 
     walls = pool(rice)
     if image is None:
@@ -265,20 +310,7 @@ def build(rice, image=None, apply=True, **over):
         die(f"нет файла {image}")
 
     modes = gen.base_modes() if gen and hasattr(gen, "base_modes") else {}
-    look = s.get("look") or default_look(rice)
-    preset = {}
-    if look:
-        try:
-            preset = json.loads((PRESETS / f"{look}.json").read_text())
-        except (OSError, ValueError):
-            preset = {}
-    look_base = None
-    for cand in (preset.get("base"), theme_key(rice, preset.get("theme") or "", strip=False),
-                 theme_key(rice, preset.get("theme") or "")):
-        if cand and cand in modes:
-            look_base = cand  # у Glass основа glass — палитры нет, берётся вариант по умолчанию
-            break
-    base = s["base"] or look_base or (getattr(gen, "DYNAMIC_BASE", None) if gen else None)
+    look, preset, base = base_of(rice, s, gen, modes)
     # движок colors, режим accent: палитра — colors.toml темы облика (любой райс, даже без генератора); у plain — темы,
     # что стояла до dynamic (запоминается в маркере как prev)
     prev = None
@@ -319,7 +351,7 @@ def build(rice, image=None, apply=True, **over):
         # переворот палитры: акцент с обоев читается в режиме варианта (тот же, что у его «родной» версии), а в новый
         # режим его переводит build.py — только светлотой, до контраста к новому фону
         vmode = variant_colors[1] if variant_colors else (modes[base] if flip else None)
-        seed = dm.seed(image, s["scheme"], vmode if flip else mode, glass)
+        seed = dm.seed(image, s["scheme"] if s["scheme"] in dm.SCHEMES else "wallpaper", vmode if flip else mode, glass)
         if flip:
             seed["mode"] = mode
         mode = seed["mode"]
@@ -562,7 +594,7 @@ def main():
 
     def opts(p):
         p.add_argument("--engine", choices=["rice", "colors", "material"])
-        p.add_argument("--scheme", choices=dm.SCHEMES + list(dm.ALIASES))
+        p.add_argument("--scheme", metavar="S", help=", ".join(dm.SCHEMES) + "; у caelestia ещё pywal")
         p.add_argument("--mode", choices=["dark", "light", "auto"], help="auto — режим варианта, на который опирается тема")
         p.add_argument("--base")
         p.add_argument("--lead", choices=["bright", "second"], help="главный цвет: самый заметный на обоях или следующий")
@@ -578,6 +610,10 @@ def main():
     st.add_argument("rice")
     st.add_argument("--no-apply", action="store_true")
     opts(st)
+    pl = sub.add_parser("palette")
+    pl.add_argument("rice")
+    pl.add_argument("images", nargs="+")
+    opts(pl)
     a = sub.add_parser("add")
     a.add_argument("rice")
     a.add_argument("files", nargs="+")
@@ -611,8 +647,11 @@ def main():
                 st = settings(args.rice, **over)
                 if auto:
                     st["mode"] = None
+                check_scheme(st, generator(args.rice))
                 save_settings(args.rice, st)
             build(args.rice, getattr(args, "image", None), apply=not args.no_apply, **over)
+        elif args.cmd == "palette":
+            palette(args.rice, args.images, **{k: getattr(args, k) for k in DEFAULTS})
         elif args.cmd == "wallhaven":
             if args.wh == "search":
                 wallhaven_search(args.rice, args.query, args.page)

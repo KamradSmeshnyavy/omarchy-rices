@@ -1,7 +1,15 @@
 // Caelestia Nord: omarchy-themes/rices/caelestia/build.py (fastfetch/config.jsonc автора)
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-    "logo": null,
+    "logo": {
+        "type": "command-raw",
+        "source": "sh \"${OMARCHY_APP_THEME_DIR:-$HOME/.local/state/omarchy/current/theme}/apps/fastfetch-logo.sh\" logo",
+        "padding": {
+            "top": 2,
+            "left": 2,
+            "right": 3
+        }
+    },
     "display": {
         "separator": "  ",
         "color": "white",
@@ -13,7 +21,12 @@
         ]
     },
     "modules": [
-        "break",
+        {
+            "type": "command",
+            "key": " ",
+            "text": "sh \"${OMARCHY_APP_THEME_DIR:-$HOME/.local/state/omarchy/current/theme}/apps/fastfetch-logo.sh\" picture",
+            "format": "{}"
+        },
         {
             "type": "custom",
             "key": "╭───────────────────────────────────╮"
@@ -65,6 +78,10 @@
         {
             "type": "custom",
             "key": "╰───────────────────────────────────╯"
+        },
+        {
+            "type": "custom",
+            "key": " \u001b[48;2;136;192;208m     \u001b[48;2;129;161;193m     \u001b[48;2;94;129;172m     \u001b[48;2;235;203;139m     \u001b[48;2;163;190;140m     \u001b[48;2;180;142;173m     \u001b[48;2;191;97;106m     \u001b[0m"
         },
         "break"
     ]

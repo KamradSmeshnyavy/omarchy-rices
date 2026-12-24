@@ -504,7 +504,7 @@ QtObject {
       ControlSegments {
         visible: ControlService.dynamic
         disabled: ControlService.busy === "dynamic"
-        model: [{ id: "wallpaper", name: "Auto" }, { id: "soft", name: "Soft" }, { id: "vivid", name: "Vivid" }, { id: "pure", name: "Exact" }, { id: "mono", name: "One tone" }]
+        model: [{ id: "wallpaper", name: "Auto" }, { id: "soft", name: "Soft" }, { id: "vivid", name: "Vivid" }, { id: "pure", name: "Exact" }, { id: "mono", name: "One tone" }, { id: "pywal", name: "Pywal" }]
         current: ControlService.dynScheme
         onPicked: id => ControlService.setDynScheme(id)
       }
