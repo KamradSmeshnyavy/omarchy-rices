@@ -18,12 +18,19 @@ QtObject {
   property real lastLoad: 0
 
   function get(key) {
+    if (key.startsWith("sheet:")) return SheetStore.get(key.slice(6))
+    if (key === "shellColours") return o.appearance.palette === "omarchy" ? "one" : o.look.accents === "roles" ? "roles" : "theme"
     const parts = key.split(".")
     let obj = o
     for (let i = 0; i < parts.length && obj; i++) obj = obj[parts[i]]
     return obj
   }
   function set(key, value) {
+    if (key.startsWith("sheet:")) return SheetStore.set(key.slice(6), value)
+    if (key === "shellColours") {
+      if (value !== "one") set("look.accents", value)
+      return set("appearance.palette", value === "one" ? "omarchy" : "material")
+    }
     const parts = key.split(".")
     let obj = o
     for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]]
@@ -77,6 +84,8 @@ QtObject {
         property string variant: "classic"
         // тема до «цветов из обоев» — к ней возвращает выключатель
         property string themeBefore: ""
+        // цвета оболочки: theme — места автора | roles — второй цвет у включённого, третий у часов и погоды
+        property string accents: "theme"
       }
       property JsonObject appearance: JsonObject {
         property string palette: "material"

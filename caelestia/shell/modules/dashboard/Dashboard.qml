@@ -218,11 +218,11 @@ Item {
         id: wRow
         anchors.centerIn: parent
         spacing: Tk.spacing.largeIncreased
-        MIcon { anchors.verticalCenter: parent.verticalCenter; animate: true; text: Sys.weatherIcon; color: Colours.m3secondary; size: Tk.iconSize.extraLarge * 1.6 }
+        MIcon { anchors.verticalCenter: parent.verticalCenter; animate: true; text: Sys.weatherIcon; color: Colours.cInfo; size: Tk.iconSize.extraLarge * 1.6 }
         Column {
           anchors.verticalCenter: parent.verticalCenter
           spacing: Tk.spacing.extraSmall
-          MText { anchors.horizontalCenter: parent.horizontalCenter; animate: true; text: Sys.temp; color: Colours.m3primary; font.pointSize: Tk.headline.medium; weight: Font.DemiBold; axes: ({ "ROND": 25, "wdth": 110 }) }
+          MText { anchors.horizontalCenter: parent.horizontalCenter; animate: true; text: Sys.temp; color: Colours.cValue; font.pointSize: Tk.headline.medium; weight: Font.DemiBold; axes: ({ "ROND": 25, "wdth": 110 }) }
           MText { anchors.horizontalCenter: parent.horizontalCenter; animate: true; text: Sys.weatherDesc; width: Math.min(implicitWidth, Tk.sizes.weatherWidth - Tk.iconSize.extraLarge * 1.6 - Tk.spacing.largeIncreased - Tk.padding.extraLargeIncreased); elide: Text.ElideRight; wrapMode: Text.WordWrap; maximumLineCount: 2; horizontalAlignment: Text.AlignHCenter }
         }
       }
@@ -254,11 +254,11 @@ Item {
       ColumnLayout {
         anchors.centerIn: parent
         spacing: 0
-        MText { Layout.alignment: Qt.AlignHCenter; Layout.bottomMargin: -Tk.headline.medium * 0.4; text: Sys.hour(clock.date); color: Colours.m3secondary; font.family: Tk.clock; font.pointSize: Tk.font(28); weight: Font.DemiBold }
+        MText { Layout.alignment: Qt.AlignHCenter; Layout.bottomMargin: -Tk.headline.medium * 0.4; text: Sys.hour(clock.date); color: Colours.cInfo; font.family: Tk.clock; font.pointSize: Tk.font(28); weight: Font.DemiBold }
         MText { Layout.alignment: Qt.AlignHCenter; text: "•••"; color: Colours.m3primary; font.family: Tk.clock; font.pointSize: Tk.font(28) * 0.9 }
-        MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.headline.medium * 0.4; text: Qt.formatTime(clock.date, "mm"); color: Colours.m3secondary; font.family: Tk.clock; font.pointSize: Tk.font(28); weight: Font.DemiBold }
+        MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.headline.medium * 0.4; text: Qt.formatTime(clock.date, "mm"); color: Colours.cInfo; font.family: Tk.clock; font.pointSize: Tk.font(28); weight: Font.DemiBold }
         MText { visible: root.cfg.clockSeconds; Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.headline.medium * 0.4; text: "•••"; color: Colours.m3primary; font.family: Tk.clock; font.pointSize: Tk.font(28) * 0.9 }
-        MText { visible: root.cfg.clockSeconds; Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.headline.medium * 0.4; text: Qt.formatTime(clock.date, "ss"); color: Colours.m3secondary; font.family: Tk.clock; font.pointSize: Tk.font(28); weight: Font.DemiBold }
+        MText { visible: root.cfg.clockSeconds; Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.headline.medium * 0.4; text: Qt.formatTime(clock.date, "ss"); color: Colours.cInfo; font.family: Tk.clock; font.pointSize: Tk.font(28); weight: Font.DemiBold }
         MText { visible: root.h12; Layout.alignment: Qt.AlignHCenter; text: Qt.formatTime(clock.date, "AP"); color: Colours.m3primary; font.family: Tk.clock; font.pointSize: Tk.font(18); weight: Font.DemiBold }
       }
     }
@@ -284,8 +284,8 @@ Item {
         anchors.margins: Tk.padding.large
         spacing: Tk.spacing.medium
         Resource { icon: "memory"; value: Sys.cpu }
-        Resource { icon: "memory_alt"; value: Sys.mem; fgColour: Colours.m3tertiary }
-        Resource { icon: "hard_disk"; value: Sys.disk; fgColour: Colours.m3secondary }
+        Resource { icon: "memory_alt"; value: Sys.mem; fgColour: Colours.byRole ? Colours.m3secondary : Colours.m3tertiary }
+        Resource { icon: "hard_disk"; value: Sys.disk; fgColour: Colours.cInfo }
       }
     }
   }
@@ -490,7 +490,7 @@ Item {
           transform: Translate { x: calRoot.animTranslate }
           anchors.centerIn: parent
           text: Tr.monthYear(calRoot.shown)
-          color: Colours.m3primary
+          color: Colours.cHead
           font.pointSize: Tk.title.small
           font.capitalization: Font.Capitalize
           weight: Font.Medium

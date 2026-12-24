@@ -57,7 +57,7 @@ Rectangle {
       implicitWidth: Tk.px(36)
       implicitHeight: implicitWidth
       radius: root.active || (root.toggle && root.checked) ? Tk.rounding.medium : height / 2
-      color: root.active || (root.toggle && root.checked) ? Colours.m3primary : Colours.m3surfaceContainerHighest
+      color: root.active ? Colours.m3primary : root.toggle && root.checked ? Colours.cOnSoft : Colours.m3surfaceContainerHighest
       Behavior on radius { Anim { type: "fastSpatial" } }
       Behavior on color { CAnim {} }
       MIcon {
@@ -65,7 +65,7 @@ Rectangle {
         animate: true
         text: root.icon
         size: Tk.iconSize.small
-        color: root.active || (root.toggle && root.checked) ? Colours.m3onPrimary : Colours.m3onSurfaceVariant
+        color: root.active ? Colours.m3onPrimary : root.toggle && root.checked ? Colours.cOnSoftText : Colours.m3onSurfaceVariant
         fill: root.active || (root.toggle && root.checked) ? 1 : 0
         Behavior on fill { Anim { type: "effects" } }
       }

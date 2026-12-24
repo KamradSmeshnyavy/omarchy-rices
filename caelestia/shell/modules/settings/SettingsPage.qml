@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../.."
 import "SettingsModel.js" as Model
+import "SheetPages.js" as Sheet
 
 // Caelestia PageBase: title (with a back button on sub-pages) above a
 // scrolling column of rows capped at 800px and centred, fading at the edges.
@@ -16,13 +17,15 @@ ColumnLayout {
   // sub-page opened from the bottom of a long one scrolled out of view.
   onPageChanged: flick.contentY = -flick.topMargin
 
-  function groupable(r) { return r.type !== "section" && (r.type !== "custom" || r.comp === "seeds" || r.comp === "notifs" || r.comp === "osd" || r.comp === "logoPicker" || r.comp === "sessionPicture" || r.comp === "screenSelect" || r.comp === "liquidPreset" || r.comp === "motionStyle") }
+  function groupable(r) { return r.type !== "section" && (r.type !== "custom" || r.comp === "seeds" || r.comp === "notifs" || r.comp === "osd" || r.comp === "logoPicker" || r.comp === "sessionPicture" || r.comp === "screenSelect" || r.comp === "liquidPreset" || r.comp === "sheetFont" || r.comp === "motionStyle") }
   function isFirst(i) { return i === 0 || !groupable(rows[i - 1]) }
   function isLast(i) { return i === rows.length - 1 || !groupable(rows[i + 1]) }
-  function holds(r) { return Model.whenHolds(r.when, k => Config.get(k)) }
+  onRowsChanged: { const k = Sheet.keys(rows); if (k.length) SheetStore.need(k) }
+  function holds(r) { return (String(r.key || "").indexOf("sheet:") !== 0 || Config.get(r.key) !== undefined) && Model.whenHolds(r.when, k => Config.get(k)) }
   readonly property var files: ({
     toggle: "rows/RowToggle.qml", stepper: "rows/RowStepper.qml", slider: "rows/RowSlider.qml", select: "rows/RowSelect.qml",
     text: "rows/RowText.qml", nav: "rows/RowNav.qml", section: "../../components/SectionHeader.qml",
+    sheetFont: "cards/SheetFont.qml", sheetReset: "cards/SheetReset.qml",
     preview: "cards/StylePreview.qml", liquidPreview: "cards/LiquidPreview.qml", liquidPreset: "cards/LiquidPreset.qml", motionStyle: "cards/MotionStyle.qml", seeds: "cards/SeedPicker.qml", logoPicker: "cards/LogoPicker.qml", keybinds: "cards/KeybindsCard.qml", lock: "cards/LockCard.qml", notifs: "cards/NotifCard.qml", osd: "cards/OsdCard.qml", looknfeel: "cards/LookNFeelCard.qml", about: "cards/AboutCard.qml",
     network: "pages/NetworkPage.qml", networkDetail: "pages/NetworkDetail.qml",
     bluetooth: "pages/BluetoothPage.qml", btPair: "pages/BtPairing.qml", btDevice: "pages/BtDevice.qml",
@@ -81,7 +84,7 @@ ColumnLayout {
           readonly property bool live: root.holds(modelData)
           Layout.fillWidth: true
           // `hide: true` leaves the row out while its `when` doesn't hold.
-          visible: live || !modelData.hide
+          visible: (live || !modelData.hide) && SheetStore.shown(String(modelData.key || "").replace("sheet:", ""), modelData.cap)
           enabled: live
           opacity: live ? 1 : 0.38
           Behavior on opacity { Anim { type: "effects" } }

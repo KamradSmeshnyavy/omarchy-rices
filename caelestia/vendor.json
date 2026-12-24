@@ -50,7 +50,7 @@
    "file": "qmldir",
    "why": "синглтон моста",
    "find": "\\AAboutCard ",
-   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nDrawnCard 1.0 modules/settings/cards/DrawnCard.qml\nAboutCard "
+   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nsingleton SheetStore 1.0 services/SheetStore.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nDrawnCard 1.0 modules/settings/cards/DrawnCard.qml\nAboutCard "
   },
   {
    "file": "Bar.qml",
@@ -1144,6 +1144,182 @@
    "why": "карусель: живое превью",
    "find": "(      \\{ type: \\\"stepper\\\", key: \\\"launcher\\.maxWallpapers\\\"[^\\n]*\\n)",
    "with": "@1      { type: \"toggle\", key: \"launcher.livePreview\", label: \"Live wallpaper preview\", subtext: \"Play the video on its card and on the desktop while you browse\" },\n"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "look: \\{ variant: \"classic\", themeBefore: \"\" \\},",
+   "with": "look: { variant: \"classic\", themeBefore: \"\", accents: \"theme\" },"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "(        property string themeBefore: \"\"\\n)",
+   "with": "@1        // цвета оболочки: theme — места автора | roles — второй цвет у включённого, третий у часов и погоды\n        property string accents: \"theme\"\n"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "ключи не из settings.json: общая панель настроек и цвета оболочки",
+   "find": "(  function get\\(key\\) \\{\\n)",
+   "with": "@1    if (key.startsWith(\"sheet:\")) return SheetStore.get(key.slice(6))\n    if (key === \"shellColours\") return o.appearance.palette === \"omarchy\" ? \"one\" : o.look.accents === \"roles\" ? \"roles\" : \"theme\"\n"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "ключи не из settings.json: общая панель настроек и цвета оболочки",
+   "find": "(  function set\\(key, value\\) \\{\\n)",
+   "with": "@1    if (key.startsWith(\"sheet:\")) return SheetStore.set(key.slice(6), value)\n    if (key === \"shellColours\") {\n      if (value !== \"one\") set(\"look.accents\", value)\n      return set(\"appearance.palette\", value === \"one\" ? \"omarchy\" : \"material\")\n    }\n"
+  },
+  {
+   "file": "core/Colours.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "(  readonly property color m3inversePrimary: )",
+   "with": "  // caelestia: цвет по смыслу. «По ролям» (Config look.accents): главный — что выбрано, второй — что включено и\n  // насколько, третий — часы, погода, календарь. Второй цвет обоев почти серый — включённое остаётся главным.\n  readonly property bool byRole: !omarchy && Config.o.look.accents === \"roles\"\n  readonly property bool secondFits: byRole && (toLch(m3secondary).c >= 14 || toLch(m3primary).c < 14)\n  readonly property color cOn: secondFits ? m3secondary : m3primary\n  readonly property color cOnText: secondFits ? m3onSecondary : m3onPrimary\n  readonly property color cOnSoft: secondFits ? m3secondaryContainer : m3primary\n  readonly property color cOnSoftText: secondFits ? m3onSecondaryContainer : m3onPrimary\n  readonly property color cInfo: byRole ? m3tertiary : m3secondary\n  readonly property color cHead: byRole ? m3tertiary : m3primary\n  readonly property color cValue: byRole ? m3onSurface : m3primary\n@1"
+  },
+  {
+   "file": "components/controls/MSwitch.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "Colours\\.m3primary\\b",
+   "with": "Colours.cOn",
+   "count": 4
+  },
+  {
+   "file": "components/controls/MSwitch.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "Colours\\.m3onPrimary\\b",
+   "with": "Colours.cOnText"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "enabled \\? Colours\\.m3primary\\b",
+   "with": "enabled ? Colours.cOn"
+  },
+  {
+   "file": "modules/utilities/QuickToggles.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "(        checked: root\\.isOn\\(modelData\\.id\\)\\n)",
+   "with": "@1        activeColour: Colours.cOn\n        activeOnColour: Colours.cOnText\n"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "text: Sys\\.weatherIcon; color: Colours\\.m3secondary",
+   "with": "text: Sys.weatherIcon; color: Colours.cInfo"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "text: Sys\\.temp; color: Colours\\.m3primary",
+   "with": "text: Sys.temp; color: Colours.cValue"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "(text: (?:Sys\\.hour\\(clock\\.date\\)|Qt\\.formatTime\\(clock\\.date, \"(?:mm|ss)\"\\)); color: )Colours\\.m3secondary",
+   "with": "@1Colours.cInfo",
+   "count": 3
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "(          text: Tr\\.monthYear\\(calRoot\\.shown\\)\\n          color: )Colours\\.m3primary",
+   "with": "@1Colours.cHead"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "value: Sys\\.mem; fgColour: Colours\\.m3tertiary",
+   "with": "value: Sys.mem; fgColour: Colours.byRole ? Colours.m3secondary : Colours.m3tertiary"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "value: Sys\\.disk; fgColour: Colours\\.m3secondary",
+   "with": "value: Sys.disk; fgColour: Colours.cInfo"
+  },
+  {
+   "file": "modules/dashboard/WeatherTab.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "size: Tk\\.iconSize\\.extraLarge \\* 3; color: Colours\\.m3secondary",
+   "with": "size: Tk.iconSize.extraLarge * 3; color: Colours.cInfo"
+  },
+  {
+   "file": "modules/dashboard/WeatherTab.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "weight: Font\\.Medium; color: Colours\\.m3primary \\}",
+   "with": "weight: Font.Medium; color: Colours.cValue }"
+  },
+  {
+   "file": "modules/dashboard/WeatherTab.qml",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "size: Tk\\.iconSize\\.extraLarge; color: Colours\\.m3secondary \\}",
+   "with": "size: Tk.iconSize.extraLarge; color: Colours.cInfo }"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "\\A(\\.pragma library\\n)",
+   "with": "@1.import \"SheetPages.js\" as Sheet\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "^(function localize\\(dict, own\\) \\{\\n)",
+   "with": "pages = Sheet.extend(pages, subpages)\n\n@1"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "if \\(get\\(all\\[i\\]\\.key\\) !== all\\[i\\]\\.value\\) return false",
+   "with": "if (all[i].not !== undefined ? get(all[i].key) === all[i].not : get(all[i].key) !== all[i].value) return false"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "цвета оболочки: «по ролям»",
+   "find": "\\{ type: \"select\", key: \"appearance\\.palette\".*?\\n      \\] \\},",
+   "with": "{ type: \"select\", key: \"shellColours\", label: \"Shell colours\", subtext: \"By role: the main colour is what is chosen, the second what is on, the third the clock, weather and calendar\", options: [\n        { value: \"one\", label: \"One colour\", icon: \"format_paint\" },\n        { value: \"theme\", label: \"Theme colours\", icon: \"palette\" },\n        { value: \"roles\", label: \"By role\", icon: \"category\" }\n      ] },"
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "(import \"SettingsModel\\.js\" as Model\\n)",
+   "with": "@1import \"SheetPages.js\" as Sheet\n"
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "r\\.comp === \"liquidPreset\"",
+   "with": "r.comp === \"liquidPreset\" || r.comp === \"sheetFont\""
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "function holds\\(r\\) \\{ return ",
+   "with": "onRowsChanged: { const k = Sheet.keys(rows); if (k.length) SheetStore.need(k) }\n  function holds(r) { return (String(r.key || \"\").indexOf(\"sheet:\") !== 0 || Config.get(r.key) !== undefined) && "
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "visible: live \\|\\| !modelData\\.hide",
+   "with": "visible: (live || !modelData.hide) && SheetStore.shown(String(modelData.key || \"\").replace(\"sheet:\", \"\"), modelData.cap)"
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "(    preview: \"cards/StylePreview\\.qml\",)",
+   "with": "    sheetFont: \"cards/SheetFont.qml\", sheetReset: \"cards/SheetReset.qml\",\n@1"
+  },
+  {
+   "file": "modules/settings/rows/RowSlider.qml",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "(  function fmt\\(v\\) \\{\\n)",
+   "with": "@1    if (row.zero && v === 0) return Tr.t(row.zero)\n"
+  },
+  {
+   "file": "modules/settings/rows/RowSlider.qml",
+   "why": "окно настроек: опции, общие для всех райсов",
+   "find": "    return String\\(v\\)\\n",
+   "with": "    return Number(v.toFixed(3)).toLocaleString(Tr.locale, \"f\", (String(row.step || 0.01).split(\".\")[1] || \"\").length) + (row.unit ? Tr.t(row.unit) : \"\")\n"
   }
  ],
  "i18n": {
@@ -1175,12 +1351,19 @@
    "Top",
    "Bottom",
    "Center",
-   "Middle"
+   "Middle",
+   " min",
+   " ms",
+   " s"
   ],
   "js": {
    "modules/settings/SettingsModel.js": "SettingsModel",
-   "core/BarLayout.js": "BarLayout"
-  }
+   "core/BarLayout.js": "BarLayout",
+   "modules/settings/SheetPages.js": "SettingsModel"
+  },
+  "jsAll": [
+   "modules/settings/SheetPages.js"
+  ]
  },
  "qsb": [
   "shaders/blob.frag",

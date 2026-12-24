@@ -43,11 +43,11 @@ Item {
         id: big
         anchors.centerIn: parent
         spacing: Tk.spacing.largeIncreased
-        MIcon { Layout.alignment: Qt.AlignVCenter; text: Sys.weatherIcon; size: Tk.iconSize.extraLarge * 3; color: Colours.m3secondary; animate: true }
+        MIcon { Layout.alignment: Qt.AlignVCenter; text: Sys.weatherIcon; size: Tk.iconSize.extraLarge * 3; color: Colours.cInfo; animate: true }
         ColumnLayout {
           Layout.alignment: Qt.AlignVCenter
           spacing: -Tk.spacing.small
-          MText { text: Sys.temp; font.pointSize: Tk.font(28) * 2; weight: Font.Medium; color: Colours.m3primary }
+          MText { text: Sys.temp; font.pointSize: Tk.font(28) * 2; weight: Font.Medium; color: Colours.cValue }
           MText { Layout.leftMargin: Tk.padding.extraSmall; text: Sys.weatherDesc; font.pointSize: Tk.body.medium; color: Colours.m3onSurfaceVariant }
         }
       }
@@ -90,7 +90,7 @@ Item {
             spacing: Tk.spacing.small
             MText { Layout.alignment: Qt.AlignHCenter; text: day.index === 0 ? Tr.t("Today") : day.d.toLocaleDateString(Tr.locale, "ddd"); font.pointSize: Tk.body.medium; weight: Font.DemiBold; color: Colours.m3primary }
             MText { Layout.alignment: Qt.AlignHCenter; Layout.topMargin: -Tk.spacing.extraSmall; text: day.d.toLocaleDateString(Tr.locale, Tr.t("MMM d")); opacity: 0.7; color: Colours.m3onSurfaceVariant }
-            MIcon { Layout.alignment: Qt.AlignHCenter; text: Sys.weatherIconFor(day.modelData.code, 1); size: Tk.iconSize.extraLarge; color: Colours.m3secondary }
+            MIcon { Layout.alignment: Qt.AlignHCenter; text: Sys.weatherIconFor(day.modelData.code, 1); size: Tk.iconSize.extraLarge; color: Colours.cInfo }
             MText { Layout.alignment: Qt.AlignHCenter; text: Math.round(day.modelData.min) + "° / " + Math.round(day.modelData.max) + "°"; weight: Font.DemiBold; color: Colours.m3tertiary }
           }
         }

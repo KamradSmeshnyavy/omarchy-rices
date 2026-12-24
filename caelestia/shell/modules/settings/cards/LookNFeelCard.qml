@@ -4,7 +4,7 @@ import Quickshell
 import "../../.."
 
 // caelestia: окна Hyprland. У автора — свой caelestia.lua с отступами и анимациями; у нас окнами всех райсов
-// управляет Customizer, поэтому здесь ссылки на его разделы.
+// управляет Customizer, поэтому здесь ссылки на его разделы; отдельные опции — на страницах SheetPages.js.
 ColumnLayout {
   id: root
   property var settings
@@ -25,8 +25,8 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.bottomMargin: Tk.spacing.medium
     icon: "select_window"
-    title: Tr.t("Windows live in Customizer")
-    about: Tr.t("Animations, blur, gaps and borders are shared by every rice, so they are kept in one place")
+    title: Tr.t("Ready styles live in Customizer")
+    about: Tr.t("Whole sets for windows, shared by every rice. What you change on these pages stays on top")
   }
   Repeater {
     model: root.links

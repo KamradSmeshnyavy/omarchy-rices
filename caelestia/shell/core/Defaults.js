@@ -3,7 +3,7 @@
 // Every Omacale setting and its default. Config.qml builds its JSON adapter
 // from these values, and "reset" writes them back.
 var values = {
-  look: { variant: "classic", themeBefore: "" },   // caelestia: classic | glass | notch | zen | slate
+  look: { variant: "classic", themeBefore: "", accents: "theme" },   // caelestia: classic | glass | notch | zen | slate
   appearance: {
     palette: "material",     // material (M3 scheme from the seed) | omarchy (the theme's own colours)
     mode: "auto",            // auto | dark | light

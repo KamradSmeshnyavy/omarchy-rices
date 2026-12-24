@@ -106,6 +106,8 @@ GlassCard {
         // Caelestia keeps "mic": a muted mic is the toggle's unfilled off state.
         icon: modelData.icon
         checked: root.isOn(modelData.id)
+        activeColour: Colours.cOn
+        activeOnColour: Colours.cOnText
         toggle: modelData.toggle
         fillWidth: true
         shapeMorph: true

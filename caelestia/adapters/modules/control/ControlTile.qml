@@ -14,13 +14,13 @@ Item {
     id: body
     anchors.fill: parent
     radius: state.pressed ? Tk.rounding.small : root.on ? Tk.rounding.large : height / 2
-    color: root.on ? Colours.m3primary : root.current ? Colours.m3surfaceContainerHighest : Colours.m3surfaceContainer
+    color: root.on ? Colours.cOn : root.current ? Colours.m3surfaceContainerHighest : Colours.m3surfaceContainer
     Behavior on radius { Anim { type: "fastSpatial" } }
     Behavior on color { CAnim {} }
     StateLayer {
       id: state
       showFocus: false
-      color: root.on ? Colours.m3onPrimary : Colours.m3onSurface
+      color: root.on ? Colours.cOnText : Colours.m3onSurface
       onClicked: root.clicked()
     }
     MIcon {
@@ -29,7 +29,7 @@ Item {
       text: root.icon
       size: Tk.iconSize.medium
       fill: root.on || root.current ? 1 : 0
-      color: root.on ? Colours.m3onPrimary : root.current ? Colours.m3onSurface : Colours.m3onSurfaceVariant
+      color: root.on ? Colours.cOnText : root.current ? Colours.m3onSurface : Colours.m3onSurfaceVariant
       Behavior on fill { Anim { type: "effects" } }
     }
   }

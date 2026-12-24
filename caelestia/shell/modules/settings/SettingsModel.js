@@ -1,4 +1,5 @@
 .pragma library
+.import "SheetPages.js" as Sheet
 
 // Omacale settings, laid out like Caelestia's Nexus: top-level pages grouped
 // by category in the navigation pane, sub-pages opened from "nav" rows.
@@ -36,7 +37,7 @@ var GLASS_ON = { key: "glass.enabled", value: true }
 function whenHolds(when, get) {
   if (!when) return true
   var all = when.key !== undefined ? [when] : when
-  for (var i = 0; i < all.length; i++) if (get(all[i].key) !== all[i].value) return false
+  for (var i = 0; i < all.length; i++) if (all[i].not !== undefined ? get(all[i].key) === all[i].not : get(all[i].key) !== all[i].value) return false
   return true
 }
 
@@ -49,9 +50,10 @@ var pages = [
       { type: "nav", icon: "wallpaper", label: "Wallpapers", subtext: "Every wallpaper of the current theme", page: "wallpapers" },
       { type: "nav", icon: "palette", label: "Themes", subtext: "Every installed Omarchy theme", page: "themes" },
       { type: "section", text: "Colours" },
-      { type: "select", key: "appearance.palette", label: "Palette", subtext: "Material colours generated from a seed, or the Omarchy theme's own colours", options: [
-        { value: "material", label: "Material", icon: "palette" },
-        { value: "omarchy", label: "Omarchy", icon: "format_paint" }
+      { type: "select", key: "shellColours", label: "Shell colours", subtext: "By role: the main colour is what is chosen, the second what is on, the third the clock, weather and calendar", options: [
+        { value: "one", label: "One colour", icon: "format_paint" },
+        { value: "theme", label: "Theme colours", icon: "palette" },
+        { value: "roles", label: "By role", icon: "category" }
       ] },
       { type: "custom", comp: "seeds", when: { key: "appearance.palette", value: "material" } },
       { type: "toggle", key: "appearance.seedFollowsTheme", when: { key: "appearance.palette", value: "material" }, label: "Follow theme switches", subtext: "Switching Omarchy theme drops a custom seed picked under another theme" },
@@ -696,6 +698,8 @@ var subpages = {
 }
 
 // caelestia: модель на языке оболочки — копия страниц с переведёнными надписями; en — для поиска по-английски
+pages = Sheet.extend(pages, subpages)
+
 function localize(dict, own) {
   var t = function (s) { return typeof s !== "string" ? s : own && own[s] !== undefined ? own[s] : dict[s] !== undefined ? dict[s] : s }
   var row = function (r) {

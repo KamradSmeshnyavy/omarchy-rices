@@ -94,6 +94,7 @@ COMPARED = re.compile(r"(?:[=!]==?|\bcase|indexOf\(|includes\(|startsWith\(|impo
 KEY = re.compile(r"\s*(?:[=!]==?|\]?\s*\+?=[^=])")
 PLURAL = re.compile(r'([\w.]+) \+ \((\1) === 1 \? " ([^"]+)" : " ([^"]+)"\)')
 JS_LABEL = re.compile(r'\b(?:label|subtext|text|title|description|placeholder): ("(?:\\.|[^"\\])*")')
+JS_STRING = re.compile(r'("(?:\\.|[^"\\\n])*")')
 UI = re.compile(r'"(?:[A-Z][a-z]+(?: [^"]*)?|[^"]*[a-z] [a-z][^"]*)"')
 
 
@@ -163,7 +164,8 @@ def translate(out, cfg):
             sys.exit(f"vendor: {rel}: есть перевод, но файл не импортирует корень оболочки — Tr не найдётся")
         out[rel] = new.encode("utf-8")
     for rel, name in cfg["js"].items():
-        for m in JS_LABEL.finditer(out[rel].decode("utf-8")):
+        # jsAll — модели, где надписи стоят аргументами функций, а не после «label:»
+        for m in (JS_STRING if rel in cfg["jsAll"] else JS_LABEL).finditer(out[rel].decode("utf-8")):
             s = json.loads(m[1])
             if s in d["files"].get(name, {}):
                 used.add((name, s))

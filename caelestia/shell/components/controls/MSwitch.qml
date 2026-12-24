@@ -34,7 +34,7 @@ Item {
     anchors.fill: parent
     radius: Tk.pill(height)
     color: root.disabled ? (root.checked ? Qt.alpha(Colours.m3onSurface, 0.12) : Qt.alpha(Colours.m3surfaceContainerHighest, 0.38))
-      : root.checked ? Colours.m3primary : Colours.layer(Colours.palette.m3surfaceContainerHighest, root.cLayer)
+      : root.checked ? Colours.cOn : Colours.layer(Colours.palette.m3surfaceContainerHighest, root.cLayer)
     Behavior on color { CAnim {} }
 
     // Keyboard focus: M3's switch state layer, a circle around the handle
@@ -44,7 +44,7 @@ Item {
       height: width
       radius: width / 2
       anchors.centerIn: handle
-      color: root.checked ? Colours.m3primary : Colours.m3onSurface
+      color: root.checked ? Colours.cOn : Colours.m3onSurface
       opacity: root.focused ? 0.12 : 0
       Behavior on opacity { Anim { type: "effects" } }
     }
@@ -58,7 +58,7 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
       x: root.checked ? parent.width - nonAnimWidth - Tk.padding.extraSmall / 2 : Tk.padding.extraSmall / 2
       color: root.disabled ? (root.checked ? Colours.m3surface : Qt.alpha(Colours.m3onSurface, 0.12))
-        : root.checked ? Colours.m3onPrimary : Colours.layer(Colours.m3outline, root.cLayer + 1)
+        : root.checked ? Colours.cOnText : Colours.layer(Colours.m3outline, root.cLayer + 1)
       Behavior on x { Anim { type: "fastSpatial" } }
       Behavior on width { Anim { type: "fastSpatial" } }
       Behavior on color { CAnim {} }
@@ -66,7 +66,7 @@ Item {
       Rectangle {
         anchors.fill: parent
         radius: parent.radius
-        color: root.checked ? Colours.m3primary : Colours.m3onSurface
+        color: root.checked ? Colours.cOn : Colours.m3onSurface
         opacity: root.pressed || root.focused ? 0.1 : root.hovered ? 0.08 : 0
         Behavior on opacity { Anim { type: "effects" } }
       }
@@ -91,7 +91,7 @@ Item {
         ShapePath {
           strokeWidth: Tk.body.large * 0.15
           strokeColor: root.disabled ? (root.checked ? Colours.m3outline : Colours.m3surfaceContainer)
-            : root.checked ? Colours.m3primary : Colours.m3surfaceContainerHighest
+            : root.checked ? Colours.cOn : Colours.m3surfaceContainerHighest
           fillColor: "transparent"
           capStyle: ShapePath.RoundCap
           startX: icon.start1.x

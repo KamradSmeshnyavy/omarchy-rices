@@ -10,7 +10,7 @@ Item {
   property bool interactive: true
   // false: only report the value on release (Caelestia seek bar)
   property bool interactionOnMove: true
-  property color fgColour: enabled ? Colours.m3primary : Qt.alpha(Colours.m3onSurface, 0.38)
+  property color fgColour: enabled ? Colours.cOn : Qt.alpha(Colours.m3onSurface, 0.38)
   property color bgColour: enabled ? Colours.m3secondaryContainer : Qt.alpha(Colours.m3onSurface, 0.1)
   property bool wavy: false
   property bool animateWave: true

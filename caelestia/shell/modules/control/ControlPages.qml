@@ -379,6 +379,13 @@ QtObject {
         checked: ControlService.reading
         onClicked: ControlService.setReading(!ControlService.reading)
       }
+      ControlSegments {
+        visible: ControlService.readingHere && ControlService.reading
+        model: [{ id: "light", name: Tr.t("Light paper") }, { id: "dark", name: Tr.t("Dark paper") }, { id: "auto", name: Tr.t("As the theme") }]
+        current: SheetStore.get("reading.tone") || ""
+        onPicked: id => SheetStore.set("reading.tone", id)
+        Component.onCompleted: SheetStore.need(["reading.tone"])
+      }
       Buttons { page: "display" }
     }
   }
@@ -529,6 +536,12 @@ QtObject {
         model: [{ id: "classic", name: Tr.t("Original") }, { id: "accent", name: Tr.t("Accent") }, { id: "calm", name: Tr.t("Calm") }]
         current: ControlService.dynCode
         onPicked: id => ControlService.setDynCode(id)
+      }
+      ControlHead { text: Tr.t("Shell colours") }
+      ControlSegments {
+        model: [{ id: "one", name: Tr.t("One colour") }, { id: "theme", name: Tr.t("Theme colours") }, { id: "roles", name: Tr.t("By role") }]
+        current: Config.get("shellColours")
+        onPicked: id => Config.set("shellColours", id)
       }
       ControlHead { text: Tr.t("Variant", "ControlPages") }
       ControlSegments {

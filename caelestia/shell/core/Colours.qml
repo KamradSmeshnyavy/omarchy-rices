@@ -286,6 +286,17 @@ QtObject {
   readonly property color m3onTertiary: role("onTertiary", pT, 20, 100)
   readonly property color m3tertiaryContainer: role("tertiaryContainer", pT, 30, 90)
   readonly property color m3onTertiaryContainer: role("onTertiaryContainer", pT, 90, 10)
+  // caelestia: цвет по смыслу. «По ролям» (Config look.accents): главный — что выбрано, второй — что включено и
+  // насколько, третий — часы, погода, календарь. Второй цвет обоев почти серый — включённое остаётся главным.
+  readonly property bool byRole: !omarchy && Config.o.look.accents === "roles"
+  readonly property bool secondFits: byRole && (toLch(m3secondary).c >= 14 || toLch(m3primary).c < 14)
+  readonly property color cOn: secondFits ? m3secondary : m3primary
+  readonly property color cOnText: secondFits ? m3onSecondary : m3onPrimary
+  readonly property color cOnSoft: secondFits ? m3secondaryContainer : m3primary
+  readonly property color cOnSoftText: secondFits ? m3onSecondaryContainer : m3onPrimary
+  readonly property color cInfo: byRole ? m3tertiary : m3secondary
+  readonly property color cHead: byRole ? m3tertiary : m3primary
+  readonly property color cValue: byRole ? m3onSurface : m3primary
   readonly property color m3inversePrimary: role("inversePrimary", pP, 40, 80)
   readonly property color m3error: role("error", pE, 80, 40)
   readonly property color m3onError: role("onError", pE, 20, 100)

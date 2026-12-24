@@ -10,10 +10,11 @@ ConnectedRect {
   readonly property real value: Number(Config.get(row.key))
   readonly property real frac: (value - row.from) / (row.to - row.from)
   function fmt(v) {
+    if (row.zero && v === 0) return Tr.t(row.zero)
     if (row.unit === "%") return Math.round(v * 100) + "%"
     if (row.unit === "x") return v.toFixed(2).replace(/0$/, "") + "×"
     if (row.unit === "px") return Math.round(v) + Tr.t(" px")
-    return String(v)
+    return Number(v.toFixed(3)).toLocaleString(Tr.locale, "f", (String(row.step || 0.01).split(".")[1] || "").length) + (row.unit ? Tr.t(row.unit) : "")
   }
   function valueAt(f) {
     const s = row.step || 0.01
