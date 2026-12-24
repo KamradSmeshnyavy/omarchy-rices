@@ -11,7 +11,7 @@ ConnectedRect {
   readonly property string current: Config.o.bar.clock.style || "plain"
   readonly property var options: [
     { id: "plain", label: Tr.t("Plain") }, { id: "contrast", label: Tr.t("Contrast") }, { id: "badge", label: Tr.t("Badge") }, { id: "flip", label: Tr.t("Flip board") },
-    { id: "dots", label: Tr.t("Dots") }, { id: "analog", label: Tr.t("Hands") }, { id: "ring", label: Tr.t("Ring") }, { id: "binary", label: Tr.t("Binary") }]
+    { id: "dots", label: Tr.t("Dots") }, { id: "dotmatrix", label: "DOT-MATRIX" }, { id: "analog", label: Tr.t("Hands") }, { id: "ring", label: Tr.t("Ring") }, { id: "binary", label: Tr.t("Binary") }]
   implicitHeight: col.implicitHeight + Tk.padding.largeIncreased * 2
   SystemClock { id: now; precision: SystemClock.Minutes }
 
@@ -25,10 +25,10 @@ ConnectedRect {
     Item {
       id: grid
       readonly property real gap: Tk.spacing.small
-      readonly property real cellW: Math.floor((width - gap * 3) / 4)
+      readonly property real cellW: Math.floor((width - gap * 2) / 3)
       readonly property real cellH: Tk.px(52) + Tk.px(22)
       Layout.fillWidth: true
-      implicitHeight: cellH * 2 + gap
+      implicitHeight: cellH * 3 + gap * 2
       Repeater {
         model: root.options
         Item {
@@ -36,7 +36,7 @@ ConnectedRect {
           required property var modelData
           required property int index
           readonly property bool selected: root.current === modelData.id
-          x: (index % 4) * (grid.cellW + grid.gap); y: Math.floor(index / 4) * (grid.cellH + grid.gap)
+          x: (index % 3) * (grid.cellW + grid.gap); y: Math.floor(index / 3) * (grid.cellH + grid.gap)
           width: grid.cellW; height: grid.cellH
           Rectangle {
             id: box

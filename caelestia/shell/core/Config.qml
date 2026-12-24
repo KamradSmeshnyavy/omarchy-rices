@@ -233,7 +233,7 @@ QtObject {
           property bool showDuplicates: false
         }
         property JsonObject clock: JsonObject {
-          property string style: "plain"   // plain | contrast | badge | flip | dots | analog | ring | binary
+          property string style: "plain"   // plain | contrast | badge | flip | dots | dotmatrix | analog | ring | binary
           property bool enabled: true
           property bool showIcon: true
           property bool showDate: false

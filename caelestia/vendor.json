@@ -2875,7 +2875,7 @@
    "file": "core/Config.qml",
    "why": "стили часов бара (components/ClockFace.qml)",
    "find": "(        property JsonObject clock: JsonObject \\{\\n)(?=[^}]*showDate)",
-   "with": "@1          property string style: \"plain\"   // plain | contrast | badge | flip | dots | analog | ring | binary\n"
+   "with": "@1          property string style: \"plain\"   // plain | contrast | badge | flip | dots | dotmatrix | analog | ring | binary\n"
   },
   {
    "file": "modules/settings/SettingsModel.js",

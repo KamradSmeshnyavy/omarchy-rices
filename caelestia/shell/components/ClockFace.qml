@@ -23,7 +23,7 @@ Item {
   Loader {
     id: ld
     anchors.centerIn: parent
-    sourceComponent: ({ contrast: contrast, badge: badge, flip: flip, dots: dots, analog: analog, ring: ring, binary: binary })[root.look] || contrast
+    sourceComponent: ({ contrast: contrast, badge: badge, flip: flip, dots: dots, dotmatrix: dotmatrix, analog: analog, ring: ring, binary: binary })[root.look] || contrast
   }
 
   component Digits: MText { font.pointSize: root.size; animate: true; color: root.colour }
@@ -114,6 +114,29 @@ Item {
           spacing: Tk.px(3)
           DotDigit { ch: parent.modelData[0] }
           DotDigit { ch: parent.modelData[1] }
+        }
+      }
+    }
+  }
+  // часы райса DOT-MATRIX: шрифт из точек, часы яркие, минуты приглушены (двоеточие — только в строку)
+  Component {
+    id: dotmatrix
+    Grid {
+      columns: root.vertical ? 1 : 5
+      spacing: root.vertical ? -Tk.px(6) : 1
+      horizontalItemAlignment: Grid.AlignHCenter
+      Repeater {
+        model: root.vertical ? root.pairs : root.pairs.join(" : ").split(" ")
+        MText {
+          required property string modelData
+          required property int index
+          text: modelData
+          animate: true
+          font.family: Tk.dot; axes: ({})
+          weight: Font.Bold
+          font.pointSize: Tk.px(root.vertical ? 23 : 21) * 0.75
+          color: Colours.m3onSurface
+          opacity: index ? 0.56 : 1
         }
       }
     }
