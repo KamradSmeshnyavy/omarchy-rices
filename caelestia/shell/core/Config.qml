@@ -284,6 +284,7 @@ QtObject {
         property bool vimKeybinds: false
         property int dragThreshold: 30
         property string sleepAction: "hibernate"
+        property int countdown: 5
         property string menu: "caelestia"
         property real gifSpeed: 0.7
         property string gifPath: ""

@@ -166,9 +166,9 @@ Item {
     { name: Tr.t("Clipboard"), comment: Tr.t("Browse the clipboard history"), icon: "content_paste", autocomplete: "clipboard" },
     { name: Tr.t("Settings"), comment: Tr.t("Open Caelestia settings"), icon: "settings", settings: true },
     { name: Tr.t("Lock"), comment: Tr.t("Lock the screen"), icon: "lock", cmd: "omarchy system lock", dangerous: true },
-    { name: Tr.t("Logout"), comment: Tr.t("End this session"), icon: "logout", cmd: "omarchy system logout", dangerous: true },
-    { name: Tr.t("Shutdown"), comment: Tr.t("Power off"), icon: "power_settings_new", cmd: "omarchy system shutdown", dangerous: true },
-    { name: Tr.t("Reboot"), comment: Tr.t("Restart the computer"), icon: "cached", cmd: "omarchy system reboot", dangerous: true },
+    { name: Tr.t("Logout"), comment: Tr.t("End this session"), icon: "logout", cmd: "omarchy system logout", dangerous: true, session: "logout" },
+    { name: Tr.t("Shutdown"), comment: Tr.t("Power off"), icon: "power_settings_new", cmd: "omarchy system shutdown", dangerous: true, session: "shutdown" },
+    { name: Tr.t("Reboot"), comment: Tr.t("Restart the computer"), icon: "cached", cmd: "omarchy system reboot", dangerous: true, session: "reboot" },
     // These autocomplete into the carousel, as Caelestia's Wallpaper/Scheme
     // actions; `cmd` (Omarchy's own pickers) is kept for reference only.
     { name: Tr.t("Theme"), comment: Tr.t("Change the Omarchy theme"), icon: "palette", autocomplete: "theme", cmd: 'theme=$(omarchy-theme-switcher); [[ -n $theme ]] && omarchy-theme-set "$theme"' },
@@ -224,6 +224,13 @@ Item {
     }
     if (!isApp(r) && r.settings) { root.openSettings(); return }
     if (!isApp(r) && r.autocomplete) { wantTab = r.tab || ""; search.text = prefix + r.autocomplete + " "; return }
+    // caelestia: выключение и выход — через меню питания, там отсчёт
+    if (!isApp(r) && r.session && Config.o.session.countdown > 0 && Config.o.session.enabled && Config.o.session.menu !== "omarchy" && CaeBus.bar) {
+      CaeBus.arm = r.session
+      root.dismissed()
+      CaeBus.bar.openSession()
+      return
+    }
     if (isApp(r)) r.execute(); else Sys.run(r.cmd)
     root.dismissed()
   }

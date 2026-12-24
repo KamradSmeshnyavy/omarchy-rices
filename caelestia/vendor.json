@@ -50,7 +50,7 @@
    "file": "qmldir",
    "why": "синглтон моста",
    "find": "\\AAboutCard ",
-   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nsingleton SheetStore 1.0 services/SheetStore.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nDrawnCard 1.0 modules/settings/cards/DrawnCard.qml\nAboutCard "
+   "with": "singleton CaeBus 1.0 services/CaeBus.qml\nsingleton Tr 1.0 services/Tr.qml\nCaeBridge 1.0 CaeBridge.qml\nsingleton ControlService 1.0 services/ControlService.qml\nsingleton SheetStore 1.0 services/SheetStore.qml\nControlDrawer 1.0 modules/control/ControlDrawer.qml\nCountRing 1.0 modules/session/CountRing.qml\nControlHead 1.0 modules/control/ControlHead.qml\nControlPage 1.0 modules/control/ControlPage.qml\nControlPages 1.0 modules/control/ControlPages.qml\nControlRow 1.0 modules/control/ControlRow.qml\nControlSegments 1.0 modules/control/ControlSegments.qml\nControlSlider 1.0 modules/control/ControlSlider.qml\nControlTile 1.0 modules/control/ControlTile.qml\nDrawnCard 1.0 modules/settings/cards/DrawnCard.qml\nAboutCard "
   },
   {
    "file": "Bar.qml",
@@ -1326,6 +1326,102 @@
    "why": "запятая в дробях, как во всём окне",
    "find": "v\\.toFixed\\(2\\)\\.replace\\(/0\\$/, \"\"\\) \\+ \"×\"",
    "with": "v.toFixed(2).replace(/0$/, \"\").replace(\".\", Tr.locale.decimalPoint) + \"×\""
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "(\\ \\ property\\ bool\\ active:\\ false\\\n)(?=  // On the left)",
+   "with": "@1  // caelestia: «выключить», «перезагрузить» и «выйти» ждут session.countdown секунд; второе нажатие — сразу, Esc или\n  // переход к другой кнопке — отмена\n  readonly property var slow: [\"logout\", \"shutdown\", \"reboot\"]\n  property string armed: \"\"\n  property real remain: 0\n  readonly property int leftSeconds: Math.ceil(remain * countdown.duration / 1000)\n  function press(id, run) {\n    if (slow.indexOf(id) < 0 || !(cfg.countdown > 0) || armed === id) { disarm(); run(); return }\n    armed = id\n    countdown.run = run\n    countdown.restart()\n  }\n  function disarm() { countdown.stop(); armed = \"\"; countdown.run = null }\n  NumberAnimation {\n    id: countdown\n    property var run: null\n    target: root\n    property: \"remain\"\n    from: 1\n    to: 0\n    duration: Math.max(1, root.cfg.countdown) * 1000\n    // finished приходит только у досчитавшего до конца, не у остановленного\n    onFinished: { const f = run; root.disarm(); if (f) f() }\n  }\n"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ onActiveChanged:\\ if\\ \\(active\\)\\ \\{\\ sleepProbe\\.running\\ =\\ true;\\ Qt\\.callLater\\(\\(\\)\\ =>\\ \\{\\ const\\ b\\ =\\ root\\.flat\\(\\)\\[0\\];\\ if\\ \\(b\\)\\ b\\.forceActiveFocus\\(\\)\\ \\}\\)\\ \\}",
+   "with": "  onActiveChanged: {\n    if (!active) { disarm(); return }\n    sleepProbe.running = true\n    // из лаунчера («Выключить» и подобное) отсчёт начинается сам\n    const want = CaeBus.arm\n    CaeBus.arm = \"\"\n    Qt.callLater(() => { const b = root.btn(want) || root.flat()[0]; if (!b) return; b.forceActiveFocus(); if (want && root.active) b.exec() })\n  }"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ \\ \\ function\\ exec\\(\\)\\ \\{\\ Sys\\.run\\(command\\);\\ root\\.dismissed\\(\\)\\ \\}",
+   "with": "    readonly property bool armed: itemId !== \"\" && root.armed === itemId\n    function exec() { const c = command; root.press(itemId, () => { Sys.run(c); root.dismissed() }) }\n    onActiveFocusChanged: if (!activeFocus && armed) root.disarm()"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ component\\ SessionButton:\\ Rectangle\\ \\{\\\n\\ \\ \\ \\ id:\\ b\\\n",
+   "with": "  component SessionButton: Rectangle {\n    id: b\n    property string itemId\n"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ \\ \\ \\ \\ readonly\\ property\\ string\\ itemId:\\ parent\\ \\?\\ parent\\.itemId\\ :\\ \"\"\\\n",
+   "with": "      itemId: parent ? parent.itemId : \"\"\n"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ \\ \\ Keys\\.onEscapePressed:\\ root\\.dismissed\\(\\)",
+   "with": "    Keys.onEscapePressed: { if (root.armed) root.disarm(); else root.dismissed() }"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ \\ \\ color:\\ activeFocus\\ \\?\\ Colours\\.m3secondaryContainer\\ :\\ Colours\\.m3surfaceContainer",
+   "with": "    color: armed ? Colours.m3errorContainer : activeFocus ? Colours.m3secondaryContainer : Colours.m3surfaceContainer"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ \\ \\ MIcon\\ \\{\\\n\\ \\ \\ \\ \\ \\ anchors\\.centerIn:\\ parent\\\n\\ \\ \\ \\ \\ \\ anchors\\.verticalCenterOffset:\\ 1\\\n\\ \\ \\ \\ \\ \\ text:\\ b\\.icon",
+   "with": "    CountRing {\n      anchors.centerIn: parent\n      width: parent.width * 0.72\n      shown: b.armed\n      value: root.remain\n      text: root.leftSeconds\n    }\n    MIcon {\n      anchors.centerIn: parent\n      anchors.verticalCenterOffset: 1\n      opacity: b.armed ? 0 : 1\n      scale: b.armed ? 0.5 : 1\n      Behavior on opacity { Anim { type: \"effects\" } }\n      Behavior on scale { Anim {} }\n      text: b.icon"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "отсчёт перед выключением",
+   "find": "(enabled:\\ true,\\ gif:\\ true,\\ vimKeybinds:\\ false,\\ dragThreshold:\\ 30,\\ sleepAction:\\ \"hibernate\",\\\n)",
+   "with": "@1    countdown: 5,             // caelestia: секунд до выключения, перезагрузки и выхода; 0 — сразу\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "отсчёт перед выключением",
+   "find": "(\\ \\ \\ \\ \\ \\ \\{\\ type:\\ \"custom\",\\ comp:\\ \"sessionPicture\",)",
+   "with": "      { type: \"slider\", key: \"session.countdown\", label: \"Countdown\", subtext: \"Before shutting down, rebooting or logging out. Press again to go at once, Esc to cancel\", icon: \"timer\", from: 0, to: 15, step: 1, unit: \" s\", zero: \"Off\" },\n@1"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "отсчёт перед выключением",
+   "find": "(cmd:\\ \"omarchy\\ system\\ logout\",\\ dangerous:\\ true)",
+   "with": "@1, session: \"logout\""
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "отсчёт перед выключением",
+   "find": "(cmd:\\ \"omarchy\\ system\\ shutdown\",\\ dangerous:\\ true)",
+   "with": "@1, session: \"shutdown\""
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "отсчёт перед выключением",
+   "find": "(cmd:\\ \"omarchy\\ system\\ reboot\",\\ dangerous:\\ true)",
+   "with": "@1, session: \"reboot\""
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "отсчёт перед выключением",
+   "find": "\\ \\ \\ \\ if\\ \\(isApp\\(r\\)\\)\\ r\\.execute\\(\\);\\ else\\ Sys\\.run\\(r\\.cmd\\)",
+   "with": "    // caelestia: выключение и выход — через меню питания, там отсчёт\n    if (!isApp(r) && r.session && Config.o.session.countdown > 0 && Config.o.session.enabled && Config.o.session.menu !== \"omarchy\" && CaeBus.bar) {\n      CaeBus.arm = r.session\n      root.dismissed()\n      CaeBus.bar.openSession()\n      return\n    }\n    if (isApp(r)) r.execute(); else Sys.run(r.cmd)"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "отсчёт перед выключением",
+   "find": "(        property string sleepAction: \"hibernate\"\\n)",
+   "with": "@1        property int countdown: 5\n"
+  },
+  {
+   "file": "modules/session/Session.qml",
+   "why": "отсчёт перед выключением",
+   "find": "function go\\(b, key\\) \\{ const t = step\\(b, key\\); if \\(t\\) t\\.forceActiveFocus\\(\\); return !!t \\}",
+   "with": "function go(b, key) { const t = step(b, key); if (t) { if (armed) disarm(); t.forceActiveFocus() } return !!t }"
   }
  ],
  "i18n": {

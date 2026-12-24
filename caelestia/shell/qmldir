@@ -9,6 +9,7 @@ WallTabs 1.0 modules/launcher/WallTabs.qml
 ZenScene 1.0 modules/background/ZenScene.qml
 Island 1.0 modules/island/Island.qml
 ControlDrawer 1.0 modules/control/ControlDrawer.qml
+CountRing 1.0 modules/session/CountRing.qml
 ControlHead 1.0 modules/control/ControlHead.qml
 ControlPage 1.0 modules/control/ControlPage.qml
 ControlPages 1.0 modules/control/ControlPages.qml

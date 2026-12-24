@@ -54,6 +54,7 @@ var values = {
   launcher: { enabled: true, maxShown: 7, maxWallpapers: 9, livePreview: true, wallpaperFolders: ["~/Pictures/Wallpapers"], actionPrefix: ">", menuPrefix: ":", vimKeybinds: false, dangerousActions: true, dragThreshold: 50, wallpaperPicker: "caelestia", themePicker: "caelestia", favouriteApps: [], hiddenApps: [] },
   session: {
     enabled: true, gif: true, vimKeybinds: false, dragThreshold: 30, sleepAction: "hibernate",
+    countdown: 5,             // caelestia: секунд до выключения, перезагрузки и выхода; 0 — сразу
     menu: "caelestia",        // what the session IPC opens: "caelestia" (the drawer) or "omarchy" (its System menu)
     gifSpeed: 0.7, gifPath: "", extraButtons: true,
     // Settings › Session › Buttons: Lock and Screensaver "compact" (half-size,

@@ -12,6 +12,8 @@
       "Helps when the cursor flickers or lags": "Помогает, если курсор мерцает или отстаёт",
       "By itself": "Сам решает",
       "Mouse moves focus between screens": "Мышь переносит фокус между экранами",
+      "Countdown": "Отсчёт",
+      "Before shutting down, rebooting or logging out. Press again to go at once, Esc to cancel": "Перед выключением, перезагрузкой и выходом. Ещё раз нажать — сразу, Esc — отмена",
       "Shell colours": "Цвета оболочки",
       "By role: the main colour is what is chosen, the second what is on, the third the clock, weather and calendar": "По ролям: главный — что выбрано, второй — что включено, третий — часы, погода и календарь",
       "One colour": "Один цвет",

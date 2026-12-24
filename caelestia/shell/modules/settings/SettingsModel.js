@@ -577,6 +577,7 @@ var subpages = {
         { value: "compact", label: "Small", icon: "view_column" },
         { value: "full", label: "Full size", icon: "crop_square" }
       ] },
+      { type: "slider", key: "session.countdown", label: "Countdown", subtext: "Before shutting down, rebooting or logging out. Press again to go at once, Esc to cancel", icon: "timer", from: 0, to: 15, step: 1, unit: " s", zero: "Off" },
       { type: "custom", comp: "sessionPicture", when: { key: "session.gif", value: true } },
       { type: "slider", key: "session.gifSpeed", when: { key: "session.gif", value: true }, label: "Animation speed", icon: "speed", from: 0.1, to: 2, step: 0.05, unit: "x", commit: "release" },
       { type: "toggle", key: "session.vimKeybinds", label: "Vim keybinds", subtext: "Move between buttons with Ctrl+J / Ctrl+K" },

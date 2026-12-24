@@ -14,6 +14,30 @@ Column {
   id: root
 
   property bool active: false
+  // caelestia: «выключить», «перезагрузить» и «выйти» ждут session.countdown секунд; второе нажатие — сразу, Esc или
+  // переход к другой кнопке — отмена
+  readonly property var slow: ["logout", "shutdown", "reboot"]
+  property string armed: ""
+  property real remain: 0
+  readonly property int leftSeconds: Math.ceil(remain * countdown.duration / 1000)
+  function press(id, run) {
+    if (slow.indexOf(id) < 0 || !(cfg.countdown > 0) || armed === id) { disarm(); run(); return }
+    armed = id
+    countdown.run = run
+    countdown.restart()
+  }
+  function disarm() { countdown.stop(); armed = ""; countdown.run = null }
+  NumberAnimation {
+    id: countdown
+    property var run: null
+    target: root
+    property: "remain"
+    from: 1
+    to: 0
+    duration: Math.max(1, root.cfg.countdown) * 1000
+    // finished приходит только у досчитавшего до конца, не у остановленного
+    onFinished: { const f = run; root.disarm(); if (f) f() }
+  }
   // On the left of the screen, with a right-hand bar: the frame's border is
   // then on its left.
   property bool mirror: false
@@ -46,7 +70,14 @@ Column {
 
   // Deferred: built on demand, it is still being created (not yet in the
   // window) when `active` first turns true.
-  onActiveChanged: if (active) { sleepProbe.running = true; Qt.callLater(() => { const b = root.flat()[0]; if (b) b.forceActiveFocus() }) }
+  onActiveChanged: {
+    if (!active) { disarm(); return }
+    sleepProbe.running = true
+    // из лаунчера («Выключить» и подобное) отсчёт начинается сам
+    const want = CaeBus.arm
+    CaeBus.arm = ""
+    Qt.callLater(() => { const b = root.btn(want) || root.flat()[0]; if (!b) return; b.forceActiveFocus(); if (want && root.active) b.exec() })
+  }
 
   // Settings › Session › Buttons: which items, in what order, and whether
   // Lock and Screensaver are the compact pair or full-size buttons.
@@ -75,7 +106,7 @@ Column {
     if (to) return to[Math.min(c, to.length - 1)]
     return key === "down" && c < g[r].length - 1 ? g[r][g[r].length - 1] : null
   }
-  function go(b, key) { const t = step(b, key); if (t) t.forceActiveFocus(); return !!t }
+  function go(b, key) { const t = step(b, key); if (t) { if (armed) disarm(); t.forceActiveFocus() } return !!t }
 
   Repeater {
     model: root.rows
@@ -117,7 +148,7 @@ Column {
     id: button
     SessionButton {
       id: sb
-      readonly property string itemId: parent ? parent.itemId : ""
+      itemId: parent ? parent.itemId : ""
       // The sleep button is folded away, not hidden, when neither sleep is
       // available (Column skips a zero-size row).
       shown: itemId !== "hibernate" || root.sleepKind !== ""
@@ -131,25 +162,28 @@ Column {
 
   component SessionButton: Rectangle {
     id: b
+    property string itemId
     property string icon
     property string command
     property bool shown: true
     // Half-size, two to a row: Lock and Screensaver in the compact style.
     property bool small: false
-    function exec() { Sys.run(command); root.dismissed() }
+    readonly property bool armed: itemId !== "" && root.armed === itemId
+    function exec() { const c = command; root.press(itemId, () => { Sys.run(c); root.dismissed() }) }
+    onActiveFocusChanged: if (!activeFocus && armed) root.disarm()
 
     width: small ? (Tk.sizes.sessionButton - Tk.spacing.large) / 2 : Tk.sizes.sessionButton
     height: shown ? width : 0
     opacity: shown ? 1 : 0
     enabled: shown
     radius: state.pressed ? Tk.rounding.medium : activeFocus ? Tk.rounding.extraLarge : Tk.rounding.largeIncreased
-    color: activeFocus ? Colours.m3secondaryContainer : Colours.m3surfaceContainer
+    color: armed ? Colours.m3errorContainer : activeFocus ? Colours.m3secondaryContainer : Colours.m3surfaceContainer
     Behavior on radius { Anim { type: "effects" } }
     Behavior on color { CAnim {} }
 
     Keys.onReturnPressed: exec()
     Keys.onEnterPressed: exec()
-    Keys.onEscapePressed: root.dismissed()
+    Keys.onEscapePressed: { if (root.armed) root.disarm(); else root.dismissed() }
     Keys.onTabPressed: root.go(b, "next")
     Keys.onBacktabPressed: root.go(b, "prev")
     Keys.onUpPressed: root.go(b, "up")
@@ -167,9 +201,20 @@ Column {
       color: b.activeFocus ? Colours.m3onSecondaryContainer : Colours.m3onSurface
       onClicked: b.exec()
     }
+    CountRing {
+      anchors.centerIn: parent
+      width: parent.width * 0.72
+      shown: b.armed
+      value: root.remain
+      text: root.leftSeconds
+    }
     MIcon {
       anchors.centerIn: parent
       anchors.verticalCenterOffset: 1
+      opacity: b.armed ? 0 : 1
+      scale: b.armed ? 0.5 : 1
+      Behavior on opacity { Anim { type: "effects" } }
+      Behavior on scale { Anim {} }
       text: b.icon
       size: b.small ? Tk.iconSize.large : Tk.iconSize.large * 1.3
       fill: 1
