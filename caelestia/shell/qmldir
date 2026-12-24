@@ -5,6 +5,10 @@ singleton ControlService 1.0 services/ControlService.qml
 singleton SheetStore 1.0 services/SheetStore.qml
 Slices 1.0 modules/launcher/Slices.qml
 OsdSlant 1.0 modules/osd/OsdSlant.qml
+ClockFace 1.0 components/ClockFace.qml
+WebcamCard 1.0 modules/utilities/WebcamCard.qml
+singleton MirrorService 1.0 services/MirrorService.qml
+singleton DictationService 1.0 services/DictationService.qml
 Slab 1.0 components/Slab.qml
 Dock 1.0 modules/dock/Dock.qml
 Dots 1.0 components/Dots.qml

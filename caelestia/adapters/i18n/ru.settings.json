@@ -2,6 +2,14 @@
   "_comment": "Перевод окна настроек (modules/settings). vendor.py складывает его с ru.json в один словарь. files.SettingsModel — модель страниц (SettingsModel.js), files.BarLayout — имена частей бара, strings — сами страницы",
   "files": {
     "SettingsModel": {
+      "Webcam mirror": "Зеркало",
+      "Tray icons": "Значки трея",
+      "Grey keeps the drawing, one colour leaves only the outline": "Серые сохраняют рисунок, одноцветные — только силуэт",
+      "As they are": "Как есть",
+      "Grey": "Серые",
+      "The webcam, to look at yourself before a call. It is on only while the panel is open": "Веб-камера, чтобы взглянуть на себя перед звонком. Работает, только пока открыта панель",
+      "Dictation": "Диктовка",
+      "Speech into text with the program chosen in Omarchy": "Речь в текст программой, выбранной в Omarchy",
       "Font": "Шрифт",
       "Same as the system": "Как в системе",
       "Pixel": "Пиксельный",
@@ -393,7 +401,7 @@
       "Live previews": "Живые окна", "Draw each window's own surface in its tile": "Показывать, что на самом деле в окне", "App icons": "Значки приложений", "Show the app icon over each window": "Значок поверх каждого окна",
       "Active window": "Текущее окно", "Show title": "Заголовок окна", "Rotated window title in the middle of the bar": "Заголовок посередине бара", "Compact": "Кратко", "Show only the last part of titles like 'Page — Browser'": "Только последняя часть заголовка вида «Страница — Браузер»",
       "Popout on hover": "Окошко при наведении", "Show a live window preview when hovering": "Живой вид окна под курсором",
-      "Tray": "Трей", "Show tray": "Показывать трей", "Background": "Подложка", "Draw a pill behind the tray": "Плашка под значками", "Recolour icons": "Перекрашивать значки", "Tint tray icons with the scheme": "В цвета темы",
+      "Tray": "Трей", "Show tray": "Показывать трей", "Background": "Подложка", "Draw a pill behind the tray": "Плашка под значками",
       "Always compact": "Всегда свёрнут", "Keep the tray behind a chevron that hovering opens. Off, it still collapses on its own when the bar runs out of room": "Трей за стрелкой, открывается при наведении. Если выключено, свернётся сам, когда в баре мало места", "Show the tray menu when hovering an icon": "Меню значка при наведении",
       "Logo and power": "Логотип и питание", "Logo": "Логотип", "Icon at the start of the bar; click opens the launcher": "Значок в начале бара; щелчок открывает лаунчер", "Power button": "Кнопка питания", "Opens the session menu": "Открывает меню питания",
       "Status icons": "Значки состояния", "Visible icons": "Какие видны", "Caps / num lock": "Caps Lock и Num Lock", "Only shown while a lock key is on": "Только пока что-то из них включено", "Microphone": "Микрофон",

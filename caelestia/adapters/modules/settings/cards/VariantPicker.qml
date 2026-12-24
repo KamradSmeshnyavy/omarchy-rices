@@ -18,7 +18,7 @@ ConnectedRect {
     notch: Tr.t("No frame: an island at the top, a dock at the bottom"),
     zen: Tr.t("Only the desktop: a large clock and the song line"),
     slate: Tr.t("Straight corners, a dense bar at the top"),
-    matrix: Tr.t("One line around the frame and the panels, scales and headings made of dots"),
+    matrix: Tr.t("One line around the frame and the panels, scales and the clock made of dots"),
     islands: Tr.t("Three islands float over the wallpaper, the middle one grows into panels"),
     solo: Tr.t("One island is the whole shell: it opens into a bar and into any panel"),
     skew: Tr.t("Everything at one angle, the launcher is a row of slices"),

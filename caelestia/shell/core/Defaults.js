@@ -39,16 +39,16 @@ var values = {
     persistent: true,
     showOnHover: true,
     logo: true,
-    logoIcon: "omarchy",   // see Logos.js
+    logoIcon: "arch",   // see Logos.js
     power: true,
     workspaces: { shown: 5, display: "shapes", activeIndicator: true, activeTrail: true, occupiedBg: false, showWindows: true, maxWindowIcons: 5, specialDisplay: "icons", specialShowWindows: true },
     activeWindow: { enabled: true, compact: false },
     apps: { enabled: false, showRunning: true, useAvailableSpace: true, showSettings: false, maxShown: 8, items: [] },
-    tray: { enabled: true, background: false, recolour: false, compact: false, hiddenIcons: [] },
+    tray: { enabled: true, background: false, recolour: false, look: "original", compact: false, hiddenIcons: [] },
     plugins: { enabled: true, compact: false, unpinned: [], hidden: [] },
     // Settings › Taskbar › Layout. Empty lists mean the default order (BarLayout.js).
     layout: { start: [], center: [], end: [], removed: [], drawer: [], hidden: [], maxShown: 0, seen: [], adopted: false, fresh: [], showDuplicates: false },
-    clock: { enabled: true, showIcon: true, showDate: false, showSeconds: false, background: false },
+    clock: { style: "plain", enabled: true, showIcon: true, showDate: false, showSeconds: false, background: false },
     status: { lockStatus: true, audio: false, microphone: false, network: true, bluetooth: true, battery: true, keepAwake: true, update: true, notifications: true, bluetoothConnectedOnly: false, microphoneInUseOnly: false, kbLayout: false },
     popouts: { statusIcons: true, tray: true, activeWindow: true },
     scroll: { workspaces: true, volume: true, brightness: true }
@@ -105,11 +105,11 @@ var values = {
     // for the toasts Omacale raises (services/Toaster.qml).
     maxToasts: 4,
     // caelestia: считывание с экрана и полка для файлов
-    cards: { scan: true, shelf: true },
+    cards: { scan: true, shelf: true, mirror: true },
     toasts: { chargingChanged: true, gameModeChanged: true, dndChanged: true, audioOutputChanged: true, audioInputChanged: true, nowPlaying: false },
     // Caelestia's default quick toggles (utilitiesconfig.hpp), plus Omarchy's
     // night light, off by default so the card keeps Caelestia's single row.
-    toggles: { wifi: true, bluetooth: true, mic: true, settings: true, gameMode: true, dnd: true, nightlight: false }
+    toggles: { wifi: true, bluetooth: true, mic: true, settings: true, gameMode: true, dnd: true, nightlight: false, dictation: true }
   },
   // Caelestia osdconfig.hpp. Volume and brightness keys only reach it once
   // Omarchy's own OSD has stepped aside for them (scripts/osd-handover);

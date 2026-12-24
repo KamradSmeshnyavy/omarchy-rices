@@ -50,6 +50,8 @@ Item {
     IdleInhibitCard { Layout.fillWidth: true }
     DisplaysCard { Layout.fillWidth: true }
     RecordCard {
+      // с зеркалом панель не влезала бы по высоте; идущую запись не прячем — её надо чем-то остановить
+      visible: !MirrorService.on || RecordService.running
       Layout.fillWidth: true
       z: 1
       host: root.host
@@ -57,6 +59,11 @@ Item {
     }
     ScanCard {
       visible: Config.o.utilities.cards.scan
+      Layout.fillWidth: true
+      scope: root.scope
+    }
+    WebcamCard {
+      visible: Config.o.utilities.cards.mirror && MirrorService.present
       Layout.fillWidth: true
       scope: root.scope
     }

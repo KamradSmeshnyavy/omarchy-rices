@@ -22,6 +22,8 @@ Rectangle {
   radius: Tk.pill(bar.vertical ? width : height)
   color: bar.cfg.clock.background ? Colours.m3pill : "transparent"
   readonly property bool h12: Sys.h12
+  readonly property string look: bar.cfg.clock.style
+  readonly property bool plain: look === "plain"
   MouseArea {
     anchors.fill: parent
     cursorShape: Qt.PointingHandCursor
@@ -59,10 +61,15 @@ Rectangle {
       color: Colours.m3tertiary
       opacity: 0.2
     }
-    MText { Layout.alignment: Qt.AlignVCenter; text: Sys.hour(bar.sysClock.date); font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
-    MText { Layout.alignment: Qt.AlignVCenter; text: ":"; font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
-    MText { Layout.alignment: Qt.AlignVCenter; text: Qt.formatTime(bar.sysClock.date, "mm"); font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
-    MText { visible: bar.cfg.clock.showSeconds; Layout.alignment: Qt.AlignVCenter; text: ":" + Qt.formatTime(bar.sysClock.date, "ss"); font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
+    Loader {
+      active: !entry.plain && !bar.vertical; visible: active
+      Layout.alignment: Qt.AlignVCenter
+      sourceComponent: ClockFace { look: entry.look; date: bar.sysClock.date; seconds: bar.cfg.clock.showSeconds }
+    }
+    MText { visible: entry.plain; Layout.alignment: Qt.AlignVCenter; text: Sys.hour(bar.sysClock.date); font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
+    MText { visible: entry.plain; Layout.alignment: Qt.AlignVCenter; text: ":"; font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
+    MText { visible: entry.plain; Layout.alignment: Qt.AlignVCenter; text: Qt.formatTime(bar.sysClock.date, "mm"); font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
+    MText { visible: entry.plain && bar.cfg.clock.showSeconds; Layout.alignment: Qt.AlignVCenter; text: ":" + Qt.formatTime(bar.sysClock.date, "ss"); font.pointSize: Tk.body.small * 1.1; axes: ({ "ROND": 25 }); color: Colours.m3tertiary }
     MText {
       visible: entry.h12
       Layout.alignment: Qt.AlignVCenter
@@ -116,9 +123,14 @@ Rectangle {
         color: Colours.m3outlineVariant
       }
     }
-    Digits { text: Sys.hour(bar.sysClock.date); metricWidth: hourMetrics.width }
-    Digits { Layout.topMargin: -clockCol.spacing - 4; text: Qt.formatTime(bar.sysClock.date, "mm"); metricWidth: minMetrics.width }
-    Digits { visible: bar.cfg.clock.showSeconds; Layout.topMargin: -clockCol.spacing - 4; text: Qt.formatTime(bar.sysClock.date, "ss"); metricWidth: secMetrics.width }
+    Loader {
+      active: !entry.plain && bar.vertical; visible: active
+      Layout.alignment: Qt.AlignHCenter
+      sourceComponent: ClockFace { look: entry.look; vertical: true; date: bar.sysClock.date; seconds: bar.cfg.clock.showSeconds }
+    }
+    Digits { visible: entry.plain; text: Sys.hour(bar.sysClock.date); metricWidth: hourMetrics.width }
+    Digits { visible: entry.plain; Layout.topMargin: -clockCol.spacing - 4; text: Qt.formatTime(bar.sysClock.date, "mm"); metricWidth: minMetrics.width }
+    Digits { visible: entry.plain && bar.cfg.clock.showSeconds; Layout.topMargin: -clockCol.spacing - 4; text: Qt.formatTime(bar.sysClock.date, "ss"); metricWidth: secMetrics.width }
     MText {
       visible: parent.parent.h12
       Layout.alignment: Qt.AlignHCenter

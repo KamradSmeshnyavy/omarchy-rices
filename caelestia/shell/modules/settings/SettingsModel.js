@@ -481,7 +481,8 @@ var subpages = {
     rows: [
       { type: "toggle", key: "bar.tray.enabled", label: "Show tray" },
       { type: "toggle", key: "bar.tray.background", label: "Background", subtext: "Draw a pill behind the tray" },
-      { type: "toggle", key: "bar.tray.recolour", label: "Recolour icons", subtext: "Tint tray icons with the scheme" },
+      { type: "select", key: "bar.tray.look", label: "Tray icons", subtext: "Grey keeps the drawing, one colour leaves only the outline", options: [
+        { value: "original", label: "As they are", icon: "palette" }, { value: "mono", label: "Grey", icon: "contrast" }, { value: "tint", label: "One colour", icon: "format_paint" }] },
       { type: "toggle", key: "bar.tray.compact", label: "Always compact", subtext: "Keep the tray behind a chevron that hovering opens. Off, it still collapses on its own when the bar runs out of room" },
       { type: "toggle", key: "bar.popouts.tray", label: "Popout on hover", subtext: "Show the tray menu when hovering an icon" },
       { type: "section", text: "Icons" },
@@ -520,6 +521,7 @@ var subpages = {
     title: "Clock",
     rows: [
       { type: "toggle", key: "bar.clock.enabled", label: "Show clock", subtext: "Turn off to remove the clock (and the time) from the bar entirely" },
+      { type: "custom", comp: "clockPicker" },
       { type: "toggle", key: "bar.clock.background", when: { key: "bar.clock.enabled", value: true }, label: "Background" },
       { type: "toggle", key: "bar.clock.showDate", when: { key: "bar.clock.enabled", value: true }, label: "Show date" },
       { type: "toggle", key: "bar.clock.showIcon", when: { key: "bar.clock.enabled", value: true }, label: "Show icon" },
@@ -690,6 +692,7 @@ var subpages = {
       { type: "toggle", key: "utilities.enabled", label: "Enabled", subtext: "Enable quick toggles and utilities drawer" },
       { type: "toggle", key: "utilities.cards.scan", label: "Read from the screen", subtext: "Text, QR code or colour" },
       { type: "toggle", key: "utilities.cards.shelf", label: "File shelf", subtext: "Bring a file to the side of the screen, take it back later" },
+      { type: "toggle", key: "utilities.cards.mirror", label: "Webcam mirror", subtext: "The webcam, to look at yourself before a call. It is on only while the panel is open" },
       { type: "slider", key: "utilities.width", label: "Utilities width (at 100% scale)", icon: "tune", from: 320, to: 600, step: 10, unit: "px" },
       { type: "section", text: "Quick toggles" },
       { type: "toggle", key: "utilities.toggles.wifi", label: "Wi-Fi" },
@@ -698,6 +701,7 @@ var subpages = {
       { type: "toggle", key: "utilities.toggles.settings", label: "Settings", subtext: "Opens Caelestia settings" },
       { type: "toggle", key: "utilities.toggles.gameMode", label: "Game mode" },
       { type: "toggle", key: "utilities.toggles.dnd", label: "Do not disturb" },
+      { type: "toggle", key: "utilities.toggles.dictation", label: "Dictation", subtext: "Speech into text with the program chosen in Omarchy" },
       { type: "toggle", key: "utilities.toggles.nightlight", label: "Night light", subtext: "Omarchy's night light; more than six toggles wrap onto a second row" }
     ]
   }

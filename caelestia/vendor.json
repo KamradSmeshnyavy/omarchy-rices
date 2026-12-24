@@ -849,7 +849,7 @@
    "file": "qmldir",
    "why": "вариант Notch (остров и док): новый тип",
    "find": "^ControlDrawer 1\\.0 ",
-   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
+   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nClockFace 1.0 components/ClockFace.qml\nWebcamCard 1.0 modules/utilities/WebcamCard.qml\nsingleton MirrorService 1.0 services/MirrorService.qml\nsingleton DictationService 1.0 services/DictationService.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
   },
   {
    "file": "core/Tk.qml",
@@ -1547,13 +1547,13 @@
    "file": "Bar.qml",
    "why": "поиск файлов и шпаргалка клавиш",
    "find": "(\\ \\ \\ \\ function\\ clipboard\\(\\):\\ void\\ \\{\\ root\\.toggle\\(\"launcher\",\\ \"clipboard\"\\)\\ \\}\\\n)",
-   "with": "@1    // caelestia\n    function files(): void { root.toggle(\"launcher\", \"files\") }\n    function keys(): void { root.toggle(\"launcher\", \"keys\") }\n    function shelfAdd(path: string): void { ShelfService.add([path]) }\n"
+   "with": "@1    // caelestia\n    function files(): void { root.toggle(\"launcher\", \"files\") }\n    function keys(): void { root.toggle(\"launcher\", \"keys\") }\n    function shelfAdd(path: string): void { ShelfService.add([path]) }\n    function mirror(): void {\n      const open = root.scopes.some(s => s.utilities), was = MirrorService.on\n      if (!open || was) root.toggle(\"utilities\")\n      MirrorService.on = !(open && was)\n    }\n    function dictation(): void { DictationService.toggle() }\n"
   },
   {
    "file": "modules/utilities/Utilities.qml",
    "why": "полка для файлов и считывание с экрана",
    "find": "(\\ \\ \\ \\ QuickToggles\\ \\{\\\n)",
-   "with": "    ScanCard {\n      visible: Config.o.utilities.cards.scan\n      Layout.fillWidth: true\n      scope: root.scope\n    }\n    ShelfCard {\n      visible: Config.o.utilities.cards.shelf\n      Layout.fillWidth: true\n    }\n@1"
+   "with": "    ScanCard {\n      visible: Config.o.utilities.cards.scan\n      Layout.fillWidth: true\n      scope: root.scope\n    }\n    WebcamCard {\n      visible: Config.o.utilities.cards.mirror && MirrorService.present\n      Layout.fillWidth: true\n      scope: root.scope\n    }\n    ShelfCard {\n      visible: Config.o.utilities.cards.shelf\n      Layout.fillWidth: true\n    }\n@1"
   },
   {
    "file": "modules/utilities/Utilities.qml",
@@ -1577,19 +1577,19 @@
    "file": "core/Defaults.js",
    "why": "полка для файлов и считывание с экрана",
    "find": "(\\ \\ \\ \\ maxToasts:\\ 4,\\\n)",
-   "with": "@1    // caelestia: считывание с экрана и полка для файлов\n    cards: { scan: true, shelf: true },\n"
+   "with": "@1    // caelestia: считывание с экрана и полка для файлов\n    cards: { scan: true, shelf: true, mirror: true },\n"
   },
   {
    "file": "core/Config.qml",
    "why": "полка для файлов и считывание с экрана",
    "find": "(\\ \\ \\ \\ \\ \\ \\ \\ property\\ int\\ maxToasts:\\ 4\\\n)",
-   "with": "@1        property JsonObject cards: JsonObject {\n          property bool scan: true\n          property bool shelf: true\n        }\n"
+   "with": "@1        property JsonObject cards: JsonObject {\n          property bool scan: true\n          property bool shelf: true\n          property bool mirror: true\n        }\n"
   },
   {
    "file": "modules/settings/SettingsModel.js",
    "why": "полка для файлов и считывание с экрана",
    "find": "(\\ \\ \\ \\ \\ \\ \\{\\ type:\\ \"slider\",\\ key:\\ \"utilities\\.width\",)",
-   "with": "      { type: \"toggle\", key: \"utilities.cards.scan\", label: \"Read from the screen\", subtext: \"Text, QR code or colour\" },\n      { type: \"toggle\", key: \"utilities.cards.shelf\", label: \"File shelf\", subtext: \"Bring a file to the side of the screen, take it back later\" },\n@1"
+   "with": "      { type: \"toggle\", key: \"utilities.cards.scan\", label: \"Read from the screen\", subtext: \"Text, QR code or colour\" },\n      { type: \"toggle\", key: \"utilities.cards.shelf\", label: \"File shelf\", subtext: \"Bring a file to the side of the screen, take it back later\" },\n      { type: \"toggle\", key: \"utilities.cards.mirror\", label: \"Webcam mirror\", subtext: \"The webcam, to look at yourself before a call. It is on only while the panel is open\" },\n@1"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -2810,6 +2810,270 @@
    "why": "вариант Solo: всплывающее окно висит под баром",
    "find": "readonly property real pch: Math\\.max\\(0, Math\\.min\\(ay \\+ ah, py \\+ ph\\) \\- pcy\\)",
    "with": "readonly property real pch: Tk.solo && pDet < 0.01 ? Math.max(0, ph * Math.min(1, 1 - pOff)) : Math.max(0, Math.min(ay + ah, py + ph) - pcy)"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "значок бара — Arch",
+   "find": "logoIcon: \"omarchy\",",
+   "with": "logoIcon: \"arch\","
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "значок бара — Arch",
+   "find": "property string logoIcon: \"omarchy\"",
+   "with": "property string logoIcon: \"arch\""
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "трей: значки как есть, серые или в цвет темы",
+   "find": "tray: \\{ enabled: true, background: false, recolour: false,",
+   "with": "tray: { enabled: true, background: false, recolour: false, look: \"original\","
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "трей: значки как есть, серые или в цвет темы",
+   "find": "(        property JsonObject tray: JsonObject \\{\\n)",
+   "with": "@1          property string look: \"original\"   // original | mono | tint\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "трей: значки как есть, серые или в цвет темы",
+   "find": "      \\{ type: \"toggle\", key: \"bar\\.tray\\.recolour\"[^\\n]*\\n",
+   "with": "      { type: \"select\", key: \"bar.tray.look\", label: \"Tray icons\", subtext: \"Grey keeps the drawing, one colour leaves only the outline\", options: [\n        { value: \"original\", label: \"As they are\", icon: \"palette\" }, { value: \"mono\", label: \"Grey\", icon: \"contrast\" }, { value: \"tint\", label: \"One colour\", icon: \"format_paint\" }] },\n"
+  },
+  {
+   "file": "modules/bar/entries/TrayEntry.qml",
+   "why": "трей: значки как есть, серые или в цвет темы",
+   "find": "import QtQuick\\nimport QtQuick\\.Layouts\\n",
+   "with": "import QtQuick\nimport QtQuick.Effects\nimport QtQuick.Layouts\n"
+  },
+  {
+   "file": "modules/bar/entries/TrayEntry.qml",
+   "why": "трей: значки как есть, серые или в цвет темы",
+   "find": "visible: bar\\.cfg\\.tray\\.recolour\\n",
+   "with": "visible: entry.look === \"tint\"\n"
+  },
+  {
+   "file": "modules/bar/entries/TrayEntry.qml",
+   "why": "трей: значки как есть, серые или в цвет темы",
+   "find": "visible: !bar\\.cfg\\.tray\\.recolour\\n",
+   "with": "visible: entry.look !== \"tint\"\n            // серые — с оттенком текста бара, чтобы не выбивались из него\n            layer.enabled: entry.look === \"mono\"\n            layer.effect: MultiEffect { saturation: -1; contrast: 0.15; brightness: Colours.light ? 0 : 0.08; colorization: Colours.light ? 0 : 0.6; colorizationColor: Colours.m3onSurface }\n"
+  },
+  {
+   "file": "modules/bar/entries/TrayEntry.qml",
+   "why": "трей: значки как есть, серые или в цвет темы",
+   "find": "  readonly property int spacingN: bg",
+   "with": "  // прежний ключ recolour ещё может лежать в настройках\n  readonly property string look: bar.cfg.tray.look !== \"original\" ? bar.cfg.tray.look : bar.cfg.tray.recolour ? \"tint\" : \"original\"\n  readonly property int spacingN: bg"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "(clock: \\{)(?=[^}\\n]*showDate)",
+   "with": "@1 style: \"plain\","
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "(        property JsonObject clock: JsonObject \\{\\n)(?=[^}]*showDate)",
+   "with": "@1          property string style: \"plain\"   // plain | contrast | badge | flip | dots | analog | ring | binary\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "(      \\{ type: \"toggle\", key: \"bar\\.clock\\.enabled\"[^\\n]*\\n)",
+   "with": "@1      { type: \"custom\", comp: \"clockPicker\" },\n"
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "r\\.comp === \"logoPicker\"",
+   "with": "r.comp === \"logoPicker\" || r.comp === \"clockPicker\""
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "logoPicker: \"cards/LogoPicker\\.qml\",",
+   "with": "logoPicker: \"cards/LogoPicker.qml\", clockPicker: \"cards/ClockPicker.qml\","
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "  readonly property bool h12: Sys\\.h12\\n",
+   "with": "  readonly property bool h12: Sys.h12\n  readonly property string look: bar.cfg.clock.style\n  readonly property bool plain: look === \"plain\"\n"
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "    MText \\{ (Layout\\.alignment: Qt\\.AlignVCenter; text: Sys\\.hour)",
+   "with": "    Loader {\n      active: !entry.plain && !bar.vertical; visible: active\n      Layout.alignment: Qt.AlignVCenter\n      sourceComponent: ClockFace { look: entry.look; date: bar.sysClock.date; seconds: bar.cfg.clock.showSeconds }\n    }\n    MText { visible: entry.plain; @1"
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "MText \\{ Layout\\.alignment: Qt\\.AlignVCenter; text: \":\";",
+   "with": "MText { visible: entry.plain; Layout.alignment: Qt.AlignVCenter; text: \":\";"
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "MText \\{ Layout\\.alignment: Qt\\.AlignVCenter; text: Qt\\.formatTime\\(bar\\.sysClock\\.date, \"mm\"\\)",
+   "with": "MText { visible: entry.plain; Layout.alignment: Qt.AlignVCenter; text: Qt.formatTime(bar.sysClock.date, \"mm\")"
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "MText \\{ visible: bar\\.cfg\\.clock\\.showSeconds;",
+   "with": "MText { visible: entry.plain && bar.cfg.clock.showSeconds;"
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "    Digits \\{ text: Sys\\.hour",
+   "with": "    Loader {\n      active: !entry.plain && bar.vertical; visible: active\n      Layout.alignment: Qt.AlignHCenter\n      sourceComponent: ClockFace { look: entry.look; vertical: true; date: bar.sysClock.date; seconds: bar.cfg.clock.showSeconds }\n    }\n    Digits { visible: entry.plain; text: Sys.hour"
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "Digits \\{ Layout\\.topMargin: \\-clockCol\\.spacing \\- 4; text: Qt\\.formatTime\\(bar\\.sysClock\\.date, \"mm\"\\)",
+   "with": "Digits { visible: entry.plain; Layout.topMargin: -clockCol.spacing - 4; text: Qt.formatTime(bar.sysClock.date, \"mm\")"
+  },
+  {
+   "file": "modules/bar/entries/ClockEntry.qml",
+   "why": "стили часов бара (components/ClockFace.qml)",
+   "find": "Digits \\{ visible: bar\\.cfg\\.clock\\.showSeconds;",
+   "with": "Digits { visible: entry.plain && bar.cfg.clock.showSeconds;"
+  },
+  {
+   "file": "modules/launcher/ClipboardItem.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "import QtQuick\\.Layouts\\nimport \"\\.\\./\\.\\.\"\\n",
+   "with": "import QtQuick.Layouts\nimport \"../..\"\nimport \"ClipKind.js\" as Kind\n"
+  },
+  {
+   "file": "modules/launcher/ClipboardItem.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "  readonly property bool hasThumb:",
+   "with": "  readonly property var what: Kind.of(row)\n  readonly property var swatches: what.colors || []\n  readonly property bool hasThumb:"
+  },
+  {
+   "file": "modules/launcher/ClipboardItem.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "    const text = row\\.fullText\\n",
+   "with": "    if (what.kind === \"color\") return swatches.length > 1 ? Tr.t(\"Palette\") + \": \" + swatches.length : Kind.hex(swatches[0]) === row.fullText.trim().toLowerCase() ? Kind.rgb(swatches[0]) : Kind.hex(swatches[0])\n    if (what.kind === \"link\") return what.host + \"  ·  \" + Tr.t(\"Alt+Enter opens it\")\n    const text = row.fullText\n"
+  },
+  {
+   "file": "modules/launcher/ClipboardItem.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "        visible: !root\\.hasThumb\\n",
+   "with": "        visible: !root.hasThumb && root.swatches.length === 0\n"
+  },
+  {
+   "file": "modules/launcher/ClipboardItem.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "text: root\\.row \\&\\& root\\.row\\.entryType === \"file\" \\? \"draft\" : \"description\"",
+   "with": "text: root.what.icon"
+  },
+  {
+   "file": "modules/launcher/ClipboardItem.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "        color: Colours\\.m3onSurfaceVariant\\n      \\}\\n\\n      Rectangle \\{\\n        visible: root\\.hasThumb",
+   "with": "        color: root.what.kind === \"link\" ? Colours.m3primary : Colours.m3onSurfaceVariant\n      }\n      // Цвет или палитра (до четырёх — остальное видно рядом, в предпросмотре)\n      Rectangle {\n        visible: root.swatches.length > 0\n        anchors.centerIn: parent\n        width: parent.height * 0.72; height: width\n        radius: Tk.rounding.small\n        color: \"transparent\"\n        border.width: 1; border.color: Colours.m3outlineVariant\n        Grid {\n          anchors.fill: parent\n          anchors.margins: 3\n          columns: root.swatches.length > 1 ? 2 : 1\n          spacing: 2\n          Repeater {\n            model: root.swatches.slice(0, 4)\n            Rectangle {\n              required property var modelData\n              readonly property int n: Math.min(4, root.swatches.length)\n              width: n > 1 ? (parent.width - 2) / 2 : parent.width; height: n > 2 ? (parent.height - 2) / 2 : parent.height\n              radius: Math.max(0, Tk.rounding.small - 3) / (n > 1 ? 2 : 1)\n              color: Qt.rgba(modelData.r / 255, modelData.g / 255, modelData.b / 255, modelData.a)\n            }\n          }\n        }\n      }\n\n      Rectangle {\n        visible: root.hasThumb"
+  },
+  {
+   "file": "modules/launcher/ClipboardPreview.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "import Quickshell\\.Widgets\\nimport \"\\.\\./\\.\\.\"\\n",
+   "with": "import Quickshell.Widgets\nimport \"../..\"\nimport \"ClipKind.js\" as Kind\n"
+  },
+  {
+   "file": "modules/launcher/ClipboardPreview.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "  readonly property bool isImage: !!row",
+   "with": "  readonly property var swatches: Kind.of(row).colors || []\n  readonly property real swatchH: swatches.length ? swatchBox.height + Tk.spacing.medium : 0\n  onSwatchHChanged: refit()\n  readonly property bool isImage: !!row"
+  },
+  {
+   "file": "modules/launcher/ClipboardPreview.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "Math\\.ceil\\(body\\.implicitHeight\\) \\+ Tk\\.padding\\.medium",
+   "with": "Math.ceil(body.implicitHeight + swatchH) + Tk.padding.medium"
+  },
+  {
+   "file": "modules/launcher/ClipboardPreview.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "      contentHeight: body\\.implicitHeight\\n",
+   "with": "      contentHeight: body.implicitHeight + root.swatchH\n"
+  },
+  {
+   "file": "modules/launcher/ClipboardPreview.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "      MText \\{\\n        id: body\\n",
+   "with": "      Grid {\n        id: swatchBox\n        visible: root.swatches.length > 0\n        width: text.width\n        columns: Math.min(4, root.swatches.length)\n        spacing: Tk.spacing.small\n        Repeater {\n          model: root.swatches\n          Rectangle {\n            required property var modelData\n            width: (swatchBox.width - swatchBox.spacing * (swatchBox.columns - 1)) / Math.max(1, swatchBox.columns); height: root.swatches.length > 1 ? Tk.px(52) : Tk.px(120)\n            radius: Tk.rounding.medium\n            color: Qt.rgba(modelData.r / 255, modelData.g / 255, modelData.b / 255, modelData.a)\n            border.width: 1; border.color: Colours.m3outlineVariant\n          }\n        }\n      }\n      MText {\n        id: body\n        y: root.swatchH\n"
+  },
+  {
+   "file": "modules/launcher/ClipboardPreview.qml",
+   "why": "буфер: образцы цветов и значки ссылок (launcher/ClipKind.js)",
+   "find": "text: root\\.row \\&\\& !root\\.isImage \\? root\\.row\\.fullText : \"\"",
+   "with": "text: root.swatches.length === 1 ? [Kind.hex(root.swatches[0]), Kind.rgb(root.swatches[0]), Kind.hsl(root.swatches[0])].join(\"\\n\")\n          : root.swatches.length ? root.swatches.map(c => Kind.hex(c)).join(\"  \") : root.row && !root.isImage ? root.row.fullText : \"\""
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "dnd: true, nightlight: false \\}",
+   "with": "dnd: true, nightlight: false, dictation: true }"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "          property bool nightlight: false\\n        \\}\\n      \\}\\n      property JsonObject osd",
+   "with": "          property bool nightlight: false\n          property bool dictation: true\n        }\n      }\n      property JsonObject osd"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "      \\{ type: \"toggle\", key: \"utilities\\.toggles\\.nightlight\"",
+   "with": "      { type: \"toggle\", key: \"utilities.toggles.dictation\", label: \"Dictation\", subtext: \"Speech into text with the program chosen in Omarchy\" },\n      { type: \"toggle\", key: \"utilities.toggles.nightlight\""
+  },
+  {
+   "file": "modules/utilities/QuickToggles.qml",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "icon: \"nightlight\", toggle: true \\}\\n",
+   "with": "icon: \"nightlight\", toggle: true },\n    { id: \"dictation\", icon: \"speech_to_text\", toggle: true }\n"
+  },
+  {
+   "file": "modules/utilities/QuickToggles.qml",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "      case \"nightlight\": return nightlightOn\\n",
+   "with": "      case \"nightlight\": return nightlightOn\n      case \"dictation\": return DictationService.active\n"
+  },
+  {
+   "file": "modules/utilities/QuickToggles.qml",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "    else if \\(id === \"nightlight\"\\) NightLight",
+   "with": "    else if (id === \"dictation\") {\n      // Текст печатается в окно под курсором: панель сначала уходит и отдаёт ему клавиатуру\n      if (scope && !DictationService.active) { scope.utilities = false; scope.sidebar = false }\n      dictate.restart()\n    }\n    else if (id === \"nightlight\") NightLight"
+  },
+  {
+   "file": "modules/utilities/QuickToggles.qml",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "  readonly property var settingsPages:",
+   "with": "  Timer { id: dictate; interval: 350; onTriggered: DictationService.toggle() }\n  Connections { target: root.scope; function onUtilitiesChanged() { if (root.scope.utilities) DictationService.refresh() } }\n  readonly property var settingsPages:"
+  },
+  {
+   "file": "services/PluginService.qml",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "case \"microphone\": return st\\.microphone",
+   "with": "case \"microphone\": return DictationService.active || st.microphone"
+  },
+  {
+   "file": "modules/bar/entries/StatusRun.qml",
+   "why": "диктовка: кнопка, значок в баре, остров",
+   "find": "        text: muted \\? \"mic_off\" : \"mic\"\\n        color: Colours\\.m3secondary\\n",
+   "with": "        readonly property bool heard: DictationService.active\n        text: heard ? (DictationService.state === \"recording\" ? \"speech_to_text\" : \"graphic_eq\") : muted ? \"mic_off\" : \"mic\"\n        color: heard ? Colours.m3error : Colours.m3secondary\n        MouseArea { anchors.fill: parent; enabled: parent.heard; visible: enabled; cursorShape: Qt.PointingHandCursor; onClicked: DictationService.toggle() }\n"
+  },
+  {
+   "file": "modules/utilities/Utilities.qml",
+   "why": "зеркало: веб-камера в нижней панели",
+   "find": "    RecordCard \\{\\n",
+   "with": "    RecordCard {\n      // с зеркалом панель не влезала бы по высоте; идущую запись не прячем — её надо чем-то остановить\n      visible: !MirrorService.on || RecordService.running\n"
   }
  ],
  "i18n": {

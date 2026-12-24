@@ -30,7 +30,8 @@ GlassCard {
     { id: "settings", icon: "settings", toggle: false },
     { id: "gameMode", icon: "gamepad", toggle: true },
     { id: "dnd", icon: "notifications_off", toggle: true },
-    { id: "nightlight", icon: "nightlight", toggle: true }
+    { id: "nightlight", icon: "nightlight", toggle: true },
+    { id: "dictation", icon: "speech_to_text", toggle: true }
   ]
   // Only changes when the settings do, never when a toggle's state flips, so
   // the Repeater keeps its buttons mid-press.
@@ -49,6 +50,7 @@ GlassCard {
       case "gameMode": return GameMode.enabled
       case "dnd": return NotifService.dnd
       case "nightlight": return nightlightOn
+      case "dictation": return DictationService.active
     }
     return false
   }
@@ -63,6 +65,11 @@ GlassCard {
     else if (id === "settings") openSettings("")
     else if (id === "gameMode") GameMode.toggle()
     else if (id === "dnd") NotifService.toggleDnd()
+    else if (id === "dictation") {
+      // Текст печатается в окно под курсором: панель сначала уходит и отдаёт ему клавиатуру
+      if (scope && !DictationService.active) { scope.utilities = false; scope.sidebar = false }
+      dictate.restart()
+    }
     else if (id === "nightlight") NightLight.set(!NightLight.on)
   }
 
@@ -72,6 +79,8 @@ GlassCard {
     if (scope) { scope.utilities = false; scope.sidebar = false }
     if (host) host.toggle("settings", page)
   }
+  Timer { id: dictate; interval: 350; onTriggered: DictationService.toggle() }
+  Connections { target: root.scope; function onUtilitiesChanged() { if (root.scope.utilities) DictationService.refresh() } }
   readonly property var settingsPages: ({ wifi: "network", bluetooth: "bluetooth" })
 
 

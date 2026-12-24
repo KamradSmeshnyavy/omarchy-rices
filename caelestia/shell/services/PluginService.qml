@@ -61,7 +61,7 @@ QtObject {
     case "update": return st.update && UpdateService.available
     case "recording": return RecordService.running
     case "lockStatus": return st.lockStatus && (Sys.capsLock || Sys.numLock)
-    case "microphone": return st.microphone && (!st.microphoneInUseOnly || AudioService.capturing)
+    case "microphone": return DictationService.active || st.microphone && (!st.microphoneInUseOnly || AudioService.capturing)
     case "bluetooth": return st.bluetooth && (!st.bluetoothConnectedOnly || Bluetooth.devices.values.some(d => d.connected))
     default: return !!st[id]
     }

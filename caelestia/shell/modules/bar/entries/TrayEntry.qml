@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.SystemTray
@@ -33,6 +34,8 @@ Rectangle {
   property real padEnd: joinAfter ? 0 : padSide
   Behavior on padStart { Anim {} }
   Behavior on padEnd { Anim {} }
+  // прежний ключ recolour ещё может лежать в настройках
+  readonly property string look: bar.cfg.tray.look !== "original" ? bar.cfg.tray.look : bar.cfg.tray.recolour ? "tint" : "original"
   readonly property int spacingN: bg ? Tk.spacing.medium : Tk.spacing.extraSmall
   visible: shown
 
@@ -111,14 +114,17 @@ Rectangle {
           onClicked: function(e) { if (e.button === Qt.LeftButton) modelData.activate(); else modelData.secondaryActivate() }
           ColouredIcon {
             anchors.fill: parent
-            visible: bar.cfg.tray.recolour
+            visible: entry.look === "tint"
             colour: Colours.m3secondary
             source: trayImg.source
           }
           Image {
             id: trayImg
             anchors.fill: parent
-            visible: !bar.cfg.tray.recolour
+            visible: entry.look !== "tint"
+            // серые — с оттенком текста бара, чтобы не выбивались из него
+            layer.enabled: entry.look === "mono"
+            layer.effect: MultiEffect { saturation: -1; contrast: 0.15; brightness: Colours.light ? 0 : 0.08; colorization: Colours.light ? 0 : 0.6; colorizationColor: Colours.m3onSurface }
             source: {
               let icon = parent.modelData.icon
               if (icon.indexOf("?path=") >= 0) {

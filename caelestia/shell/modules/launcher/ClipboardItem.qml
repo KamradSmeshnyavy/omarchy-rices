@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../.."
+import "ClipKind.js" as Kind
 
 // One clipboard history row in the launcher, after Caelestia PR #1298's
 // items/ClipboardItem.qml: a plain icon, the entry on one line dimmed until
@@ -15,11 +16,15 @@ Item {
   property bool current: false
   signal deleteRequested()
 
+  readonly property var what: Kind.of(row)
+  readonly property var swatches: what.colors || []
   readonly property bool hasThumb: !!row && row.previewImage !== ""
   readonly property string detail: {
     if (!row) return ""
     if (row.entryType === "image") return Tr.t("Image · ") + row.mime
     if (row.entryType === "file") return row.path || row.previewText
+    if (what.kind === "color") return swatches.length > 1 ? Tr.t("Palette") + ": " + swatches.length : Kind.hex(swatches[0]) === row.fullText.trim().toLowerCase() ? Kind.rgb(swatches[0]) : Kind.hex(swatches[0])
+    if (what.kind === "link") return what.host + "  ·  " + Tr.t("Alt+Enter opens it")
     const text = row.fullText
     const words = text.trim() ? text.trim().split(/\s+/).length : 0
     // displayRows caps the text it keeps; past that the counts are a floor.
@@ -39,11 +44,36 @@ Item {
 
       MIcon {
         id: icon
-        visible: !root.hasThumb
+        visible: !root.hasThumb && root.swatches.length === 0
         anchors.centerIn: parent
-        text: root.row && root.row.entryType === "file" ? "draft" : "description"
+        text: root.what.icon
         size: Tk.iconSize.large
-        color: Colours.m3onSurfaceVariant
+        color: root.what.kind === "link" ? Colours.m3primary : Colours.m3onSurfaceVariant
+      }
+      // Цвет или палитра (до четырёх — остальное видно рядом, в предпросмотре)
+      Rectangle {
+        visible: root.swatches.length > 0
+        anchors.centerIn: parent
+        width: parent.height * 0.72; height: width
+        radius: Tk.rounding.small
+        color: "transparent"
+        border.width: 1; border.color: Colours.m3outlineVariant
+        Grid {
+          anchors.fill: parent
+          anchors.margins: 3
+          columns: root.swatches.length > 1 ? 2 : 1
+          spacing: 2
+          Repeater {
+            model: root.swatches.slice(0, 4)
+            Rectangle {
+              required property var modelData
+              readonly property int n: Math.min(4, root.swatches.length)
+              width: n > 1 ? (parent.width - 2) / 2 : parent.width; height: n > 2 ? (parent.height - 2) / 2 : parent.height
+              radius: Math.max(0, Tk.rounding.small - 3) / (n > 1 ? 2 : 1)
+              color: Qt.rgba(modelData.r / 255, modelData.g / 255, modelData.b / 255, modelData.a)
+            }
+          }
+        }
       }
 
       Rectangle {

@@ -157,7 +157,7 @@ QtObject {
         property bool persistent: true
         property bool showOnHover: true
         property bool logo: true
-        property string logoIcon: "omarchy"
+        property string logoIcon: "arch"
         property bool power: true
         property JsonObject workspaces: JsonObject {
           property int shown: 5
@@ -184,6 +184,7 @@ QtObject {
           property var items: []
         }
         property JsonObject tray: JsonObject {
+          property string look: "original"   // original | mono | tint
           property bool enabled: true
           property bool background: false
           property bool recolour: false
@@ -232,6 +233,7 @@ QtObject {
           property bool showDuplicates: false
         }
         property JsonObject clock: JsonObject {
+          property string style: "plain"   // plain | contrast | badge | flip | dots | analog | ring | binary
           property bool enabled: true
           property bool showIcon: true
           property bool showDate: false
@@ -375,6 +377,7 @@ QtObject {
         property JsonObject cards: JsonObject {
           property bool scan: true
           property bool shelf: true
+          property bool mirror: true
         }
         property JsonObject toasts: JsonObject {
           property bool chargingChanged: true
@@ -392,6 +395,7 @@ QtObject {
           property bool gameMode: true
           property bool dnd: true
           property bool nightlight: false
+          property bool dictation: true
         }
       }
       property JsonObject osd: JsonObject {

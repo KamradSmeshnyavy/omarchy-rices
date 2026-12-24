@@ -20,8 +20,12 @@ Item {
   // Solo под курсором раскрывается в бар (BarContent), остров остаётся под ним строкой плеера
   readonly property bool under: Tk.solo && scope.barHover && playing && on.media && !(scope.osd && scope.cfg.osd.enabled) && !note
   // Islands и Skew: наведение на часы сразу открывает дашборд (если это не выключено), сам остров не раскрывается
-  readonly property bool opensDash: Tk.segs && kind !== "note" && scope.cfg.dashboard.enabled && scope.cfg.dashboard.showOnHover
+  readonly property bool opensDash: Tk.segs && kind !== "note" && kind !== "voice" && scope.cfg.dashboard.enabled && scope.cfg.dashboard.showOnHover
   readonly property bool wide: (Tk.solo ? under || kind === "note" && hovered : hovered && !opensDash) && !covered
+
+  // стиль часов общий с баром
+  readonly property string clockLook: Config.o.bar.clock.style
+  readonly property bool styled: clockLook !== "plain"
 
   readonly property var on: Config.o.look.island   // что показывать: media, timer, notes
   readonly property var player: Sys.player
@@ -86,12 +90,12 @@ Item {
   Timer { interval: 500; repeat: true; running: root.singing; onTriggered: root.follow() }
 
   // Islands и Skew: громкость — своей панелью сбоку
-  readonly property string kind: scope.osd && scope.cfg.osd.enabled && !Tk.segs ? "osd" : note ? "note" : deskShown && !scope.barHover ? "desk" : timing && on.timer ? "timer" : playing && on.media ? "media" : "clock"
+  readonly property string kind: scope.osd && scope.cfg.osd.enabled && !Tk.segs ? "osd" : DictationService.active ? "voice" : note ? "note" : deskShown && !scope.barHover ? "desk" : timing && on.timer ? "timer" : playing && on.media ? "media" : "clock"
 
   // ------------------------------------------------------------ размер
   readonly property real pad: Tk.padding.large
   readonly property real restHeight: Tk.segs ? Tk.barWidth : Tk.px(38)
-  readonly property Item face: ({ osd: osdFace, note: noteFace, timer: timerFace, media: mediaFace, desk: deskFace, clock: clockFace })[kind]
+  readonly property Item face: ({ osd: osdFace, voice: voiceFace, note: noteFace, timer: timerFace, media: mediaFace, desk: deskFace, clock: clockFace })[kind]
   implicitWidth: Math.round(face.implicitWidth + pad * 2)
   implicitHeight: Math.round(face.implicitHeight > restHeight - Tk.padding.small ? face.implicitHeight + Tk.padding.medium * 2 : restHeight)
 
@@ -112,7 +116,8 @@ Item {
     showHoverBackground: false
     acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
     onClicked: e => {
-      if (root.kind === "note") { if (e && e.button !== Qt.LeftButton) NotifService.dismissPopup(root.note); else NotifService.invokePopup(root.note) }
+      if (root.kind === "voice") DictationService.toggle()
+      else if (root.kind === "note") { if (e && e.button !== Qt.LeftButton) NotifService.dismissPopup(root.note); else NotifService.invokePopup(root.note) }
       else if (e && e.button === Qt.RightButton) root.scope.host.toggle("sidebar")
       else if (e && e.button === Qt.MiddleButton && root.player) root.player.togglePlaying()
       else root.scope.host.toggle("dashboard", root.kind === "media" ? "media" : "")
@@ -131,7 +136,9 @@ Item {
       font.pointSize: Tk.label.medium
       color: Colours.m3onSurfaceVariant
     }
+    Loader { active: root.styled && !root.wide; visible: active; sourceComponent: ClockFace { look: root.clockLook; date: clock.date; colour: Colours.m3primary; onColour: Colours.m3onPrimary } }
     MText {
+      visible: !root.styled || root.wide
       text: Sys.time(clock.date)
       font.family: Tk.clock
       axes: ({})
@@ -203,8 +210,9 @@ Item {
       }
     }
     // В баре часов нет — они и при музыке здесь
+    Loader { active: Tk.segs && root.styled && !root.wide; visible: active; Layout.leftMargin: Tk.spacing.extraSmall; sourceComponent: ClockFace { look: root.clockLook; date: clock.date; colour: Colours.m3primary; onColour: Colours.m3onPrimary } }
     MText {
-      visible: Tk.segs && !root.wide
+      visible: Tk.segs && !root.styled && !root.wide
       Layout.leftMargin: Tk.spacing.extraSmall
       text: Sys.time(clock.date)
       font.family: Tk.clock
@@ -279,6 +287,24 @@ Item {
       }
     }
     MText { text: Math.round(root.osdValue * 100) + "%"; Layout.preferredWidth: Tk.px(38); horizontalAlignment: Text.AlignRight; font.pointSize: Tk.label.medium }
+  }
+
+  // ---------------------------------------------------------- диктовка
+  Face {
+    id: voiceFace
+    name: "voice"
+    readonly property bool rec: DictationService.state === "recording"
+    property real now: Date.now()
+    Timer { interval: 500; repeat: true; triggeredOnStart: true; running: voiceFace.on && voiceFace.rec; onTriggered: { voiceFace.now = Date.now(); voiceDot.lit = !voiceDot.lit } }
+    MIcon { id: voiceDot; property bool lit: true; text: voiceFace.rec ? "mic" : "graphic_eq"; fill: 1; color: Colours.m3error; opacity: lit || !voiceFace.rec ? 1 : 0.35; Behavior on opacity { Anim { type: "effects" } } }
+    MText { text: voiceFace.rec ? Tr.t("Listening") : Tr.t("Recognising"); weight: Font.Medium; font.pointSize: Tk.label.medium }
+    MText {
+      visible: voiceFace.rec
+      text: root.clockText(Math.max(0, voiceFace.now - DictationService.since))
+      font.family: Tk.clock; axes: ({}); weight: Font.Bold
+      font.pointSize: Tk.label.large
+      color: Colours.m3error
+    }
   }
 
   // -------------------------------------------------------- уведомление

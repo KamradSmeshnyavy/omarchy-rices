@@ -244,8 +244,10 @@ Rectangle {
         visible: want
         Layout.alignment: Qt.AlignCenter
         animate: true
-        text: muted ? "mic_off" : "mic"
-        color: Colours.m3secondary
+        readonly property bool heard: DictationService.active
+        text: heard ? (DictationService.state === "recording" ? "speech_to_text" : "graphic_eq") : muted ? "mic_off" : "mic"
+        color: heard ? Colours.m3error : Colours.m3secondary
+        MouseArea { anchors.fill: parent; enabled: parent.heard; visible: enabled; cursorShape: Qt.PointingHandCursor; onClicked: DictationService.toggle() }
         size: Tk.iconSize.medium
         fill: 1
       }

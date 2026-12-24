@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell.Widgets
 import "../.."
+import "ClipKind.js" as Kind
 
 // The clipboard preview panel: its own drawer beside the launcher while it
 // shows ">clipboard " rows, as Caelestia PR #1298's ClipboardPreview (its
@@ -14,6 +15,9 @@ Item {
 
   property var row: null
 
+  readonly property var swatches: Kind.of(row).colors || []
+  readonly property real swatchH: swatches.length ? swatchBox.height + Tk.spacing.medium : 0
+  onSwatchHChanged: refit()
   readonly property bool isImage: !!row && row.previewImage !== ""
 
   // The panel is sized to what it shows; ScreenScope reads `fit`, the
@@ -36,7 +40,7 @@ Item {
   function refit() {
     if (!row) return
     if (!isImage) {
-      if (textW > 0 && maxH > 0) fit = Qt.size(textW, Math.min(maxH, Math.ceil(body.implicitHeight) + Tk.padding.medium + textBottom))
+      if (textW > 0 && maxH > 0) fit = Qt.size(textW, Math.min(maxH, Math.ceil(body.implicitHeight + swatchH) + Tk.padding.medium + textBottom))
       return
     }
     if (!imageReady || maxW <= 0 || maxH <= 0) return
@@ -84,15 +88,34 @@ Item {
       anchors.bottomMargin: root.textBottom
       fadeSize: Tk.px(20)
       contentWidth: width
-      contentHeight: body.implicitHeight
+      contentHeight: body.implicitHeight + root.swatchH
       clip: true
       ScrollBar.vertical: MScrollBar { flickable: text }
 
+      Grid {
+        id: swatchBox
+        visible: root.swatches.length > 0
+        width: text.width
+        columns: Math.min(4, root.swatches.length)
+        spacing: Tk.spacing.small
+        Repeater {
+          model: root.swatches
+          Rectangle {
+            required property var modelData
+            width: (swatchBox.width - swatchBox.spacing * (swatchBox.columns - 1)) / Math.max(1, swatchBox.columns); height: root.swatches.length > 1 ? Tk.px(52) : Tk.px(120)
+            radius: Tk.rounding.medium
+            color: Qt.rgba(modelData.r / 255, modelData.g / 255, modelData.b / 255, modelData.a)
+            border.width: 1; border.color: Colours.m3outlineVariant
+          }
+        }
+      }
       MText {
         id: body
+        y: root.swatchH
         onImplicitHeightChanged: root.refit()
         width: text.width
-        text: root.row && !root.isImage ? root.row.fullText : ""
+        text: root.swatches.length === 1 ? [Kind.hex(root.swatches[0]), Kind.rgb(root.swatches[0]), Kind.hsl(root.swatches[0])].join("\n")
+          : root.swatches.length ? root.swatches.map(c => Kind.hex(c)).join("  ") : root.row && !root.isImage ? root.row.fullText : ""
         textFormat: Text.PlainText
         wrapMode: Text.WrapAnywhere
         font.family: Tk.mono

@@ -34,6 +34,7 @@ var page = {
     row("select", "bar.workspaces.display", "Workspaces look like", { options: [
       { value: "shapes", label: "Shapes", icon: "category" }, { value: "numbers", label: "Numbers", icon: "pin" }, { value: "leds", label: "LEDs", icon: "more_vert" }] }),
     row("toggle", "bar.clock.enabled", "Clock in the bar"),
+    { type: "custom", comp: "clockPicker" },
     row("toggle", "bar.clock.showDate", "Date next to the clock", { when: { key: "bar.clock.enabled", value: true } }),
     { type: "nav", icon: "dock_to_bottom", label: "Everything about the bar", subtext: "Order of the items, tray, status icons, scrolling", page: "taskbar" },
 

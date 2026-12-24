@@ -677,6 +677,12 @@ Item {
     function files(): void { root.toggle("launcher", "files") }
     function keys(): void { root.toggle("launcher", "keys") }
     function shelfAdd(path: string): void { ShelfService.add([path]) }
+    function mirror(): void {
+      const open = root.scopes.some(s => s.utilities), was = MirrorService.on
+      if (!open || was) root.toggle("utilities")
+      MirrorService.on = !(open && was)
+    }
+    function dictation(): void { DictationService.toggle() }
     // UI scale: "omarchy" follows shell.toml, a number (0.5-2) sets a custom
     // one. Also the way back from a size too broken to use Settings at.
     // Prints the effective scale.
