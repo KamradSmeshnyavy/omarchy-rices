@@ -2,7 +2,7 @@
 
 [🇬🇧 English](README.md)
 
-Темы Omarchy семнадцати райсов и **динамическая тема из обоев** для каждого из них. Вкладка Customizer **«Райсы»**
+Темы Omarchy двадцати одного райса и **динамическая тема из обоев** для каждого. Вкладка Customizer **«Райсы»**
 применяет варианты райсов, вкладка **Dynamic** настраивает динамическую тему.
 
 | Райс | Варианты | По мотивам |
@@ -28,7 +28,7 @@
 | **Mono** ([облик KDE](mono/README.ru.md)) | Dark (профили Mono, Размытие, Кадр) | [agridyne/dotfiles-dt](https://github.com/agridyne/dotfiles-dt) (только облик, без лицензии) |
 | **Wired** ([стол из ASCII](wired/README.ru.md)) | Rosé Pine, Catppuccin Mocha, Dracula, Everforest, Nord, Tokyo Night, Tokyo Dracula | [erdajt/hyprdots](https://github.com/erdajt/hyprdots) (только облик, без лицензии; код и персонаж свои) |
 | **HEX** ([рабочее место оператора](hex/README.ru.md)) | Pastel, BlackArch, BlackArch Pastel, CRT, Amber, Mono, Matrix, Red Team, Blue Team, Netrunner, Synthwave, Ice, Paper + своя палитра | свой |
-| **Caelestia** | 29 её собственных схем, светлые и тёмные (Caelestia, Catppuccin, Rosé Pine, Gruvbox, Everforest, Nord, Tokyo Night, …) в пяти формах: Classic, Glass, Notch, Zen, Slate | [caelestia-dots](https://github.com/caelestia-dots/shell) через [omacale](https://github.com/AyushKr2003/omacale) (GPL-3.0) |
+| **Caelestia** ([на её коде](caelestia/README.ru.md)) | 29 её собственных схем, светлые и тёмные (Caelestia, Catppuccin, Rosé Pine, Gruvbox, Everforest, Nord, Tokyo Night, …) в десяти формах: Classic, Glass, Notch, Zen, Slate, Matrix, Islands, Solo, Skew, Duo | [caelestia-dots](https://github.com/caelestia-dots/shell) через [omacale](https://github.com/AyushKr2003/omacale) (GPL-3.0) |
 
 Палитры и формы сделаны здесь заново, каждую тему генерирует `build.py` её райса поверх `nothing/build.py`.
 Оригинальных обоев райсов в репозитории **нет**: `install.sh` скачивает их из исходных репо, и они остаются на условиях
@@ -42,7 +42,7 @@
 ```sh
 sudo pacman -S --needed python-pillow python-numpy ffmpeg
 git clone https://github.com/KamradSmeshnyavy/omarchy-rices ~/.local/share/omarchy-rices
-bash ~/.local/share/omarchy-rices/install.sh      # --no-build — только ссылки; --list — имена тем
+bash ~/.local/share/omarchy-rices/install.sh      # --only caelestia,hex — только эти, --no-build — только ссылки; --list — имена тем
 ```
 
 Скрипт собирает темы, кладёт ссылки `~/.config/omarchy/themes/<райс>-<вариант>` и `~/.local/bin/omarchy-rice-dynamic`

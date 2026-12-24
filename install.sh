@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # omarchy-rices: Omarchy themes of the rices (Vitreus, Glyph, yami, Bruteon, Cozytile, Rumda, surface, Unit-3,
-# Space, Retro CRT, Modern, Quest, Cozy Room, Handheld, Fantasy, AngelOS, Mono, DOT-MATRIX) and the dynamic theme from the wallpaper (omarchy-rice-dynamic).
+# Space, Retro CRT, Modern, Quest, Cozy Room, Handheld, Fantasy, AngelOS, Mono, Wired, HEX, Caelestia, DOT-MATRIX) and the
+# dynamic theme from the wallpaper (omarchy-rice-dynamic).
 #
 #   bash install.sh             build the themes (downloads the rices' original wallpapers), link them, link the script
+#   bash install.sh --only caelestia,hex   build and link only these rices
 #   bash install.sh --no-build  only the links (themes as they are in the repo)
 #   bash install.sh --list      print "theme-name<TAB>path" of every theme and exit
 #
@@ -16,7 +18,9 @@
 #        ~/.local/bin/omarchy-angelos and ~/.local/share/omarchy-angelos/shell (AngelOS: the realm bridge and
 #        angelOS's own shell code, loaded by the shell plugins from this one path),
 #        ~/.local/bin/omarchy-bruteon and ~/.local/share/omarchy-bruteon/shell (Bruteon: the mode / wallpaper bridge
-#        and Bruteon's own shell code, same idea).
+#        and Bruteon's own shell code, same idea),
+#        ~/.local/share/omarchy-caelestia/shell, ~/.local/share/fonts/caelestia and a fontconfig rule (Caelestia: its
+#        shell code and fonts, same idea).
 #        A path that exists and is not a link is never touched.
 # The Customizer (github.com/KamradSmeshnyavy/omarchy-customizer) shows the rices and the Dynamic tab;
 # the wallpaper plugin (omarchy-wallpaper-fx) recolours the dynamic theme on every wallpaper change.
@@ -28,7 +32,7 @@ bin="$HOME/.local/bin"
 rices=(vitreus unit3 space crt modern quest room handheld fantasy angelos mono wired hex caelestia yami bruteon cozytile rumda surface nothing)
 
 list() {
-  [[ -f $here/dot-matrix/colors.toml ]] && printf 'dot-matrix\t%s\n' "$here/dot-matrix"
+  [[ -z ${only:-} && -f $here/dot-matrix/colors.toml ]] && printf 'dot-matrix\t%s\n' "$here/dot-matrix"
   local r v
   for r in "${rices[@]}"; do
     for v in "$here/$r"/*/; do
@@ -39,13 +43,25 @@ list() {
 }
 
 build=1
-case ${1:-} in
---list) list; exit 0 ;;
---no-build) build=0 ;;
--h | --help) sed -n '2,13p' "$0"; exit 0 ;;
-"") ;;
-*) echo "unknown option: $1" >&2; exit 1 ;;
-esac
+only=""
+while (($#)); do
+  case $1 in
+  --list) list; exit 0 ;;
+  --no-build) build=0 ;;
+  --only) only=${2:?--only needs a list, e.g. caelestia,hex}; shift ;;
+  --only=*) only=${1#--only=} ;;
+  -h | --help) sed -n '2,9p' "$0"; exit 0 ;;
+  *) echo "unknown option: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
+all=("${rices[@]}")
+if [[ -n $only ]]; then
+  IFS=, read -r -a rices <<<"$only"
+  for r in "${rices[@]}"; do
+    [[ " ${all[*]} " == *" $r "* ]] || { echo "no such rice: $r (there are: ${all[*]})" >&2; exit 1; }
+  done
+fi
 
 # The generators and Iris need Pillow and NumPy of the system Python (mise / pyenv ones usually lack them),
 # live wallpapers — ffmpeg.
@@ -101,5 +117,6 @@ mkdir -p "$HOME/.local/share/omarchy-caelestia" "$HOME/.local/share/fonts" "$HOM
 link "$here/caelestia/shell" "$HOME/.local/share/omarchy-caelestia/shell"
 link "$here/caelestia/shell/assets/fonts" "$HOME/.local/share/fonts/caelestia"
 link "$here/caelestia/fontconfig/61-caelestia-fonts.conf" "$HOME/.config/fontconfig/conf.d/61-caelestia-fonts.conf"
+command -v fc-cache >/dev/null && fc-cache -f "$HOME/.local/share/fonts/caelestia" >/dev/null 2>&1 || true
 echo "Done: $n themes in $themes, omarchy-rice-dynamic, omarchy-rice-accent, omarchy-space-world, omarchy-crt-filter and omarchy-crt-shader in $bin."
 case ":$PATH:" in *":$bin:"*) ;; *) echo "• add $bin to PATH" >&2 ;; esac
