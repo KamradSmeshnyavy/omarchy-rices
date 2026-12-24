@@ -456,7 +456,7 @@
    "file": "modules/drawers/ScreenScope.qml",
    "why": "панель Super+M (modules/control): содержимое",
    "find": "      // ---- dashboard\\n",
-   "with": "      // ---- caelestia: панель Super+M\n      ControlDrawer {\n        id: controlDrawer\n        anchors.fill: parent\n        scope: screenScope\n        host: screenScope.host\n        area: Qt.rect(win.ax, win.ay, win.aw, win.ah)\n        onKeysWanted: drawerKeyItem.forceActiveFocus()\n      }\n\n      // ---- dashboard\n"
+   "with": "      // ---- caelestia: панель Super+M\n      ControlDrawer {\n        id: controlDrawer\n        isleFrom: win.isleBase ? win.isleBase[2] : colL\n        anchors.fill: parent\n        scope: screenScope\n        host: screenScope.host\n        area: Qt.rect(win.ax, win.ay, win.aw, win.ah)\n        onKeysWanted: drawerKeyItem.forceActiveFocus()\n      }\n\n      // ---- dashboard\n"
   },
   {
    "file": "Bar.qml",
@@ -1655,13 +1655,13 @@
    "file": "core/Defaults.js",
    "why": "страница «Вариант»: свои настройки вариантов",
    "find": "accents: \"theme\" \\},",
-   "with": "accents: \"theme\",\n    island: { media: true, timer: true, notes: true },\n    zen: { clock: true, depth: true, scale: 1.0, lyrics: true },\n    floating: { gap: 10 },\n    solo: { reserve: true },\n    duo: { persistent: true, reserve: true, magnify: 1.4 },\n    matrix: { palette: \"theme\", line: 1.5, dots: true } },"
+   "with": "accents: \"theme\",\n    island: { media: true, timer: true, notes: true },\n    zen: { clock: true, depth: true, scale: 1.0, lyrics: true },\n    flush: false,\n    floating: { gap: 10 },\n    solo: { reserve: true },\n    duo: { persistent: true, reserve: true, magnify: 1.4 },\n    matrix: { palette: \"theme\", line: 1.5, dots: true } },"
   },
   {
    "file": "core/Config.qml",
    "why": "страница «Вариант»: свои настройки вариантов",
    "find": "        property string accents: \"theme\"\\n",
-   "with": "        property string accents: \"theme\"\n        property JsonObject island: JsonObject {\n          property bool media: true\n          property bool timer: true\n          property bool notes: true\n        }\n        property JsonObject floating: JsonObject { property int gap: 10 }\n        property JsonObject solo: JsonObject { property bool reserve: true }\n        property JsonObject duo: JsonObject {\n          property bool persistent: true\n          property bool reserve: true\n          property real magnify: 1.4\n        }\n        property JsonObject matrix: JsonObject {\n          property string palette: \"theme\"   // theme | mono\n          property real line: 1.5\n          property bool dots: true\n        }\n        property JsonObject zen: JsonObject {\n          property bool clock: true\n          property bool depth: true\n          property real scale: 1.0\n          property bool lyrics: true\n        }\n"
+   "with": "        property string accents: \"theme\"\n        property JsonObject island: JsonObject {\n          property bool media: true\n          property bool timer: true\n          property bool notes: true\n        }\n        property bool flush: false\n        property JsonObject floating: JsonObject { property int gap: 10 }\n        property JsonObject solo: JsonObject { property bool reserve: true }\n        property JsonObject duo: JsonObject {\n          property bool persistent: true\n          property bool reserve: true\n          property real magnify: 1.4\n        }\n        property JsonObject matrix: JsonObject {\n          property string palette: \"theme\"   // theme | mono\n          property real line: 1.5\n          property bool dots: true\n        }\n        property JsonObject zen: JsonObject {\n          property bool clock: true\n          property bool depth: true\n          property real scale: 1.0\n          property bool lyrics: true\n        }\n"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -1963,7 +1963,7 @@
    "file": "modules/drawers/ScreenScope.qml",
    "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь на баре",
    "find": "const onBar = barDepth\\(x, y\\) < win\\.bw \\&\\& win\\.barProg > 0\\.5",
-   "with": "const onBar = barDepth(x, y) < win.barReach && win.barProg > 0.5 && (!Tk.solo || x >= bar.dockLeft && x <= bar.dockLeft + bar.dockLen)\n        if (Tk.solo && !onBar && !scope.barFocus && scope.popout === \"\" && !island.hovered) scope.barHover = false"
+   "with": "const onBar = barDepth(x, y) < win.barReach && win.barProg > 0.5 && (!Tk.solo || x >= bar.dockLeft && x <= bar.dockLeft + bar.dockLen)\n        // Бар держится, пока курсор на нём или рядом; место считаем по раскрытому бару, а не по тому, сколько уже выросло\n        if (Tk.solo && !scope.barFocus && scope.popout === \"\" && !island.hovered) {\n          const near = Tk.px(12)\n          if (y > Tk.inset + win.isleBarH + near || x < bar.dockLeft - near || x > bar.dockLeft + bar.dockLen + near) scope.barHover = false\n        }"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -2017,7 +2017,7 @@
    "file": "modules/drawers/ScreenScope.qml",
    "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров растёт в любую из своих панелей",
    "find": "    readonly property var isleRect: \\{",
-   "with": "    // Остров — одна капля на все свои панели: форма — смесь его покоя и открытых панелей по их ходу, поэтому из одной\n    // в другую он перетекает, а не закрывается и открывается. Notch: дашборд; Islands и Skew: ещё лаунчер; Solo: всё.\n    readonly property real isleTop: Tk.notch ? ay : Tk.inset * (1 - fs)\n    // Solo под курсором раскрывается в бар; играет музыка — под баром строка плеера\n    readonly property real isleBar: Tk.solo ? barProg : 0\n    readonly property real isleBarH: Tk.barWidth + (island.under ? isleH : 0)\n    readonly property real isleBarW: Math.max(bar.dockLen, island.under ? isleW : 0)\n    readonly property var isleBase: {\n      const w = isleW + (isleBarW - isleW) * isleBar, h = isleH + (isleBarH - isleH) * isleBar\n      return [(Tk.notch ? ax + aw / 2 : width / 2) - w / 2, isleTop - (h + away) * fs, w, h]\n    }\n    // Панель Super+M растёт из острова, если бар сверху; сбоку и снизу — из своего края\n    readonly property bool isleControl: Tk.floaty && scope.barPos === \"top\"\n    readonly property var islePanels: {\n      const out = []\n      const add = (p, r) => { if (p > 0 && r[2] > 1 && r[3] > 1) out.push([p, r]) }\n      if (dVis) add(isleOpen, [dx, dy, dw, dh])\n      if (Tk.notch) return out\n      if (lVis && !Tk.skew) add(1 - lOff, [lx, ly, lw, lh])\n      if (isleControl && controlDrawer.colVis) add(1 - controlDrawer.colOff, controlDrawer.colBody)\n      if (!Tk.solo) return out\n      if (sVis) add(1 - sOff, [sx, sy, sw, sh])\n      if (pVis) add(1 - pOff, [px, py, pw, ph])\n      if (uVis) add(1 - uOff, [ux, isleTop, uw, uy + uh - isleTop])\n      return out\n    }\n    readonly property real isleSum: islePanels.reduce((s, q) => s + q[0], 0)\n    function isleMix(base, list) {\n      let s = 0\n      for (const q of list) s += q[0]\n      const k = s > 1 && list.length > 1 ? 1 / s : 1, rest = Math.max(1 - s, list.length > 1 ? 0 : -1)\n      return [0, 1, 2, 3].map(i => list.reduce((v, q) => v + q[1][i] * q[0] * k, base[i] * rest))\n    }\n    // Содержимое панели проступает, когда остров почти вырос\n    function bloom(off) { return Math.max(0, Math.min(1, (0.55 - off) / 0.5)) }\n    // Duo: лаунчер вырастает из дока, док остаётся внизу него\n    readonly property var dockBody: Tk.duo && fs < 1 ? [(width - dockItem.width) / 2, height - Tk.dockSize * dockProg * (1 - fs), dockItem.width, Tk.dockSize] : null\n    property real dockProg: Tk.duo && (cfgDock || scope.dockHover || lOpen) ? 1 : 0\n    readonly property bool cfgDock: scope.cfg.look.duo.persistent\n    Behavior on dockProg { Anim { type: \"spatial\" } }\n    readonly property var isleRect: {"
+   "with": "    // Остров — одна капля на все свои панели: форма — смесь его покоя и открытых панелей по их ходу, поэтому из одной\n    // в другую он перетекает, а не закрывается и открывается. Notch: дашборд; Islands и Skew: ещё лаунчер; Solo: всё.\n    readonly property real isleTop: Tk.notch ? ay : Tk.inset * (1 - fs)\n    // Solo под курсором раскрывается в бар; играет музыка — под баром строка плеера\n    readonly property real isleBar: Tk.solo ? barProg : 0\n    readonly property real isleBarH: Tk.barWidth + (island.under ? isleH : 0)\n    readonly property real isleBarW: Math.max(bar.dockLen, island.under ? isleW : 0)\n    readonly property var isleBase: {\n      const w = isleW + (isleBarW - isleW) * isleBar, h = isleH + (isleBarH - isleH) * isleBar\n      // подложка бара идёт за его содержимым: под курсором он растёт только вправо (BarContent, dockLeft)\n      const mid = Tk.notch ? ax + aw / 2 : width / 2 + (bar.dockLeft + bar.dockLen / 2 - width / 2) * isleBar\n      return [mid - w / 2, isleTop - (h + away) * fs, w, h]\n    }\n    // Панель Super+M растёт из острова, если бар сверху; сбоку и снизу — из своего края\n    readonly property bool isleControl: Tk.floaty && scope.barPos === \"top\"\n    readonly property var islePanels: {\n      const out = []\n      const add = (p, r) => { if (p > 0 && r[2] > 1 && r[3] > 1) out.push([p, r]) }\n      if (dVis) add(isleOpen, [dx, dy, dw, dh])\n      if (Tk.notch) return out\n      if (lVis && !Tk.skew) add(1 - lOff, [lx, ly, lw, lh])\n      if (isleControl && controlDrawer.colVis) add(1 - controlDrawer.colOff, controlDrawer.colBody)\n      if (!Tk.solo) return out\n      if (sVis) add(1 - sOff, [sx, sy, sw, sh])\n      if (uVis) add(1 - uOff, [ux, isleTop, uw, uy + uh - isleTop])\n      return out\n    }\n    readonly property real isleSum: islePanels.reduce((s, q) => s + q[0], 0)\n    function isleMix(base, list) {\n      let s = 0\n      for (const q of list) s += q[0]\n      const k = s > 1 && list.length > 1 ? 1 / s : 1, rest = Math.max(1 - s, list.length > 1 ? 0 : -1)\n      return [0, 1, 2, 3].map(i => list.reduce((v, q) => v + q[1][i] * q[0] * k, base[i] * rest))\n    }\n    // Содержимое панели проступает, когда остров почти вырос\n    function bloom(off) { return Math.max(0, Math.min(1, (0.55 - off) / 0.5)) }\n    // Duo: лаунчер вырастает из дока, док остаётся внизу него\n    readonly property var dockBody: Tk.duo && fs < 1 ? [(width - dockItem.width) / 2, height - Tk.dockSize * dockProg * (1 - fs), dockItem.width, Tk.dockSize] : null\n    property real dockProg: Tk.duo && (cfgDock || scope.dockHover || lOpen) ? 1 : 0\n    readonly property bool cfgDock: scope.cfg.look.duo.persistent\n    Behavior on dockProg { Anim { type: \"spatial\" } }\n    readonly property var isleRect: {"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -2059,7 +2059,7 @@
    "file": "modules/drawers/ScreenScope.qml",
    "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
    "find": "readonly property real pax: scope\\.barVert",
-   "with": "readonly property real pax: Tk.solo ? Math.round((width - pw) / 2) : scope.barVert"
+   "with": "readonly property real pax: scope.barVert"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -2125,7 +2125,7 @@
    "file": "modules/drawers/ScreenScope.qml",
    "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
    "find": "readonly property var pRect: pVis \\&\\& !pHandoff \\?",
-   "with": "readonly property var pRect: pVis && !pHandoff && !Tk.solo ?"
+   "with": "// Solo: окно вырастает из нижнего края бара вниз, бар остаётся над ним\n    readonly property real pTuck: Tk.px(24)\n    readonly property var pRect: Tk.solo ? (pVis && !pHandoff && pDet < 0.01 ? [px, py - pTuck, pw, pTuck + ph * (1 - pOff)] : pVis && !pHandoff ? [px, py, pw, ph] : null) : pVis && !pHandoff ?"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -2305,7 +2305,7 @@
    "file": "modules/drawers/ScreenScope.qml",
    "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров",
    "find": "covered: scope\\.dashboard \\|\\| win\\.isleOpen > 0\\.3\\n        HoverHandler \\{ onHoveredChanged: island\\.hovered = hovered \\}",
-   "with": "covered: win.isleSum > 0.3\n        HoverHandler { onHoveredChanged: { island.hovered = hovered; if (Tk.solo && hovered && [\"note\", \"osd\"].indexOf(island.kind) < 0) scope.barHover = true } }"
+   "with": "covered: win.isleSum > 0.3\n        HoverHandler { onHoveredChanged: { island.hovered = hovered; if (Tk.solo && hovered && [\"note\", \"osd\"].indexOf(island.kind) < 0) scope.barHover = true; if (hovered && island.opensDash) dashIntent.restart(); else dashIntent.stop() } }\n        // Чуть погодя: курсор, который просто едет мимо к бару, дашборд не открывает\n        Timer { id: dashIntent; interval: 120; onTriggered: if (island.hovered && island.opensDash) scope.dashboard = true }"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -2407,7 +2407,7 @@
    "file": "modules/drawers/ScreenScope.qml",
    "why": "варианты без рамки (Islands, Solo, Skew) и Duo: меню дока вырастает из дока",
    "find": "readonly property real pay: Tk\\.solo \\? isleTop :",
-   "with": "property bool pDock: false\n    Connections { target: scope; function onPopoutChanged() { if (scope.popout !== \"\") win.pDock = Tk.duo && [\"appmenu\", \"appgroup\"].indexOf(scope.popout) >= 0 } }\n    readonly property real pay: pDock ? height - Tk.dockSize - ph + (ph + away) * pS : Tk.solo ? isleTop :"
+   "with": "property bool pDock: false\n    Connections { target: scope; function onPopoutChanged() { if (scope.popout !== \"\") win.pDock = Tk.duo && [\"appmenu\", \"appgroup\"].indexOf(scope.popout) >= 0 } }\n    readonly property real pay: pDock ? height - Tk.dockSize - ph + (ph + away) * pS : Tk.solo ? (isleBase ? isleBase[1] + isleBase[3] : ay) :"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -2804,6 +2804,12 @@
    "why": "вариант Skew (наклон): что менялось последним — видно и шкале, которая появилась уже после",
    "find": "  onVolumeChanged: changed\\(\\)\\n  onMutedChanged: changed\\(\\)\\n",
    "with": "  property string lastKind: \"volume\"\n  onBrightnessChanged: lastKind = \"brightness\"\n  onVolumeChanged: { lastKind = \"volume\"; changed() }\n  onMutedChanged: { lastKind = \"volume\"; changed() }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Solo: всплывающее окно висит под баром",
+   "find": "readonly property real pch: Math\\.max\\(0, Math\\.min\\(ay \\+ ah, py \\+ ph\\) \\- pcy\\)",
+   "with": "readonly property real pch: Tk.solo && pDet < 0.01 ? Math.max(0, ph * Math.min(1, 1 - pOff)) : Math.max(0, Math.min(ay + ah, py + ph) - pcy)"
   }
  ],
  "i18n": {

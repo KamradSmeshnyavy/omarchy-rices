@@ -7,6 +7,8 @@ function not(v) { return { key: "look.variant", not: v } }
 // у кого рамка есть и у кого вместо неё отступ
 var FRAMED = ["classic", "glass", "notch", "zen", "slate", "matrix", "duo"]
 var FLOATY = ["islands", "solo", "skew"]
+// окна вплотную: где бар и рамка сплошные
+var FLUSH = ["notch", "zen", "slate", "duo", "islands", "solo", "skew"].map(not)
 function row(type, key, label, extra) { return Object.assign({ type: type, key: key, label: label }, extra) }
 function section(text, when) { return { type: "section", text: text, when: when, hide: true } }
 
@@ -40,6 +42,9 @@ var page = {
     row("slider", "appearance.scale.rounding", "Rounding of cards and buttons", { icon: "crop_square", from: 0, to: 1.5, step: 0.05, unit: "x", commit: "release" }),
     row("slider", "border.smoothing", "How softly panels flow out", { icon: "join", from: 2, to: 40, step: 1, unit: "px" }),
     row("toggle", "appearance.shadow", "Shadow"),
+
+    section("Windows", FLUSH),
+    row("toggle", "look.flush", "Windows flush with the bar", { when: FLUSH, hide: true, subtext: "No gaps and no borders: windows touch the bar, the frame and each other" }),
 
     section("Glass", only("glass")),
     row("slider", "glass.opacity", "Opacity", { when: only("glass"), hide: true, icon: "opacity", from: 0.3, to: 1, step: 0.01, unit: "%" }),

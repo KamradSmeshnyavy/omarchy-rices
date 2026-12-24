@@ -91,6 +91,7 @@ QtObject {
           property bool timer: true
           property bool notes: true
         }
+        property bool flush: false
         property JsonObject floating: JsonObject { property int gap: 10 }
         property JsonObject solo: JsonObject { property bool reserve: true }
         property JsonObject duo: JsonObject {

@@ -19,7 +19,9 @@ Item {
   property bool hovered: false
   // Solo под курсором раскрывается в бар (BarContent), остров остаётся под ним строкой плеера
   readonly property bool under: Tk.solo && scope.barHover && playing && on.media && !(scope.osd && scope.cfg.osd.enabled) && !note
-  readonly property bool wide: (Tk.solo ? under || kind === "note" && hovered : hovered) && !covered
+  // Islands и Skew: наведение на часы сразу открывает дашборд (если это не выключено), сам остров не раскрывается
+  readonly property bool opensDash: Tk.segs && kind !== "note" && scope.cfg.dashboard.enabled && scope.cfg.dashboard.showOnHover
+  readonly property bool wide: (Tk.solo ? under || kind === "note" && hovered : hovered && !opensDash) && !covered
 
   readonly property var on: Config.o.look.island   // что показывать: media, timer, notes
   readonly property var player: Sys.player

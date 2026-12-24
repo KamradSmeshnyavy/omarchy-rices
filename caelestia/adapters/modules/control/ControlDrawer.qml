@@ -14,6 +14,8 @@ Item {
   required property rect area
   // Islands, Skew и Solo с баром сверху: столбец — это выросший остров, стоит на его месте
   readonly property bool isle: Tk.floaty && edge === "top"
+  // ширина острова до роста: плитки держатся в его границах
+  property real isleFrom: colL
 
   readonly property bool open: scope.control
   readonly property bool vert: scope.barVert
@@ -37,11 +39,14 @@ Item {
   // Сначала из бара выходит столбец, следом из него — раздел; назад — наоборот.
   property bool colOpen: false
   property bool secOpen: false
-  Timer { id: follow; interval: Tk.durations.small / 3; onTriggered: root.open ? root.secOpen = true : root.colOpen = false }
+  Timer { id: follow; interval: Tk.durations.small / 3; onTriggered: if (!root.isle) root.open ? root.secOpen = true : root.colOpen = false }
+  // Столбец — это растущий остров: раздел выходит, когда остров уже почти столбец, и уходит раньше него
+  onColOffChanged: if (isle && open && colOff < 0.15) secOpen = true
+  onSecOffChanged: if (isle && !open && secOff > 0.95) colOpen = false
   onOpenChanged: {
     follow.restart()
     if (open) { colOpen = true; inside = false; ControlService.refreshAll(); settle.restart() }
-    else { secOpen = false; nav.clear() }
+    else { secOpen = false; nav.clear(); if (isle && secOff > 0.95) colOpen = false }
   }
   property real colOffC: colOpen ? 0 : 1
   Behavior on colOffC { enabled: !liq.active; Anim {} }
@@ -167,7 +172,11 @@ Item {
     width: root.colMask.width
     height: root.colMask.height
     visible: root.colVis
-    clip: root.colOff > 0
+    clip: root.colOff > 0 && !root.isle
+    // У острова плитки проступают, когда он почти вырос, и подрастают вместе с ним
+    opacity: root.isle ? Math.max(0, Math.min(1, (0.6 - root.colOff) / 0.5)) : 1
+    scale: root.isle ? Math.min(1, (root.colL + (root.isleFrom - root.colL) * root.colOff) / root.colL) : 1
+    transformOrigin: Item.Top
     Item {
       readonly property var at: root.place(root.colA, root.colC, root.colL, root.colT)
       x: at[0] - colClip.x

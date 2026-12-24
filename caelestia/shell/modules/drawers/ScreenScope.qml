@@ -842,7 +842,9 @@ Scope {
     readonly property real isleBarW: Math.max(bar.dockLen, island.under ? isleW : 0)
     readonly property var isleBase: {
       const w = isleW + (isleBarW - isleW) * isleBar, h = isleH + (isleBarH - isleH) * isleBar
-      return [(Tk.notch ? ax + aw / 2 : width / 2) - w / 2, isleTop - (h + away) * fs, w, h]
+      // подложка бара идёт за его содержимым: под курсором он растёт только вправо (BarContent, dockLeft)
+      const mid = Tk.notch ? ax + aw / 2 : width / 2 + (bar.dockLeft + bar.dockLen / 2 - width / 2) * isleBar
+      return [mid - w / 2, isleTop - (h + away) * fs, w, h]
     }
     // Панель Super+M растёт из острова, если бар сверху; сбоку и снизу — из своего края
     readonly property bool isleControl: Tk.floaty && scope.barPos === "top"
@@ -855,7 +857,6 @@ Scope {
       if (isleControl && controlDrawer.colVis) add(1 - controlDrawer.colOff, controlDrawer.colBody)
       if (!Tk.solo) return out
       if (sVis) add(1 - sOff, [sx, sy, sw, sh])
-      if (pVis) add(1 - pOff, [px, py, pw, ph])
       if (uVis) add(1 - uOff, [ux, isleTop, uw, uy + uh - isleTop])
       return out
     }
@@ -978,10 +979,10 @@ Scope {
     // itself (the blob's corner fill), as Caelestia's does.
     // На сколько у панели высотой h верх уходит вправо, а низ влево
     function leanOf(h) { return Tk.shear * h / 2 }
-    readonly property real pax: Tk.solo ? Math.round((width - pw) / 2) : scope.barVert ? (scope.barPos === "left" ? ax + (-pw - win.away) * pS : ax + aw - pw + (pw + win.away) * pS) : pa
+    readonly property real pax: scope.barVert ? (scope.barPos === "left" ? ax + (-pw - win.away) * pS : ax + aw - pw + (pw + win.away) * pS) : pa
     property bool pDock: false
     Connections { target: scope; function onPopoutChanged() { if (scope.popout !== "") win.pDock = Tk.duo && ["appmenu", "appgroup"].indexOf(scope.popout) >= 0 } }
-    readonly property real pay: pDock ? height - Tk.dockSize - ph + (ph + away) * pS : Tk.solo ? isleTop : scope.barVert ? pa : (scope.barPos === "top" ? ay + (-ph - win.away) * pS : ay + ah - ph + (ph + win.away) * pS)
+    readonly property real pay: pDock ? height - Tk.dockSize - ph + (ph + away) * pS : Tk.solo ? (isleBase ? isleBase[1] + isleBase[3] : ay) : scope.barVert ? pa : (scope.barPos === "top" ? ay + (-ph - win.away) * pS : ay + ah - ph + (ph + win.away) * pS)
     // Detached (the window info panel): the popout leaves the bar and floats
     // in the middle of the panel area over a scrim, and on closing flies back
     // to the bar before it slides in (Caelestia bar/popouts/Wrapper.qml
@@ -1005,7 +1006,7 @@ Scope {
     readonly property real pcx: Math.max(ax, px - leanOf(ph))
     readonly property real pcy: Math.max(ay, py)
     readonly property real pcw: Math.max(0, Math.min(ax + aw, px + pw + leanOf(ph)) - pcx)
-    readonly property real pch: Math.max(0, Math.min(ay + ah, py + ph) - pcy)
+    readonly property real pch: Tk.solo && pDet < 0.01 ? Math.max(0, ph * Math.min(1, 1 - pOff)) : Math.max(0, Math.min(ay + ah, py + ph) - pcy)
     // The shader rect reaches 20% behind the bar so the popout never comes
     // off it, even squashed by its deformation (Caelestia's extraWidth, gone
     // once detached).
@@ -1313,7 +1314,9 @@ Scope {
     readonly property var dRect: Tk.isle ? isleRect : dVis ? morphSw.rect("dashboard", dLiq.rect([dx, dy, dw, dh])) : null
     readonly property var lRect: Tk.duo ? isleMix(dockBody || [0, 0, 0, 0], lVis && lh > 1 ? [[1 - lOff, [lx, ly, lw, lh + Tk.dockSize]]] : []) : lTop ? null : Tk.skew ? (lVis && launch && launch.bodyProg > 0.02 ? [lx, ly + lh * (1 - launch.bodyProg * (1 - lOff)) / 2, lw, lh * launch.bodyProg * (1 - lOff)] : null) : lVis ? morphSw.rect("launcher", lLiq.rect([lx, ly, lw, lh])) : null
     readonly property var sRect: sVis && !Tk.solo ? morphSw.rect("session", sLiq.rect([sx, sy, sw, sh])) : null
-    readonly property var pRect: pVis && !pHandoff && !Tk.solo ? morphSw.rect("popout", pLiq.rect([prx, pry, prw, prh])) : null
+    // Solo: окно вырастает из нижнего края бара вниз, бар остаётся над ним
+    readonly property real pTuck: Tk.px(24)
+    readonly property var pRect: Tk.solo ? (pVis && !pHandoff && pDet < 0.01 ? [px, py - pTuck, pw, pTuck + ph * (1 - pOff)] : pVis && !pHandoff ? [px, py, pw, ph] : null) : pVis && !pHandoff ? morphSw.rect("popout", pLiq.rect([prx, pry, prw, prh])) : null
     readonly property var nRect: nVis ? morphSw.rect("settings", nLiq.rect([nx, ny, nw, nh])) : null
     readonly property var uRect: !uVis || Tk.solo ? null : morphSw.rect("utilities", sbVis ? [ux, uy, uw, uh] : uLiq.rect([ux, uy, uw, uh]))
     // The sidebar's overshoot as width, out from its wall (utilities follow
@@ -1611,7 +1614,11 @@ Scope {
       // overflow), for a pointer at window coordinates x, y.
       function updatePointer(x, y) {
         const onBar = barDepth(x, y) < win.barReach && win.barProg > 0.5 && (!Tk.solo || x >= bar.dockLeft && x <= bar.dockLeft + bar.dockLen)
-        if (Tk.solo && !onBar && !scope.barFocus && scope.popout === "" && !island.hovered) scope.barHover = false
+        // Бар держится, пока курсор на нём или рядом; место считаем по раскрытому бару, а не по тому, сколько уже выросло
+        if (Tk.solo && !scope.barFocus && scope.popout === "" && !island.hovered) {
+          const near = Tk.px(12)
+          if (y > Tk.inset + win.isleBarH + near || x < bar.dockLeft - near || x > bar.dockLeft + bar.dockLen + near) scope.barHover = false
+        }
         bar.hoverAt(barAlong(x, y), onBar)
 
         if (scope.popoutHeld || scope.hostedShown) return
@@ -1778,6 +1785,7 @@ Scope {
       // ---- caelestia: панель Super+M
       ControlDrawer {
         id: controlDrawer
+        isleFrom: win.isleBase ? win.isleBase[2] : colL
         anchors.fill: parent
         scope: screenScope
         host: screenScope.host
@@ -1808,7 +1816,9 @@ Scope {
         clip: true
         scope: screenScope
         covered: win.isleSum > 0.3
-        HoverHandler { onHoveredChanged: { island.hovered = hovered; if (Tk.solo && hovered && ["note", "osd"].indexOf(island.kind) < 0) scope.barHover = true } }
+        HoverHandler { onHoveredChanged: { island.hovered = hovered; if (Tk.solo && hovered && ["note", "osd"].indexOf(island.kind) < 0) scope.barHover = true; if (hovered && island.opensDash) dashIntent.restart(); else dashIntent.stop() } }
+        // Чуть погодя: курсор, который просто едет мимо к бару, дашборд не открывает
+        Timer { id: dashIntent; interval: 120; onTriggered: if (island.hovered && island.opensDash) scope.dashboard = true }
       }
 
       // ---- dashboard

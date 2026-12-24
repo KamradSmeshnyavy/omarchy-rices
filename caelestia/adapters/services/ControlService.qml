@@ -167,6 +167,10 @@ QtObject {
   function resetVariant() { applyVariant("variant-reset", variant) }
   function applyVariant(how, id) { Quickshell.execDetached(["/usr/bin/python3", "-I", customizer, "apply", how, Variants.byId(id).preset]) }
 
+  // Окна вплотную к бару и друг к другу (Classic, Glass, Matrix): отступы и углы Hyprland ставит Customizer
+  readonly property bool flush: Config.o.look.flush
+  onFlushChanged: Quickshell.execDetached(["/usr/bin/python3", "-I", customizer, "apply", "variant-windows", "sync"])
+
   // ------------------------------------------------------- режим чтения
   readonly property string readingScript: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.customizer/scripts/reading-mode.sh"
   property Process readingRead: Process {

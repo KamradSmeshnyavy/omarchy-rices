@@ -2,6 +2,8 @@
   "_comment": "Перевод окна настроек (modules/settings). vendor.py складывает его с ru.json в один словарь. files.SettingsModel — модель страниц (SettingsModel.js), files.BarLayout — имена частей бара, strings — сами страницы",
   "files": {
     "SettingsModel": {
+      "Windows flush with the bar": "Окна вплотную к бару",
+      "No gaps and no borders: windows touch the bar, the frame and each other": "Без зазоров и обводки: окна касаются бара, рамки и друг друга",
       "Distance from the screen edges": "Отступ от краёв экрана",
       "There is no frame: panels float": "Рамки нет: панели висят отдельно",
       "Keep its row free": "Не занимать его строку окнами",

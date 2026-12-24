@@ -6,6 +6,7 @@ var values = {
   look: { variant: "classic", themeBefore: "", accents: "theme",
     island: { media: true, timer: true, notes: true },
     zen: { clock: true, depth: true, scale: 1.0, lyrics: true },
+    flush: false,
     floating: { gap: 10 },
     solo: { reserve: true },
     duo: { persistent: true, reserve: true, magnify: 1.4 },
