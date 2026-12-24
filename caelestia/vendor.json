@@ -861,7 +861,7 @@
    "file": "qmldir",
    "why": "вариант Notch (остров и док): новый тип",
    "find": "^ControlDrawer 1\\.0 ",
-   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nClockFace 1.0 components/ClockFace.qml\nWebcamCard 1.0 modules/utilities/WebcamCard.qml\nsingleton MirrorService 1.0 services/MirrorService.qml\nsingleton DictationService 1.0 services/DictationService.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
+   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nClockFace 1.0 components/ClockFace.qml\nBatteryFace 1.0 components/BatteryFace.qml\nFacePicker 1.0 modules/settings/cards/FacePicker.qml\nWebcamCard 1.0 modules/utilities/WebcamCard.qml\nsingleton MirrorService 1.0 services/MirrorService.qml\nsingleton DictationService 1.0 services/DictationService.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
   },
   {
    "file": "core/Tk.qml",
@@ -2899,13 +2899,13 @@
    "file": "modules/settings/SettingsPage.qml",
    "why": "стили часов бара (components/ClockFace.qml)",
    "find": "r\\.comp === \"logoPicker\"",
-   "with": "r.comp === \"logoPicker\" || r.comp === \"clockPicker\""
+   "with": "r.comp === \"logoPicker\" || r.comp === \"clockPicker\" || r.comp === \"batteryPicker\""
   },
   {
    "file": "modules/settings/SettingsPage.qml",
    "why": "стили часов бара (components/ClockFace.qml)",
    "find": "logoPicker: \"cards/LogoPicker\\.qml\",",
-   "with": "logoPicker: \"cards/LogoPicker.qml\", clockPicker: \"cards/ClockPicker.qml\","
+   "with": "logoPicker: \"cards/LogoPicker.qml\", clockPicker: \"cards/ClockPicker.qml\", batteryPicker: \"cards/BatteryPicker.qml\","
   },
   {
    "file": "modules/bar/entries/ClockEntry.qml",
@@ -2954,6 +2954,30 @@
    "why": "стили часов бара (components/ClockFace.qml)",
    "find": "Digits \\{ visible: bar\\.cfg\\.clock\\.showSeconds;",
    "with": "Digits { visible: entry.plain && bar.cfg.clock.showSeconds;"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "стили батареи бара (components/BatteryFace.qml)",
+   "find": "(status: \\{)(?=[^}\\n]*lockStatus)",
+   "with": "@1 batteryStyle: \"plain\","
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "стили батареи бара (components/BatteryFace.qml)",
+   "find": "(        property JsonObject status: JsonObject \\{\\n)(?=[^}]*lockStatus)",
+   "with": "@1          property string batteryStyle: \"plain\"   // plain | percent | pill | dotmatrix | segments | ring | line | terminal | hearts\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "стили батареи бара (components/BatteryFace.qml)",
+   "find": "(      \\{ type: \"toggle\", key: \"bar\\.status\\.battery\"[^\\n]*\\n)",
+   "with": "@1      { type: \"custom\", comp: \"batteryPicker\" },\n"
+  },
+  {
+   "file": "modules/bar/entries/StatusRun.qml",
+   "why": "стили батареи бара (components/BatteryFace.qml)",
+   "find": "  property Component c_battery: Component \\{\\n      MIcon \\{\\n([\\s\\S]*?)        Layout\\.alignment: Qt\\.AlignCenter\\n        animate: true\\n(        text: !laptop[\\s\\S]*?)        fill: 1\\n      \\}\\n",
+   "with": "  property Component c_battery: Component {\n      Item {\n        id: batt\n@1        // без батареи значок показывает профиль питания — ему стили не нужны\n        readonly property bool plain: !laptop || run.st.batteryStyle === \"plain\"\n        implicitWidth: plain ? battIcon.implicitWidth : battFace.implicitWidth\n        implicitHeight: plain ? battIcon.implicitHeight : battFace.implicitHeight\n        MIcon {\n          id: battIcon\n          visible: batt.plain\n          anchors.centerIn: parent\n          readonly property var dev: batt.dev\n          readonly property bool laptop: batt.laptop\n          readonly property bool charging: batt.charging\n          animate: true\n@2          fill: 1\n        }\n        Loader {\n          id: battFace\n          active: !batt.plain\n          anchors.centerIn: parent\n          sourceComponent: BatteryFace {\n            look: run.st.batteryStyle\n            vertical: bar.vertical\n            level: batt.dev ? batt.dev.percentage : 0\n            charging: batt.charging\n            full: !!batt.dev && batt.dev.state === UPowerDeviceState.FullyCharged\n            low: UPower.onBattery && level <= 0.2\n          }\n        }\n      }\n"
   },
   {
    "file": "modules/launcher/ClipboardItem.qml",

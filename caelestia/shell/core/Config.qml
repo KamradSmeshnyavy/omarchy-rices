@@ -241,6 +241,7 @@ QtObject {
           property bool background: false
         }
         property JsonObject status: JsonObject {
+          property string batteryStyle: "plain"   // plain | percent | pill | dotmatrix | segments | ring | line | terminal | hearts
           property bool lockStatus: true
           property bool audio: false
           property bool microphone: false

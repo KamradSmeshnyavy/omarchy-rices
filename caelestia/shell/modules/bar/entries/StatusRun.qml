@@ -323,20 +323,45 @@ Rectangle {
   }
 
   property Component c_battery: Component {
-      MIcon {
+      Item {
+        id: batt
         readonly property string popout: "battery"
         readonly property bool want: run.on("battery")
         visible: want
         readonly property var dev: UPower.displayDevice
         readonly property bool laptop: dev && dev.isLaptopBattery
         readonly property bool charging: dev && [UPowerDeviceState.Charging, UPowerDeviceState.FullyCharged, UPowerDeviceState.PendingCharge].indexOf(dev.state) >= 0
-        Layout.alignment: Qt.AlignCenter
-        animate: true
+        // без батареи значок показывает профиль питания — ему стили не нужны
+        readonly property bool plain: !laptop || run.st.batteryStyle === "plain"
+        implicitWidth: plain ? battIcon.implicitWidth : battFace.implicitWidth
+        implicitHeight: plain ? battIcon.implicitHeight : battFace.implicitHeight
+        MIcon {
+          id: battIcon
+          visible: batt.plain
+          anchors.centerIn: parent
+          readonly property var dev: batt.dev
+          readonly property bool laptop: batt.laptop
+          readonly property bool charging: batt.charging
+          animate: true
         text: !laptop ? (PowerProfiles.profile === PowerProfile.PowerSaver ? "energy_savings_leaf"
                        : PowerProfiles.profile === PowerProfile.Performance ? "rocket_launch" : "balance")
                       : Sys.batteryIcon(dev.percentage, charging)
         color: !UPower.onBattery || !dev || dev.percentage > 0.2 ? Colours.m3secondary : Colours.m3error
-        fill: 1
+          fill: 1
+        }
+        Loader {
+          id: battFace
+          active: !batt.plain
+          anchors.centerIn: parent
+          sourceComponent: BatteryFace {
+            look: run.st.batteryStyle
+            vertical: bar.vertical
+            level: batt.dev ? batt.dev.percentage : 0
+            charging: batt.charging
+            full: !!batt.dev && batt.dev.state === UPowerDeviceState.FullyCharged
+            low: UPower.onBattery && level <= 0.2
+          }
+        }
       }
   }
 
