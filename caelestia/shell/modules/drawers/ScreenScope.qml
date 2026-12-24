@@ -822,7 +822,11 @@ Scope {
     readonly property real dw: (dash && dash.implicitWidth) || Tk.px(854)
     readonly property real dh: dash ? dash.implicitHeight : 0
     readonly property real dx: Tk.isle && !Tk.notch ? Math.round((width - dw) / 2) : ax + Math.round((aw - dw) / 2)
-    readonly property real dy: (Tk.isle ? isleTop : ay) + (Tk.isle ? 0 : (-dh - win.away) * dS)
+    // Широкий дашборд не встаёт между кусками бара — тогда он падает из острова под бар, а остров остаётся с часами
+    readonly property bool dashDrops: Tk.segs && isleControl && !scope.barOff && barProg > 0.5
+      && (dx - leanOf(dh) < bar.freeFrom + Tk.inset || dx + dw + leanOf(dh) > bar.freeTo - Tk.inset)
+    readonly property var dropRect: dashDrops && dVis && dh > 0 && isleBase ? isleMix(isleBase, [[isleOpen, [dx, dy, dw, dh]]]) : null
+    readonly property real dy: (dashDrops ? ay : Tk.isle ? isleTop : ay) + (Tk.isle ? 0 : (-dh - win.away) * dS)
     // caelestia: остров (вариант Notch) и док. Дашборд — тот же остров, развёрнутый: прямоугольник идёт от одного к другому.
     property real isleW: island.implicitWidth
     property real isleH: island.implicitHeight
@@ -845,7 +849,7 @@ Scope {
     readonly property var islePanels: {
       const out = []
       const add = (p, r) => { if (p > 0 && r[2] > 1 && r[3] > 1) out.push([p, r]) }
-      if (dVis) add(isleOpen, [dx, dy, dw, dh])
+      if (dVis && !dashDrops) add(isleOpen, [dx, dy, dw, dh])
       if (Tk.notch) return out
       if (lVis && !Tk.skew) add(1 - lOff, [lx, ly, lw, lh])
       if (isleControl && controlDrawer.colVis) add(1 - controlDrawer.colOff, controlDrawer.colBody)
@@ -903,8 +907,8 @@ Scope {
     property real cph: cpFit.height > 0 ? cpFit.height + cpPadV : lh
     Behavior on cpw { enabled: win.cpOff < 1; Anim {} }
     Behavior on cph { enabled: win.cpOff < 1; Anim {} }
-    readonly property real cpx: lx + lw + cpGap
-    readonly property real cpy: lTop ? isleTop - (cph + win.away) * cpS : ay + ah - cph + (cph + win.away) * cpS
+    readonly property real cpx: lx + lw + cpGap + (Tk.skew ? leanOf(lh - cph) : 0)
+    readonly property real cpy: Tk.skew ? ly + (height - ly + away) * cpS : lTop ? isleTop - (cph + win.away) * cpS : ay + ah - cph + (cph + win.away) * cpS
     // Session (right centre). With the sidebar out it sits against the
     // sidebar instead of the frame, and slides out from behind it, clipped at
     // its edge (Caelestia Panels.qml sessionWrapper, session/Wrapper.qml
@@ -912,14 +916,14 @@ Scope {
     readonly property real sw: sess ? sess.implicitWidth : 0
     readonly property real sh: sess ? sess.implicitHeight : 0
     readonly property real sShift: sbVis ? sbw * (1 - sbOff) : 0
-    readonly property real sHide: sw + win.away + (sbVis ? 14 : 0)
-    readonly property real sx: Tk.solo ? Math.round((width - sw) / 2) : scope.mirror ? ax + sShift - sHide * sS : ax + aw - sShift - sw + sHide * sS
+    readonly property real sHide: sw + leanOf(sh) * 2 + win.away + (sbVis ? 14 : 0)
+    readonly property real sx: Tk.solo ? Math.round((width - sw) / 2) : scope.mirror ? ax + sShift + leanOf(sh) - sHide * sS : ax + aw - sShift - sw - leanOf(sh) + sHide * sS
     readonly property real sy: Tk.solo ? isleTop : ay + Math.round((ah - sh) / 2)
     // The session's clip: the panel area short of the sidebar.
     readonly property real sClipX: scope.mirror ? ax + sShift : ax
     readonly property real sClipW: Math.max(0, aw - sShift)
-    readonly property real sMaskX: Math.max(sx, sClipX)
-    readonly property real sMaskW: Math.max(0, Math.min(sx + sw, sClipX + sClipW) - sMaskX)
+    readonly property real sMaskX: Math.max(sx - leanOf(sh), sClipX)
+    readonly property real sMaskW: Math.max(0, Math.min(sx + sw + leanOf(sh), sClipX + sClipW) - sMaskX)
     // OSD (right centre, the left with a right-hand bar). It comes out of
     // whatever is open on that edge -- the session menu, the sidebar, or the
     // frame -- sliding from behind it (Caelestia Panels.qml osdWrapper, whose
@@ -928,12 +932,12 @@ Scope {
     readonly property real osdH: osdLoader.item ? osdLoader.item.implicitHeight : 0
     readonly property real osdShift: (sbVis ? sbw * (1 - sbOff) : 0) + (sVis ? sw * (1 - sOff) : 0)
     readonly property real osdHide: osdW + win.away + (sbVis || sVis ? 12 : 0)
-    readonly property real osdX: scope.mirror ? ax + osdShift - osdHide * osdS : ax + aw - osdShift - osdW + osdHide * osdS
-    readonly property real osdY: ay + Math.round((ah - osdH) / 2)
+    readonly property real osdX: Tk.skew ? Math.round((width - osdW) / 2) : scope.mirror ? ax + osdShift - osdHide * osdS : ax + aw - osdShift - osdW + osdHide * osdS
+    readonly property real osdY: Tk.skew ? height - Tk.inset * 3 - osdH + (osdH + Tk.inset * 3 + 5) * osdS : ay + Math.round((ah - osdH) / 2)
     // The edge it comes out of, and the part of it the panel area shows.
-    readonly property real osdEdge: scope.mirror ? ax + osdShift : ax + aw - osdShift
-    readonly property real osdMaskX: scope.mirror ? Math.max(osdEdge, osdX) : osdX
-    readonly property real osdMaskW: scope.mirror ? Math.max(0, osdX + osdW - osdMaskX) : Math.max(0, Math.min(osdX + osdW, osdEdge) - osdX)
+    readonly property real osdEdge: Tk.skew ? ax + aw : scope.mirror ? ax + osdShift : ax + aw - osdShift
+    readonly property real osdMaskX: scope.mirror && !Tk.skew ? Math.max(osdEdge, osdX) : osdX
+    readonly property real osdMaskW: scope.mirror && !Tk.skew ? Math.max(0, osdX + osdW - osdMaskX) : Math.max(0, Math.min(osdX + osdW, osdEdge) - osdX)
     // Popout (against the bar's edge, beside its icon)
     // Caelestia's ClipWrapper places the popout from the page's final size
     // (nonAnimHeight), so it moves straight to its spot while the size
@@ -972,6 +976,8 @@ Scope {
     // Across the bar: out of its edge, sliding in from behind it. A popout
     // pressed against an end of the panel area squares its corner there by
     // itself (the blob's corner fill), as Caelestia's does.
+    // На сколько у панели высотой h верх уходит вправо, а низ влево
+    function leanOf(h) { return Tk.shear * h / 2 }
     readonly property real pax: Tk.solo ? Math.round((width - pw) / 2) : scope.barVert ? (scope.barPos === "left" ? ax + (-pw - win.away) * pS : ax + aw - pw + (pw + win.away) * pS) : pa
     property bool pDock: false
     Connections { target: scope; function onPopoutChanged() { if (scope.popout !== "") win.pDock = Tk.duo && ["appmenu", "appgroup"].indexOf(scope.popout) >= 0 } }
@@ -993,12 +999,12 @@ Scope {
       damping: Liquid.damping
     }
     readonly property real pDet: pLiq.active ? pDetSpring.value : pDetC
-    readonly property real px: pax + (ax + Math.round((aw - pw) / 2) - pax) * pDet
+    readonly property real px: (Tk.skew && !scope.barVert ? Math.max(ax + leanOf(ph), Math.min(ax + aw - pw - leanOf(ph), pax)) : pax + (scope.barPos === "left" ? 1 : -1) * leanOf(ph) * (1 - 3 * pS)) + (ax + Math.round((aw - pw) / 2) - pax) * pDet
     readonly property real py: pay + (ay + Math.round((ah - ph) / 2) - pay) * pDet
     // What of it the panel area shows.
-    readonly property real pcx: Math.max(ax, px)
+    readonly property real pcx: Math.max(ax, px - leanOf(ph))
     readonly property real pcy: Math.max(ay, py)
-    readonly property real pcw: Math.max(0, Math.min(ax + aw, px + pw) - pcx)
+    readonly property real pcw: Math.max(0, Math.min(ax + aw, px + pw + leanOf(ph)) - pcx)
     readonly property real pch: Math.max(0, Math.min(ay + ah, py + ph) - pcy)
     // The shader rect reaches 20% behind the bar so the popout never comes
     // off it, even squashed by its deformation (Caelestia's extraWidth, gone
@@ -1144,9 +1150,9 @@ Scope {
       width: win.fs >= 1 || win.modal ? win.width : Math.min(win.width - 2, win.ax + win.aw) - l
       height: win.fs >= 1 || win.modal ? win.height : Math.min(win.height - 2, win.ay + win.ah) - t
       intersection: win.modal ? Intersection.Combine : Intersection.Xor
-      Region { intersection: Intersection.Subtract; x: win.dx; y: win.ay; width: win.dVis && !Tk.isle && !win.modal ? win.dw : 0; height: win.dVis ? Math.max(0, win.dy + win.dh - win.ay) : 0 }
-      Region { intersection: Intersection.Subtract; x: win.isleRect ? win.isleRect[0] : 0; y: 0; width: win.isleRect && !win.modal ? win.isleRect[2] : 0; height: win.isleRect ? Math.max(0, win.isleRect[1] + win.isleRect[3]) : 0 }
-      Region { intersection: Intersection.Subtract; x: win.lx; y: win.ly; width: win.lVis && !win.modal ? win.lw : 0; height: win.lVis ? (win.lTop || Tk.skew ? win.lh : Math.max(0, win.ay + win.ah - win.ly)) : 0 }
+      Region { intersection: Intersection.Subtract; x: win.dx - win.leanOf(win.dh); y: win.ay; width: win.dVis && (!Tk.isle || win.dashDrops) && !win.modal ? win.dw + win.leanOf(win.dh) * 2 : 0; height: win.dVis ? Math.max(0, win.dy + win.dh - win.ay) : 0 }
+      Region { intersection: Intersection.Subtract; x: win.isleRect ? win.isleRect[0] - win.leanOf(win.isleRect[3]) : 0; y: 0; width: win.isleRect && !win.modal ? win.isleRect[2] + win.leanOf(win.isleRect[3]) * 2 : 0; height: win.isleRect ? Math.max(0, win.isleRect[1] + win.isleRect[3]) : 0 }
+      Region { intersection: Intersection.Subtract; x: win.lx - win.leanOf(win.lh); y: win.ly; width: win.lVis && !win.modal ? win.lw + win.leanOf(win.lh) * 2 : 0; height: win.lVis ? (win.lTop || Tk.skew ? win.lh : Math.max(0, win.ay + win.ah - win.ly)) : 0 }
       Region { intersection: Intersection.Subtract; x: win.dockBody ? win.dockBody[0] : 0; y: win.dockBody ? win.dockBody[1] : 0; width: win.dockBody && !win.modal ? win.dockBody[2] : 0; height: win.dockBody ? win.dockBody[3] : 0 }
       Region { intersection: Intersection.Subtract; x: win.cpx; y: win.cpy; width: win.cpVis && !win.modal ? win.cpw : 0; height: win.cpVis ? Math.max(0, win.ay + win.ah - win.cpy) : 0 }
       Region { intersection: Intersection.Subtract; x: win.sMaskX; y: win.sy; width: win.sVis && !win.modal ? win.sMaskW : 0; height: win.sVis ? win.sh : 0 }
@@ -1236,12 +1242,13 @@ Scope {
     // Caelestia's BlobRect deformation (ContentWindow.qml PanelBg
     // deformAmount): each drawer stretches along its motion and wobbles once
     // as it settles; the same matrix is applied to its content below.
-    BlobDeform { id: dashDeform; extra: dLiq.neck; amount: 0.1; cx: win.dx + win.dw / 2; cy: win.dy + win.dh / 2 }
-    BlobDeform { id: launchDeform; extra: lLiq.neck; amount: 0.1; cx: win.lx + win.lw / 2; cy: win.ly + win.lh / 2 }
-    BlobDeform { id: cpDeform; extra: cpLiq.neck; amount: 0.1; cx: win.cpx + win.cpw / 2; cy: win.cpy + win.cph / 2 }
-    BlobDeform { id: sessDeform; extra: sLiq.neck; amount: 0.2; cx: win.sx + win.sw / 2; cy: win.sy + win.sh / 2 }
+    BlobDeform { id: dashDeform; shear: Tk.shear; extra: dLiq.neck; amount: 0.1; cx: win.dx + win.dw / 2; cy: win.dy + win.dh / 2 }
+    BlobDeform { id: launchDeform; shear: Tk.shear; extra: lLiq.neck; amount: 0.1; cx: win.lx + win.lw / 2; cy: win.ly + win.lh / 2 }
+    BlobDeform { id: cpDeform; shear: Tk.shear; extra: cpLiq.neck; amount: 0.1; cx: win.cpx + win.cpw / 2; cy: win.cpy + win.cph / 2 }
+    BlobDeform { id: sessDeform; shear: Tk.shear; extra: sLiq.neck; amount: 0.2; cx: win.sx + win.sw / 2; cy: win.sy + win.sh / 2 }
     BlobDeform {
       id: popDeform
+      shear: Tk.shear
       extra: pLiq.neck + pDetach.thread
       amount: win.pDetachWanted ? 0.05 : scope.popout !== "" ? 0.15 : 0.1
       cx: win.prx + win.prw / 2
@@ -1251,7 +1258,7 @@ Scope {
     BlobDeform { id: oDeform; extra: oLiq.neck; amount: win.oAttached ? 0.1 : 0.05; cx: win.ox + win.ow / 2; cy: win.oy + win.oh / 2 }
     BlobDeform { id: sbDeform; extra: sbLiq.neck; amount: 0.03; cx: win.sbx + win.sbw / 2; cy: win.sbRectY + win.sbRectH / 2 }
     BlobDeform { id: utilDeform; extra: uLiq.neck; amount: win.sbVis ? 0.1 : 0.15; cx: win.ux + win.uw / 2; cy: win.uy + win.uh / 2 }
-    BlobDeform { id: osdDeform; extra: osdLiq.neck; amount: 0.25; cx: win.osdX + win.osdW / 2; cy: win.osdY + win.osdH / 2 }
+    BlobDeform { id: osdDeform; shear: Tk.shear; extra: osdLiq.neck; amount: 0.25; cx: win.osdX + win.osdW / 2; cy: win.osdY + win.osdH / 2 }
 
     // ------------------------------------------------------ liquid
     // Settings › Motion (core/Liquid.qml), Omacale's own: each
@@ -1304,7 +1311,7 @@ Scope {
     }
     // The drawers' rects as drawn (r0..r9, see BlobSurface below).
     readonly property var dRect: Tk.isle ? isleRect : dVis ? morphSw.rect("dashboard", dLiq.rect([dx, dy, dw, dh])) : null
-    readonly property var lRect: Tk.duo ? isleMix(dockBody || [0, 0, 0, 0], lVis && lh > 1 ? [[1 - lOff, [lx, ly, lw, lh + Tk.dockSize]]] : []) : lTop || Tk.skew ? null : lVis ? morphSw.rect("launcher", lLiq.rect([lx, ly, lw, lh])) : null
+    readonly property var lRect: Tk.duo ? isleMix(dockBody || [0, 0, 0, 0], lVis && lh > 1 ? [[1 - lOff, [lx, ly, lw, lh + Tk.dockSize]]] : []) : lTop ? null : Tk.skew ? (lVis && launch && launch.bodyProg > 0.02 ? [lx, ly + lh * (1 - launch.bodyProg * (1 - lOff)) / 2, lw, lh * launch.bodyProg * (1 - lOff)] : null) : lVis ? morphSw.rect("launcher", lLiq.rect([lx, ly, lw, lh])) : null
     readonly property var sRect: sVis && !Tk.solo ? morphSw.rect("session", sLiq.rect([sx, sy, sw, sh])) : null
     readonly property var pRect: pVis && !pHandoff && !Tk.solo ? morphSw.rect("popout", pLiq.rect([prx, pry, prw, prh])) : null
     readonly property var nRect: nVis ? morphSw.rect("settings", nLiq.rect([nx, ny, nw, nh])) : null
@@ -1415,10 +1422,12 @@ Scope {
         // r0 dashboard, r1 launcher, r2 session, r3 popout, r4 settings,
         // r5 utilities, r6 sidebar, r7 overview, r8 clipboard preview, r9 OSD.
         rects: [win.dRect, win.lRect, win.sRect, win.pRect, win.nRect,
-                win.uRect, win.sbRect, win.oRect, win.cpRect, win.osdRect, win.isleControl ? null : controlDrawer.colRect, controlDrawer.secRect]
+                win.uRect, win.sbRect, win.oRect, win.cpRect, win.osdRect, win.isleControl ? win.dropRect : controlDrawer.colRect, controlDrawer.secRect]
         framed: !Tk.floaty
+        // Панель Super+M, боковая и настройки прямые: у высоких наклон увёл бы край далеко
+        shears: Tk.skew ? [Tk.shear * (win.isleControl && controlDrawer.colVis ? Math.max(0, controlDrawer.colOff) : 1), Tk.shear, Tk.shear, Tk.shear, 0, 0, 0, 0, Tk.shear, Tk.shear, win.isleControl ? Tk.shear : 0] : []
         deforms: [dashDeform.vec, launchDeform.vec, sessDeform.vec, popDeform.vec, nDeform.vec,
-                  utilDeform.vec, sbDeform.vec, oDeform.vec, cpDeform.vec, osdDeform.vec, controlDrawer.colVec, controlDrawer.secVec]
+                  utilDeform.vec, sbDeform.vec, oDeform.vec, cpDeform.vec, osdDeform.vec, win.isleControl ? dashDeform.vec : controlDrawer.colVec, controlDrawer.secVec]
         // The corner the sidebar and utilities share flattens as the sidebar
         // comes in (its left side; the right, with a right-hand bar; the
         // utilities' bottom and the sidebar's top, with a bottom bar).
@@ -1436,7 +1445,7 @@ Scope {
           pCorner, nLiq.corner(win.nRect, radius),
           uRound >= 0 ? uRound : Tk.floaty ? (scope.flipV ? [-1, jr, jr, -1] : [jr, -1, -1, jr]) : scope.flipV ? [-1, -1, jr, -1] : scope.mirror ? [jr, -1, -1, -1] : [-1, -1, -1, jr],
           Tk.floaty ? (scope.flipV ? [jr, -1, -1, jr] : [-1, jr, jr, -1]) : scope.flipV ? [-1, -1, -1, jr] : scope.mirror ? [-1, jr, -1, -1] : [-1, -1, jr, -1],
-          oLiq.corner(win.oRect, radius), cpLiq.corner(win.cpRect, radius), osdLiq.corner(win.osdRect, radius), controlDrawer.colRadius, controlDrawer.secRadius]
+          oLiq.corner(win.oRect, radius), cpLiq.corner(win.cpRect, radius), osdLiq.corner(win.osdRect, radius), win.isleControl ? -1 : controlDrawer.colRadius, controlDrawer.secRadius]
         bumps: pDetach.showing ? pDetach.bumps : nDetach.bumps
         // The clipboard preview is its own panel beside the launcher, as
         // Caelestia PR #1298 draws it, not a bulge of it.
@@ -1485,11 +1494,12 @@ Scope {
       function inTopDash(x, y) {
         const visibleH = win.dh * (1 - win.dOff)
         const top = scope.barPos === "top" && !Tk.isle ? win.ay : 0
-        return y >= top && y < Math.max((Tk.isle ? win.isleTop : win.ay) + visibleH, top + 2) && x >= win.dx - Tk.borderRounding && x <= win.dx + win.dw + Tk.borderRounding
+        return y >= top && y < Math.max((Tk.isle ? (win.dVis ? win.dy : win.isleTop) : win.ay) + visibleH, top + 2) && x >= win.dx - Tk.borderRounding && x <= win.dx + win.dw + Tk.borderRounding
       }
       // Caelestia inRightPanel(osdWrapper): on the OSD, or -- while it is
       // away -- in the frame's border beside where it comes out.
       function inOsd(x, y) {
+        if (Tk.skew) return win.osdVis && x >= win.osdX && x <= win.osdX + win.osdW && y >= win.osdY && y <= win.osdY + win.osdH
         const visibleW = win.osdW * (1 - win.osdOff)
         const inY = y >= win.osdY - Tk.borderRounding && y <= win.osdY + win.osdH + Tk.borderRounding
         if (scope.mirror) return x < Math.max(win.ax, win.osdEdge + visibleW) && inY
@@ -1851,7 +1861,7 @@ Scope {
           screenWidth: win.width
           sideMargin: scope.sidebar || scope.utilities ? (scope.sidebar ? win.sbw : Tk.sizes.utilitiesWidth) : 0
           maxHeight: win.ah - (scope.dashboard && !win.lTop ? win.dh : 0) + Tk.padding.extraLarge - (Tk.duo ? Tk.dockSize : 0)
-          onTop: win.lTop
+          onTop: win.lTop || Tk.skew
           onDismissed: scope.launcher = false
           onOpenSettings: { scope.launcher = false; scope.settings = true }
           onClipRowChanged: if (clipRow) win.cpRow = clipRow
@@ -1982,16 +1992,16 @@ Scope {
       // Clipped at the edge it comes out of while the session menu or the
       // sidebar is out (Caelestia Panels.qml osdWrapper clip).
       Item {
-        x: scope.mirror ? win.osdEdge : 0
+        x: scope.mirror && !Tk.skew ? win.osdEdge : 0
         y: 0
-        width: scope.mirror ? win.width - win.osdEdge : win.osdEdge
+        width: Tk.skew ? win.width : scope.mirror ? win.width - win.osdEdge : win.osdEdge
         height: win.height
-        clip: win.sbVis || win.sVis
+        clip: !Tk.skew && (win.sbVis || win.sVis)
         Loader {
           id: osdLoader
           active: scope.osd || win.osdVis
           sourceComponent: Osd {
-            x: win.osdX - (scope.mirror ? win.osdEdge : 0)
+            x: win.osdX - (scope.mirror && !Tk.skew ? win.osdEdge : 0)
             y: win.osdY
             visible: win.osdVis
             opacity: osdLiq.active ? osdLiq.contentOpacity : (1 - win.osdOff) * osdMorph.fade

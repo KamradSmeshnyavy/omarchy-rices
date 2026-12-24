@@ -30,7 +30,7 @@ Item {
 
   readonly property int vPadding: Tk.padding.large
   readonly property var cfg: Config.o.bar
-  readonly property real gap: Tk.spacing.medium
+  readonly property real gap: Tk.skew ? Tk.padding.medium * 2 + Tk.px(6) : Tk.spacing.medium
   // caelestia: док (вариант Notch) — бар снизу длиной в своё содержимое; координаты остаются экранными, сужается колонка
   readonly property bool dock: Tk.solo || Tk.notch && edge === "bottom"
   // куски Islands и Skew: у каждого раздела свой фон, середину занимает остров — её части идут к началу
@@ -503,6 +503,9 @@ Item {
   readonly property real lenAll: alen(col)
   // Where what follows start may begin, and where what precedes end must stop.
   readonly property real afterStart: startBox.visible ? sNat + gap : 0
+  // caelestia: между чем и чем на экране свободно — до последнего и от первого куска бара
+  readonly property real freeFrom: col.x + (startBox.visible ? sNat : 0) + segPad
+  readonly property real freeTo: col.x + lenAll - (endBox.visible ? eNat : 0) - segPad
   readonly property real beforeEnd: endBox.visible ? lenAll - eNat - gap : lenAll
   readonly property real centerPos: {
     if (titleIn === "center") return afterStart
@@ -591,6 +594,21 @@ Item {
       }
       if (cur) out.push(cur)
       return out.filter(r => r.n > 1)
+    }
+    // caelestia: Skew — фон у каждой записи свой, у слитых значков общий: [{ a, b }], первый и последний Loader
+    readonly property var chunks: {
+      void root.layoutGen
+      const out = []
+      let cur = null
+      for (let i = 0; Tk.skew && i < srep.count; i++) {
+        const l = srep.itemAt(i), it = l ? l.item : null
+        if (!it || !it.shown || l.foldProg <= 0.001) continue
+        if (it.joinable === true && cur) { cur.b = l; continue }
+        const c = { box: box, a: l, b: l }
+        out.push(c)
+        cur = it.joinable === true ? c : null
+      }
+      return out
     }
     function joinOf(loader) {
       for (const r of runs) {
@@ -682,7 +700,7 @@ Item {
 
   // caelestia: фон кусков (Islands — пилюли, Skew — параллелограммы: наклон даёт Slab)
   Repeater {
-    model: root.pieces ? [startBox, endBox] : []
+    model: root.pieces && !Tk.skew ? [startBox, endBox] : []
     Slab {
       required property var modelData
       visible: modelData.visible
@@ -692,6 +710,21 @@ Item {
       y: root.vertical ? col.y + a - root.segPad : 0
       width: root.vertical ? root.width : len + root.segPad * 2
       height: root.vertical ? len + root.segPad * 2 : root.height
+    }
+  }
+  Repeater {
+    model: Tk.skew ? startBox.chunks.concat(endBox.chunks) : []
+    Slab {
+      required property var modelData
+      upright: root.vertical
+      readonly property Item box: modelData.box
+      readonly property real pad: Tk.padding.medium
+      readonly property real a: root.vertical ? modelData.a.y : modelData.a.x
+      readonly property real b: root.vertical ? modelData.b.y + modelData.b.height : modelData.b.x + modelData.b.width
+      x: root.vertical ? 0 : col.x + box.x + a - pad
+      y: root.vertical ? col.y + box.y + a - pad : 0
+      width: root.vertical ? root.width : b - a + pad * 2
+      height: root.vertical ? b - a + pad * 2 : root.height
     }
   }
   Item {

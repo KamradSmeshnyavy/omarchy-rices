@@ -21,11 +21,13 @@ Item {
   // part of the same blob, so it counts as padding on that side).
   readonly property real offset: Math.max(0, Math.min(Tk.padding.large, Tk.padding.large - Tk.border)) / 2
 
-  implicitWidth: layout.implicitWidth + Tk.padding.large + offset * 2
-  implicitHeight: layout.implicitHeight + Tk.padding.large * 2
+  implicitWidth: slant.item ? slant.item.implicitWidth : layout.implicitWidth + Tk.padding.large + offset * 2
+  implicitHeight: slant.item ? slant.item.implicitHeight : layout.implicitHeight + Tk.padding.large * 2
+  Loader { id: slant; anchors.fill: parent; active: Tk.skew; sourceComponent: OsdSlant {} }
 
   ColumnLayout {
     id: layout
+    visible: !Tk.skew
 
     anchors.centerIn: parent
     anchors.horizontalCenterOffset: root.mirror ? -root.offset : root.offset

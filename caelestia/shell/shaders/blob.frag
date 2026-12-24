@@ -98,6 +98,9 @@ layout(std140, binding = 0) uniform buf {
     vec4 m0;          // each rect's motion energy (0..1): r0..r3
     vec4 m1;          // r4..r7
     vec4 m2;          // r8 .. r11
+    vec4 s0;          // caelestia: наклон r0 .. r3 — сдвиг вправо кверху, доля высоты
+    vec4 s1;
+    vec4 s2;
     vec4 line;        // caelestia: контур по краю формы — цвет и толщина, px (0 — нет)
 };
 
@@ -240,6 +243,8 @@ bool excluded(int i, int j) {
     return false;
 }
 
+float shearAt(int i) { return i < 4 ? s0[i] : i < 8 ? s1[i - 4] : s2[i - 8]; }
+
 void main() {
     vec2 pixel = qt_TexCoord0 * res;
     float k = smoothing;
@@ -273,7 +278,10 @@ void main() {
         halves[i] = sh;
 
         vec2 c = ctrs[i];
-        float di = sdRoundedBox4(c + inv * (pixel - c), c, hs, radiiAt(i));
+        vec2 v = inv * (pixel - c);
+        float lean = shearAt(i);
+        v.x += lean * v.y;
+        float di = sdRoundedBox4(c + v, c, hs, radiiAt(i)) / sqrt(1.0 + lean * lean);
         di *= max(minEig, 0.01);
 
         // Narrow the blend on the axis facing the frame while the rect is

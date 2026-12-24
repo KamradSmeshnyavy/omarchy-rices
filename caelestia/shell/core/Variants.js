@@ -10,6 +10,7 @@ var list = [
   { id: "matrix", name: "Matrix", preset: "Caelestia-Matrix", bar: "left", frame: true },
   { id: "islands", name: "Islands", preset: "Caelestia-Islands", bar: "top", frame: false },
   { id: "solo", name: "Solo", preset: "Caelestia-Solo", bar: "top", frame: false },
+  { id: "skew", name: "Skew", preset: "Caelestia-Skew", bar: "top", frame: false },
   { id: "duo", name: "Duo", preset: "Caelestia-Duo", bar: "top", frame: true }
 ]
 function byId(id) {

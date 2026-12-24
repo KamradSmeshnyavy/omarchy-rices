@@ -849,7 +849,7 @@
    "file": "qmldir",
    "why": "вариант Notch (остров и док): новый тип",
    "find": "^ControlDrawer 1\\.0 ",
-   "with": "Slab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
+   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
   },
   {
    "file": "core/Tk.qml",
@@ -2450,6 +2450,360 @@
    "why": "Duo: заголовок окна стоит у начала строки, а не посреди свободного места",
    "find": "    anchors\\.horizontalCenter: parent\\.horizontalCenter\\n    anchors\\.verticalCenter: parent\\.verticalCenter\\n",
    "with": "    x: Tk.duo ? 0 : (parent.width - width) / 2\n    anchors.verticalCenter: parent.verticalCenter\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "вариант Skew (наклон): сдвиг каждой фигуры",
+   "find": "    vec4 line;  ",
+   "with": "    vec4 s0;          // caelestia: наклон r0 .. r3 — сдвиг вправо кверху, доля высоты\n    vec4 s1;\n    vec4 s2;\n    vec4 line;  "
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "вариант Skew (наклон): сдвиг каждой фигуры",
+   "find": "void main\\(\\) \\{\\n",
+   "with": "float shearAt(int i) { return i < 4 ? s0[i] : i < 8 ? s1[i - 4] : s2[i - 8]; }\n\nvoid main() {\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "вариант Skew (наклон): сдвиг каждой фигуры",
+   "find": "        float di = sdRoundedBox4\\(c \\+ inv \\* \\(pixel \\- c\\), c, hs, radiiAt\\(i\\)\\);\\n",
+   "with": "        vec2 v = inv * (pixel - c);\n        float lean = shearAt(i);\n        v.x += lean * v.y;\n        float di = sdRoundedBox4(c + v, c, hs, radiiAt(i)) / sqrt(1.0 + lean * lean);\n"
+  },
+  {
+   "file": "components/shapes/BlobSurface.qml",
+   "why": "вариант Skew (наклон): сдвиг каждой фигуры",
+   "find": "  property bool framed: true\\n",
+   "with": "  property bool framed: true\n  // caelestia: наклон фигур (Skew) — по числу на прямоугольник\n  property var shears: []\n  function lean(i) { return shears[i] || 0 }\n  property vector4d s0: Qt.vector4d(lean(0), lean(1), lean(2), lean(3))\n  property vector4d s1: Qt.vector4d(lean(4), lean(5), lean(6), lean(7))\n  property vector4d s2: Qt.vector4d(lean(8), lean(9), lean(10), lean(11))\n"
+  },
+  {
+   "file": "components/shapes/BlobDeform.qml",
+   "why": "вариант Skew (наклон): содержимое наклоняется вместе с фигурой",
+   "find": "  property real extra: 0\\n",
+   "with": "  property real extra: 0\n  property real shear: 0   // caelestia: наклон (Skew)\n"
+  },
+  {
+   "file": "components/shapes/BlobDeform.qml",
+   "why": "вариант Skew (наклон): содержимое наклоняется вместе с фигурой",
+   "find": "    return Qt\\.matrix4x4\\(m00, m01, 0, ox \\- \\(m00 \\* ox \\+ m01 \\* oy\\),\\n                        m01, m11, 0, oy \\- \\(m01 \\* ox \\+ m11 \\* oy\\),",
+   "with": "    const a = m01 - shear * m00, b = m11 - shear * m01\n    return Qt.matrix4x4(m00, a, 0, ox - (m00 * ox + a * oy),\n                        m01, b, 0, oy - (m01 * ox + b * oy),"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): что наклонено",
+   "find": "BlobDeform \\{ id: dashDeform; ",
+   "with": "BlobDeform { id: dashDeform; shear: Tk.shear; "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): что наклонено",
+   "find": "BlobDeform \\{ id: launchDeform; ",
+   "with": "BlobDeform { id: launchDeform; shear: Tk.shear; "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): что наклонено",
+   "find": "BlobDeform \\{ id: cpDeform; ",
+   "with": "BlobDeform { id: cpDeform; shear: Tk.shear; "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): что наклонено",
+   "find": "BlobDeform \\{ id: sessDeform; ",
+   "with": "BlobDeform { id: sessDeform; shear: Tk.shear; "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): что наклонено",
+   "find": "BlobDeform \\{ id: osdDeform; ",
+   "with": "BlobDeform { id: osdDeform; shear: Tk.shear; "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): что наклонено",
+   "find": "      id: popDeform\\n",
+   "with": "      id: popDeform\n      shear: Tk.shear\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): что наклонено",
+   "find": "        framed: !Tk\\.floaty\\n",
+   "with": "        framed: !Tk.floaty\n        // Панель Super+M, боковая и настройки прямые: у высоких наклон увёл бы край далеко\n        shears: Tk.skew ? [Tk.shear * (win.isleControl && controlDrawer.colVis ? Math.max(0, controlDrawer.colOff) : 1), Tk.shear, Tk.shear, Tk.shear, 0, 0, 0, 0, Tk.shear, Tk.shear] : []\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "    readonly property real pax: ",
+   "with": "    // На сколько у панели высотой h верх уходит вправо, а низ влево\n    function leanOf(h) { return Tk.shear * h / 2 }\n    readonly property real pax: "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "readonly property real px: pax \\+ \\(ax \\+ Math\\.round\\(\\(aw \\- pw\\) / 2\\) \\- pax\\) \\* pDet",
+   "with": "readonly property real px: (Tk.skew && !scope.barVert ? Math.max(ax + leanOf(ph), Math.min(ax + aw - pw - leanOf(ph), pax)) : pax + (scope.barPos === \"left\" ? 1 : -1) * leanOf(ph) * (1 - 3 * pS)) + (ax + Math.round((aw - pw) / 2) - pax) * pDet"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "readonly property real pcx: Math\\.max\\(ax, px\\)",
+   "with": "readonly property real pcx: Math.max(ax, px - leanOf(ph))"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "Math\\.min\\(ax \\+ aw, px \\+ pw\\) \\- pcx",
+   "with": "Math.min(ax + aw, px + pw + leanOf(ph)) - pcx"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "ax \\+ sShift \\- sHide \\* sS : ax \\+ aw \\- sShift \\- sw \\+ sHide \\* sS",
+   "with": "ax + sShift + leanOf(sh) - sHide * sS : ax + aw - sShift - sw - leanOf(sh) + sHide * sS"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "readonly property real sHide: sw \\+ win\\.away",
+   "with": "readonly property real sHide: sw + leanOf(sh) * 2 + win.away"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "Math\\.max\\(sx, sClipX\\)",
+   "with": "Math.max(sx - leanOf(sh), sClipX)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое не уходит за край",
+   "find": "Math\\.min\\(sx \\+ sw, sClipX \\+ sClipW\\)",
+   "with": "Math.min(sx + sw + leanOf(sh), sClipX + sClipW)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое ловит мышь целиком",
+   "find": "Region \\{ intersection: Intersection\\.Subtract; x: win\\.isleRect \\? win\\.isleRect\\[0\\] : 0; y: 0; width: win\\.isleRect \\&\\& !win\\.modal \\? win\\.isleRect\\[2\\] : 0;",
+   "with": "Region { intersection: Intersection.Subtract; x: win.isleRect ? win.isleRect[0] - win.leanOf(win.isleRect[3]) : 0; y: 0; width: win.isleRect && !win.modal ? win.isleRect[2] + win.leanOf(win.isleRect[3]) * 2 : 0;"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): наклонённое ловит мышь целиком",
+   "find": "x: win\\.lx; y: win\\.ly; width: win\\.lVis \\&\\& !win\\.modal \\? win\\.lw : 0;",
+   "with": "x: win.lx - win.leanOf(win.lh); y: win.ly; width: win.lVis && !win.modal ? win.lw + win.leanOf(win.lh) * 2 : 0;"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "readonly property real osdX: scope",
+   "with": "readonly property real osdX: Tk.skew ? Math.round((width - osdW) / 2) : scope"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "readonly property real osdY: ay",
+   "with": "readonly property real osdY: Tk.skew ? height - Tk.inset * 3 - osdH + (osdH + Tk.inset * 3 + 5) * osdS : ay"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "readonly property real osdEdge: scope\\.mirror \\? ax \\+ osdShift : ax \\+ aw \\- osdShift",
+   "with": "readonly property real osdEdge: Tk.skew ? ax + aw : scope.mirror ? ax + osdShift : ax + aw - osdShift"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "readonly property real osdMaskX: scope\\.mirror \\?",
+   "with": "readonly property real osdMaskX: scope.mirror && !Tk.skew ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "readonly property real osdMaskW: scope\\.mirror \\?",
+   "with": "readonly property real osdMaskW: scope.mirror && !Tk.skew ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "        const visibleW = win\\.osdW \\* \\(1 \\- win\\.osdOff\\)\\n",
+   "with": "        if (Tk.skew) return win.osdVis && x >= win.osdX && x <= win.osdX + win.osdW && y >= win.osdY && y <= win.osdY + win.osdH\n        const visibleW = win.osdW * (1 - win.osdOff)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "x: win\\.osdX \\- \\(scope\\.mirror \\? win\\.osdEdge : 0\\)",
+   "with": "x: win.osdX - (scope.mirror && !Tk.skew ? win.osdEdge : 0)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "        x: scope\\.mirror \\? win\\.osdEdge : 0\\n        y: 0\\n        width: scope\\.mirror \\? win\\.width \\- win\\.osdEdge : win\\.osdEdge\\n        height: win\\.height\\n        clip: win\\.sbVis \\|\\| win\\.sVis",
+   "with": "        x: scope.mirror && !Tk.skew ? win.osdEdge : 0\n        y: 0\n        width: Tk.skew ? win.width : scope.mirror ? win.width - win.osdEdge : win.osdEdge\n        height: win.height\n        clip: !Tk.skew && (win.sbVis || win.sVis)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): лаунчер — ряд полос: у них своего фона нет",
+   "find": "lTop \\|\\| Tk\\.skew \\? null : lVis \\?",
+   "with": "lTop ? null : Tk.skew ? (lVis && launch && launch.bodyProg > 0.02 ? [lx, ly + lh * (1 - launch.bodyProg * (1 - lOff)) / 2, lw, lh * launch.bodyProg * (1 - lOff)] : null) : lVis ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): лаунчер — ряд полос: у них своего фона нет",
+   "find": "          onTop: win\\.lTop\\n",
+   "with": "          onTop: win.lTop || Tk.skew\n"
+  },
+  {
+   "file": "modules/osd/Osd.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "  implicitWidth: layout\\.implicitWidth \\+ Tk\\.padding\\.large \\+ offset \\* 2\\n  implicitHeight: layout\\.implicitHeight \\+ Tk\\.padding\\.large \\* 2\\n",
+   "with": "  implicitWidth: slant.item ? slant.item.implicitWidth : layout.implicitWidth + Tk.padding.large + offset * 2\n  implicitHeight: slant.item ? slant.item.implicitHeight : layout.implicitHeight + Tk.padding.large * 2\n  Loader { id: slant; anchors.fill: parent; active: Tk.skew; sourceComponent: OsdSlant {} }\n"
+  },
+  {
+   "file": "modules/osd/Osd.qml",
+   "why": "вариант Skew (наклон): громкость — полосой внизу",
+   "find": "    id: layout\\n",
+   "with": "    id: layout\n    visible: !Tk.skew\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "  property bool onTop: false\\n",
+   "with": "  property bool onTop: false\n  // Skew: приложения и команды — ряд полос (Slices); остальное — список на общем фоне\n  readonly property bool slices: Tk.skew && animState === \"apps\" && results.length > 0\n  property real bodyProg: slices ? 0 : 1\n  Behavior on bodyProg { Anim {} }\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "  readonly property real contentW: listMode \\?",
+   "with": "  readonly property real contentW: slices ? Math.min(sliceRow.implicitWidth, screenWidth - Tk.px(160)) : listMode ?"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "  readonly property real contentH: listMode \\?",
+   "with": "  readonly property real contentH: slices ? sliceRow.implicitHeight : listMode ?"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "    height: root\\.contentH\\n    clip: true\\n",
+   "with": "    height: root.contentH\n    clip: !root.slices\n\n    Slices {\n      id: sliceRow\n      visible: root.slices\n      width: root.contentW\n      height: implicitHeight\n      rows: Tk.skew && root.animState === \"apps\" ? root.results : []\n      current: list.currentIndex\n      onPicked: row => root.activate(row)\n      onStepped: d => root.stepList(d)\n    }\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "      visible: root\\.listMode\\n      width: Tk\\.sizes\\.launcherItemWidth\\n",
+   "with": "      visible: root.listMode && !root.slices\n      width: Tk.sizes.launcherItemWidth\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "    x: root\\.padding\\n    width: parent\\.width \\- root\\.padding \\* 2\\n",
+   "with": "    width: Math.min(parent.width - root.padding * 2, root.slices ? Tk.px(480) : 1e5)\n    x: (parent.width - width) / 2\n    border.width: root.slices ? 2 : 0\n    border.color: Colours.m3primary\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "    color: Colours\\.m3surfaceContainer\\n\\n    MIcon \\{\\n      id: searchIcon",
+   "with": "    color: root.slices ? Colours.m3surface : Colours.m3surfaceContainer\n\n    MIcon {\n      id: searchIcon"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "вариант Skew (наклон): приложения — ряд полос",
+   "find": "\\(root\\.mode === \"wallpapers\" \\|\\| root\\.mode === \"themes\"\\) \\&\\& \\(e\\.key === Qt\\.Key_Left",
+   "with": "(root.slices || root.mode === \"wallpapers\" || root.mode === \"themes\") && (e.key === Qt.Key_Left"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Skew (наклон): у каждого элемента бара свой параллелограмм",
+   "find": "    function joinOf\\(loader\\) \\{\\n",
+   "with": "    // caelestia: Skew — фон у каждой записи свой, у слитых значков общий: [{ a, b }], первый и последний Loader\n    readonly property var chunks: {\n      void root.layoutGen\n      const out = []\n      let cur = null\n      for (let i = 0; Tk.skew && i < srep.count; i++) {\n        const l = srep.itemAt(i), it = l ? l.item : null\n        if (!it || !it.shown || l.foldProg <= 0.001) continue\n        if (it.joinable === true && cur) { cur.b = l; continue }\n        const c = { box: box, a: l, b: l }\n        out.push(c)\n        cur = it.joinable === true ? c : null\n      }\n      return out\n    }\n    function joinOf(loader) {\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Skew (наклон): у каждого элемента бара свой параллелограмм",
+   "find": "model: root\\.pieces \\? \\[startBox, endBox\\] : \\[\\]",
+   "with": "model: root.pieces && !Tk.skew ? [startBox, endBox] : []"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Skew (наклон): у каждого элемента бара свой параллелограмм",
+   "find": "  Item \\{\\n    id: col\\n    anchors\\.fill: parent\\n",
+   "with": "  Repeater {\n    model: Tk.skew ? startBox.chunks.concat(endBox.chunks) : []\n    Slab {\n      required property var modelData\n      upright: root.vertical\n      readonly property Item box: modelData.box\n      readonly property real pad: Tk.padding.medium\n      readonly property real a: root.vertical ? modelData.a.y : modelData.a.x\n      readonly property real b: root.vertical ? modelData.b.y + modelData.b.height : modelData.b.x + modelData.b.width\n      x: root.vertical ? 0 : col.x + box.x + a - pad\n      y: root.vertical ? col.y + box.y + a - pad : 0\n      width: root.vertical ? root.width : b - a + pad * 2\n      height: root.vertical ? b - a + pad * 2 : root.height\n    }\n  }\n  Item {\n    id: col\n    anchors.fill: parent\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "вариант Skew (наклон): у каждого элемента бара свой параллелограмм",
+   "find": "  readonly property real gap: Tk\\.spacing\\.medium\\n",
+   "with": "  readonly property real gap: Tk.skew ? Tk.padding.medium * 2 + Tk.px(6) : Tk.spacing.medium\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "  readonly property real beforeEnd: endBox",
+   "with": "  // caelestia: между чем и чем на экране свободно — до последнего и от первого куска бара\n  readonly property real freeFrom: col.x + (startBox.visible ? sNat : 0) + segPad\n  readonly property real freeTo: col.x + lenAll - (endBox.visible ? eNat : 0) - segPad\n  readonly property real beforeEnd: endBox"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "readonly property real dy: \\(Tk\\.isle \\? isleTop : ay\\)",
+   "with": "// Широкий дашборд не встаёт между кусками бара — тогда он падает из острова под бар, а остров остаётся с часами\n    readonly property bool dashDrops: Tk.segs && isleControl && !scope.barOff && barProg > 0.5\n      && (dx - leanOf(dh) < bar.freeFrom + Tk.inset || dx + dw + leanOf(dh) > bar.freeTo - Tk.inset)\n    readonly property var dropRect: dashDrops && dVis && dh > 0 && isleBase ? isleMix(isleBase, [[isleOpen, [dx, dy, dw, dh]]]) : null\n    readonly property real dy: (dashDrops ? ay : Tk.isle ? isleTop : ay)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "      if \\(dVis\\) add\\(isleOpen, \\[dx, dy, dw, dh\\]\\)\\n",
+   "with": "      if (dVis && !dashDrops) add(isleOpen, [dx, dy, dw, dh])\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "win\\.isleControl \\? null : controlDrawer\\.colRect",
+   "with": "win.isleControl ? win.dropRect : controlDrawer.colRect"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "osdDeform\\.vec, controlDrawer\\.colVec",
+   "with": "osdDeform.vec, win.isleControl ? dashDeform.vec : controlDrawer.colVec"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "controlDrawer\\.colRadius, controlDrawer\\.secRadius",
+   "with": "win.isleControl ? -1 : controlDrawer.colRadius, controlDrawer.secRadius"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "0, 0, 0, 0, Tk\\.shear, Tk\\.shear\\] : \\[\\]",
+   "with": "0, 0, 0, 0, Tk.shear, Tk.shear, win.isleControl ? Tk.shear : 0] : []"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "x: win\\.dx; y: win\\.ay; width: win\\.dVis \\&\\& !Tk\\.isle \\&\\& !win\\.modal \\? win\\.dw : 0;",
+   "with": "x: win.dx - win.leanOf(win.dh); y: win.ay; width: win.dVis && (!Tk.isle || win.dashDrops) && !win.modal ? win.dw + win.leanOf(win.dh) * 2 : 0;"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд не налезает на куски бара",
+   "find": "Math\\.max\\(\\(Tk\\.isle \\? win\\.isleTop : win\\.ay\\) \\+ visibleH",
+   "with": "Math.max((Tk.isle ? (win.dVis ? win.dy : win.isleTop) : win.ay) + visibleH"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): предпросмотр буфера — рядом с лаунчером",
+   "find": "readonly property real cpx: lx \\+ lw \\+ cpGap",
+   "with": "readonly property real cpx: lx + lw + cpGap + (Tk.skew ? leanOf(lh - cph) : 0)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Skew (наклон): предпросмотр буфера — рядом с лаунчером",
+   "find": "readonly property real cpy: lTop \\?",
+   "with": "readonly property real cpy: Tk.skew ? ly + (height - ly + away) * cpS : lTop ?"
+  },
+  {
+   "file": "services/OsdService.qml",
+   "why": "вариант Skew (наклон): что менялось последним — видно и шкале, которая появилась уже после",
+   "find": "  onVolumeChanged: changed\\(\\)\\n  onMutedChanged: changed\\(\\)\\n",
+   "with": "  property string lastKind: \"volume\"\n  onBrightnessChanged: lastKind = \"brightness\"\n  onVolumeChanged: { lastKind = \"volume\"; changed() }\n  onMutedChanged: { lastKind = \"volume\"; changed() }\n"
   }
  ],
  "i18n": {

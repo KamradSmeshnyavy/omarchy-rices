@@ -29,13 +29,15 @@ Item {
   // Omacale's liquid neck (LiquidDrawer.neck): extra blend, px, in the
   // vector's spare component; 0 is Caelestia's.
   property real extra: 0
+  property real shear: 0   // caelestia: наклон (Skew)
   readonly property vector4d vec: Qt.vector4d(m00, m01, m11, extra)
 
   // The deformation about (ox, oy), in the coordinates of an item that is
   // drawn in the rect: T(o) * M * T(-o), row-major as Qt.matrix4x4 takes it.
   function matrixAt(ox, oy) {
-    return Qt.matrix4x4(m00, m01, 0, ox - (m00 * ox + m01 * oy),
-                        m01, m11, 0, oy - (m01 * ox + m11 * oy),
+    const a = m01 - shear * m00, b = m11 - shear * m01
+    return Qt.matrix4x4(m00, a, 0, ox - (m00 * ox + a * oy),
+                        m01, b, 0, oy - (m01 * ox + b * oy),
                         0, 0, 1, 0,
                         0, 0, 0, 1)
   }

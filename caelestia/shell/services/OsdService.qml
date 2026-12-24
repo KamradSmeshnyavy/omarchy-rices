@@ -117,8 +117,10 @@ QtObject {
       requested(0)
     }
   }
-  onVolumeChanged: changed()
-  onMutedChanged: changed()
+  property string lastKind: "volume"
+  onBrightnessChanged: lastKind = "brightness"
+  onVolumeChanged: { lastKind = "volume"; changed() }
+  onMutedChanged: { lastKind = "volume"; changed() }
   onSourceVolumeChanged: if (cfg.enableMicrophone) changed()
   onSourceMutedChanged: if (cfg.enableMicrophone) changed()
 

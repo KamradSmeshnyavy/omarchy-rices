@@ -28,6 +28,12 @@ ShaderEffect {
 
   // The frame: an inverted rect whose hole is `hole`, rounded by holeRadius.
   property bool framed: true
+  // caelestia: наклон фигур (Skew) — по числу на прямоугольник
+  property var shears: []
+  function lean(i) { return shears[i] || 0 }
+  property vector4d s0: Qt.vector4d(lean(0), lean(1), lean(2), lean(3))
+  property vector4d s1: Qt.vector4d(lean(4), lean(5), lean(6), lean(7))
+  property vector4d s2: Qt.vector4d(lean(8), lean(9), lean(10), lean(11))
   property rect hole: Qt.rect(0, 0, width, height)
   property real smoothing: Tk.smoothing
   property real frameRadius: Tk.borderRounding

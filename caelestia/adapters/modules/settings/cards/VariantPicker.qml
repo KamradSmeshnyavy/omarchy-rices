@@ -21,6 +21,7 @@ ConnectedRect {
     matrix: Tr.t("One line around the frame and the panels, scales and headings made of dots"),
     islands: Tr.t("Three islands float over the wallpaper, the middle one grows into panels"),
     solo: Tr.t("One island is the whole shell: it opens into a bar and into any panel"),
+    skew: Tr.t("Everything at one angle, the launcher is a row of slices"),
     duo: Tr.t("A thin line at the top and a dock at the bottom")
   })
   implicitHeight: col.implicitHeight + Tk.padding.largeIncreased * 2

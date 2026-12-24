@@ -22,6 +22,10 @@ Item {
   property bool active: false
   // caelestia: лаунчер вырос из острова — поиск сверху, список под ним
   property bool onTop: false
+  // Skew: приложения и команды — ряд полос (Slices); остальное — список на общем фоне
+  readonly property bool slices: Tk.skew && animState === "apps" && results.length > 0
+  property real bodyProg: slices ? 0 : 1
+  Behavior on bodyProg { Anim {} }
   property real maxHeight: Tk.px(800)
   signal dismissed()
   signal openSettings()
@@ -342,9 +346,9 @@ Item {
   readonly property int shownRows: Math.max(0, Math.min(cfg.maxShown, clipShown ? cfg.maxShown : results.length, fitRows))
   readonly property real listH: results.length ? (itemH + Tk.spacing.small) * shownRows - Tk.spacing.small : emptyState.implicitHeight
 
-  readonly property real contentW: listMode ? Tk.sizes.launcherItemWidth
+  readonly property real contentW: slices ? Math.min(sliceRow.implicitWidth, screenWidth - Tk.px(160)) : listMode ? Tk.sizes.launcherItemWidth
     : keysShown ? (carouselView ? carouselView.implicitWidth : Tk.sizes.launcherItemWidth) : Math.max(Tk.sizes.launcherItemWidth * 1.2, carouselView ? carouselView.implicitWidth : 0)
-  readonly property real contentH: listMode ? listH : keysShown ? (carouselView ? carouselView.implicitHeight : Tk.sizes.launcherWallpaperHeight) : Tk.sizes.launcherWallpaperHeight + tabsH + wallPalette.implicitHeight
+  readonly property real contentH: slices ? sliceRow.implicitHeight : listMode ? listH : keysShown ? (carouselView ? carouselView.implicitHeight : Tk.sizes.launcherWallpaperHeight) : Tk.sizes.launcherWallpaperHeight + tabsH + wallPalette.implicitHeight
   // caelestia: вкладки «Тема / Библиотека / Живые» — только у обоев
   readonly property real tabsH: animState === "wallpapers" ? wallTabs.implicitHeight + Tk.spacing.small : 0
 
@@ -367,13 +371,24 @@ Item {
     y: root.onTop ? root.padding * 2 + searchBox.height : root.padding
     width: root.contentW
     height: root.contentH
-    clip: true
+    clip: !root.slices
+
+    Slices {
+      id: sliceRow
+      visible: root.slices
+      width: root.contentW
+      height: implicitHeight
+      rows: Tk.skew && root.animState === "apps" ? root.results : []
+      current: list.currentIndex
+      onPicked: row => root.activate(row)
+      onStepped: d => root.stepList(d)
+    }
 
     // Caelestia launcher/AppList.qml, with the edge fade of Omarchy's menu
     // (as Settings' pages have) while it can scroll.
     FadeListView {
       id: list
-      visible: root.listMode
+      visible: root.listMode && !root.slices
       width: Tk.sizes.launcherItemWidth
       height: root.listH
       clip: true
@@ -787,13 +802,15 @@ Item {
   // Search bar
   Rectangle {
     id: searchBox
-    x: root.padding
-    width: parent.width - root.padding * 2
+    width: Math.min(parent.width - root.padding * 2, root.slices ? Tk.px(480) : 1e5)
+    x: (parent.width - width) / 2
+    border.width: root.slices ? 2 : 0
+    border.color: Colours.m3primary
     y: root.onTop ? root.padding : parent.height - height - Math.max(0, root.padding - Tk.border)
     readonly property int vpad: Math.round((Tk.padding.medium + Tk.padding.large) / 2)
     height: search.implicitHeight + vpad * 2
     radius: Tk.pill(height)
-    color: Colours.m3surfaceContainer
+    color: root.slices ? Colours.m3surface : Colours.m3surfaceContainer
 
     MIcon {
       id: searchIcon
@@ -855,7 +872,7 @@ Item {
         else if (root.mode === "wallpapers" && (e.key === Qt.Key_Up || e.key === Qt.Key_Down)) { WallLibrary.step(e.key === Qt.Key_Up ? -1 : 1); e.accepted = true }
         else if (e.key === Qt.Key_Down || (e.key === Qt.Key_Tab && !(e.modifiers & Qt.ShiftModifier))
                  || (root.cfg.vimKeybinds && (e.modifiers & Qt.ControlModifier) && (e.key === Qt.Key_J || e.key === Qt.Key_N))) { root.stepList(1); e.accepted = true }
-        else if ((root.mode === "wallpapers" || root.mode === "themes") && (e.key === Qt.Key_Left || e.key === Qt.Key_Right)) {
+        else if ((root.slices || root.mode === "wallpapers" || root.mode === "themes") && (e.key === Qt.Key_Left || e.key === Qt.Key_Right)) {
           root.stepList(e.key === Qt.Key_Right ? 1 : -1)
           e.accepted = true
         }
