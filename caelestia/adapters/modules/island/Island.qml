@@ -2,10 +2,12 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 import "../.."
 
-// caelestia: живой остров варианта Notch — выступ у середины верхнего края. Форму рисует общая фигура рамки (ScreenScope,
-// dRect): остров и дашборд — одна капля, щелчок разворачивает первый во второй. Здесь только содержимое и размер.
+// caelestia: живой остров у середины верхнего края. Notch — выступ, Islands и Skew — средний кусок бара, Solo — вся
+// оболочка. Форму рисует общая фигура рамки (ScreenScope, dRect): остров и панели, что из него растут, — одна капля.
+// Здесь только содержимое и размер.
 // Что показать, решает `kind`: громкость/яркость → уведомление → таймер → музыка → часы. Наведение раскрывает музыку и
 // часы. Опрашивает только то, что видно; без музыки и таймера остров перерисовывается раз в минуту.
 Item {
@@ -15,7 +17,9 @@ Item {
   // Дашборд раскрыт — остров под ним погашен.
   property bool covered: false
   property bool hovered: false
-  readonly property bool wide: hovered && !covered
+  // Solo под курсором раскрывается в бар (BarContent), остров остаётся под ним строкой плеера
+  readonly property bool under: Tk.solo && scope.barHover && playing && on.media && !(scope.osd && scope.cfg.osd.enabled) && !note
+  readonly property bool wide: (Tk.solo ? under || kind === "note" && hovered : hovered) && !covered
 
   readonly property var on: Config.o.look.island   // что показывать: media, timer, notes
   readonly property var player: Sys.player
@@ -63,12 +67,20 @@ Item {
   }
   readonly property real osdValue: osdKind === "brightness" ? OsdService.brightness : OsdService.volume
 
-  readonly property string kind: scope.osd && scope.cfg.osd.enabled ? "osd" : note ? "note" : timing && on.timer ? "timer" : playing && on.media ? "media" : "clock"
+  // Solo: бара не видно — после смены стола остров недолго показывает, на каком вы
+  readonly property var monitor: Hyprland.monitorFor(scope.screen)
+  readonly property int desk: monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : 1
+  property bool deskShown: false
+  onDeskChanged: if (Tk.solo) { deskShown = true; deskHide.restart() }
+  Timer { id: deskHide; interval: 1100; onTriggered: root.deskShown = false }
+
+  // Islands и Skew: громкость — своей панелью сбоку
+  readonly property string kind: scope.osd && scope.cfg.osd.enabled && !Tk.segs ? "osd" : note ? "note" : deskShown && !scope.barHover ? "desk" : timing && on.timer ? "timer" : playing && on.media ? "media" : "clock"
 
   // ------------------------------------------------------------ размер
   readonly property real pad: Tk.padding.large
-  readonly property real restHeight: Tk.px(38)
-  readonly property Item face: ({ osd: osdFace, note: noteFace, timer: timerFace, media: mediaFace, clock: clockFace })[kind]
+  readonly property real restHeight: Tk.segs ? Tk.barWidth : Tk.px(38)
+  readonly property Item face: ({ osd: osdFace, note: noteFace, timer: timerFace, media: mediaFace, desk: deskFace, clock: clockFace })[kind]
   implicitWidth: Math.round(face.implicitWidth + pad * 2)
   implicitHeight: Math.round(face.implicitHeight > restHeight - Tk.padding.small ? face.implicitHeight + Tk.padding.medium * 2 : restHeight)
 
@@ -104,7 +116,7 @@ Item {
     SystemClock { id: clock; precision: SystemClock.Minutes }
     MText {
       text: Tr.date(clock.date, "ddd d MMM")
-      visible: root.wide
+      visible: root.wide || Tk.segs
       font.pointSize: Tk.label.medium
       color: Colours.m3onSurfaceVariant
     }
@@ -119,6 +131,26 @@ Item {
     }
     MIcon { visible: root.wide; text: Sys.weatherIcon; size: Tk.iconSize.small; color: Colours.m3secondary }
     MText { visible: root.wide; Layout.leftMargin: -Tk.spacing.small; text: Sys.temp; font.pointSize: Tk.label.medium }
+  }
+
+  // -------------------------------------------------------------- стол
+  Face {
+    id: deskFace
+    name: "desk"
+    spacing: Tk.spacing.small
+    Repeater {
+      model: Math.max(Config.o.bar.workspaces.shown, root.desk)
+      Rectangle {
+        required property int index
+        readonly property bool here: index + 1 === root.desk
+        readonly property bool busy: Hyprland.workspaces.values.some(w => w.id === index + 1)
+        implicitWidth: here ? Tk.px(26) : Tk.px(8); implicitHeight: Tk.px(8)
+        radius: Tk.pill(height)
+        color: here ? Colours.m3primary : busy ? Colours.m3onSurfaceVariant : Colours.m3surfaceContainerHighest
+        Behavior on implicitWidth { Anim { type: "fastSpatial" } }
+        Behavior on color { CAnim {} }
+      }
+    }
   }
 
   // ------------------------------------------------------------ музыка
@@ -151,6 +183,17 @@ Item {
         font.pointSize: Tk.label.small
         color: Colours.m3onSurfaceVariant
       }
+    }
+    // В баре часов нет — они и при музыке здесь
+    MText {
+      visible: Tk.segs && !root.wide
+      Layout.leftMargin: Tk.spacing.extraSmall
+      text: Sys.time(clock.date)
+      font.family: Tk.clock
+      axes: ({})
+      font.pointSize: Tk.label.large
+      weight: Font.Bold
+      color: Colours.m3primary
     }
     // Пять полосок — анимация, а не cava: спектр ради значка держал бы ядро и видеокарту всю песню.
     Row {

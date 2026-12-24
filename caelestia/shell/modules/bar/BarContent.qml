@@ -32,7 +32,10 @@ Item {
   readonly property var cfg: Config.o.bar
   readonly property real gap: Tk.spacing.medium
   // caelestia: док (вариант Notch) — бар снизу длиной в своё содержимое; координаты остаются экранными, сужается колонка
-  readonly property bool dock: Tk.notch && edge === "bottom"
+  readonly property bool dock: Tk.solo || Tk.notch && edge === "bottom"
+  // куски Islands и Skew: у каждого раздела свой фон, середину занимает остров — её части идут к началу
+  readonly property bool pieces: Tk.segs
+  readonly property real segPad: Tk.padding.large
   readonly property real dockPad: Tk.padding.extraLarge
   readonly property int dockBoxes: [startBox, centerBox, endBox].filter(b => b.visible).length
   readonly property real dockLen: Math.min(width, 2 * Math.round((sNat + cNat + eNat + dockGap * Math.max(0, dockBoxes - 1)) / 2 + dockPad))
@@ -75,7 +78,19 @@ Item {
     const hid = Array.from(cfg.layout.hidden || [])
     if (dock) {
       const rest = list => list.filter(id => hid.indexOf(id) < 0 && id !== "apps" && id !== "activeWindow")
-      return Object.assign({}, layout, { start: rest(layout.start), center: rest(layout.center).concat(["apps"]), end: rest(layout.end), drawer: rest(layout.drawer) })
+      return Object.assign({}, layout, { start: rest(layout.start), center: Tk.solo ? rest(layout.center) : rest(layout.center).concat(["apps"]), end: rest(layout.end), drawer: rest(layout.drawer) })
+    }
+    if (pieces) {
+      const rest = list => list.filter(id => hid.indexOf(id) < 0 && id !== "activeWindow")
+      return Object.assign({}, layout, { start: rest(layout.start).concat(rest(layout.center)), center: [], end: rest(layout.end), drawer: rest(layout.drawer) })
+    }
+    if (Tk.duo) {
+      // caelestia: Duo — слева имя окна, посередине часы, справа столы и всё остальное; приложения в доке
+      const own = ["logo", "activeWindow", "clock", "workspaces", "apps"]
+      const rest = list => list.filter(id => hid.indexOf(id) < 0 && own.indexOf(id) < 0)
+      const has = id => ["start", "center", "end"].some(s => layout[s].indexOf(id) >= 0) && hid.indexOf(id) < 0
+      return Object.assign({}, layout, { start: ["logo", "activeWindow"].filter(has).concat(rest(layout.start)), center: ["clock"].filter(has).concat(rest(layout.center)),
+        end: ["workspaces"].filter(has).concat(rest(layout.end)), drawer: rest(layout.drawer) })
     }
     if (!hid.length) return layout
     const keep = list => list.filter(id => hid.indexOf(id) < 0)
@@ -124,7 +139,7 @@ Item {
   onRenderedChanged: Qt.callLater(updateSegs)
   Component.onCompleted: updateSegs()
   // The section whose free space the window title takes ("" while it is off).
-  readonly property string titleIn: dock ? "" : BarLayout.flexSection(layout, cfg.activeWindow.enabled)
+  readonly property string titleIn: Tk.duo ? (cfg.activeWindow.enabled ? "start" : "") : dock || pieces ? "" : BarLayout.flexSection(layout, cfg.activeWindow.enabled)
 
   // Entries register as they are created. The items there is only one of are
   // also looked up by id; layoutGen re-runs whatever depends on the set.
@@ -665,6 +680,20 @@ Item {
   Component { id: cSinglePlugin; SinglePluginEntry { bar: root } }
   Component { id: cOverflow; OverflowEntry { bar: root } }
 
+  // caelestia: фон кусков (Islands — пилюли, Skew — параллелограммы: наклон даёт Slab)
+  Repeater {
+    model: root.pieces ? [startBox, endBox] : []
+    Slab {
+      required property var modelData
+      visible: modelData.visible
+      readonly property real a: root.vertical ? modelData.y : modelData.x
+      readonly property real len: root.vertical ? modelData.height : modelData.width
+      x: root.vertical ? 0 : col.x + a - root.segPad
+      y: root.vertical ? col.y + a - root.segPad : 0
+      width: root.vertical ? root.width : len + root.segPad * 2
+      height: root.vertical ? len + root.segPad * 2 : root.height
+    }
+  }
   Item {
     id: col
     anchors.fill: parent
@@ -685,15 +714,15 @@ Item {
         width: root.vertical ? Tk.barInner : last.x + last.width - first.x
         height: root.vertical ? last.y + last.height - first.y : Tk.barInner
         radius: Tk.pill(root.vertical ? width : height)
-        color: Colours.m3surfaceContainer
+        color: Colours.m3pill
         visible: box.visible
       }
     }
     // Padded at its two ends along the bar.
-    anchors.topMargin: root.vertical ? root.vPadding : 0
-    anchors.bottomMargin: root.vertical ? root.vPadding : 0
-    anchors.leftMargin: root.vertical ? 0 : root.dock ? root.dockLeft + root.dockPad : root.vPadding
-    anchors.rightMargin: root.vertical ? 0 : root.dock ? root.width - root.dockLeft - root.dockLen + root.dockPad : root.vPadding
+    anchors.topMargin: root.vertical ? (root.pieces ? Tk.inset + root.segPad : root.vPadding) : 0
+    anchors.bottomMargin: anchors.topMargin
+    anchors.leftMargin: root.vertical ? 0 : root.dock ? root.dockLeft + root.dockPad : root.pieces ? Tk.inset + root.segPad : root.vPadding
+    anchors.rightMargin: root.vertical ? 0 : root.dock ? root.width - root.dockLeft - root.dockLen + root.dockPad : root.pieces ? Tk.inset + root.segPad : root.vPadding
 
     Section {
       id: startBox

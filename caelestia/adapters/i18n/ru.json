@@ -1,5 +1,9 @@
 {
   "strings": {
+      "Three islands float over the wallpaper, the middle one grows into panels": "Над обоями висят три острова, средний вырастает в панели",
+      "One island is the whole shell: it opens into a bar and into any panel": "Вся оболочка — один остров: он раскрывается в бар и в любую панель",
+      "A thin line at the top and a dock at the bottom": "Тонкая строка сверху и док внизу",
+      "One line around the frame and the panels, scales and headings made of dots": "Одна линия вокруг рамки и панелей, шкалы и заголовки из точек",
       "A frame around the screen, panels flow out of it": "Рамка вокруг экрана, из неё вытекают панели",
       "The same frame of frosted glass, panels are drops": "Та же рамка из матового стекла, панели — капли",
       "No frame: an island at the top, a dock at the bottom": "Без рамки: сверху остров, снизу док",

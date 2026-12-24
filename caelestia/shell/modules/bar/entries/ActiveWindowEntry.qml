@@ -35,7 +35,7 @@ Item {
     readonly property real maxLen: (bar.vertical ? parent.height - winIcon.height : parent.width - winIcon.width)
       - 3 * Tk.spacing.medium
 
-    anchors.horizontalCenter: parent.horizontalCenter
+    x: Tk.duo ? 0 : (parent.width - width) / 2
     anchors.verticalCenter: parent.verticalCenter
     // A column turns the title a quarter and stacks it under the icon; a
     // row leaves it upright beside the icon.

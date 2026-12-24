@@ -849,13 +849,13 @@
    "file": "qmldir",
    "why": "вариант Notch (остров и док): новый тип",
    "find": "^ControlDrawer 1\\.0 ",
-   "with": "Island 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
+   "with": "Slab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
   },
   {
    "file": "core/Tk.qml",
    "why": "вариант Notch (остров и док): признак варианта",
    "find": "^  // Frame / bar \\(user-configurable\\)\\n",
-   "with": "  // caelestia: варианты, у которых свои части (остальные — только настройки)\n  readonly property bool notch: Config.o.look.variant === \"notch\"\n  readonly property bool zen: Config.o.look.variant === \"zen\"\n  // Frame / bar (user-configurable)\n"
+   "with": "  // caelestia: варианты, у которых свои части (остальные — только настройки)\n  readonly property bool notch: Config.o.look.variant === \"notch\"\n  readonly property bool matrix: Config.o.look.variant === \"matrix\"\n  readonly property bool dots: matrix && Config.o.look.matrix.dots   // крупный текст точками\n  readonly property bool zen: Config.o.look.variant === \"zen\"\n  // Frame / bar (user-configurable)\n"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -1655,13 +1655,13 @@
    "file": "core/Defaults.js",
    "why": "страница «Вариант»: свои настройки вариантов",
    "find": "accents: \"theme\" \\},",
-   "with": "accents: \"theme\",\n    island: { media: true, timer: true, notes: true },\n    zen: { clock: true, depth: true, scale: 1.0, lyrics: true } },"
+   "with": "accents: \"theme\",\n    island: { media: true, timer: true, notes: true },\n    zen: { clock: true, depth: true, scale: 1.0, lyrics: true },\n    floating: { gap: 10 },\n    solo: { reserve: true },\n    duo: { persistent: true, reserve: true, magnify: 1.4 },\n    matrix: { palette: \"theme\", line: 1.5, dots: true } },"
   },
   {
    "file": "core/Config.qml",
    "why": "страница «Вариант»: свои настройки вариантов",
    "find": "        property string accents: \"theme\"\\n",
-   "with": "        property string accents: \"theme\"\n        property JsonObject island: JsonObject {\n          property bool media: true\n          property bool timer: true\n          property bool notes: true\n        }\n        property JsonObject zen: JsonObject {\n          property bool clock: true\n          property bool depth: true\n          property real scale: 1.0\n          property bool lyrics: true\n        }\n"
+   "with": "        property string accents: \"theme\"\n        property JsonObject island: JsonObject {\n          property bool media: true\n          property bool timer: true\n          property bool notes: true\n        }\n        property JsonObject floating: JsonObject { property int gap: 10 }\n        property JsonObject solo: JsonObject { property bool reserve: true }\n        property JsonObject duo: JsonObject {\n          property bool persistent: true\n          property bool reserve: true\n          property real magnify: 1.4\n        }\n        property JsonObject matrix: JsonObject {\n          property string palette: \"theme\"   // theme | mono\n          property real line: 1.5\n          property bool dots: true\n        }\n        property JsonObject zen: JsonObject {\n          property bool clock: true\n          property bool depth: true\n          property real scale: 1.0\n          property bool lyrics: true\n        }\n"
   },
   {
    "file": "modules/drawers/ScreenScope.qml",
@@ -1686,6 +1686,770 @@
    "why": "страница «Вариант»: свои настройки вариантов",
    "find": "sheetReset: \"cards/SheetReset\\.qml\",",
    "with": "sheetReset: \"cards/SheetReset.qml\", variantPicker: \"cards/VariantPicker.qml\", variantReset: \"cards/VariantReset.qml\","
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "вариант Matrix (точки и контур): шрифты",
+   "find": "  readonly property string sans: \"Google Sans Flex\"\\n  readonly property string clock: \"Rubik\"\\n",
+   "with": "  // caelestia: у Matrix текст пиксельный, крупный — точками (MText); шрифты свои, см. assets/fonts\n  readonly property string dot: \"DotMatrix Dot\"\n  readonly property string sans: matrix ? \"Caelestia Pixel\" : \"Google Sans Flex\"\n  readonly property string clock: dots ? dot : matrix ? sans : \"Rubik\"\n"
+  },
+  {
+   "file": "components/MText.qml",
+   "why": "вариант Matrix (точки и контур): крупный текст точками",
+   "find": "  font\\.family: Tk\\.sans\\n",
+   "with": "  // caelestia: Matrix — крупный текст точками; тонкие точки бледные, поэтому он жирный\n  readonly property bool dotted: Tk.dots && opsz >= Tk.title.small\n  font.family: dotted ? Tk.dot : Tk.sans\n"
+  },
+  {
+   "file": "components/MText.qml",
+   "why": "вариант Matrix (точки и контур): крупный текст точками",
+   "find": "  font\\.weight: weight\\n",
+   "with": "  font.weight: Tk.dots && font.family === Tk.dot ? Font.Black : weight\n"
+  },
+  {
+   "file": "components/MText.qml",
+   "why": "вариант Matrix (точки и контур): крупный текст точками",
+   "find": "Object\\.assign\\(\\{ \"wght\": weight, \"opsz\": opsz \\}, axes\\)",
+   "with": "Tk.matrix && font.family !== Tk.icon ? ({ \"wght\": Tk.dots && font.family === Tk.dot ? 900 : weight }) : Object.assign({ \"wght\": weight, \"opsz\": opsz }, axes)"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "вариант Matrix (точки и контур): контур",
+   "find": "^    vec4 m2;([^\\n]*)\\n",
+   "with": "    vec4 m2;          // r8 .. r11\n    vec4 line;        // caelestia: контур по краю формы — цвет и толщина, px (0 — нет)\n"
+  },
+  {
+   "file": "shaders/blob.frag",
+   "why": "вариант Matrix (точки и контур): контур",
+   "find": "^        fragColor = vec4\\(color\\.rgb \\* color\\.a \\* alpha, color\\.a \\* alpha\\) \\* qt_Opacity;\\n",
+   "with": "        vec3 body = color.rgb;\n        if (line.w > 0.0) {\n            // Поле не везде единичного наклона (вытекающая панель его ужимает) — делим на градиент.\n            float slope = length(vec2(dFdx(merged), dFdy(merged))) / max(fwidth(pixel.x), 0.0001);\n            float depth = -merged / max(slope, 0.0001), px = fwidth(pixel.x);\n            body = mix(body, line.rgb, 1.0 - smoothstep(line.w - px * 0.5, line.w + px * 0.5, depth));\n        }\n        fragColor = vec4(body * color.a * alpha, color.a * alpha) * qt_Opacity;\n"
+  },
+  {
+   "file": "components/shapes/BlobSurface.qml",
+   "why": "вариант Matrix (точки и контур): контур",
+   "find": "^  property color color: Colours\\.m3surface\\n",
+   "with": "  property color color: Colours.m3surface\n  // caelestia: контур по краю формы (Matrix)\n  property color lineColour: Colours.contour\n  property real lineWidth: 0\n  property vector4d line: Qt.vector4d(lineColour.r, lineColour.g, lineColour.b, lineWidth)\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "вариант Matrix (точки и контур): контур",
+   "find": "(        color: Qt\\.alpha\\(Colours\\.m3surface, 1\\)\\n)(        Behavior on color)",
+   "with": "@1        lineWidth: Tk.matrix ? Config.o.look.matrix.line * (1 - win.fs) : 0\n@2"
+  },
+  {
+   "file": "core/Colours.qml",
+   "why": "вариант Matrix (точки и контур): цвета: темнее, или чёрно-белый с красным сигналом",
+   "find": "^  function role\\(name, pal, darkTone, lightTone\\) \\{\\n",
+   "with": "  // caelestia: Matrix. «По теме» — те же цвета на почти чёрном; mono — оттенки серого, цветом только сигнал.\n  readonly property bool mono: Tk.matrix && Config.o.look.matrix.palette === \"mono\"\n  readonly property var monoTones: ({\n    surface: 0, surfaceDim: 0, surfaceContainerLowest: 0, surfaceContainerLow: 0.05, surfaceContainer: 0.075,\n    surfaceContainerHigh: 0.12, surfaceContainerHighest: 0.17, surfaceBright: 0.2, surfaceVariant: 0.2,\n    primary: 0.95, onPrimary: 0, primaryContainer: 0.22, onPrimaryContainer: 0.97, inversePrimary: 0.3,\n    secondary: 0.85, onSecondary: 0, secondaryContainer: 0.17, onSecondaryContainer: 0.95,\n    tertiary: 0.95, onTertiary: 0, tertiaryContainer: 0.2, onTertiaryContainer: 0.95,\n    success: 0.85, onSuccess: 0, successContainer: 0.2, onSuccessContainer: 0.95,\n    onSurface: 0.95, onSurfaceVariant: 0.66, outline: 0.5, outlineVariant: 0.24, inverseSurface: 0.92, inverseOnSurface: 0.06\n  })\n  readonly property color signal: mono ? \"#d71921\" : m3primary\n  readonly property color contour: mono ? grey(light ? 0.1 : 0.85) : cOn\n  // Пилюли бара: у Matrix их нет — только значки\n  readonly property color m3pill: Tk.matrix || Tk.floaty ? \"transparent\" : m3surfaceContainer\n  function deepen(name, c) {\n    if (light || blackSurfaces[name] === undefined) return c\n    return mix(c, Qt.rgba(0, 0, 0, 1), name === \"surface\" || name === \"surfaceDim\" ? 0.55 : 0.4)\n  }\n  function role(name, pal, darkTone, lightTone) {\n    if (mono && monoTones[name] !== undefined) return grey(light ? 1 - monoTones[name] : monoTones[name])\n    if (mono && name === \"error\") return signal\n    return Tk.matrix ? deepen(name, plainRole(name, pal, darkTone, lightTone)) : plainRole(name, pal, darkTone, lightTone)\n  }\n  function plainRole(name, pal, darkTone, lightTone) {\n"
+  },
+  {
+   "file": "components/GlassCard.qml",
+   "why": "вариант Matrix (точки и контур): карточки — обводка вместо заливки",
+   "find": "  color: glassy \\? \"transparent\" : fill\\n",
+   "with": "  color: glassy ? \"transparent\" : Tk.matrix && fill === Colours.m3surfaceContainer ? Colours.m3surface : fill\n  border.width: Tk.matrix ? 1 : 0\n  border.color: Colours.m3outlineVariant\n"
+  },
+  {
+   "file": "modules/notifications/NotifToast.qml",
+   "why": "вариант Matrix (точки и контур): карточки — обводка вместо заливки",
+   "find": "(  color: isCritical \\? Colours\\.m3secondaryContainer : )Colours\\.m3surfaceContainer\\n",
+   "with": "@1Tk.matrix ? Colours.m3surface : Colours.m3surfaceContainer\n  border.width: Tk.matrix ? 1 : 0\n  border.color: isCritical ? Colours.signal : Colours.contour\n"
+  },
+  {
+   "file": "components/MProgress.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "  implicitHeight: Tk\\.px\\(4\\)\\n\\n",
+   "with": "  implicitHeight: Tk.px(4)\n  Dots { visible: Tk.matrix; anchors.centerIn: parent; width: parent.width; height: Math.max(parent.height, Tk.px(6)); pitch: Tk.px(6); value: root.shown; fg: root.fgColour; bg: root.bgColour }\n\n"
+  },
+  {
+   "file": "components/MProgress.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "^    id: fill\\n",
+   "with": "    id: fill\n    visible: !Tk.matrix\n"
+  },
+  {
+   "file": "components/MProgress.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "    visible: width > height\\n",
+   "with": "    visible: width > height && !Tk.matrix\n"
+  },
+  {
+   "file": "components/MProgress.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "    visible: root\\.shown < 0\\.97\\n",
+   "with": "    visible: root.shown < 0.97 && !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "^  WavyLine \\{\\n    visible: root\\.wavy\\n",
+   "with": "  // caelestia: Matrix — сетка точек вместо дорожки с ручкой\n  Dots {\n    visible: Tk.matrix\n    anchors.verticalCenter: parent.verticalCenter\n    width: parent.width\n    height: Math.max(parent.height, Tk.px(7))\n    value: root.filledWidth / Math.max(1, root.width - handle.width - Tk.spacing.extraSmall)\n    fg: root.fgColour\n    bg: root.bgColour\n  }\n  WavyLine {\n    visible: root.wavy && !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "^    id: filled\\n    visible: !root\\.wavy\\n",
+   "with": "    id: filled\n    visible: !root.wavy && !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "^    id: handle\\n",
+   "with": "    id: handle\n    visible: !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "^    id: remaining\\n",
+   "with": "    id: remaining\n    visible: !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "    opacity: remaining\\.opacity\\n",
+   "with": "    opacity: remaining.opacity\n    visible: !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/CircularProgress.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "^  Shape \\{\\n    anchors\\.fill: parent\\n",
+   "with": "  Dots {\n    visible: Tk.matrix\n    kind: \"ring\"\n    anchors.centerIn: parent\n    width: root.size - root.padding; height: width\n    pitch: Math.max(Tk.px(4.5), root.strokeWidth * 1.15)\n    value: root.clampedVal\n    startAngle: root.startAngle\n    sweepAngle: root.sweepAngle\n    fg: root.fgColour\n    bg: root.bgColour\n  }\n  Shape {\n    visible: !Tk.matrix\n    anchors.fill: parent\n"
+  },
+  {
+   "file": "components/controls/CircularProgress.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "    visible: root\\.hasEndIndicator\\n",
+   "with": "    visible: root.hasEndIndicator && !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/FilledSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "  background: Rectangle \\{\\n    color: Colours\\.layer\\(Colours\\.palette\\.m3surfaceContainer, 2\\)\\n    radius: Tk\\.rounding\\.full\\n\\n    Rectangle \\{\\n",
+   "with": "  background: Rectangle {\n    color: Tk.matrix ? \"transparent\" : Colours.layer(Colours.palette.m3surfaceContainer, 2)\n    radius: Tk.rounding.full\n\n    // caelestia: Matrix — столбик точек, значок с числом под ним\n    Dots {\n      visible: Tk.matrix\n      kind: \"column\"\n      anchors.horizontalCenter: parent.horizontalCenter\n      width: Tk.px(21)\n      height: parent.height - root.width - Tk.spacing.small\n      value: root.visualPosition >= 0 ? 1 - root.visualPosition : 0\n      fg: Colours.contour\n    }\n\n    Rectangle {\n      visible: !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/FilledSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "    y: root\\.visualPosition \\* \\(root\\.availableHeight - height\\)\\n",
+   "with": "    y: Tk.matrix ? root.availableHeight - height : root.visualPosition * (root.availableHeight - height)\n"
+  },
+  {
+   "file": "components/controls/FilledSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "^    Elevation \\{\\n",
+   "with": "    Elevation {\n      visible: !Tk.matrix\n"
+  },
+  {
+   "file": "components/controls/FilledSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "      color: Colours\\.m3inverseSurface\\n",
+   "with": "      color: Tk.matrix ? \"transparent\" : Colours.m3inverseSurface\n"
+  },
+  {
+   "file": "components/controls/FilledSlider.qml",
+   "why": "вариант Matrix (точки и контур): шкалы из точек",
+   "find": "        color: Colours\\.m3inverseOnSurface\\n",
+   "with": "        color: Tk.matrix ? Colours.m3onSurface : Colours.m3inverseOnSurface\n"
+  },
+  {
+   "file": "modules/bar/workspaces/Workspaces.qml",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
+   "find": "  readonly property bool windowsOn: cfg\\.showWindows",
+   "with": "  // caelestia: светодиоды — точка на стол, у текущего три; окон не показывают\n  readonly property bool leds: cfg.display === \"leds\"\n  readonly property real led: Tk.px(8)\n  readonly property real ledGap: Tk.px(4)\n  readonly property bool windowsOn: !leds && cfg.showWindows"
+  },
+  {
+   "file": "modules/bar/workspaces/Workspaces.qml",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
+   "find": "  readonly property real cellLen: Tk\\.barInner",
+   "with": "  readonly property real cellLen: leds ? led + Tk.spacing.extraSmall : Tk.barInner"
+  },
+  {
+   "file": "modules/bar/workspaces/Workspaces.qml",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
+   "find": "(  function lenFor\\(id\\) \\{\\n)",
+   "with": "@1    if (leds) return cellLen + (id === activeId ? 2 * (led + ledGap) : 0)\n"
+  },
+  {
+   "file": "modules/bar/workspaces/Workspaces.qml",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
+   "find": "(  readonly property real bareSize: shown \\* cellLen)",
+   "with": "@1 + (leds ? 2 * (led + ledGap) : 0)"
+  },
+  {
+   "file": "modules/bar/workspaces/Workspaces.qml",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
+   "find": "      visible: root\\.cfg\\.activeIndicator\\n",
+   "with": "      visible: root.cfg.activeIndicator && !root.leds\n"
+  },
+  {
+   "file": "modules/bar/workspaces/Workspaces.qml",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
+   "find": "              visible: root\\.cfg\\.display !== \"numbers\"\\n",
+   "with": "              visible: root.cfg.display !== \"numbers\" && !root.leds\n"
+  },
+  {
+   "file": "modules/bar/workspaces/Workspaces.qml",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды (bar.workspaces.display: \"leds\")",
+   "find": "(          // The shape cell, full size and anchored at the start \\(AlignTop\\)\\.\\n)",
+   "with": "          Repeater {\n            model: root.leds ? 3 : 0\n            Rectangle {\n              required property int index\n              readonly property real off: (index - 1) * (root.led + root.ledGap)\n              width: root.led; height: root.led; radius: root.led / 2\n              x: Math.round((ws.width - width) / 2) + (root.vertical ? 0 : off)\n              y: Math.round((ws.height - height) / 2) + (root.vertical ? off : 0)\n              color: ws.focused ? Colours.signal : ws.occupied ? Colours.m3onSurface : Colours.m3surfaceContainerHighest\n              scale: index === 1 || ws.focused ? 1 : 0\n              Behavior on scale { Anim { type: \"fastSpatial\" } }\n              Behavior on color { CAnim {} }\n            }\n          }\n@1"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "вариант Matrix (точки и контур): столы — светодиоды",
+   "find": "(        \\{ value: \"numbers\", label: \"Numbers\", icon: \"pin\" \\})\\n",
+   "with": "@1,\n        { value: \"leds\", label: \"LEDs\", icon: \"more_vert\" }\n"
+  },
+  {
+   "file": "Bar.qml",
+   "why": "вариант Matrix (точки и контур): шрифты",
+   "find": "(  FontLoader \\{ source: Qt\\.resolvedUrl\\(\"assets/fonts/Rubik\\.ttf\"\\) \\}\\n)",
+   "with": "@1  FontLoader { source: Qt.resolvedUrl(\"assets/fonts/DotMatrixDot.ttf\") }\n  FontLoader { source: Qt.resolvedUrl(\"assets/fonts/CaelestiaPixel-Regular.ttf\") }\n  FontLoader { source: Qt.resolvedUrl(\"assets/fonts/CaelestiaPixel-Bold.ttf\") }\n"
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: признаки",
+   "find": "  readonly property bool zen: Config",
+   "with": "  readonly property bool islands: Config.o.look.variant === \"islands\"\n  readonly property bool solo: Config.o.look.variant === \"solo\"\n  readonly property bool skew: Config.o.look.variant === \"skew\"\n  readonly property bool duo: Config.o.look.variant === \"duo\"\n  readonly property bool isle: notch || solo || islands || skew   // вверху есть остров, дашборд растёт из него\n  readonly property bool segs: islands || skew                    // бар — отдельные куски по краям, остров между ними\n  readonly property bool floaty: islands || solo || skew          // рамки нет, панели висят в отступе от края\n  readonly property int inset: floaty ? px(clamp(Config.o.look.floating.gap, 0, 40)) : 0\n  readonly property int barGap: floaty ? px(6) : 0\n  readonly property int dockSize: px(62)\n  readonly property bool zen: Config"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: отступ вместо рамки",
+   "find": "readonly property real bw: \\(Tk\\.border \\+ \\(Tk\\.barWidth \\- Tk\\.border\\) \\* barProg\\) \\* \\(1 \\- fs\\)\\n    readonly property real bt: Tk\\.border \\* \\(1 \\- fs\\)",
+   "with": "readonly property real bw: (Tk.border + Tk.inset + (Tk.solo ? 0 : Tk.barWidth + Tk.barGap - Tk.border) * barProg) * (1 - fs)\n    readonly property real bt: (Tk.border + Tk.inset) * (1 - fs)\n    // caelestia: докуда от края бар ловит мышь; у Solo бар — раскрытый остров, места он не отнимает\n    readonly property real barReach: Tk.solo ? (Tk.inset + Tk.barWidth) * barProg * (1 - fs) : bw\n    // насколько дальше своей длины уходит закрытая панель\n    readonly property real away: 5 + Tk.inset"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: закрытая панель уходит за край целиком",
+   "find": "(?<=[a-zA-Z]) ([+-]) 5\\b(?=[),]| \\+ \\()",
+   "with": " @1 win.away",
+   "count": 24
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: место под бар",
+   "find": "return edge === barPos \\&\\& cfg\\.bar\\.persistent \\&\\& !barOff \\? Tk\\.barWidth : edge === \"top\" \\&\\& Tk\\.notch \\? island\\.restHeight : Tk\\.border",
+   "with": "const bar = edge === barPos && cfg.bar.persistent && !barOff && !Tk.solo ? Tk.barWidth + Tk.inset : 0\n    const isle = edge === \"top\" && Tk.isle && (!Tk.solo || cfg.look.solo.reserve) ? island.restHeight + Tk.inset : 0\n    const dock = edge === \"bottom\" && Tk.duo && cfg.look.duo.reserve ? Tk.dockSize : 0\n    return Math.max(bar, isle, dock, Tk.border + (Tk.solo && !cfg.look.solo.reserve ? 0 : Tk.inset))"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: у Solo бар всегда сверху",
+   "find": "readonly property string barPos: Screens",
+   "with": "readonly property string barPos: Tk.solo || Tk.duo ? \"top\" : Screens"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: тосты и подсказки от бара",
+   "find": "\\(barPos === \"top\" \\? Math\\.max\\(0, win\\.bw \\- Tk\\.border\\) : 0\\)",
+   "with": "(barPos === \"top\" ? Math.max(0, win.bw - Tk.border - Tk.inset) : 0)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: тосты и подсказки от бара",
+   "find": "readonly property real toastInset: Tk\\.border \\+ ",
+   "with": "readonly property real toastInset: Tk.border + Tk.inset + "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь на баре",
+   "find": "barDepth\\(e\\.x, e\\.y\\) >= win\\.bw",
+   "with": "barDepth(e.x, e.y) >= win.barReach"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь на баре",
+   "find": "barDepth\\(e\\.x, e\\.y\\) < win\\.bw",
+   "with": "barDepth(e.x, e.y) < win.barReach",
+   "count": 2
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь на баре",
+   "find": "const onBar = barDepth\\(x, y\\) < win\\.bw \\&\\& win\\.barProg > 0\\.5",
+   "with": "const onBar = barDepth(x, y) < win.barReach && win.barProg > 0.5 && (!Tk.solo || x >= bar.dockLeft && x <= bar.dockLeft + bar.dockLen)\n        if (Tk.solo && !onBar && !scope.barFocus && scope.popout === \"\" && !island.hovered) scope.barHover = false"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: у Solo бар раскрывает остров",
+   "find": "readonly property bool barShown: !scope\\.barOff \\&\\& \\(scope\\.cfg\\.bar\\.persistent \\|\\| scope\\.barHover\\)",
+   "with": "readonly property bool barShown: !scope.barOff && (Tk.solo ? (scope.barHover || scope.barFocus) && !scope.dashboard && !scope.launcher : scope.cfg.bar.persistent || scope.barHover)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: у Solo бар раскрывает остров",
+   "find": "if \\(!scope\\.cfg\\.bar\\.persistent \\&\\& !scope\\.barOff\\) \\{",
+   "with": "if (!scope.cfg.bar.persistent && !scope.barOff && !Tk.solo) {"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: у Solo бар раскрывает остров",
+   "find": "interval: bar\\.groupsExpanded \\? 350 : 1000",
+   "with": "interval: bar.groupsExpanded || Tk.solo ? 350 : 1000"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: у Solo бар раскрывает остров",
+   "find": "running: bar\\.groupsExpanded \\|\\| bar\\.dockHeld",
+   "with": "running: bar.groupsExpanded || bar.dockHeld || Tk.solo && win.barShown"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: место бара",
+   "find": "x: scope\\.barPos === \"left\" \\? win\\.bw \\- Tk\\.barWidth : scope\\.barPos === \"right\" \\? win\\.width \\- win\\.bw : 0\\n        y: scope\\.barPos === \"top\" \\? win\\.bw \\- Tk\\.barWidth : scope\\.barPos === \"bottom\" \\? win\\.height \\- win\\.bw : 0",
+   "with": "x: scope.barPos === \"left\" ? win.bw - Tk.barGap - Tk.barWidth : scope.barPos === \"right\" ? win.width - win.bw + Tk.barGap : 0\n        y: Tk.solo ? Tk.inset : scope.barPos === \"top\" ? win.bw - Tk.barGap - Tk.barWidth : scope.barPos === \"bottom\" ? win.height - win.bw + Tk.barGap : 0"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: место бара",
+   "find": "        opacity: 1 \\- win\\.fs\\n        visible: opacity > 0 \\&\\& win\\.barShown \\&\\& win\\.bw > Tk\\.border",
+   "with": "        opacity: (1 - win.fs) * (Tk.solo ? Math.max(0, win.barProg * 2 - 1) * Math.max(0, 1 - win.isleSum * 3) : 1)\n        visible: opacity > 0 && (win.barShown || Tk.solo) && win.barProg > 0.01"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров растёт в любую из своих панелей",
+   "find": "const p = dVis \\&\\& dh > 0 \\? isleOpen : 0, w = isleW \\+ \\(dw \\- isleW\\) \\* p, h = isleH \\+ \\(dh \\- isleH\\) \\* p\\n      return \\[ax \\+ \\(aw \\- w\\) / 2, ay \\- \\(h \\+ win\\.away\\) \\* fs, w, h\\]",
+   "with": "return isleMix(isleBase, islePanels)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров растёт в любую из своих панелей",
+   "find": "if \\(!Tk\\.notch \\|\\| fs >= 1\\) return null",
+   "with": "if (!Tk.isle || fs >= 1) return null"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров растёт в любую из своих панелей",
+   "find": "    readonly property var isleRect: \\{",
+   "with": "    // Остров — одна капля на все свои панели: форма — смесь его покоя и открытых панелей по их ходу, поэтому из одной\n    // в другую он перетекает, а не закрывается и открывается. Notch: дашборд; Islands и Skew: ещё лаунчер; Solo: всё.\n    readonly property real isleTop: Tk.notch ? ay : Tk.inset * (1 - fs)\n    // Solo под курсором раскрывается в бар; играет музыка — под баром строка плеера\n    readonly property real isleBar: Tk.solo ? barProg : 0\n    readonly property real isleBarH: Tk.barWidth + (island.under ? isleH : 0)\n    readonly property real isleBarW: Math.max(bar.dockLen, island.under ? isleW : 0)\n    readonly property var isleBase: {\n      const w = isleW + (isleBarW - isleW) * isleBar, h = isleH + (isleBarH - isleH) * isleBar\n      return [(Tk.notch ? ax + aw / 2 : width / 2) - w / 2, isleTop - (h + away) * fs, w, h]\n    }\n    // Панель Super+M растёт из острова, если бар сверху; сбоку и снизу — из своего края\n    readonly property bool isleControl: Tk.floaty && scope.barPos === \"top\"\n    readonly property var islePanels: {\n      const out = []\n      const add = (p, r) => { if (p > 0 && r[2] > 1 && r[3] > 1) out.push([p, r]) }\n      if (dVis) add(isleOpen, [dx, dy, dw, dh])\n      if (Tk.notch) return out\n      if (lVis && !Tk.skew) add(1 - lOff, [lx, ly, lw, lh])\n      if (isleControl && controlDrawer.colVis) add(1 - controlDrawer.colOff, controlDrawer.colBody)\n      if (!Tk.solo) return out\n      if (sVis) add(1 - sOff, [sx, sy, sw, sh])\n      if (pVis) add(1 - pOff, [px, py, pw, ph])\n      if (uVis) add(1 - uOff, [ux, isleTop, uw, uy + uh - isleTop])\n      return out\n    }\n    readonly property real isleSum: islePanels.reduce((s, q) => s + q[0], 0)\n    function isleMix(base, list) {\n      let s = 0\n      for (const q of list) s += q[0]\n      const k = s > 1 && list.length > 1 ? 1 / s : 1, rest = Math.max(1 - s, list.length > 1 ? 0 : -1)\n      return [0, 1, 2, 3].map(i => list.reduce((v, q) => v + q[1][i] * q[0] * k, base[i] * rest))\n    }\n    // Содержимое панели проступает, когда остров почти вырос\n    function bloom(off) { return Math.max(0, Math.min(1, (0.55 - off) / 0.5)) }\n    // Duo: лаунчер вырастает из дока, док остаётся внизу него\n    readonly property var dockBody: Tk.duo && fs < 1 ? [(width - dockItem.width) / 2, height - Tk.dockSize * dockProg * (1 - fs), dockItem.width, Tk.dockSize] : null\n    property real dockProg: Tk.duo && (cfgDock || scope.dockHover || lOpen) ? 1 : 0\n    readonly property bool cfgDock: scope.cfg.look.duo.persistent\n    Behavior on dockProg { Anim { type: \"spatial\" } }\n    readonly property var isleRect: {"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд — на месте острова",
+   "find": "readonly property real dy: ay \\+ \\(Tk\\.notch \\? 0 : ",
+   "with": "readonly property real dy: (Tk.isle ? isleTop : ay) + (Tk.isle ? 0 : "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: дашборд — на месте острова",
+   "find": "readonly property real dx: ax \\+ Math\\.round\\(\\(aw \\- dw\\) / 2\\)",
+   "with": "readonly property real dx: Tk.isle && !Tk.notch ? Math.round((width - dw) / 2) : ax + Math.round((aw - dw) / 2)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: лаунчер — из острова или дока",
+   "find": "    readonly property real lx: ax \\+ Math\\.round\\(\\(aw \\- lw\\) / 2\\)\\n    readonly property real ly: ay \\+ ah \\- lh \\+ \\(lh \\+ win\\.away\\) \\* lS",
+   "with": "    readonly property bool lTop: Tk.islands || Tk.solo\n    readonly property real lx: lTop || Tk.skew || Tk.duo ? Math.round((width - lw) / 2) : ax + Math.round((aw - lw) / 2)\n    readonly property real ly: lTop ? isleTop : Tk.skew ? Math.round((height - lh) / 2) + Tk.px(40) * lOff\n      : Tk.duo ? height - Tk.dockSize - lh : ay + ah - lh + (lh + win.away) * lS"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: лаунчер — из острова или дока",
+   "find": "readonly property real cpy: ay \\+ ah \\- cph \\+ ",
+   "with": "readonly property real cpy: lTop ? isleTop - (cph + win.away) * cpS : ay + ah - cph + "
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real sx: scope\\.mirror",
+   "with": "readonly property real sx: Tk.solo ? Math.round((width - sw) / 2) : scope.mirror"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real sy: ay \\+ Math\\.round\\(\\(ah \\- sh\\) / 2\\)",
+   "with": "readonly property real sy: Tk.solo ? isleTop : ay + Math.round((ah - sh) / 2)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real pax: scope\\.barVert",
+   "with": "readonly property real pax: Tk.solo ? Math.round((width - pw) / 2) : scope.barVert"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real pay: scope\\.barVert",
+   "with": "readonly property real pay: Tk.solo ? isleTop : scope.barVert"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: всплывающее окно не заходит за бар",
+   "find": "readonly property real pExtra: 0\\.2 \\* \\(1 \\- pDet\\)",
+   "with": "readonly property real pExtra: Tk.floaty ? 0 : 0.2 * (1 - pDet)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: настройки вылетают из острова",
+   "find": "readonly property var nBarOrigin: scope",
+   "with": "readonly property var nBarOrigin: Tk.floaty && isleBase ? isleBase : scope"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real sbx: sideX\\(sbw, sbS\\)",
+   "with": "readonly property real sbx: Tk.solo ? Math.round((width - sbw) / 2) : sideX(sbw, sbS)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real uw: sbw",
+   "with": "readonly property real uw: Tk.solo ? Tk.sizes.utilitiesWidth : sbw"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real ux: scope\\.mirror",
+   "with": "readonly property real ux: Tk.solo ? Math.round((width - uw) / 2) : scope.mirror"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: Solo: панели из острова",
+   "find": "readonly property real uy: scope\\.flipV",
+   "with": "readonly property real soloTall: Math.min(ah, Math.max(uh + Tk.px(300), Tk.px(860)))\n    readonly property real uy: Tk.solo ? isleTop + (soloTall - uh) * Math.max(0, 1 - sbOff) : scope.flipV"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "readonly property var dRect: Tk\\.notch \\?",
+   "with": "readonly property var dRect: Tk.isle ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "readonly property var lRect: lVis \\?",
+   "with": "readonly property var lRect: Tk.duo ? isleMix(dockBody || [0, 0, 0, 0], lVis && lh > 1 ? [[1 - lOff, [lx, ly, lw, lh + Tk.dockSize]]] : []) : lTop || Tk.skew ? null : lVis ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "readonly property var sRect: sVis \\?",
+   "with": "readonly property var sRect: sVis && !Tk.solo ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "readonly property var pRect: pVis \\&\\& !pHandoff \\?",
+   "with": "readonly property var pRect: pVis && !pHandoff && !Tk.solo ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "readonly property var uRect: !uVis \\? null",
+   "with": "readonly property var uRect: !uVis || Tk.solo ? null"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "readonly property var sbRect: sbVis \\?",
+   "with": "readonly property var sbRect: sbVis && !Tk.solo ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: OSD показывает сам остров — только Notch и Solo",
+   "find": "readonly property bool osdOpen: !Tk\\.notch",
+   "with": "readonly property bool osdOpen: !(Tk.notch || Tk.solo)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: OSD показывает сам остров — только Notch и Solo",
+   "find": "if \\(!Tk\\.notch \\&\\& scope\\.cfg\\.osd\\.enabled",
+   "with": "if (!(Tk.notch || Tk.solo) && scope.cfg.osd.enabled"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "corners: \\[Tk\\.notch \\? \\-1 :",
+   "with": "corners: [Tk.isle ? -1 :"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "lLiq\\.corner\\(win\\.lRect, radius\\), sLiq",
+   "with": "Tk.duo ? -1 : lLiq.corner(win.lRect, radius), sLiq"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: формы",
+   "find": "win\\.osdRect, controlDrawer\\.colRect, controlDrawer\\.secRect\\]\\n        deforms",
+   "with": "win.osdRect, win.isleControl ? null : controlDrawer.colRect, controlDrawer.secRect]\n        framed: !Tk.floaty\n        deforms"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: стекло и открытые панели",
+   "find": "readonly property bool anyDrawer: Tk\\.notch \\?",
+   "with": "readonly property bool anyDrawer: Tk.isle || Tk.duo ? !!(dVis || lVis || sVis || pVis || nRect || uVis || oRect || cpRect || controlDrawer.colVis) : Tk.notch ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "width: win\\.dVis \\&\\& !Tk\\.notch \\&\\& !win\\.modal \\? win\\.dw : 0",
+   "with": "width: win.dVis && !Tk.isle && !win.modal ? win.dw : 0"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "readonly property int t: Tk\\.notch \\? win\\.ay",
+   "with": "readonly property int t: Tk.notch || Tk.solo ? win.ay"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "      Region \\{ intersection: Intersection\\.Subtract; x: win\\.lx; y: win\\.ly; width: win\\.lVis \\&\\& !win\\.modal \\? win\\.lw : 0; height: win\\.lVis \\? Math\\.max\\(0, win\\.ay \\+ win\\.ah \\- win\\.ly\\) : 0 \\}",
+   "with": "      Region { intersection: Intersection.Subtract; x: win.lx; y: win.ly; width: win.lVis && !win.modal ? win.lw : 0; height: win.lVis ? (win.lTop || Tk.skew ? win.lh : Math.max(0, win.ay + win.ah - win.ly)) : 0 }\n      Region { intersection: Intersection.Subtract; x: win.dockBody ? win.dockBody[0] : 0; y: win.dockBody ? win.dockBody[1] : 0; width: win.dockBody && !win.modal ? win.dockBody[2] : 0; height: win.dockBody ? win.dockBody[3] : 0 }"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "const showDash = \\(Tk\\.notch \\?",
+   "with": "const showDash = (Tk.isle ?"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "const top = scope\\.barPos === \"top\" \\? win\\.ay : 0",
+   "with": "const top = scope.barPos === \"top\" && !Tk.isle ? win.ay : 0"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "y < Math\\.max\\(win\\.ay \\+ visibleH, top \\+ 2\\)",
+   "with": "y < Math.max((Tk.isle ? win.isleTop : win.ay) + visibleH, top + 2)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "      function inBottomUtil\\(x, y\\) \\{\\n",
+   "with": "      function inBottomUtil(x, y) {\n        if (Tk.solo) return scope.utilities && x >= win.ux && x <= win.ux + win.uw && y <= win.uy + win.uh\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "        if \\(scope\\.cfg\\.launcher\\.enabled \\&\\& pressed \\&\\& dragStart\\.y >",
+   "with": "        if (Tk.duo) scope.dockHover = y > win.height - Math.max(3, win.dockProg * Tk.dockSize) && x >= win.dockBody[0] - 40 && x <= win.dockBody[0] + win.dockBody[2] + 40\n        if (scope.cfg.launcher.enabled && !win.lTop && !Tk.skew && pressed && dragStart.y >"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "        scope\\.barHover = false\\n      \\}\\n",
+   "with": "        scope.barHover = false\n        scope.dockHover = false\n      }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: мышь: остров и док",
+   "find": "  property bool barHover: false\\n",
+   "with": "  property bool barHover: false\n  property bool dockHover: false   // Duo: указатель у нижнего края, прятавшийся док выезжает\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: содержимое проступает в растущем острове",
+   "find": "\\(Tk\\.notch \\? Math\\.max\\(0, Math\\.min\\(1, \\(win\\.isleOpen \\- 0\\.45\\) / 0\\.5\\)\\) : 1 \\- win\\.dOff\\)",
+   "with": "(Tk.isle ? win.bloom(win.dOff) : 1 - win.dOff)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: содержимое проступает в растущем острове",
+   "find": "xScale: Tk\\.notch \\? 0\\.8 \\+ 0\\.2 \\* Math\\.min\\(1, win\\.isleOpen\\) : dLiq\\.contentScale\\[0\\]; yScale: Tk\\.notch \\? xScale",
+   "with": "xScale: Tk.isle ? 0.8 + 0.2 * Math.min(1, win.isleOpen) : dLiq.contentScale[0]; yScale: Tk.isle ? xScale"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: содержимое проступает в растущем острове",
+   "find": "\\(1 \\- win\\.lOff\\) \\* lMorph\\.fade",
+   "with": "(win.lTop || Tk.duo ? win.bloom(win.lOff) : 1 - win.lOff) * lMorph.fade"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: содержимое проступает в растущем острове",
+   "find": "\\(1 \\- win\\.sOff\\) \\* sMorph\\.fade",
+   "with": "(Tk.solo ? win.bloom(win.sOff) : 1 - win.sOff) * sMorph.fade"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: содержимое проступает в растущем острове",
+   "find": "\\(1 \\- win\\.pOff\\) \\* pMorph\\.fade",
+   "with": "(Tk.solo ? win.bloom(win.pOff) : 1 - win.pOff) * pMorph.fade"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: содержимое проступает в растущем острове",
+   "find": "\\(1 \\- win\\.uOff\\) \\* uMorph\\.fade",
+   "with": "(Tk.solo ? win.bloom(win.uOff) : 1 - win.uOff) * uMorph.fade"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: содержимое проступает в растущем острове",
+   "find": "\\(1 \\- win\\.sbOff\\) \\* sbMorph\\.fade",
+   "with": "(Tk.solo ? win.bloom(win.sbOff) : 1 - win.sbOff) * sbMorph.fade"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров",
+   "find": "visible: Tk\\.notch \\&\\& opacity > 0",
+   "with": "visible: Tk.isle && opacity > 0"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров",
+   "find": "opacity: Math\\.max\\(0, 1 \\- win\\.isleOpen \\* 3\\) \\* \\(1 \\- win\\.fs\\)",
+   "with": "opacity: Math.max(0, 1 - win.isleSum * 3) * (1 - win.fs) * (Tk.solo && !under ? Math.max(0, 1 - win.barProg * 2) : 1)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров",
+   "find": "y: win\\.isleRect \\? win\\.isleRect\\[1\\] : 0\\n",
+   "with": "y: win.isleRect ? win.isleRect[1] + (under ? Tk.barWidth * win.barProg : 0) : 0\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров",
+   "find": "height: win\\.isleRect \\? win\\.isleRect\\[3\\] : implicitHeight",
+   "with": "height: win.isleRect ? win.isleRect[3] - (under ? Tk.barWidth * win.barProg : 0) : implicitHeight"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров",
+   "find": "covered: scope\\.dashboard \\|\\| win\\.isleOpen > 0\\.3\\n        HoverHandler \\{ onHoveredChanged: island\\.hovered = hovered \\}",
+   "with": "covered: win.isleSum > 0.3\n        HoverHandler { onHoveredChanged: { island.hovered = hovered; if (Tk.solo && hovered && [\"note\", \"osd\"].indexOf(island.kind) < 0) scope.barHover = true } }"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: остров",
+   "find": "visible: NotifService\\.popupsEnabled \\&\\& scope\\.toastsHere \\&\\& \\(!Tk\\.notch \\|\\|",
+   "with": "visible: NotifService.popupsEnabled && scope.toastsHere && (!Tk.isle ||"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: док варианта Duo",
+   "find": "      // \\-\\-\\-\\- caelestia: остров варианта Notch\\n",
+   "with": "      // ---- caelestia: док варианта Duo\n      Dock {\n        id: dockItem\n        visible: Tk.duo && win.dockProg > 0.01\n        x: win.dockBody ? win.dockBody[0] : 0\n        y: win.dockBody ? win.dockBody[1] : 0\n        scope: screenScope\n        host: screenScope.host\n      }\n\n      // ---- caelestia: остров варианта Notch\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: подсказки от бара",
+   "find": "\\(scope\\.barPos === \"left\" \\? Tk\\.barWidth \\+ Tk\\.spacing\\.small : win\\.width \\- Tk\\.barWidth \\- Tk\\.spacing\\.small \\- width\\)",
+   "with": "(scope.barPos === \"left\" ? win.bw + Tk.spacing.small : win.width - win.bw - Tk.spacing.small - width)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: подсказки от бара",
+   "find": "\\(scope\\.barPos === \"top\" \\? Tk\\.barWidth \\+ Tk\\.spacing\\.small : win\\.height \\- Tk\\.barWidth \\- Tk\\.spacing\\.small \\- height\\)",
+   "with": "(scope.barPos === \"top\" ? Math.max(win.bw, win.barReach) + Tk.spacing.small : win.height - win.bw - Tk.spacing.small - height)"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: лаунчер — из острова или дока",
+   "find": "          maxHeight: win\\.ah \\- \\(scope\\.dashboard \\? win\\.dh : 0\\) \\+ Tk\\.padding\\.extraLarge\\n",
+   "with": "          maxHeight: win.ah - (scope.dashboard && !win.lTop ? win.dh : 0) + Tk.padding.extraLarge - (Tk.duo ? Tk.dockSize : 0)\n          onTop: win.lTop\n"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: поиск сверху",
+   "find": "  property bool active: false\\n  property real maxHeight",
+   "with": "  property bool active: false\n  // caelestia: лаунчер вырос из острова — поиск сверху, список под ним\n  property bool onTop: false\n  property real maxHeight"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: поиск сверху",
+   "find": "    x: root\\.padding\\n    y: root\\.padding\\n    width: root\\.contentW",
+   "with": "    x: root.padding\n    y: root.onTop ? root.padding * 2 + searchBox.height : root.padding\n    width: root.contentW"
+  },
+  {
+   "file": "modules/launcher/Launcher.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: поиск сверху",
+   "find": "    anchors\\.bottom: parent\\.bottom\\n    anchors\\.bottomMargin: Math\\.max\\(0, root\\.padding \\- Tk\\.border\\)\\n    readonly property int vpad",
+   "with": "    y: root.onTop ? root.padding : parent.height - height - Math.max(0, root.padding - Tk.border)\n    readonly property int vpad"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "readonly property bool dock: Tk\\.notch \\&\\& edge === \"bottom\"",
+   "with": "readonly property bool dock: Tk.solo || Tk.notch && edge === \"bottom\"\n  // куски Islands и Skew: у каждого раздела свой фон, середину занимает остров — её части идут к началу\n  readonly property bool pieces: Tk.segs\n  readonly property real segPad: Tk.padding.large"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "    if \\(!hid\\.length\\) return layout\\n",
+   "with": "    if (pieces) {\n      const rest = list => list.filter(id => hid.indexOf(id) < 0 && id !== \"activeWindow\")\n      return Object.assign({}, layout, { start: rest(layout.start).concat(rest(layout.center)), center: [], end: rest(layout.end), drawer: rest(layout.drawer) })\n    }\n    if (!hid.length) return layout\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "return Object\\.assign\\(\\{\\}, layout, \\{ start: rest\\(layout\\.start\\), center: rest\\(layout\\.center\\)\\.concat\\(\\[\"apps\"\\]\\), end",
+   "with": "return Object.assign({}, layout, { start: rest(layout.start), center: Tk.solo ? rest(layout.center) : rest(layout.center).concat([\"apps\"]), end"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "readonly property string titleIn: dock \\?",
+   "with": "readonly property string titleIn: Tk.duo ? (cfg.activeWindow.enabled ? \"start\" : \"\") : dock || pieces ?"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "  Item \\{\\n    id: col\\n    anchors\\.fill: parent\\n",
+   "with": "  // caelestia: фон кусков (Islands — пилюли, Skew — параллелограммы: наклон даёт Slab)\n  Repeater {\n    model: root.pieces ? [startBox, endBox] : []\n    Slab {\n      required property var modelData\n      visible: modelData.visible\n      readonly property real a: root.vertical ? modelData.y : modelData.x\n      readonly property real len: root.vertical ? modelData.height : modelData.width\n      x: root.vertical ? 0 : col.x + a - root.segPad\n      y: root.vertical ? col.y + a - root.segPad : 0\n      width: root.vertical ? root.width : len + root.segPad * 2\n      height: root.vertical ? len + root.segPad * 2 : root.height\n    }\n  }\n  Item {\n    id: col\n    anchors.fill: parent\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "anchors\\.topMargin: root\\.vertical \\? root\\.vPadding : 0\\n    anchors\\.bottomMargin: root\\.vertical \\? root\\.vPadding : 0",
+   "with": "anchors.topMargin: root.vertical ? (root.pieces ? Tk.inset + root.segPad : root.vPadding) : 0\n    anchors.bottomMargin: anchors.topMargin"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "root\\.width \\- root\\.dockLeft \\- root\\.dockLen \\+ root\\.dockPad : root\\.vPadding",
+   "with": "root.width - root.dockLeft - root.dockLen + root.dockPad : root.pieces ? Tk.inset + root.segPad : root.vPadding"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: бар кусками и бар в острове",
+   "find": "root\\.dock \\? root\\.dockLeft \\+ root\\.dockPad : root\\.vPadding",
+   "with": "root.dock ? root.dockLeft + root.dockPad : root.pieces ? Tk.inset + root.segPad : root.vPadding"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: меню дока вырастает из дока",
+   "find": "readonly property real pay: Tk\\.solo \\? isleTop :",
+   "with": "property bool pDock: false\n    Connections { target: scope; function onPopoutChanged() { if (scope.popout !== \"\") win.pDock = Tk.duo && [\"appmenu\", \"appgroup\"].indexOf(scope.popout) >= 0 } }\n    readonly property real pay: pDock ? height - Tk.dockSize - ph + (ph + away) * pS : Tk.solo ? isleTop :"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: меню дока вырастает из дока",
+   "find": "readonly property real pry: py \\- \\(",
+   "with": "readonly property real pry: pDock ? py : py - ("
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: меню дока вырастает из дока",
+   "find": "        if \\(scope\\.barPos === \"top\"\\) return y < win\\.py \\+ win\\.ph \\+ r \\&\\& inX",
+   "with": "        if (win.pDock) return y > win.py - r && inX\n        if (scope.barPos === \"top\") return y < win.py + win.ph + r && inX"
+  },
+  {
+   "file": "core/Tk.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: наклон",
+   "find": "  // Frame / bar \\(user\\-configurable\\)\\n",
+   "with": "  // caelestia: Skew — всё под одним углом: сдвиг вправо вверху. half — половина высоты, вокруг неё и наклоняем\n  readonly property real shear: skew ? 0.14 : 0\n  function sheared(half) { return Qt.matrix4x4(1, -shear, 0, shear * half, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }\n  // Frame / bar (user-configurable)\n"
+  },
+  {
+   "file": "modules/bar/BarContent.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: у Duo приложения в доке",
+   "find": "    if \\(!hid\\.length\\) return layout\\n    const keep",
+   "with": "    if (Tk.duo) {\n      // caelestia: Duo — слева имя окна, посередине часы, справа столы и всё остальное; приложения в доке\n      const own = [\"logo\", \"activeWindow\", \"clock\", \"workspaces\", \"apps\"]\n      const rest = list => list.filter(id => hid.indexOf(id) < 0 && own.indexOf(id) < 0)\n      const has = id => [\"start\", \"center\", \"end\"].some(s => layout[s].indexOf(id) >= 0) && hid.indexOf(id) < 0\n      return Object.assign({}, layout, { start: [\"logo\", \"activeWindow\"].filter(has).concat(rest(layout.start)), center: [\"clock\"].filter(has).concat(rest(layout.center)),\n        end: [\"workspaces\"].filter(has).concat(rest(layout.end)), drawer: rest(layout.drawer) })\n    }\n    if (!hid.length) return layout\n    const keep"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: без рамки у стыка боковой и утилит прямые оба угла",
+   "find": "uRound >= 0 \\? uRound : scope\\.flipV",
+   "with": "uRound >= 0 ? uRound : Tk.floaty ? (scope.flipV ? [-1, jr, jr, -1] : [jr, -1, -1, jr]) : scope.flipV"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "варианты без рамки (Islands, Solo, Skew) и Duo: без рамки у стыка боковой и утилит прямые оба угла",
+   "find": "          scope\\.flipV \\? \\[\\-1, \\-1, \\-1, jr\\] :",
+   "with": "          Tk.floaty ? (scope.flipV ? [jr, -1, -1, jr] : [-1, jr, jr, -1]) : scope.flipV ? [-1, -1, -1, jr] :"
+  },
+  {
+   "file": "modules/bar/entries/ActiveWindowEntry.qml",
+   "why": "Duo: заголовок окна стоит у начала строки, а не посреди свободного места",
+   "find": "    anchors\\.horizontalCenter: parent\\.horizontalCenter\\n    anchors\\.verticalCenter: parent\\.verticalCenter\\n",
+   "with": "    x: Tk.duo ? 0 : (parent.width - width) / 2\n    anchors.verticalCenter: parent.verticalCenter\n"
   }
  ],
  "i18n": {
@@ -1735,7 +2499,8 @@
  },
  "qsb": [
   "shaders/blob.frag",
-  "shaders/zenclock.frag"
+  "shaders/zenclock.frag",
+  "shaders/dots.frag"
  ],
  "everywhere": [
   {
@@ -1785,6 +2550,18 @@
    "with": "\\1Tk.pill(\\2height)",
    "min": 8,
    "why": "варианты райса (Classic, Glass, Notch, Zen, Slate): пилюли — Tk.pill"
+  },
+  {
+   "why": "вариант Matrix (точки и контур): у бара нет пилюль",
+   "in": [
+    "modules/bar/entries/",
+    "modules/bar/workspaces/",
+    "modules/bar/BarContent.qml",
+    "modules/bar/BarWidgetSlot.qml"
+   ],
+   "find": "Colours\\.m3surfaceContainer\\b",
+   "with": "Colours.m3pill",
+   "min": 9
   }
  ]
 }

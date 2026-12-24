@@ -507,7 +507,7 @@ Item {
   Binding {
     target: root.compatibilityCard
     property: "color"
-    value: root.fused ? "transparent" : Colours.m3surfaceContainer
+    value: root.fused ? "transparent" : Colours.m3pill
     when: root.cardSurfaceActive
     restoreMode: Binding.RestoreNone
   }
@@ -640,7 +640,7 @@ Item {
           radius: width / 2
           color: Colours.m3surfaceContainerHighest
           border.width: Math.max(1.5, Tk.px(1.5))
-          border.color: Colours.m3surfaceContainer
+          border.color: Colours.m3pill
           opacity: 1 - stackView.sp
         }
         // The cell's dim icon filled with the status icons' colour (as ColouredIcon).

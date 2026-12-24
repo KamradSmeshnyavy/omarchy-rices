@@ -267,7 +267,31 @@ QtObject {
     printErrors: false
     onFileChanged: { reload(); root.exactFile.reload(); root.themeColors.reload(); root.themeLightMode.reload() }
   }
+  // caelestia: Matrix. «По теме» — те же цвета на почти чёрном; mono — оттенки серого, цветом только сигнал.
+  readonly property bool mono: Tk.matrix && Config.o.look.matrix.palette === "mono"
+  readonly property var monoTones: ({
+    surface: 0, surfaceDim: 0, surfaceContainerLowest: 0, surfaceContainerLow: 0.05, surfaceContainer: 0.075,
+    surfaceContainerHigh: 0.12, surfaceContainerHighest: 0.17, surfaceBright: 0.2, surfaceVariant: 0.2,
+    primary: 0.95, onPrimary: 0, primaryContainer: 0.22, onPrimaryContainer: 0.97, inversePrimary: 0.3,
+    secondary: 0.85, onSecondary: 0, secondaryContainer: 0.17, onSecondaryContainer: 0.95,
+    tertiary: 0.95, onTertiary: 0, tertiaryContainer: 0.2, onTertiaryContainer: 0.95,
+    success: 0.85, onSuccess: 0, successContainer: 0.2, onSuccessContainer: 0.95,
+    onSurface: 0.95, onSurfaceVariant: 0.66, outline: 0.5, outlineVariant: 0.24, inverseSurface: 0.92, inverseOnSurface: 0.06
+  })
+  readonly property color signal: mono ? "#d71921" : m3primary
+  readonly property color contour: mono ? grey(light ? 0.1 : 0.85) : cOn
+  // Пилюли бара: у Matrix их нет — только значки
+  readonly property color m3pill: Tk.matrix || Tk.floaty ? "transparent" : m3surfaceContainer
+  function deepen(name, c) {
+    if (light || blackSurfaces[name] === undefined) return c
+    return mix(c, Qt.rgba(0, 0, 0, 1), name === "surface" || name === "surfaceDim" ? 0.55 : 0.4)
+  }
   function role(name, pal, darkTone, lightTone) {
+    if (mono && monoTones[name] !== undefined) return grey(light ? 1 - monoTones[name] : monoTones[name])
+    if (mono && name === "error") return signal
+    return Tk.matrix ? deepen(name, plainRole(name, pal, darkTone, lightTone)) : plainRole(name, pal, darkTone, lightTone)
+  }
+  function plainRole(name, pal, darkTone, lightTone) {
     if (exact && !pureBlack && exactScheme.roles[name] !== undefined) return exactScheme.roles[name]
     if (pureBlack && blackSurfaces[name] !== undefined) return grey(blackSurfaces[name])
     return omarchy ? om[name] : t(pal, darkTone, lightTone)

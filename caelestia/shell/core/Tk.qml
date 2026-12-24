@@ -79,8 +79,10 @@ QtObject {
   }
 
   // Families (bundled fonts are loaded by Bar.qml).
-  readonly property string sans: "Google Sans Flex"
-  readonly property string clock: "Rubik"
+  // caelestia: у Matrix текст пиксельный, крупный — точками (MText); шрифты свои, см. assets/fonts
+  readonly property string dot: "DotMatrix Dot"
+  readonly property string sans: matrix ? "Caelestia Pixel" : "Google Sans Flex"
+  readonly property string clock: dots ? dot : matrix ? sans : "Rubik"
   readonly property string icon: "Material Symbols Rounded"
   readonly property string mono: "JetBrainsMono Nerd Font"
 
@@ -98,7 +100,22 @@ QtObject {
 
   // caelestia: варианты, у которых свои части (остальные — только настройки)
   readonly property bool notch: Config.o.look.variant === "notch"
+  readonly property bool matrix: Config.o.look.variant === "matrix"
+  readonly property bool dots: matrix && Config.o.look.matrix.dots   // крупный текст точками
+  readonly property bool islands: Config.o.look.variant === "islands"
+  readonly property bool solo: Config.o.look.variant === "solo"
+  readonly property bool skew: Config.o.look.variant === "skew"
+  readonly property bool duo: Config.o.look.variant === "duo"
+  readonly property bool isle: notch || solo || islands || skew   // вверху есть остров, дашборд растёт из него
+  readonly property bool segs: islands || skew                    // бар — отдельные куски по краям, остров между ними
+  readonly property bool floaty: islands || solo || skew          // рамки нет, панели висят в отступе от края
+  readonly property int inset: floaty ? px(clamp(Config.o.look.floating.gap, 0, 40)) : 0
+  readonly property int barGap: floaty ? px(6) : 0
+  readonly property int dockSize: px(62)
   readonly property bool zen: Config.o.look.variant === "zen"
+  // caelestia: Skew — всё под одним углом: сдвиг вправо вверху. half — половина высоты, вокруг неё и наклоняем
+  readonly property real shear: skew ? 0.14 : 0
+  function sheared(half) { return Qt.matrix4x4(1, -shear, 0, shear * half, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
   // Frame / bar (user-configurable)
   readonly property int border: Config.o.border.thickness
   // The frame's corner is a rounding, so it follows the rounding scale;

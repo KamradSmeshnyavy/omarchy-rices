@@ -33,8 +33,18 @@ Item {
   property real filledWidth: (width - handle.width - Tk.spacing.extraSmall) * pos
   Behavior on filledWidth { id: widthBehavior; Anim {} }
 
+  // caelestia: Matrix — сетка точек вместо дорожки с ручкой
+  Dots {
+    visible: Tk.matrix
+    anchors.verticalCenter: parent.verticalCenter
+    width: parent.width
+    height: Math.max(parent.height, Tk.px(7))
+    value: root.filledWidth / Math.max(1, root.width - handle.width - Tk.spacing.extraSmall)
+    fg: root.fgColour
+    bg: root.bgColour
+  }
   WavyLine {
-    visible: root.wavy
+    visible: root.wavy && !Tk.matrix
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     width: Math.max(root.height * 0.7, root.filledWidth)
@@ -47,7 +57,7 @@ Item {
   }
   Rectangle {
     id: filled
-    visible: !root.wavy
+    visible: !root.wavy && !Tk.matrix
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     width: root.filledWidth
@@ -59,6 +69,7 @@ Item {
   }
   Rectangle {
     id: handle
+    visible: !Tk.matrix
     x: root.filledWidth + Tk.spacing.extraSmall
     anchors.verticalCenter: parent.verticalCenter
     width: Tk.px(4)
@@ -73,6 +84,7 @@ Item {
   }
   Rectangle {
     id: remaining
+    visible: !Tk.matrix
     anchors.left: handle.right
     anchors.right: parent.right
     anchors.leftMargin: Tk.spacing.extraSmall
@@ -90,6 +102,7 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     width: 4 * remaining.opacity; height: width; radius: width / 2
     opacity: remaining.opacity
+    visible: !Tk.matrix
     color: root.fgColour
   }
   FocusRing {

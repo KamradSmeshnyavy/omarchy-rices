@@ -58,7 +58,7 @@ Rectangle {
   implicitWidth: bar.vertical ? Tk.barInner : sizeLen
   implicitHeight: bar.vertical ? sizeLen : Tk.barInner
   radius: Tk.rounding.full
-  color: bg && !joined ? Colours.m3surfaceContainer : "transparent"
+  color: bg && !joined ? Colours.m3pill : "transparent"
   clip: true
   Behavior on implicitHeight { enabled: bar.vertical; Anim {} }
   Behavior on implicitWidth { enabled: !bar.vertical; Anim {} }

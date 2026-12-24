@@ -20,7 +20,7 @@ Rectangle {
   implicitWidth: bar.vertical ? Tk.barInner : clockRow.implicitWidth + pad * 2
   implicitHeight: bar.vertical ? clockCol.implicitHeight + pad * 2 : Tk.barInner
   radius: Tk.pill(bar.vertical ? width : height)
-  color: bar.cfg.clock.background ? Colours.m3surfaceContainer : "transparent"
+  color: bar.cfg.clock.background ? Colours.m3pill : "transparent"
   readonly property bool h12: Sys.h12
   MouseArea {
     anchors.fill: parent

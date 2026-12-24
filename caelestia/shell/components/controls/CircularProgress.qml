@@ -64,7 +64,20 @@ Item {
     return pts
   }
 
+  Dots {
+    visible: Tk.matrix
+    kind: "ring"
+    anchors.centerIn: parent
+    width: root.size - root.padding; height: width
+    pitch: Math.max(Tk.px(4.5), root.strokeWidth * 1.15)
+    value: root.clampedVal
+    startAngle: root.startAngle
+    sweepAngle: root.sweepAngle
+    fg: root.fgColour
+    bg: root.bgColour
+  }
   Shape {
+    visible: !Tk.matrix
     anchors.fill: parent
     preferredRendererType: Shape.CurveRenderer
     ShapePath {
@@ -93,7 +106,7 @@ Item {
   }
 
   Rectangle {
-    visible: root.hasEndIndicator
+    visible: root.hasEndIndicator && !Tk.matrix
     readonly property real s: Math.min(1, remainingArc.sweepAngle) * Math.min(4, root.strokeWidth)
     width: s; height: s; radius: s / 2
     x: root.size / 2 + root.arcRadius * Math.cos(root.dotAngleRad) - width / 2

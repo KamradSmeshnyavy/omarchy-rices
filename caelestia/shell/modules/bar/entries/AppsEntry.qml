@@ -16,7 +16,7 @@ Rectangle {
   readonly property bool shown: bar.cfg.apps.enabled && !empty
   visible: shown
   Layout.alignment: bar.crossAlign
-  color: Colours.m3surfaceContainer
+  color: Colours.m3pill
   radius: Tk.rounding.full
   readonly property real cell: Tk.barInner - Tk.padding.small * 2
   readonly property real pad: Tk.padding.small

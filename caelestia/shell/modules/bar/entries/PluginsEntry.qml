@@ -109,7 +109,7 @@ Item {
     width: bar.vertical ? implicitWidth : implicitWidth * pluginsEntry.fold
     height: bar.vertical ? implicitHeight * pluginsEntry.fold : implicitHeight
     radius: Tk.pill(bar.vertical ? width : height)
-    color: pluginsEntry.joinBefore || pluginsEntry.joinAfter ? "transparent" : Colours.m3surfaceContainer
+    color: pluginsEntry.joinBefore || pluginsEntry.joinAfter ? "transparent" : Colours.m3pill
     clip: true
 
     Behavior on implicitHeight { enabled: bar.vertical; Anim {} }

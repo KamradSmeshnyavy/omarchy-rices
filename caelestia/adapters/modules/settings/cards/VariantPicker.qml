@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Shapes
 import Quickshell.Widgets
 import "../../.."
 import "../../../core/Variants.js" as Variants
@@ -16,7 +17,11 @@ ConnectedRect {
     glass: Tr.t("The same frame of frosted glass, panels are drops"),
     notch: Tr.t("No frame: an island at the top, a dock at the bottom"),
     zen: Tr.t("Only the desktop: a large clock and the song line"),
-    slate: Tr.t("Straight corners, a dense bar at the top")
+    slate: Tr.t("Straight corners, a dense bar at the top"),
+    matrix: Tr.t("One line around the frame and the panels, scales and headings made of dots"),
+    islands: Tr.t("Three islands float over the wallpaper, the middle one grows into panels"),
+    solo: Tr.t("One island is the whole shell: it opens into a bar and into any panel"),
+    duo: Tr.t("A thin line at the top and a dock at the bottom")
   })
   implicitHeight: col.implicitHeight + Tk.padding.largeIncreased * 2
 
@@ -28,9 +33,11 @@ ConnectedRect {
     property bool barShown: true
     property real edge: 3
     property real round: 7
-    readonly property color body: variant === "glass" ? Qt.alpha(Colours.m3surface, 0.55) : Colours.m3surface
+    readonly property bool lined: variant === "matrix"
+    readonly property bool floaty: ["islands", "solo", "skew"].indexOf(variant) >= 0
+    readonly property color body: lined ? Qt.tint(Colours.m3surface, "#8c000000") : variant === "glass" ? Qt.alpha(Colours.m3surface, 0.55) : Colours.m3surface
     readonly property bool side: barAt === "left" || barAt === "right"
-    readonly property real bar: variant === "slate" ? 7 : 9
+    readonly property real bar: variant === "slate" || variant === "duo" ? 7 : 9
     color: Colours.m3secondaryContainer
     Image {
       anchors.fill: parent
@@ -52,7 +59,7 @@ ConnectedRect {
         x: l - over; y: t - over
         width: parent.width - l - r + over * 2
         height: parent.height - t - b + over * 2
-        visible: l + r + t + b > 0
+        visible: l + r + t + b > 0 && !sk.floaty
         color: "transparent"
         radius: sk.round > 0 ? sk.round + over : 0
         border.width: over
@@ -61,7 +68,7 @@ ConnectedRect {
     }
     // Значки бара
     Grid {
-      visible: sk.barShown && sk.variant !== "notch"
+      visible: sk.barShown && !sk.floaty && sk.variant !== "notch"
       columns: sk.side ? 1 : 5
       spacing: 3
       x: sk.side ? (sk.barAt === "left" ? (sk.bar - 3) / 2 : sk.width - (sk.bar + 3) / 2) : 9
@@ -95,6 +102,50 @@ ConnectedRect {
         Repeater { model: 5; Rectangle { required property int index; width: 5; height: 5; radius: 1.5; color: index === 2 ? Colours.m3primary : Colours.m3onSurfaceVariant } }
       }
     }
+    // Islands: три куска, под средним — его панель; Skew: то же под наклоном
+    Item {
+      visible: sk.variant === "islands" || sk.variant === "skew"
+      anchors.fill: parent
+      Repeater {
+        model: [[0.04, 0.22], [0.37, 0.26], [0.74, 0.22]]
+        Rectangle {
+          required property var modelData
+          required property int index
+          readonly property bool mid: index === 1
+          x: sk.width * modelData[0]; y: 4
+          width: sk.width * modelData[1]; height: mid ? 32 : 10
+          radius: sk.variant === "skew" ? 0 : 5
+          color: sk.body
+          transform: Matrix4x4 { matrix: Qt.matrix4x4(1, sk.variant === "skew" ? -0.25 : 0, 0, sk.variant === "skew" ? 4 : 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+          Rectangle { x: 5; y: parent.mid ? 13 : 3.5; width: parent.mid ? parent.width - 10 : 3; height: parent.mid ? 13 : 3; radius: sk.variant === "skew" ? 0 : 2; color: parent.mid ? Colours.m3primaryContainer : Colours.m3primary }
+          Rectangle { visible: parent.mid; x: (parent.width - 14) / 2; y: 5; width: 14; height: 2.5; color: Colours.m3primary }
+          Rectangle { visible: !parent.mid; x: 11; y: 3.5; width: parent.width - 16; height: 3; radius: sk.variant === "skew" ? 0 : 1.5; color: Colours.m3onSurfaceVariant }
+        }
+      }
+    }
+    // Solo: один остров
+    Rectangle {
+      visible: sk.variant === "solo"
+      anchors.horizontalCenter: parent.horizontalCenter
+      y: 4; width: parent.width * 0.34; height: 12; radius: 6
+      color: sk.body
+      Rectangle { anchors.centerIn: parent; width: 14; height: 2.5; radius: 1; color: Colours.m3primary }
+    }
+    // Duo: док внизу, средний значок увеличен
+    Rectangle {
+      visible: sk.variant === "duo"
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.bottom: parent.bottom
+      width: 58; height: 12; topLeftRadius: 5; topRightRadius: 5
+      color: sk.body
+      Row {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 3
+        spacing: 3
+        Repeater { model: [6, 8, 11, 8, 6]; Rectangle { required property var modelData; anchors.bottom: parent.bottom; width: modelData; height: modelData; radius: 2; color: modelData === 11 ? Colours.m3primary : Colours.m3onSurfaceVariant } }
+      }
+    }
     // Zen: часы и волна звука
     MText {
       visible: sk.variant === "zen"
@@ -119,7 +170,7 @@ ConnectedRect {
     }
     // Панель, вытекающая сверху
     Rectangle {
-      visible: sk.variant === "classic" || sk.variant === "glass" || sk.variant === "slate"
+      visible: ["classic", "glass", "slate", "matrix", "duo"].indexOf(sk.variant) >= 0
       anchors.horizontalCenter: parent.horizontalCenter
       y: sk.barAt === "top" ? sk.bar : 0
       width: parent.width * 0.42; height: 24
@@ -129,6 +180,35 @@ ConnectedRect {
         anchors.centerIn: parent
         spacing: 3
         Repeater { model: 3; Rectangle { required property int index; width: index === 1 ? 20 : 11; height: 12; radius: sk.round > 0 ? 3 : 0; color: index === 1 ? Colours.m3primaryContainer : Colours.m3surfaceContainerHighest } }
+      }
+    }
+    // Matrix: одна линия вокруг рамки и панели
+    Shape {
+      id: outline
+      function at(side) { return (sk.barAt === side && sk.barShown ? sk.bar : sk.edge) + 0.5 }
+      readonly property real l: at("left")
+      readonly property real r: sk.width - at("right")
+      readonly property real t: at("top")
+      readonly property real b: sk.height - at("bottom")
+      readonly property real q: Math.max(1, Math.min(6, sk.round))
+      readonly property real u: sk.width * 0.29
+      readonly property real v: sk.width * 0.71
+      readonly property real d: t + 22
+      visible: sk.lined
+      anchors.fill: parent
+      preferredRendererType: Shape.CurveRenderer
+      ShapePath {
+        strokeColor: Colours.cOn
+        strokeWidth: 1.2
+        fillColor: "transparent"
+        PathSvg {
+          path: {
+            const o = outline, q = o.q, arc = (s, x, y) => `A${q} ${q} 0 0 ${s} ${x} ${y}`
+            return `M${o.l + q} ${o.t}H${o.u - q}${arc(1, o.u, o.t + q)}V${o.d - q}${arc(0, o.u + q, o.d)}H${o.v - q}${arc(0, o.v, o.d - q)}`
+              + `V${o.t + q}${arc(1, o.v + q, o.t)}H${o.r - q}${arc(1, o.r, o.t + q)}V${o.b - q}${arc(1, o.r - q, o.b)}H${o.l + q}`
+              + `${arc(1, o.l, o.b - q)}V${o.t + q}${arc(1, o.l + q, o.t)}Z`
+          }
+        }
       }
     }
   }

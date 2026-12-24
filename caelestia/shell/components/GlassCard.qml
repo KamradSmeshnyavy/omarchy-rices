@@ -22,7 +22,9 @@ Rectangle {
   readonly property Item surface: glassHost && glassHost.glassSurface ? glassHost.glassSurface : null
   readonly property bool glassy: Glass.nested && surface !== null && width > 1 && height > 1
 
-  color: glassy ? "transparent" : fill
+  color: glassy ? "transparent" : Tk.matrix && fill === Colours.m3surfaceContainer ? Colours.m3surface : fill
+  border.width: Tk.matrix ? 1 : 0
+  border.color: Colours.m3outlineVariant
 
   // Where the card sits on the surface, followed on every frame the window
   // draws while it is glass: drawers slide, pages scroll, and none of that is

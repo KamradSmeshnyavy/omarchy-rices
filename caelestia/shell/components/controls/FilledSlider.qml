@@ -16,10 +16,22 @@ T.Slider {
   orientation: Qt.Vertical
 
   background: Rectangle {
-    color: Colours.layer(Colours.palette.m3surfaceContainer, 2)
+    color: Tk.matrix ? "transparent" : Colours.layer(Colours.palette.m3surfaceContainer, 2)
     radius: Tk.rounding.full
 
+    // caelestia: Matrix — столбик точек, значок с числом под ним
+    Dots {
+      visible: Tk.matrix
+      kind: "column"
+      anchors.horizontalCenter: parent.horizontalCenter
+      width: Tk.px(21)
+      height: parent.height - root.width - Tk.spacing.small
+      value: root.visualPosition >= 0 ? 1 - root.visualPosition : 0
+      fg: Colours.contour
+    }
+
     Rectangle {
+      visible: !Tk.matrix
       anchors.left: parent.left
       anchors.right: parent.right
 
@@ -36,11 +48,12 @@ T.Slider {
 
     property alias moving: icon.moving
 
-    y: root.visualPosition * (root.availableHeight - height)
+    y: Tk.matrix ? root.availableHeight - height : root.visualPosition * (root.availableHeight - height)
     implicitWidth: root.width
     implicitHeight: root.width
 
     Elevation {
+      visible: !Tk.matrix
       anchors.fill: parent
       radius: rect.radius
       level: handleInteraction.containsMouse ? 2 : 1
@@ -51,7 +64,7 @@ T.Slider {
 
       anchors.fill: parent
 
-      color: Colours.m3inverseSurface
+      color: Tk.matrix ? "transparent" : Colours.m3inverseSurface
       radius: Tk.rounding.full
 
       MouseArea {
@@ -71,7 +84,7 @@ T.Slider {
         anchors.centerIn: parent
         anchors.verticalCenterOffset: 1
         text: moving ? Math.round(root.value * 100) : root.icon
-        color: Colours.m3inverseOnSurface
+        color: Tk.matrix ? Colours.m3onSurface : Colours.m3inverseOnSurface
         // The percentage in body.small, the icon at its medium size.
         font.family: moving ? Tk.sans : Tk.icon
         size: moving ? Tk.body.small : Tk.iconSize.medium

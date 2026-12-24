@@ -91,6 +91,18 @@ QtObject {
           property bool timer: true
           property bool notes: true
         }
+        property JsonObject floating: JsonObject { property int gap: 10 }
+        property JsonObject solo: JsonObject { property bool reserve: true }
+        property JsonObject duo: JsonObject {
+          property bool persistent: true
+          property bool reserve: true
+          property real magnify: 1.4
+        }
+        property JsonObject matrix: JsonObject {
+          property string palette: "theme"   // theme | mono
+          property real line: 1.5
+          property bool dots: true
+        }
         property JsonObject zen: JsonObject {
           property bool clock: true
           property bool depth: true

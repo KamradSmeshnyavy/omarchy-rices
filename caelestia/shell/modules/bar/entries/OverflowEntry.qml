@@ -48,7 +48,7 @@ Item {
     anchors.fill: parent
     visible: !entry.joined
     radius: Tk.pill(entry.bar.vertical ? width : height)
-    color: Colours.m3surfaceContainer
+    color: Colours.m3pill
   }
   MIcon {
     id: icon

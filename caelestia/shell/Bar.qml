@@ -567,6 +567,9 @@ Item {
   // Bundled fonts (Caelestia's Google Sans Flex and Rubik).
   FontLoader { source: Qt.resolvedUrl("assets/fonts/GoogleSansFlex.ttf") }
   FontLoader { source: Qt.resolvedUrl("assets/fonts/Rubik.ttf") }
+  FontLoader { source: Qt.resolvedUrl("assets/fonts/DotMatrixDot.ttf") }
+  FontLoader { source: Qt.resolvedUrl("assets/fonts/CaelestiaPixel-Regular.ttf") }
+  FontLoader { source: Qt.resolvedUrl("assets/fonts/CaelestiaPixel-Bold.ttf") }
   // The icon font is a system package; say so when it is missing (#38).
   IconFontCheck {}
 

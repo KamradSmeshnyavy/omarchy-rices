@@ -32,6 +32,10 @@ ShaderEffect {
   property real smoothing: Tk.smoothing
   property real frameRadius: Tk.borderRounding
   property color color: Colours.m3surface
+  // caelestia: контур по краю формы (Matrix)
+  property color lineColour: Colours.contour
+  property real lineWidth: 0
+  property vector4d line: Qt.vector4d(lineColour.r, lineColour.g, lineColour.b, lineWidth)
   // Glass (core/Glass.qml): Glass.a / Glass.b, or zero for the plain fill,
   // and the pointer its light follows (Glass.pointer).
   property vector4d glassA: Qt.vector4d(0, 0, 0, 0)

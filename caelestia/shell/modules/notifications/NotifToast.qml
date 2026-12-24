@@ -63,7 +63,9 @@ Rectangle {
   signal dismissed()
   signal clicked()
 
-  color: isCritical ? Colours.m3secondaryContainer : Colours.m3surfaceContainer
+  color: isCritical ? Colours.m3secondaryContainer : Tk.matrix ? Colours.m3surface : Colours.m3surfaceContainer
+  border.width: Tk.matrix ? 1 : 0
+  border.color: isCritical ? Colours.signal : Colours.contour
   radius: Tk.rounding.large
   implicitHeight: inner.implicitHeight
   Behavior on color { CAnim {} }

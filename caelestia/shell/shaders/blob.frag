@@ -97,7 +97,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 glassD;      // lens: frost (0 clear .. 1), gleam, reflection, dome (magnification)
     vec4 m0;          // each rect's motion energy (0..1): r0..r3
     vec4 m1;          // r4..r7
-    vec4 m2;          // r8, r9
+    vec4 m2;          // r8 .. r11
+    vec4 line;        // caelestia: контур по краю формы — цвет и толщина, px (0 — нет)
 };
 
 layout(binding = 1) uniform sampler2D backdrop;
@@ -387,7 +388,14 @@ void main() {
     float fw = max(fwidth(merged), 0.0001);
     float alpha = 1.0 - smoothstep(-fw, fw, merged);
     if (glassA.x <= 0.0) {
-        fragColor = vec4(color.rgb * color.a * alpha, color.a * alpha) * qt_Opacity;
+        vec3 body = color.rgb;
+        if (line.w > 0.0) {
+            // Поле не везде единичного наклона (вытекающая панель его ужимает) — делим на градиент.
+            float slope = length(vec2(dFdx(merged), dFdy(merged))) / max(fwidth(pixel.x), 0.0001);
+            float depth = -merged / max(slope, 0.0001), px = fwidth(pixel.x);
+            body = mix(body, line.rgb, 1.0 - smoothstep(line.w - px * 0.5, line.w + px * 0.5, depth));
+        }
+        fragColor = vec4(body * color.a * alpha, color.a * alpha) * qt_Opacity;
         return;
     }
 

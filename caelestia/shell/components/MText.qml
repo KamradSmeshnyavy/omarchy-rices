@@ -13,15 +13,17 @@ Text {
   renderType: Text.NativeRendering
   textFormat: Text.PlainText
   color: Colours.m3onSurface
-  font.family: Tk.sans
+  // caelestia: Matrix — крупный текст точками; тонкие точки бледные, поэтому он жирный
+  readonly property bool dotted: Tk.dots && opsz >= Tk.title.small
+  font.family: dotted ? Tk.dot : Tk.sans
   font.pointSize: Tk.body.small
-  font.weight: weight
+  font.weight: Tk.dots && font.family === Tk.dot ? Font.Black : weight
   // Caelestia's font builder also pins the optical size to the point size
   // (Config/font.cpp), which changes Google Sans Flex's glyph shapes.
   // Tracked outside the font binding: reading font.pointSize in it loops.
   property int opsz: Tk.body.small
   onFontChanged: () => { const s = Math.max(1, Math.floor(root.font.pointSize)); if (s !== root.opsz) root.opsz = s }
-  font.variableAxes: Object.assign({ "wght": weight, "opsz": opsz }, axes)
+  font.variableAxes: Tk.matrix && font.family !== Tk.icon ? ({ "wght": Tk.dots && font.family === Tk.dot ? 900 : weight }) : Object.assign({ "wght": weight, "opsz": opsz }, axes)
 
   Behavior on color { CAnim {} }
   Behavior on text {

@@ -429,7 +429,8 @@ var subpages = {
       { type: "stepper", key: "bar.workspaces.shown", label: "Shown", subtext: "Number of workspaces displayed", from: 1, to: 10, step: 1 },
       { type: "select", key: "bar.workspaces.display", label: "Display", subtext: "How each workspace is drawn", options: [
         { value: "shapes", label: "Shapes", icon: "category" },
-        { value: "numbers", label: "Numbers", icon: "pin" }
+        { value: "numbers", label: "Numbers", icon: "pin" },
+        { value: "leds", label: "LEDs", icon: "more_vert" }
       ] },
       { type: "toggle", key: "bar.workspaces.activeIndicator", label: "Active indicator" },
       { type: "toggle", key: "bar.workspaces.activeTrail", label: "Active trail", subtext: "The indicator's trailing edge lags behind" },

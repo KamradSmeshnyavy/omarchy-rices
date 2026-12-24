@@ -20,6 +20,8 @@ Item {
   id: root
 
   property bool active: false
+  // caelestia: лаунчер вырос из острова — поиск сверху, список под ним
+  property bool onTop: false
   property real maxHeight: Tk.px(800)
   signal dismissed()
   signal openSettings()
@@ -362,7 +364,7 @@ Item {
   Item {
     id: body
     x: root.padding
-    y: root.padding
+    y: root.onTop ? root.padding * 2 + searchBox.height : root.padding
     width: root.contentW
     height: root.contentH
     clip: true
@@ -787,8 +789,7 @@ Item {
     id: searchBox
     x: root.padding
     width: parent.width - root.padding * 2
-    anchors.bottom: parent.bottom
-    anchors.bottomMargin: Math.max(0, root.padding - Tk.border)
+    y: root.onTop ? root.padding : parent.height - height - Math.max(0, root.padding - Tk.border)
     readonly property int vpad: Math.round((Tk.padding.medium + Tk.padding.large) / 2)
     height: search.implicitHeight + vpad * 2
     radius: Tk.pill(height)

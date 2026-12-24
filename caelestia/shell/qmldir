@@ -3,6 +3,9 @@ singleton Tr 1.0 services/Tr.qml
 CaeBridge 1.0 CaeBridge.qml
 singleton ControlService 1.0 services/ControlService.qml
 singleton SheetStore 1.0 services/SheetStore.qml
+Slab 1.0 components/Slab.qml
+Dock 1.0 modules/dock/Dock.qml
+Dots 1.0 components/Dots.qml
 singleton WallLibrary 1.0 services/WallLibrary.qml
 WallPalette 1.0 modules/launcher/WallPalette.qml
 WallTabs 1.0 modules/launcher/WallTabs.qml

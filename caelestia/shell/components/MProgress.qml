@@ -13,9 +13,11 @@ Item {
   Behavior on shown { Anim {} }
   implicitWidth: Tk.px(200)
   implicitHeight: Tk.px(4)
+  Dots { visible: Tk.matrix; anchors.centerIn: parent; width: parent.width; height: Math.max(parent.height, Tk.px(6)); pitch: Tk.px(6); value: root.shown; fg: root.fgColour; bg: root.bgColour }
 
   Rectangle {
     id: fill
+    visible: !Tk.matrix
     width: Math.max(height, (root.width - Tk.spacing.extraSmall) * root.shown)
     height: root.height
     radius: Tk.pill(height)
@@ -28,7 +30,7 @@ Item {
     height: root.height
     radius: Tk.pill(height)
     color: root.bgColour
-    visible: width > height
+    visible: width > height && !Tk.matrix
   }
   Rectangle {
     anchors.right: parent.right
@@ -36,6 +38,6 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     width: Math.min(4, root.height); height: width; radius: width / 2
     color: root.fgColour
-    visible: root.shown < 0.97
+    visible: root.shown < 0.97 && !Tk.matrix
   }
 }

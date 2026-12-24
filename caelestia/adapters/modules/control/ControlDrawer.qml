@@ -12,6 +12,8 @@ Item {
   required property var host
   // область внутри рамки: x, y, w, h
   required property rect area
+  // Islands, Skew и Solo с баром сверху: столбец — это выросший остров, стоит на его месте
+  readonly property bool isle: Tk.floaty && edge === "top"
 
   readonly property bool open: scope.control
   readonly property bool vert: scope.barVert
@@ -61,9 +63,9 @@ Item {
   readonly property real colL: pad * 2 + step * (pages.tiles.length - 1) + tile
   readonly property real colT: pad * 2 + tile
   readonly property real colA: Math.round((span - colL) / 2)
-  readonly property real colC: -(colT + 5) * colOff
+  readonly property real colC: isle ? 0 : -(colT + 5 + Tk.inset) * colOff
   // на сколько тело заходит за бар и раздел — за столбец, чтобы капли не разрывались при растяжении
-  readonly property real tuck: colT * 0.4
+  readonly property real tuck: Tk.floaty ? 0 : colT * 0.4
   readonly property real secTuck: pad
 
   readonly property real tileA: colA + pad + step * index + tile / 2
@@ -95,7 +97,7 @@ Item {
   function place(a, c, la, lc) {
     return edge === "left" ? [area.x + c, area.y + a, lc, la]
       : edge === "right" ? [area.x + area.width - c - lc, area.y + a, lc, la]
-      : edge === "top" ? [area.x + a, area.y + c, la, lc]
+      : edge === "top" ? [area.x + a, (isle ? Tk.inset : area.y) + c, la, lc]
       : [area.x + a, area.y + area.height - c - lc, la, lc]
   }
   // то, что нарисует рамка
@@ -112,7 +114,7 @@ Item {
 
   // где панель принимает мышь (маска окна) и где сама видна
   function cut(r) {
-    const x = Math.max(area.x, r[0]), y = Math.max(area.y, r[1])
+    const x = Math.max(area.x, r[0]), y = Math.max(isle ? 0 : area.y, r[1])
     return Qt.rect(x, y, Math.max(0, Math.min(area.x + area.width, r[0] + r[2]) - x), Math.max(0, Math.min(area.y + area.height, r[1] + r[3]) - y))
   }
   readonly property rect colMask: colVis ? cut(colBody) : Qt.rect(0, 0, 0, 0)

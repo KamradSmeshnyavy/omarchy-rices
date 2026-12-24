@@ -4,6 +4,9 @@
 
 function only(v) { return { key: "look.variant", value: v } }
 function not(v) { return { key: "look.variant", not: v } }
+// у кого рамка есть и у кого вместо неё отступ
+var FRAMED = ["classic", "glass", "notch", "zen", "slate", "matrix", "duo"]
+var FLOATY = ["islands", "solo", "skew"]
 function row(type, key, label, extra) { return Object.assign({ type: type, key: key, label: label }, extra) }
 function section(text, when) { return { type: "section", text: text, when: when, hide: true } }
 
@@ -19,19 +22,20 @@ var page = {
     { type: "custom", comp: "variantPicker" },
 
     section("Bar"),
-    row("select", "bar.position", "Where the bar is", { when: not("notch"), hide: true, options: [LEFT, RIGHT, TOP, BOTTOM] }),
+    row("select", "bar.position", "Where the bar is", { when: [not("notch"), not("solo"), not("duo")], hide: true, options: [LEFT, RIGHT, TOP, BOTTOM] }),
     row("select", "bar.position", "Where the bar is", { when: only("notch"), hide: true, subtext: "At the bottom it is a dock; the top is taken by the island", options: [BOTTOM, LEFT, RIGHT] }),
     row("slider", "bar.size", "Bar thickness", { icon: "width", from: 24, to: 64, step: 1, unit: "px", commit: "release" }),
-    row("toggle", "bar.persistent", "Always visible", { subtext: "Off, the bar slides out when the pointer reaches its edge" }),
+    row("toggle", "bar.persistent", "Always visible", { when: not("solo"), hide: true, subtext: "Off, the bar slides out when the pointer reaches its edge" }),
     row("toggle", "bar.apps.enabled", "Apps in the bar", { subtext: "Pinned and running" }),
     row("select", "bar.workspaces.display", "Workspaces look like", { options: [
-      { value: "shapes", label: "Shapes", icon: "category" }, { value: "numbers", label: "Numbers", icon: "pin" }] }),
+      { value: "shapes", label: "Shapes", icon: "category" }, { value: "numbers", label: "Numbers", icon: "pin" }, { value: "leds", label: "LEDs", icon: "more_vert" }] }),
     row("toggle", "bar.clock.enabled", "Clock in the bar"),
     row("toggle", "bar.clock.showDate", "Date next to the clock", { when: { key: "bar.clock.enabled", value: true } }),
     { type: "nav", icon: "dock_to_bottom", label: "Everything about the bar", subtext: "Order of the items, tray, status icons, scrolling", page: "taskbar" },
 
     section("Frame"),
-    row("slider", "border.thickness", "Frame thickness", { icon: "border_outer", from: 0, to: 30, step: 1, unit: "px", subtext: "0 is no frame" }),
+    row("slider", "look.floating.gap", "Distance from the screen edges", { when: FRAMED.map(not), hide: true, icon: "padding", from: 0, to: 40, step: 1, unit: "px", subtext: "There is no frame: panels float" }),
+    row("slider", "border.thickness", "Frame thickness", { when: FLOATY.map(not), hide: true, icon: "border_outer", from: 0, to: 30, step: 1, unit: "px", subtext: "0 is no frame" }),
     row("slider", "border.rounding", "Rounding of the frame and panels", { icon: "rounded_corner", from: 0, to: 48, step: 1, unit: "px" }),
     row("slider", "appearance.scale.rounding", "Rounding of cards and buttons", { icon: "crop_square", from: 0, to: 1.5, step: 0.05, unit: "x", commit: "release" }),
     row("slider", "border.smoothing", "How softly panels flow out", { icon: "join", from: 2, to: 40, step: 1, unit: "px" }),
@@ -44,10 +48,28 @@ var page = {
     row("slider", "glass.lensFrost", "Frost", { when: only("glass"), hide: true, icon: "blur_on", from: 0, to: 1, step: 0.05, unit: "%" }),
     row("slider", "glass.refraction", "Refraction", { when: only("glass"), hide: true, icon: "lens_blur", from: 0, to: 2, step: 0.05, unit: "x" }),
 
+    section("Island", only("solo")),
+    row("toggle", "look.solo.reserve", "Keep its row free", { when: only("solo"), hide: true, subtext: "Off, the island hangs over the windows" }),
+    row("toggle", "look.island.media", "Music", { when: only("solo"), hide: true, subtext: "The track while something is playing" }),
+    row("toggle", "look.island.timer", "Timer", { when: only("solo"), hide: true, subtext: "Time left of the timer or the focus session" }),
+    row("toggle", "look.island.notes", "Notifications", { when: only("solo"), hide: true, subtext: "Off, they come as ordinary cards" }),
+
+    section("Dock", only("duo")),
+    row("slider", "look.duo.magnify", "Magnification under the pointer", { when: only("duo"), hide: true, icon: "zoom_in", from: 1, to: 1.5, step: 0.05, unit: "x" }),
+    row("toggle", "look.duo.persistent", "Dock always visible", { when: only("duo"), hide: true, subtext: "Off, it slides out when the pointer reaches the bottom edge" }),
+    row("toggle", "look.duo.reserve", "Windows stay above the dock", { when: only("duo"), hide: true }),
+    { type: "nav", when: only("duo"), hide: true, icon: "apps", label: "Apps in the dock", subtext: "Pinned, groups, folders", page: "taskbarApps" },
+
     section("Island", only("notch")),
     row("toggle", "look.island.media", "Music", { when: only("notch"), hide: true, subtext: "The track while something is playing" }),
     row("toggle", "look.island.timer", "Timer", { when: only("notch"), hide: true, subtext: "Time left of the timer or the focus session" }),
     row("toggle", "look.island.notes", "Notifications", { when: only("notch"), hide: true, subtext: "Off, they come as ordinary cards" }),
+
+    section("Dots and line", only("matrix")),
+    row("select", "look.matrix.palette", "Colours", { when: only("matrix"), hide: true, options: [
+      { value: "theme", label: "From the theme", icon: "palette" }, { value: "mono", label: "Black and white", icon: "contrast" }] }),
+    row("slider", "look.matrix.line", "Line thickness", { when: only("matrix"), hide: true, icon: "line_weight", from: 0, to: 4, step: 0.5, unit: "px", subtext: "The line runs along the frame and around every open panel" }),
+    row("toggle", "look.matrix.dots", "Large text in dots", { when: only("matrix"), hide: true, subtext: "Clock, headings, big numbers" }),
 
     section("Desktop", only("zen")),
     row("toggle", "look.zen.clock", "Large clock", { when: only("zen"), hide: true }),

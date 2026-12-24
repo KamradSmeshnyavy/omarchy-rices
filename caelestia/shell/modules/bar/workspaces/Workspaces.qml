@@ -52,8 +52,12 @@ Rectangle {
   // that is there whenever window icons are on (even with none to show) and
   // is pulled up by spacing.extraSmall / 2. So an empty cell is cell - 2, and
   // an occupied one adds its icons, flush, plus padding.extraSmall.
-  readonly property bool windowsOn: cfg.showWindows && cfg.maxWindowIcons > 0
-  readonly property real cellLen: Tk.barInner - Tk.padding.small - (windowsOn ? Tk.spacing.extraSmall / 2 : 0)
+  // caelestia: светодиоды — точка на стол, у текущего три; окон не показывают
+  readonly property bool leds: cfg.display === "leds"
+  readonly property real led: Tk.px(8)
+  readonly property real ledGap: Tk.px(4)
+  readonly property bool windowsOn: !leds && cfg.showWindows && cfg.maxWindowIcons > 0
+  readonly property real cellLen: leds ? led + Tk.spacing.extraSmall : Tk.barInner - Tk.padding.small - (windowsOn ? Tk.spacing.extraSmall / 2 : 0)
   readonly property real iconLen: vertical ? iconRef.implicitHeight : iconRef.implicitWidth
   function iconCount(id) {
     const o = wsObject(id)
@@ -63,6 +67,7 @@ Rectangle {
   // active pill heads for (Caelestia's LazyListView preferredHeight/layoutY),
   // never the animating geometry.
   function lenFor(id) {
+    if (leds) return cellLen + (id === activeId ? 2 * (led + ledGap) : 0)
     const n = windowsOn && iconsFit ? iconCount(id) : 0
     return cellLen + (n > 0 ? n * iconLen + Tk.padding.extraSmall : 0)
   }
@@ -71,7 +76,7 @@ Rectangle {
     for (let i = 0; i < index; i++) p += lenFor(groupOffset + i + 1) + Tk.spacing.extraSmall
     return p
   }
-  readonly property real bareSize: shown * cellLen + (shown - 1) * Tk.spacing.extraSmall + Tk.padding.extraSmall * 2
+  readonly property real bareSize: shown * cellLen + (leds ? 2 * (led + ledGap) : 0) + (shown - 1) * Tk.spacing.extraSmall + Tk.padding.extraSmall * 2
   readonly property real iconsSize: {
     if (!windowsOn) return 0
     let h = 0
@@ -90,7 +95,7 @@ Rectangle {
   implicitWidth: vertical ? Tk.barInner : list.implicitWidth + Tk.padding.extraSmall * 2
   implicitHeight: vertical ? list.implicitHeight + Tk.padding.extraSmall * 2 : Tk.barInner
   radius: Tk.pill(vertical ? width : height)
-  color: Colours.m3surfaceContainer
+  color: Colours.m3pill
   Behavior on implicitHeight { enabled: root.vertical; Anim {} }
   Behavior on implicitWidth { enabled: !root.vertical; Anim {} }
 
@@ -202,6 +207,20 @@ Rectangle {
             root.listGen++
           }
 
+          Repeater {
+            model: root.leds ? 3 : 0
+            Rectangle {
+              required property int index
+              readonly property real off: (index - 1) * (root.led + root.ledGap)
+              width: root.led; height: root.led; radius: root.led / 2
+              x: Math.round((ws.width - width) / 2) + (root.vertical ? 0 : off)
+              y: Math.round((ws.height - height) / 2) + (root.vertical ? off : 0)
+              color: ws.focused ? Colours.signal : ws.occupied ? Colours.m3onSurface : Colours.m3surfaceContainerHighest
+              scale: index === 1 || ws.focused ? 1 : 0
+              Behavior on scale { Anim { type: "fastSpatial" } }
+              Behavior on color { CAnim {} }
+            }
+          }
           // The shape cell, full size and anchored at the start (AlignTop).
           Item {
             width: root.vertical ? ws.width : ws.cell
@@ -218,7 +237,7 @@ Rectangle {
             }
             MShape {
               id: shape
-              visible: root.cfg.display !== "numbers"
+              visible: root.cfg.display !== "numbers" && !root.leds
               anchors.centerIn: parent
               implicitSize: ws.cell
               color: ws.fg
@@ -287,7 +306,7 @@ Rectangle {
     }
 
     ActiveIndicator {
-      visible: root.cfg.activeIndicator
+      visible: root.cfg.activeIndicator && !root.leds
       vertical: root.vertical
       list: list
       target: {
