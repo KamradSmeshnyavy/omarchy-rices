@@ -1320,6 +1320,12 @@
    "why": "окно настроек: опции, общие для всех райсов",
    "find": "    return String\\(v\\)\\n",
    "with": "    return Number(v.toFixed(3)).toLocaleString(Tr.locale, \"f\", (String(row.step || 0.01).split(\".\")[1] || \"\").length) + (row.unit ? Tr.t(row.unit) : \"\")\n"
+  },
+  {
+   "file": "modules/settings/rows/RowSlider.qml",
+   "why": "запятая в дробях, как во всём окне",
+   "find": "v\\.toFixed\\(2\\)\\.replace\\(/0\\$/, \"\"\\) \\+ \"×\"",
+   "with": "v.toFixed(2).replace(/0$/, \"\").replace(\".\", Tr.locale.decimalPoint) + \"×\""
   }
  ],
  "i18n": {

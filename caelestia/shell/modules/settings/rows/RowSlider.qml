@@ -12,7 +12,7 @@ ConnectedRect {
   function fmt(v) {
     if (row.zero && v === 0) return Tr.t(row.zero)
     if (row.unit === "%") return Math.round(v * 100) + "%"
-    if (row.unit === "x") return v.toFixed(2).replace(/0$/, "") + "×"
+    if (row.unit === "x") return v.toFixed(2).replace(/0$/, "").replace(".", Tr.locale.decimalPoint) + "×"
     if (row.unit === "px") return Math.round(v) + Tr.t(" px")
     return Number(v.toFixed(3)).toLocaleString(Tr.locale, "f", (String(row.step || 0.01).split(".")[1] || "").length) + (row.unit ? Tr.t(row.unit) : "")
   }
