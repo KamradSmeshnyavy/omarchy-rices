@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import ".."
+import "../core/Variants.js" as Variants
 
 // caelestia: то, чего нет у сервисов оболочки, для панели Super+M (modules/control): DNS, VPN, темы райса, режим
 // чтения, кто управляет питанием. Опрос — только пока открыт раздел (refresh), данные — scripts/control.py.
@@ -161,10 +162,10 @@ QtObject {
   // Пресет варианта применяет Customizer: и оболочка, и отступы окон; тема, обои и шрифты остаются.
   readonly property string variant: Config.o.look.variant
   readonly property string customizer: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.customizer/backend/run.py"
-  function setVariant(id) {
-    if (id === variant) return
-    Quickshell.execDetached(["/usr/bin/python3", "-I", customizer, "apply", "variant", "Caelestia" + (id === "classic" ? "" : "-" + id[0].toUpperCase() + id.slice(1))])
-  }
+  // Что поменяли в варианте, запоминает он же: вернулись к варианту — вернулись и правки.
+  function setVariant(id) { if (id !== variant) applyVariant("variant", id) }
+  function resetVariant() { applyVariant("variant-reset", variant) }
+  function applyVariant(how, id) { Quickshell.execDetached(["/usr/bin/python3", "-I", customizer, "apply", how, Variants.byId(id).preset]) }
 
   // ------------------------------------------------------- режим чтения
   readonly property string readingScript: Quickshell.env("HOME") + "/.config/omarchy/plugins/kamradsmeshnyavy.customizer/scripts/reading-mode.sh"

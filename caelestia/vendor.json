@@ -1596,6 +1596,96 @@
    "why": "поиск файлов и шпаргалка клавиш",
    "find": "arg\\ ===\\ \"clipboard\"\\ \\?\\ \"clipboard\"\\ :\\ \"\"",
    "with": "arg === \"clipboard\" || arg === \"files\" || arg === \"keys\" ? arg : \"\""
+  },
+  {
+   "file": "components/NavCursor.qml",
+   "why": "клавиши: пока открыт список, курсор ходит только по нему",
+   "find": "    for \\(const r of roots\\) walk\\(r\\)\\n    return out\\n  \\}",
+   "with": "    const m = modal()\n    if (m) walk(m)\n    else for (const r of roots) walk(r)\n    return out\n  }\n\n  // caelestia: открытый поверх панели список (`navModal`). Пока он открыт, стрелки ходят только по нему, начиная с\n  // текущего значения (`navEnter`); Esc закрывает его (`navClose`), и курсор возвращается туда, откуда список открыли.\n  property Item modalFrom: null\n  property bool inModal: false\n  function modal() {\n    let found = null\n    const walk = item => {\n      if (!item || !item.enabled) return\n      if (item.navModal === true) { found = item; return }\n      if (!item.visible) return\n      for (let i = 0; i < item.children.length && !found; i++) walk(item.children[i])\n    }\n    for (const r of roots) if (!found) walk(r)\n    return found\n  }\n  function syncModal() {\n    const m = modal()\n    if (m) {\n      if (inModal && cursor && under(cursor, [m])) return false\n      if (!inModal) modalFrom = cursor\n      inModal = true\n      setCursor(m.navEnter())\n      return true\n    }\n    if (inModal) {\n      inModal = false\n      const back = modalFrom\n      modalFrom = null\n      setCursor(back)\n    }\n    return false\n  }\n  function closeModal() {\n    const m = modal()\n    if (!m) return false\n    m.navClose()\n    syncModal()\n    return true\n  }"
+  },
+  {
+   "file": "components/NavCursor.qml",
+   "why": "клавиши: пока открыт список, курсор ходит только по нему",
+   "find": "  function move\\(dx, dy\\) \\{\\n",
+   "with": "  function move(dx, dy) {\n    if (syncModal()) return true\n    if (inModal) { if (dy !== 0) next(dy); return true }\n"
+  },
+  {
+   "file": "components/NavCursor.qml",
+   "why": "клавиши: пока открыт список, курсор ходит только по нему",
+   "find": "  function next\\(d\\) \\{\\n",
+   "with": "  function next(d) {\n    if (syncModal()) return\n"
+  },
+  {
+   "file": "components/NavCursor.qml",
+   "why": "клавиши: пока открыт список, курсор ходит только по нему",
+   "find": "    if \\(!cursor\\) \\{ start\\(\\); return \\}\\n    cursor\\.navActivate\\(\\)\\n",
+   "with": "    if (syncModal()) return\n    if (!cursor) { start(); return }\n    cursor.navActivate()\n    syncModal()\n"
+  },
+  {
+   "file": "components/NavCursor.qml",
+   "why": "клавиши: пока открыт список, курсор ходит только по нему",
+   "find": "  onActiveChanged: if \\(!active\\) clear\\(\\)",
+   "with": "  onActiveChanged: if (!active) { inModal = false; modalFrom = null; clear() }"
+  },
+  {
+   "file": "components/controls/SplitSelect.qml",
+   "why": "клавиши: пока открыт список, курсор ходит только по нему",
+   "find": "    id: menu\\n    z: 50\\n",
+   "with": "    id: menu\n    z: 50\n    readonly property bool navModal: root.expanded\n    function navEnter() {\n      const it = rep.itemAt(Math.max(0, root.items.indexOf(root.active)))\n      return it ? Array.from(it.children).find(c => c.navTarget !== undefined) || null : null\n    }\n    function navClose() { root.expanded = false }\n"
+  },
+  {
+   "file": "modules/settings/Settings.qml",
+   "why": "клавиши: выбор в раскрытом списке",
+   "find": "    id: menu\\n    readonly property bool open: root\\.menuOwner !== null\\n",
+   "with": "    id: menu\n    readonly property bool open: root.menuOwner !== null\n    readonly property bool navModal: open\n    function navEnter() {\n      const it = menuRep.itemAt(Math.max(0, (root.menuOptions || []).findIndex(o => o.value === root.menuValue)))\n      return it ? Array.from(it.children).find(c => c.navTarget !== undefined) || null : null\n    }\n    function navClose() { root.closeMenu() }\n"
+  },
+  {
+   "file": "modules/settings/Settings.qml",
+   "why": "клавиши: выбор в раскрытом списке",
+   "find": "  Keys\\.onEscapePressed: \\{\\n    if \\(menuOwner\\) closeMenu\\(\\)\\n",
+   "with": "  Keys.onEscapePressed: e => {\n    if (menuOwner && keyHook) keyHook(e)\n    else if (menuOwner) closeMenu()\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "клавиши: Esc сначала закрывает раскрытый список",
+   "find": "    onCloseRequested: \\{\\n      scope\\.dashboard = false; scope\\.dashShortcut = false",
+   "with": "    onCloseRequested: {\n      if (drawerNav.closeModal()) return\n      scope.dashboard = false; scope.dashShortcut = false"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "страница «Вариант»: свои настройки вариантов",
+   "find": "accents: \"theme\" \\},",
+   "with": "accents: \"theme\",\n    island: { media: true, timer: true, notes: true },\n    zen: { clock: true, depth: true, scale: 1.0, lyrics: true } },"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "страница «Вариант»: свои настройки вариантов",
+   "find": "        property string accents: \"theme\"\\n",
+   "with": "        property string accents: \"theme\"\n        property JsonObject island: JsonObject {\n          property bool media: true\n          property bool timer: true\n          property bool notes: true\n        }\n        property JsonObject zen: JsonObject {\n          property bool clock: true\n          property bool depth: true\n          property real scale: 1.0\n          property bool lyrics: true\n        }\n"
+  },
+  {
+   "file": "modules/drawers/ScreenScope.qml",
+   "why": "страница «Вариант»: свои настройки вариантов — уведомления не в острове",
+   "find": "visible: NotifService\\.popupsEnabled && scope\\.toastsHere && \\(!Tk\\.notch \\|\\| scope\\.hasFullscreen\\)",
+   "with": "visible: NotifService.popupsEnabled && scope.toastsHere && (!Tk.notch || !Config.o.look.island.notes || scope.hasFullscreen)"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "страница «Вариант»: свои настройки вариантов",
+   "find": "\\.import \"SheetPages\\.js\" as Sheet\\n",
+   "with": ".import \"SheetPages.js\" as Sheet\n.import \"VariantPage.js\" as Variant\n"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "страница «Вариант»: свои настройки вариантов",
+   "find": "  \\{\\n    // The frame and the drawers' shape",
+   "with": "  Variant.page,\n  {\n    // The frame and the drawers' shape"
+  },
+  {
+   "file": "modules/settings/SettingsPage.qml",
+   "why": "страница «Вариант»: свои настройки вариантов",
+   "find": "sheetReset: \"cards/SheetReset\\.qml\",",
+   "with": "sheetReset: \"cards/SheetReset.qml\", variantPicker: \"cards/VariantPicker.qml\", variantReset: \"cards/VariantReset.qml\","
   }
  ],
  "i18n": {
@@ -1635,10 +1725,12 @@
   "js": {
    "modules/settings/SettingsModel.js": "SettingsModel",
    "core/BarLayout.js": "BarLayout",
-   "modules/settings/SheetPages.js": "SettingsModel"
+   "modules/settings/SheetPages.js": "SettingsModel",
+   "modules/settings/VariantPage.js": "SettingsModel"
   },
   "jsAll": [
-   "modules/settings/SheetPages.js"
+   "modules/settings/SheetPages.js",
+   "modules/settings/VariantPage.js"
   ]
  },
  "qsb": [

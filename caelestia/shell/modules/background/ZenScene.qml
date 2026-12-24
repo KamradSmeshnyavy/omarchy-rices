@@ -13,6 +13,10 @@ Scope {
   id: root
   required property var screen
   readonly property var monitor: Hyprland.monitorFor(screen)
+  readonly property var opts: Config.o.look.zen   // clock, depth, scale, lyrics
+  readonly property real size: Math.max(0.3, Math.min(1.6, opts.scale))
+  onSizeChanged: resized.restart()
+  Timer { id: resized; interval: 500; onTriggered: if (root.wall) placeProc.go() }
   // Стол виден: на нём нет ни одного окна в плитке (как у визуализатора Caelestia).
   readonly property bool deskShown: {
     const ws = monitor ? monitor.activeWorkspace : null
@@ -101,7 +105,7 @@ Scope {
       width: implicitWidth
       height: implicitHeight
       // За окнами в плитке часы гаснут: в щелях между ними они только рябят.
-      opacity: root.deskShown ? 1 : 0
+      opacity: root.deskShown && root.opts.clock ? 1 : 0
       visible: opacity > 0
       Behavior on opacity { Anim { type: "slowEffects" } }
       layer.enabled: true
@@ -109,7 +113,7 @@ Scope {
       layer.samplerName: "source"
       layer.effect: ShaderEffect {
         property variant field: fieldImg
-        property real behind: fieldImg.status === Image.Ready ? 1 : 0
+        property real behind: fieldImg.status === Image.Ready && root.opts.depth ? 1 : 0
         Behavior on behind { Anim { type: "effects" } }
         // Обои заполняют экран с обрезкой по центру; карта — та же картинка целиком.
         readonly property real k: fieldImg.implicitWidth > 0 ? Math.max(root.screen.width / fieldImg.implicitWidth, root.screen.height / fieldImg.implicitHeight) : 1
@@ -128,7 +132,7 @@ Scope {
         MText {
           Layout.alignment: Qt.AlignHCenter
           text: Tr.date(clock.date, "dddd, d MMMM")
-          font.pointSize: Math.max(12, root.screen.height * 0.022)
+          font.pointSize: Math.max(12, root.screen.height * 0.022 * Math.sqrt(root.size))
           font.letterSpacing: 2
           weight: Font.DemiBold
           color: root.inkSoft
@@ -140,7 +144,7 @@ Scope {
           font.family: Tk.clock
           axes: ({})
           weight: Font.Black
-          font.pointSize: Math.max(48, root.screen.height * 0.2)
+          font.pointSize: Math.max(48, root.screen.height * 0.2 * root.size)
           font.letterSpacing: -4
           renderType: Text.QtRendering
           color: root.ink
@@ -152,7 +156,7 @@ Scope {
 
   // ------------------------------------------------------ строка песни
   readonly property var player: Sys.player
-  readonly property bool singing: deskShown && !!player && player.isPlaying
+  readonly property bool singing: opts.lyrics && deskShown && !!player && player.isPlaying
   property int line: -1
   Timer {
     running: root.singing && Sys.lyricsState === "ready"

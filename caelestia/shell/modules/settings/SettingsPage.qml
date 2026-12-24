@@ -25,7 +25,7 @@ ColumnLayout {
   readonly property var files: ({
     toggle: "rows/RowToggle.qml", stepper: "rows/RowStepper.qml", slider: "rows/RowSlider.qml", select: "rows/RowSelect.qml",
     text: "rows/RowText.qml", nav: "rows/RowNav.qml", section: "../../components/SectionHeader.qml",
-    sheetFont: "cards/SheetFont.qml", sheetReset: "cards/SheetReset.qml",
+    sheetFont: "cards/SheetFont.qml", sheetReset: "cards/SheetReset.qml", variantPicker: "cards/VariantPicker.qml", variantReset: "cards/VariantReset.qml",
     preview: "cards/StylePreview.qml", liquidPreview: "cards/LiquidPreview.qml", liquidPreset: "cards/LiquidPreset.qml", motionStyle: "cards/MotionStyle.qml", seeds: "cards/SeedPicker.qml", logoPicker: "cards/LogoPicker.qml", keybinds: "cards/KeybindsCard.qml", lock: "cards/LockCard.qml", notifs: "cards/NotifCard.qml", osd: "cards/OsdCard.qml", looknfeel: "cards/LookNFeelCard.qml", about: "cards/AboutCard.qml",
     network: "pages/NetworkPage.qml", networkDetail: "pages/NetworkDetail.qml",
     bluetooth: "pages/BluetoothPage.qml", btPair: "pages/BtPairing.qml", btDevice: "pages/BtDevice.qml",

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
 import "../.."
+import "../../core/Variants.js" as Variants
 
 // caelestia: семь разделов панели Super+M. Свои — только раскладка и то, чего нет у оболочки (ControlService);
 // сети, Bluetooth, звук, яркость, ночной свет и «не засыпать» — её же сервисы.
@@ -545,7 +546,7 @@ QtObject {
       }
       ControlHead { text: "Variant" }
       ControlSegments {
-        model: [{ id: "classic", name: "Classic" }, { id: "glass", name: "Glass" }, { id: "notch", name: "Notch" }, { id: "zen", name: "Zen" }, { id: "slate", name: "Slate" }]
+        model: Variants.list
         current: ControlService.variant
         onPicked: id => ControlService.setVariant(id)
       }

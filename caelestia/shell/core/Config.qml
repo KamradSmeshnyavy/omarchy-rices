@@ -86,6 +86,17 @@ QtObject {
         property string themeBefore: ""
         // цвета оболочки: theme — места автора | roles — второй цвет у включённого, третий у часов и погоды
         property string accents: "theme"
+        property JsonObject island: JsonObject {
+          property bool media: true
+          property bool timer: true
+          property bool notes: true
+        }
+        property JsonObject zen: JsonObject {
+          property bool clock: true
+          property bool depth: true
+          property real scale: 1.0
+          property bool lyrics: true
+        }
       }
       property JsonObject appearance: JsonObject {
         property string palette: "material"

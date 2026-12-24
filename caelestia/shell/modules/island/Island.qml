@@ -17,9 +17,10 @@ Item {
   property bool hovered: false
   readonly property bool wide: hovered && !covered
 
+  readonly property var on: Config.o.look.island   // что показывать: media, timer, notes
   readonly property var player: Sys.player
   readonly property bool playing: !!player && player.isPlaying
-  readonly property var note: NotifService.popupsEnabled && scope.toastsHere && !scope.sidebar ? NotifService.popups[0] || null : null
+  readonly property var note: on.notes && NotifService.popupsEnabled && scope.toastsHere && !scope.sidebar ? NotifService.popups[0] || null : null
 
   // ---------------------------------------------------------- таймер
   // Общий таймер райсов (плагин widgets, TimerState.qml) и фокус-таймер бара: оба пишут файл состояния.
@@ -62,7 +63,7 @@ Item {
   }
   readonly property real osdValue: osdKind === "brightness" ? OsdService.brightness : OsdService.volume
 
-  readonly property string kind: scope.osd && scope.cfg.osd.enabled ? "osd" : note ? "note" : timing ? "timer" : playing ? "media" : "clock"
+  readonly property string kind: scope.osd && scope.cfg.osd.enabled ? "osd" : note ? "note" : timing && on.timer ? "timer" : playing && on.media ? "media" : "clock"
 
   // ------------------------------------------------------------ размер
   readonly property real pad: Tk.padding.large

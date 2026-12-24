@@ -1,5 +1,6 @@
 .pragma library
 .import "SheetPages.js" as Sheet
+.import "VariantPage.js" as Variant
 
 // Omacale settings, laid out like Caelestia's Nexus: top-level pages grouped
 // by category in the navigation pane, sub-pages opened from "nav" rows.
@@ -101,6 +102,7 @@ var pages = [
       { type: "slider", key: "appearance.scale.rounding", label: "Rounding", icon: "rounded_corner", from: 0, to: 1.5, step: 0.05, unit: "x", commit: "release" }
     ]
   },
+  Variant.page,
   {
     // The frame and the drawers' shape and surface. Everything that moves
     // is on the Motion page ("liquid").

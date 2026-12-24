@@ -109,6 +109,12 @@ Item {
   Item {
     id: menu
     z: 50
+    readonly property bool navModal: root.expanded
+    function navEnter() {
+      const it = rep.itemAt(Math.max(0, root.items.indexOf(root.active)))
+      return it ? Array.from(it.children).find(c => c.navTarget !== undefined) || null : null
+    }
+    function navClose() { root.expanded = false }
     width: Math.max(Tk.px(200), menuCol.implicitWidth + Tk.padding.extraSmall * 2)
     height: menuCol.implicitHeight + Tk.padding.extraSmall * 2
     x: row.width - width

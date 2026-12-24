@@ -215,6 +215,7 @@ Scope {
     onMoveRequested: (dx, dy) => drawerNav.move(dx, dy)
     onActivateRequested: drawerNav.activate()
     onCloseRequested: {
+      if (drawerNav.closeModal()) return
       scope.dashboard = false; scope.dashShortcut = false
       scope.sidebar = false; scope.utilities = false
     }
@@ -528,7 +529,7 @@ Scope {
     // Kept up through the outro so the last toast can finish leaving. The
     // first half of the test is deliberately computed outside this window, so
     // a surface that was taken down can always bring itself back.
-    visible: NotifService.popupsEnabled && scope.toastsHere && (!Tk.notch || scope.hasFullscreen)
+    visible: NotifService.popupsEnabled && scope.toastsHere && (!Tk.notch || !Config.o.look.island.notes || scope.hasFullscreen)
       && ((NotifService.popups.length > 0 && !toastStack.suppressed) || toastStack.implicitHeight > 0)
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore

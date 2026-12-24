@@ -51,8 +51,50 @@ QtObject {
       if (item.navTarget === true && item.width > 0 && item.height > 0) out.push(item)
       for (let i = 0; i < item.children.length; i++) walk(item.children[i])
     }
-    for (const r of roots) walk(r)
+    const m = modal()
+    if (m) walk(m)
+    else for (const r of roots) walk(r)
     return out
+  }
+
+  // caelestia: открытый поверх панели список (`navModal`). Пока он открыт, стрелки ходят только по нему, начиная с
+  // текущего значения (`navEnter`); Esc закрывает его (`navClose`), и курсор возвращается туда, откуда список открыли.
+  property Item modalFrom: null
+  property bool inModal: false
+  function modal() {
+    let found = null
+    const walk = item => {
+      if (!item || !item.enabled) return
+      if (item.navModal === true) { found = item; return }
+      if (!item.visible) return
+      for (let i = 0; i < item.children.length && !found; i++) walk(item.children[i])
+    }
+    for (const r of roots) if (!found) walk(r)
+    return found
+  }
+  function syncModal() {
+    const m = modal()
+    if (m) {
+      if (inModal && cursor && under(cursor, [m])) return false
+      if (!inModal) modalFrom = cursor
+      inModal = true
+      setCursor(m.navEnter())
+      return true
+    }
+    if (inModal) {
+      inModal = false
+      const back = modalFrom
+      modalFrom = null
+      setCursor(back)
+    }
+    return false
+  }
+  function closeModal() {
+    const m = modal()
+    if (!m) return false
+    m.navClose()
+    syncModal()
+    return true
   }
   function readingOrder(ts) {
     return ts.map(t => ({ t: t, r: rectOf(t) }))
@@ -90,7 +132,7 @@ QtObject {
     lastBefore = []
     setCursor(null)
   }
-  onActiveChanged: if (!active) clear()
+  onActiveChanged: if (!active) { inModal = false; modalFrom = null; clear() }
   // The drawers' content changed shape (another tab, another page): start
   // over -- unless the cursor is still in it (on the dashboard's tab bar, say).
   onRootsChanged: if (!cursor || !under(cursor, roots)) clear()
@@ -166,6 +208,8 @@ QtObject {
   }
 
   function move(dx, dy) {
+    if (syncModal()) return true
+    if (inModal) { if (dy !== 0) next(dy); return true }
     if (!cursor) return start()
     if (dx !== 0 && typeof cursor.navAdjust === "function") { cursor.navAdjust(dx); return true }
     const c = rectOf(cursor)
@@ -191,14 +235,17 @@ QtObject {
   }
   // Tab: the next or previous stop in reading order, wrapping.
   function next(d) {
+    if (syncModal()) return
     const ts = readingOrder(stops())
     if (!ts.length) return
     const i = cursor ? ts.indexOf(cursor) : -1
     setCursor(ts[i < 0 ? (d > 0 ? 0 : ts.length - 1) : (i + d + ts.length) % ts.length])
   }
   function activate() {
+    if (syncModal()) return
     if (!cursor) { start(); return }
     cursor.navActivate()
+    syncModal()
   }
   function nearest(item, name) {
     for (let p = item; p; p = p.parent)

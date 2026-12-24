@@ -78,8 +78,9 @@ Item {
   }
 
   focus: true
-  Keys.onEscapePressed: {
-    if (menuOwner) closeMenu()
+  Keys.onEscapePressed: e => {
+    if (menuOwner && keyHook) keyHook(e)
+    else if (menuOwner) closeMenu()
     else if (searchField.text) searchField.text = ""
     else if (stack.length) back()
     else closeRequested()
@@ -383,6 +384,12 @@ Item {
   Elevation {
     id: menu
     readonly property bool open: root.menuOwner !== null
+    readonly property bool navModal: open
+    function navEnter() {
+      const it = menuRep.itemAt(Math.max(0, (root.menuOptions || []).findIndex(o => o.value === root.menuValue)))
+      return it ? Array.from(it.children).find(c => c.navTarget !== undefined) || null : null
+    }
+    function navClose() { root.closeMenu() }
     readonly property point anchorPos: root.menuAnchor ? root.menuAnchor.mapToItem(root, root.menuAnchor.width, root.menuAnchor.height) : Qt.point(0, 0)
     // A long list (a display's 16 sharp scales) is capped to the panel and
     // scrolls, and the menu is kept inside the panel; Caelestia's menus are
