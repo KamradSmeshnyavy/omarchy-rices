@@ -84,7 +84,7 @@ def write(path, body, signal, proc):
     old = path.read_text() if path.is_file() else None
     if old != body and path.parent.is_dir():
         path.write_text(body)
-        subprocess.run(["pkill", signal, "-x", proc], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["pkill", signal, "--require-handler", "-x", proc], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def sync():
