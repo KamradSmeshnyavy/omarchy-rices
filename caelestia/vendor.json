@@ -1709,13 +1709,13 @@
    "file": "components/MText.qml",
    "why": "вариант Matrix (точки и контур): крупный текст точками",
    "find": "  font\\.weight: weight\\n",
-   "with": "  font.weight: Tk.dots && font.family === Tk.dot ? Font.Black : weight\n"
+   "with": "  font.weight: Tk.dots && face === Tk.dot ? Font.Black : weight\n"
   },
   {
    "file": "components/MText.qml",
    "why": "вариант Matrix (точки и контур): крупный текст точками",
    "find": "Object\\.assign\\(\\{ \"wght\": weight, \"opsz\": opsz \\}, axes\\)",
-   "with": "Tk.matrix && font.family !== Tk.icon && font.family !== \"Google Sans Flex\" ? ({ \"wght\": Tk.dots && font.family === Tk.dot ? 900 : weight }) : Object.assign({ \"wght\": weight, \"opsz\": opsz }, axes)"
+   "with": "Tk.matrix && face !== Tk.icon && face !== \"Google Sans Flex\" ? ({ \"wght\": Tk.dots && face === Tk.dot ? 900 : weight }) : Object.assign({ \"wght\": weight, \"opsz\": opsz }, axes)"
   },
   {
    "file": "shaders/blob.frag",
@@ -3309,6 +3309,12 @@
    "why": "экономия: на невидимой вкладке обложку и гифку не крутить",
    "find": "      playing: root\\.active && root\\.player && root\\.player\\.isPlaying\\n",
    "with": "      playing: root.active && root.page === dash && !!root.player && root.player.isPlaying\n"
+  },
+  {
+   "file": "components/MText.qml",
+   "why": "вариант Matrix: семейство шрифта — отдельным свойством; чтение font.family внутри font.* зацикливало привязку у каждой надписи и каждого значка",
+   "find": "  onFontChanged: \\(\\) => \\{ const s = ([^\\n]*?) \\}\\n",
+   "with": "  property string face: Tk.sans\n  onFontChanged: () => { if (face !== root.font.family) face = root.font.family; const s = @1 }\n"
   }
  ],
  "i18n": {
