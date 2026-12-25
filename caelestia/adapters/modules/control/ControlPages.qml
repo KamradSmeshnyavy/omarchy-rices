@@ -540,7 +540,7 @@ QtObject {
       }
       ControlHead { text: "Shell colours" }
       ControlSegments {
-        model: [{ id: "one", name: "One colour" }, { id: "theme", name: "Theme colours" }, { id: "roles", name: "By role" }]
+        model: [{ id: "omarchy", name: "Omarchy theme" }, { id: "one", name: "One colour" }, { id: "theme", name: "Material" }, { id: "roles", name: "By role" }]
         current: Config.get("shellColours")
         onPicked: id => Config.set("shellColours", id)
       }

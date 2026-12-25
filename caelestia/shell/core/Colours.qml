@@ -30,7 +30,9 @@ QtObject {
   readonly property string mode: Config.o.appearance.mode
   // Settings › Style › Palette: "omarchy" skips the generated scheme and
   // paints with the theme's own colours (see `om` below).
-  readonly property bool omarchy: Config.o.appearance.palette === "omarchy"
+  // caelestia: "theme" — «Тема Omarchy»: цвета темы как есть (themeRoles), без подмешивания и без затемнения в Matrix
+  readonly property bool themed: Config.o.appearance.palette === "theme"
+  readonly property bool omarchy: Config.o.appearance.palette === "omarchy" || themed
   readonly property bool light: omarchy ? themeLight : mode === "light" || (mode !== "dark" && themeLight)
   readonly property string variant: Config.o.appearance.variant
 
@@ -232,6 +234,58 @@ QtObject {
     o.inverseOnSurface = bg
     return o
   }
+  // caelestia: «Тема Omarchy». Фон, текст и акцент — ровно из темы; карточки, выделение и второстепенный текст — тоже её
+  // цвета (lighter_background, selection, dark_foreground, muted), если годятся: у половины тем приглушённый текст бледнее
+  // 4,5:1, такой подтягивается к основному. Второй и третий цвет — другие цвета темы, не похожие на акцент.
+  readonly property var themeRoles: {
+    const o = Object.assign({}, om), raw = themeRaw
+    const bg = om.surface, fg = om.onSurface, accent = Commons.Color.accent
+    const get = keys => { for (const k of keys) if (raw[k]) return hex(raw[k]); return null }
+    const s = f => mix(bg, fg, f)
+    const reach = (c, against, want) => {
+      for (let f = 0; f < 1; f += 0.1) { const x = mix(c, fg, f); if (contrast(x, against) >= want) return x }
+      return fg
+    }
+    const lift = get(["lighter_background", "lighter_bg"])
+    const card = lift && contrast(lift, bg) >= 1.04 && contrast(lift, bg) <= 1.7 && contrast(lift, fg) >= 4.5 ? lift : s(0.07)
+    o.surfaceContainerLowest = mix(bg, card, 0.25)
+    o.surfaceContainerLow = mix(bg, card, 0.6)
+    o.surfaceContainer = card
+    o.surfaceContainerHigh = mix(card, fg, 0.05)
+    o.surfaceContainerHighest = mix(card, fg, 0.1)
+    o.surfaceVariant = mix(card, fg, 0.12)
+    o.surfaceBright = mix(card, fg, 0.15)
+    o.outlineVariant = s(0.18)
+    o.onSurfaceVariant = reach(get(["dark_foreground", "dark_fg", "color7"]) || s(0.62), o.surfaceContainerHighest, 4.5)   // подписи бывают и на кнопках
+    o.outline = reach(get(["muted", "color8"]) || s(0.45), card, 3)
+    // непохожий на уже взятые: по расстоянию в Lab
+    const far = (a, b) => {
+      const p = toLch(a), q = toLch(b), rad = Math.PI / 180
+      return Math.hypot(p.l - q.l, p.c * Math.cos(p.h * rad) - q.c * Math.cos(q.h * rad), p.c * Math.sin(p.h * rad) - q.c * Math.sin(q.h * rad))
+    }
+    const taken = [accent]
+    const next = () => {
+      for (const keys of [["blue", "color4"], ["magenta", "color5"], ["cyan", "color6"], ["yellow", "color3"], ["green", "color2"]]) {
+        const c = get(keys)
+        if (c && contrast(c, bg) >= 3 && taken.every(x => far(x, c) >= 25)) { taken.push(c); return c }
+      }
+      return o.onSurfaceVariant
+    }
+    const set = (name, c) => {
+      const up = "on" + name[0].toUpperCase() + name.slice(1)
+      o[name] = c
+      o[up] = contrast(c, bg) >= contrast(c, fg) ? bg : fg
+      const box = mix(bg, c, 0.3)   // не читать обратно из o: в живой оболочке там бывает undefined (Qt 6.12)
+      o[name + "Container"] = box
+      o[up + "Container"] = reach(mix(c, fg, 0.4), box, 4.5)
+    }
+    set("primary", accent)
+    set("secondary", next())
+    set("tertiary", next())
+    const sel = get(["selection", "selection_background"])
+    if (sel && contrast(sel, fg) >= 4.5) { o.secondaryContainer = sel; o.onSecondaryContainer = fg }
+    return o
+  }
   // Settings › Style › Pure black: dark schemes only. Panels are #000 and the
   // card steps are neutral greys just above it, so cards still read on black.
   readonly property bool pureBlack: Config.o.appearance.pureBlack && !light
@@ -289,12 +343,12 @@ QtObject {
   function role(name, pal, darkTone, lightTone) {
     if (mono && monoTones[name] !== undefined) return grey(light ? 1 - monoTones[name] : monoTones[name])
     if (mono && name === "error") return signal
-    return Tk.matrix ? deepen(name, plainRole(name, pal, darkTone, lightTone)) : plainRole(name, pal, darkTone, lightTone)
+    return Tk.matrix && !themed ? deepen(name, plainRole(name, pal, darkTone, lightTone)) : plainRole(name, pal, darkTone, lightTone)
   }
   function plainRole(name, pal, darkTone, lightTone) {
     if (exact && !pureBlack && exactScheme.roles[name] !== undefined) return exactScheme.roles[name]
     if (pureBlack && blackSurfaces[name] !== undefined) return grey(blackSurfaces[name])
-    return omarchy ? om[name] : t(pal, darkTone, lightTone)
+    return themed ? themeRoles[name] : omarchy ? om[name] : t(pal, darkTone, lightTone)
   }
 
   // --------------------------------------------------------------- roles
@@ -313,14 +367,15 @@ QtObject {
   // caelestia: цвет по смыслу. «По ролям» (Config look.accents): главный — что выбрано, второй — что включено и
   // насколько, третий — часы, погода, календарь. Второй цвет обоев почти серый — включённое остаётся главным.
   readonly property bool byRole: !omarchy && Config.o.look.accents === "roles"
+  // «Тема Omarchy» — как в DOT-MATRIX: горит цвет текста, акцентом — выбранное и сигнал
   readonly property bool secondFits: byRole && (toLch(m3secondary).c >= 14 || toLch(m3primary).c < 14)
-  readonly property color cOn: secondFits ? m3secondary : m3primary
-  readonly property color cOnText: secondFits ? m3onSecondary : m3onPrimary
-  readonly property color cOnSoft: secondFits ? m3secondaryContainer : m3primary
-  readonly property color cOnSoftText: secondFits ? m3onSecondaryContainer : m3onPrimary
+  readonly property color cOn: themed ? m3onSurface : secondFits ? m3secondary : m3primary
+  readonly property color cOnText: themed ? palette.m3surface : secondFits ? m3onSecondary : m3onPrimary
+  readonly property color cOnSoft: themed ? m3onSurface : secondFits ? m3secondaryContainer : m3primary
+  readonly property color cOnSoftText: themed ? palette.m3surface : secondFits ? m3onSecondaryContainer : m3onPrimary
   readonly property color cInfo: byRole ? m3tertiary : m3secondary
   readonly property color cHead: byRole ? m3tertiary : m3primary
-  readonly property color cValue: byRole ? m3onSurface : m3primary
+  readonly property color cValue: byRole || themed ? m3onSurface : m3primary
   readonly property color m3inversePrimary: role("inversePrimary", pP, 40, 80)
   readonly property color m3error: role("error", pE, 80, 40)
   readonly property color m3onError: role("onError", pE, 20, 100)

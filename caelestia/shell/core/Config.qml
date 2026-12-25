@@ -19,7 +19,7 @@ QtObject {
 
   function get(key) {
     if (key.startsWith("sheet:")) return SheetStore.get(key.slice(6))
-    if (key === "shellColours") return o.appearance.palette === "omarchy" ? "one" : o.look.accents === "roles" ? "roles" : "theme"
+    if (key === "shellColours") return o.appearance.palette === "theme" ? "omarchy" : o.appearance.palette === "omarchy" ? "one" : o.look.accents === "roles" ? "roles" : "theme"
     const parts = key.split(".")
     let obj = o
     for (let i = 0; i < parts.length && obj; i++) obj = obj[parts[i]]
@@ -28,6 +28,7 @@ QtObject {
   function set(key, value) {
     if (key.startsWith("sheet:")) return SheetStore.set(key.slice(6), value)
     if (key === "shellColours") {
+      if (value === "omarchy") return set("appearance.palette", "theme")
       if (value !== "one") set("look.accents", value)
       return set("appearance.palette", value === "one" ? "omarchy" : "material")
     }

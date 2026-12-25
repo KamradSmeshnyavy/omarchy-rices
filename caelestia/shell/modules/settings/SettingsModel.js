@@ -51,9 +51,10 @@ var pages = [
       { type: "nav", icon: "wallpaper", label: "Wallpapers", subtext: "Every wallpaper of the current theme", page: "wallpapers" },
       { type: "nav", icon: "palette", label: "Themes", subtext: "Every installed Omarchy theme", page: "themes" },
       { type: "section", text: "Colours" },
-      { type: "select", key: "shellColours", label: "Shell colours", subtext: "By role: the main colour is what is chosen, the second what is on, the third the clock, weather and calendar", options: [
+      { type: "select", key: "shellColours", label: "Shell colours", subtext: "Omarchy theme: its own background, text and accent. Material: a palette built from one colour", options: [
+        { value: "omarchy", label: "Omarchy theme", icon: "format_color_fill" },
         { value: "one", label: "One colour", icon: "format_paint" },
-        { value: "theme", label: "Theme colours", icon: "palette" },
+        { value: "theme", label: "Material", icon: "palette" },
         { value: "roles", label: "By role", icon: "category" }
       ] },
       { type: "custom", comp: "seeds", when: { key: "appearance.palette", value: "material" } },
