@@ -110,13 +110,13 @@ Item {
           Rectangle {
             required property int index
             readonly property int n: root.vertical ? dm.count - 1 - index : index
-            width: Tk.px(5); height: width; radius: width / 2
+            width: Tk.px(7); height: width; radius: width / 2
             color: n < dm.litN || n === dm.scan ? dm.ink : Qt.alpha(dm.ink, 0.16)
             Behavior on color { ColorAnimation { duration: 140 } }
           }
         }
       }
-      MText { text: root.percent; font.family: Tk.mono; axes: ({}); font.pointSize: Tk.px(9) * 0.75; color: root.low ? dm.ink : Qt.alpha(dm.ink, 0.5) }
+      MText { text: root.percent; font.family: Tk.mono; axes: ({}); font.pointSize: Tk.label.small; weight: Font.Medium; color: root.low ? dm.ink : Qt.alpha(dm.ink, 0.8) }
     }
   }
 
