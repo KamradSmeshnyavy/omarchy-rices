@@ -71,7 +71,7 @@ QtObject {
     function onNightToChanged() { root.lastWanted = null; root.status.running = true }
   }
   property Timer clock: Timer {
-    interval: 30000
+    interval: root.cfg.nightSchedule === "off" ? 180000 : 30000
     repeat: true
     running: true
     triggeredOnStart: true

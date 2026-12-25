@@ -30,7 +30,10 @@ Item {
   implicitWidth: Tk.px(200)
   implicitHeight: Tk.px(12)
 
-  property real filledWidth: (width - handle.width - Tk.spacing.extraSmall) * pos
+  readonly property real track: (width - handle.width - Tk.spacing.extraSmall) * pos
+  property bool held: false
+  property real filledWidth: 0
+  onTrackChanged: { widthBehavior.enabled = !held && Math.abs(track - filledWidth) > width * 0.02; filledWidth = track }
   Behavior on filledWidth { id: widthBehavior; Anim {} }
 
   // caelestia: Matrix — сетка точек вместо дорожки с ручкой
@@ -126,7 +129,7 @@ Item {
     preventStealing: true
     cursorShape: root.interactive ? Qt.PointingHandCursor : Qt.ArrowCursor
     onPressed: e => {
-      widthBehavior.enabled = false
+      root.held = true
       pressStartX = e.x
       pressStartPos = Math.max(0, Math.min(1, root.value))
       dragMovement = 0
@@ -138,7 +141,7 @@ Item {
     }
     onReleased: e => {
       const finalPos = dragMovement !== 0 ? root.pos : Math.max(0, Math.min(1, e.x / width))
-      widthBehavior.enabled = true
+      root.held = false
       dragMovement = 0
       root.moved(finalPos)
     }

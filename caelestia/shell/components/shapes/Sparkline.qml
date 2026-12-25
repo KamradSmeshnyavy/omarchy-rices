@@ -16,14 +16,16 @@ Item {
   property real lineWidth: 2
   property real maxValue: Math.max(1024, Math.max.apply(null, line1.concat(line2, [0])))
   property real shownMax: maxValue
-  Behavior on shownMax { Anim {} }
+  // caelestia: live — вкладка на экране
+  property bool live: true
+  Behavior on shownMax { enabled: root.live; Anim {} }
   // Caelestia NetworkCard: the graph slides one step left over each update
   // interval, linearly, so it scrolls continuously instead of jumping; the
   // newest sample comes in from past the right edge.
   property int slideDuration: Config.o.services.resourceUpdateInterval
   property real slideProgress: 1
-  onLine2Changed: slideAnim.restart()
-  NumberAnimation { id: slideAnim; target: root; property: "slideProgress"; from: 0; to: 1; duration: root.slideDuration; easing.type: Easing.Linear }
+  onLine2Changed: slideProgress = live ? 0 : 1
+  Ticker { running: root.live && root.visible && root.slideProgress < 1; onTick: dt => root.slideProgress = Math.min(1, root.slideProgress + dt * 1000 / root.slideDuration) }
   clip: true
 
   function pts(list) {

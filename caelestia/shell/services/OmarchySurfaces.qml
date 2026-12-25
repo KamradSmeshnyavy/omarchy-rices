@@ -58,7 +58,7 @@ QtObject {
     interval: 800
     onTriggered: {
       if (root.spec === root.written) return
-      writer.command = root.spec ? ["python3", root.script, "set", root.spec] : ["python3", root.script, "remove"]
+      writer.command = root.spec ? ["/usr/bin/python3", "-I", root.script, "set", root.spec] : ["/usr/bin/python3", "-I", root.script, "remove"]
       writer.running = true
       root.written = root.spec
     }

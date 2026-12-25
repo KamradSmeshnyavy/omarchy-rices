@@ -157,14 +157,13 @@ Item {
   // -------------------------------------------------------------- pages
   // Caelestia dashboard/Content.qml: pages sit side by side in a rounded
   // clip and can be dragged sideways; past a tenth of a page it snaps on.
-  ClippingRectangle {
+  Item {
     id: viewWrapper
+    clip: true
     x: root.margins
     y: tabBar.y + tabBar.implicitHeight + root.margins
     width: root.width - root.margins * 2
     height: root.height - y - root.margins
-    radius: Tk.rounding.large
-    color: "transparent"
 
     Flickable {
       id: view
@@ -292,7 +291,7 @@ Item {
 
   component Resource: CircularProgress {
     // Callers animate the value (Caelestia Resources.qml); the media arc does not.
-    Behavior on clampedVal { Anim {} }
+    eased: true; live: root.active && root.page === dash
     property string icon
     Layout.fillHeight: true
     implicitSize: height
@@ -572,7 +571,9 @@ Item {
   component MediaCard: Item {
     id: mc
     property real progress: root.player && root.player.length > 0 ? (root.player.position % root.player.length) / root.player.length : 0
-    Behavior on progress { Anim { type: "standardLarge" } }
+    property real drawn: 0
+    onProgressChanged: { slide.enabled = Math.abs(progress - drawn) > 0.02; drawn = progress }
+    Behavior on drawn { id: slide; Anim { type: "standardLarge" } }
     Timer { running: root.active && root.player && root.player.isPlaying; interval: Config.o.services.mediaUpdateInterval; repeat: true; triggeredOnStart: true; onTriggered: root.player.positionChanged() }
 
     CircularProgress {
@@ -583,7 +584,7 @@ Item {
       strokeWidth: Tk.sizes.mediaProgressThickness
       sweepAngle: Tk.sizes.mediaProgressSweep
       startAngle: -90 - sweepAngle / 2
-      value: mc.progress
+      value: mc.drawn
       wavy: true
       waveFrequency: 8
       waveDuration: 2000
@@ -595,7 +596,7 @@ Item {
       anchors.margins: Tk.padding.medium + Tk.spacing.extraSmall + prog.thickness
       height: width
       source: root.player && root.player.trackArtUrl ? root.player.trackArtUrl : ""
-      playing: root.player ? root.player.isPlaying : false
+      playing: root.active && root.page === dash && !!root.player && root.player.isPlaying
     }
     Column {
       id: info
@@ -641,7 +642,7 @@ Item {
       anchors.topMargin: Tk.spacing.small
       anchors.bottomMargin: Tk.padding.large
       source: Qt.resolvedUrl("../../assets/bongocat.gif")
-      playing: root.active && root.player && root.player.isPlaying
+      playing: root.active && root.page === dash && !!root.player && root.player.isPlaying
       fillMode: AnimatedImage.PreserveAspectFit
     }
   }

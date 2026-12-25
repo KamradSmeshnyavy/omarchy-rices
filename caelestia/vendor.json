@@ -861,7 +861,7 @@
    "file": "qmldir",
    "why": "вариант Notch (остров и док): новый тип",
    "find": "^ControlDrawer 1\\.0 ",
-   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nClockFace 1.0 components/ClockFace.qml\nBatteryFace 1.0 components/BatteryFace.qml\nFacePicker 1.0 modules/settings/cards/FacePicker.qml\nToolDeck 1.0 modules/utilities/ToolDeck.qml\nWebcamCard 1.0 modules/utilities/WebcamCard.qml\nsingleton MirrorService 1.0 services/MirrorService.qml\nsingleton DictationService 1.0 services/DictationService.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
+   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nClockFace 1.0 components/ClockFace.qml\nBatteryFace 1.0 components/BatteryFace.qml\nFacePicker 1.0 modules/settings/cards/FacePicker.qml\nsingleton Ticks 1.0 services/Ticks.qml\nTicker 1.0 components/Ticker.qml\nToolDeck 1.0 modules/utilities/ToolDeck.qml\nWebcamCard 1.0 modules/utilities/WebcamCard.qml\nsingleton MirrorService 1.0 services/MirrorService.qml\nsingleton DictationService 1.0 services/DictationService.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
   },
   {
    "file": "core/Tk.qml",
@@ -3134,6 +3134,181 @@
    "why": "инструменты плитками под уведомлениями (utilities/ToolDeck.qml)",
    "find": "(    // Clear-all button\\n    Loader \\{\\n)",
    "with": "@1      visible: dock.height > Tk.px(110)   // caelestia: в узкой полоске кнопка вылезала за край\n"
+  },
+  {
+   "file": "components/shapes/WavyLine.qml",
+   "why": "экономия: движение под музыку — общим тактом 30 раз в секунду, а не на частоте экрана (services/Ticks.qml)",
+   "find": "  NumberAnimation on phase \\{\\n[\\s\\S]*?\\n  \\}\\n",
+   "with": "  Ticker {\n    running: root.running && root.visible && root.width > 0\n    onTick: dt => root.phase = (root.phase + dt * 1000 / root.period) % 1\n  }\n"
+  },
+  {
+   "file": "components/controls/CircularProgress.qml",
+   "why": "экономия: движение под музыку — общим тактом 30 раз в секунду, а не на частоте экрана (services/Ticks.qml); у Matrix волны не видно вовсе",
+   "find": "  NumberAnimation on waveProgress \\{\\n[\\s\\S]*?\\n  \\}\\n",
+   "with": "  Ticker {\n    running: root.visible && root.waveAmplitude > 0 && !root.wavePaused && !Tk.matrix\n    onTick: dt => root.waveProgress = (root.waveProgress + dt * 1000 / root.waveDuration) % 1\n  }\n"
+  },
+  {
+   "file": "components/CoverArt.qml",
+   "why": "экономия: движение под музыку — общим тактом 30 раз в секунду, а не на частоте экрана (services/Ticks.qml)",
+   "find": "    RotationAnimation on rotation \\{\\n[\\s\\S]*?\\n    \\}\\n",
+   "with": "    // Поворачиваем, когда край сдвинулся хотя бы на полпикселя экрана: маленькой обложке хватает пары кадров в секунду\n    property real owed: 0\n    Ticker {\n      running: root.playing && root.visible\n      onTick: dt => {\n        shape.owed += dt * 360 / 23.5\n        if (shape.owed * Math.PI / 180 * root.width / 2 * Screen.devicePixelRatio < 0.5) return\n        shape.rotation = (shape.rotation - shape.owed + 360) % 360\n        shape.owed = 0\n      }\n    }\n"
+  },
+  {
+   "file": "modules/dashboard/MediaTab.qml",
+   "why": "экономия: движение под музыку — общим тактом 30 раз в секунду, а не на частоте экрана (services/Ticks.qml)",
+   "find": "    FrameAnimation \\{\\n(      running: root\\.active && root\\.playing && bg\\.width > 0\\n)      onTriggered: \\{\\n        const dt = frameTime\\n",
+   "with": "    Ticker {\n@1      onTick: dt => {\n"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "экономия: ход песни не анимируем каждую секунду — он сдвигается на доли пикселя",
+   "find": "    Behavior on progress \\{ Anim \\{ type: \\\"standardLarge\\\" \\} \\}\\n",
+   "with": "    property real drawn: 0\n    onProgressChanged: { slide.enabled = Math.abs(progress - drawn) > 0.02; drawn = progress }\n    Behavior on drawn { id: slide; Anim { type: \"standardLarge\" } }\n"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "экономия: ход песни не анимируем каждую секунду — он сдвигается на доли пикселя",
+   "find": "      value: mc\\.progress\\n",
+   "with": "      value: mc.drawn\n"
+  },
+  {
+   "file": "services/Sys.qml",
+   "why": "тексты песен: только для песен — название видео из браузера или с телефона не уходит на lrclib.net",
+   "find": "  readonly property string lyricsKey: player && Config\\.o\\.dashboard\\.lyrics \\?",
+   "with": "  // caelestia: песня — это когда известен исполнитель, а длится она не дольше 15 минут\n  readonly property bool isSong: !!player && !!player.trackArtist && player.length <= 900\n  readonly property string lyricsKey: isSong && Config.o.dashboard.lyrics ?"
+  },
+  {
+   "file": "services/NotifService.qml",
+   "why": "экономия: python без обёртки mise",
+   "find": "command: \\[\"python3\", root\\.notifsScript\\]",
+   "with": "command: [\"/usr/bin/python3\", \"-I\", root.notifsScript]"
+  },
+  {
+   "file": "services/NotifService.qml",
+   "why": "экономия: python без обёртки mise",
+   "find": "command: \\[\"python3\", root\\.notifsScript, \"watch\"\\]",
+   "with": "command: [\"/usr/bin/python3\", \"-I\", root.notifsScript, \"watch\"]"
+  },
+  {
+   "file": "services/OmarchySurfaces.qml",
+   "why": "экономия: python без обёртки mise",
+   "find": "\\[\"python3\", root\\.script, \"set\", root\\.spec\\] : \\[\"python3\", root\\.script, \"remove\"\\]",
+   "with": "[\"/usr/bin/python3\", \"-I\", root.script, \"set\", root.spec] : [\"/usr/bin/python3\", \"-I\", root.script, \"remove\"]"
+  },
+  {
+   "file": "services/NightLight.qml",
+   "why": "экономия: без расписания состояние ночного света спрашиваем реже",
+   "find": "  property Timer clock: Timer \\{\\n    interval: 30000\\n",
+   "with": "  property Timer clock: Timer {\n    interval: root.cfg.nightSchedule === \"off\" ? 180000 : 30000\n"
+  },
+  {
+   "file": "components/controls/CircularProgress.qml",
+   "why": "экономия: датчики едут к новому значению общим тактом (Ticks), а не на частоте экрана — раз в секунду это было 60 лишних кадров",
+   "find": "  property real clampedVal: (Math\\.max\\(1 / 360[^\\n]*)\\n",
+   "with": "  readonly property real wanted: @1\n  // caelestia: eased — плавный ход шкалы; сдвиг меньше процента не рисуем, его не видно\n  property bool eased: false\n  // live — вкладка на экране; иначе встать на место без движения\n  property bool live: true\n  property real easedVal: 1 / 360\n  property bool moving: false\n  function chase() { if (!eased) return; if (!live) { easedVal = wanted; moving = false } else if (Math.abs(wanted - easedVal) > 0.01) moving = true }\n  onWantedChanged: chase()\n  Component.onCompleted: chase()\n  Ticker {\n    running: root.moving && root.visible\n    onTick: dt => {\n      const left = root.wanted - root.easedVal\n      if (Math.abs(left) < 0.004) { root.easedVal = root.wanted; root.moving = false }\n      else root.easedVal += left * (1 - Math.exp(-dt / 0.08))\n    }\n  }\n  property real clampedVal: eased ? easedVal : wanted\n"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "экономия: датчики едут к новому значению общим тактом (Ticks), а не на частоте экрана — раз в секунду это было 60 лишних кадров",
+   "find": "    Behavior on clampedVal \\{ Anim \\{\\} \\}\\n",
+   "with": "    eased: true; live: root.active && root.page === dash\n"
+  },
+  {
+   "file": "modules/dashboard/PerfTab.qml",
+   "why": "экономия: датчики едут к новому значению общим тактом (Ticks), а не на частоте экрана — раз в секунду это было 60 лишних кадров",
+   "count": 3,
+   "find": "Behavior on clampedVal \\{ Anim \\{\\} \\}\\n",
+   "with": "eased: true; live: root.active\n"
+  },
+  {
+   "file": "components/shapes/Sparkline.qml",
+   "why": "экономия: на невидимой вкладке не анимировать, на видимой — общим тактом; линейный сдвиг графика длиной в интервал опроса не кончался никогда и держал всё окно на частоте экрана",
+   "find": "  Behavior on shownMax \\{ Anim \\{\\} \\}\\n",
+   "with": "  // caelestia: live — вкладка на экране\n  property bool live: true\n  Behavior on shownMax { enabled: root.live; Anim {} }\n"
+  },
+  {
+   "file": "components/shapes/Sparkline.qml",
+   "why": "экономия: на невидимой вкладке не анимировать, на видимой — общим тактом; линейный сдвиг графика длиной в интервал опроса не кончался никогда и держал всё окно на частоте экрана",
+   "find": "  onLine2Changed: slideAnim\\.restart\\(\\)\\n  NumberAnimation \\{ id: slideAnim;[^\\n]*\\n",
+   "with": "  onLine2Changed: slideProgress = live ? 0 : 1\n  Ticker { running: root.live && root.visible && root.slideProgress < 1; onTick: dt => root.slideProgress = Math.min(1, root.slideProgress + dt * 1000 / root.slideDuration) }\n"
+  },
+  {
+   "file": "modules/dashboard/PerfTab.qml",
+   "why": "экономия: на невидимой вкладке не анимировать, на видимой — общим тактом; линейный сдвиг графика длиной в интервал опроса не кончался никогда и держал всё окно на частоте экрана",
+   "find": "        Sparkline \\{\\n",
+   "with": "        Sparkline {\n          live: root.active\n"
+  },
+  {
+   "file": "components/MProgress.qml",
+   "why": "экономия: на невидимой вкладке не анимировать, на видимой — общим тактом; линейный сдвиг графика длиной в интервал опроса не кончался никогда и держал всё окно на частоте экрана",
+   "find": "  property real shown: v\\n  Behavior on shown \\{ Anim \\{\\} \\}\\n",
+   "with": "  property bool live: true\n  property real shown: v\n  Behavior on shown { enabled: root.live; Anim {} }\n"
+  },
+  {
+   "file": "modules/dashboard/PerfTab.qml",
+   "why": "экономия: на невидимой вкладке не анимировать",
+   "find": "      MProgress \\{ implicitWidth: Tk\\.px\\(200\\);",
+   "with": "      MProgress { live: root.active; implicitWidth: Tk.px(200);"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "экономия: место в песне меняется каждые полсекунды на долю процента — плавный ход длиной в те же полсекунды не кончался никогда и держал всё окно на частоте экрана; анимируем только заметный скачок",
+   "find": "  property real filledWidth: (\\(width - handle\\.width[^\\n]*)\\n",
+   "with": "  readonly property real track: @1\n  property bool held: false\n  property real filledWidth: 0\n  onTrackChanged: { widthBehavior.enabled = !held && Math.abs(track - filledWidth) > width * 0.02; filledWidth = track }\n"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "экономия: место в песне меняется каждые полсекунды на долю процента — плавный ход длиной в те же полсекунды не кончался никогда и держал всё окно на частоте экрана; анимируем только заметный скачок",
+   "find": "      widthBehavior\\.enabled = false\\n",
+   "with": "      root.held = true\n"
+  },
+  {
+   "file": "components/controls/MSlider.qml",
+   "why": "экономия: место в песне меняется каждые полсекунды на долю процента — плавный ход длиной в те же полсекунды не кончался никогда и держал всё окно на частоте экрана; анимируем только заметный скачок",
+   "find": "      widthBehavior\\.enabled = true\\n",
+   "with": "      root.held = false\n"
+  },
+  {
+   "file": "modules/dashboard/MediaTab.qml",
+   "why": "экономия: на невидимой вкладке обложку не крутить",
+   "find": "        playing: root\\.playing\\n",
+   "with": "        playing: root.playing && root.active\n"
+  },
+  {
+   "file": "modules/dashboard/MediaTab.qml",
+   "why": "экономия: на невидимой вкладке обложку не крутить",
+   "find": "              animateWave: root\\.playing\\n",
+   "with": "              animateWave: root.playing && root.active\n"
+  },
+  {
+   "file": "components/CoverArt.qml",
+   "why": "экономия: слой маски нужен только картинке, а обводка в 1 px не видна — без неё такт обложки вдвое дешевле",
+   "find": "^  layer\\.enabled: true\\n",
+   "with": "  layer.enabled: false\n"
+  },
+  {
+   "file": "components/CoverArt.qml",
+   "why": "экономия: слой маски нужен только картинке, а обводка в 1 px не видна — без неё такт обложки вдвое дешевле",
+   "find": "^    layer\\.enabled: true\\n    layer\\.effect: ShaderMaskEffect",
+   "with": "    visible: root.source !== \"\"\n    layer.enabled: visible\n    layer.effect: ShaderMaskEffect"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "экономия: ClippingRectangle рисует содержимое в отдельную текстуру, и любое изменение внутри стоило трёх кадров окна вместо одного; скруглённый угол виден лишь при перелистывании вкладок",
+   "find": "  ClippingRectangle \\{\\n    id: viewWrapper\\n([\\s\\S]*?)    radius: Tk\\.rounding\\.large\\n    color: \\\"transparent\\\"\\n",
+   "with": "  Item {\n    id: viewWrapper\n    clip: true\n@1"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "экономия: на невидимой вкладке обложку и гифку не крутить",
+   "find": "      playing: root\\.player \\? root\\.player\\.isPlaying : false\\n",
+   "with": "      playing: root.active && root.page === dash && !!root.player && root.player.isPlaying\n"
+  },
+  {
+   "file": "modules/dashboard/Dashboard.qml",
+   "why": "экономия: на невидимой вкладке обложку и гифку не крутить",
+   "find": "      playing: root\\.active && root\\.player && root\\.player\\.isPlaying\\n",
+   "with": "      playing: root.active && root.page === dash && !!root.player && root.player.isPlaying\n"
   }
  ],
  "i18n": {

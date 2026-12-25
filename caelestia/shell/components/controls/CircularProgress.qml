@@ -22,7 +22,25 @@ Item {
   property int waveDuration: 2000
   property real implicitSize: Tk.px(60)
   // Not readonly: animated
-  property real clampedVal: Math.max(1 / 360, Math.min(1, isNaN(value) ? 0 : value))
+  readonly property real wanted: Math.max(1 / 360, Math.min(1, isNaN(value) ? 0 : value))
+  // caelestia: eased — плавный ход шкалы; сдвиг меньше процента не рисуем, его не видно
+  property bool eased: false
+  // live — вкладка на экране; иначе встать на место без движения
+  property bool live: true
+  property real easedVal: 1 / 360
+  property bool moving: false
+  function chase() { if (!eased) return; if (!live) { easedVal = wanted; moving = false } else if (Math.abs(wanted - easedVal) > 0.01) moving = true }
+  onWantedChanged: chase()
+  Component.onCompleted: chase()
+  Ticker {
+    running: root.moving && root.visible
+    onTick: dt => {
+      const left = root.wanted - root.easedVal
+      if (Math.abs(left) < 0.004) { root.easedVal = root.wanted; root.moving = false }
+      else root.easedVal += left * (1 - Math.exp(-dt / 0.08))
+    }
+  }
+  property real clampedVal: eased ? easedVal : wanted
   property real waveAmplitude: wavy ? 0.5 : 0
   property real waveProgress: 0
 
@@ -37,13 +55,9 @@ Item {
   implicitHeight: implicitSize
 
   Behavior on waveAmplitude { Anim { type: "effects" } }
-  NumberAnimation on waveProgress {
-    running: root.visible && root.waveAmplitude > 0
-    paused: running && root.wavePaused
-    from: 0
-    to: 1
-    duration: root.waveDuration
-    loops: Animation.Infinite
+  Ticker {
+    running: root.visible && root.waveAmplitude > 0 && !root.wavePaused && !Tk.matrix
+    onTick: dt => root.waveProgress = (root.waveProgress + dt * 1000 / root.waveDuration) % 1
   }
 
   // Filled part of the arc, as WavyLine::paintArc samples it.

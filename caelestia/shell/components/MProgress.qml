@@ -9,8 +9,9 @@ Item {
   property color fgColour: Colours.m3primary
   property color bgColour: Colours.m3secondaryContainer
   readonly property real v: Math.max(0, Math.min(1, isNaN(value) ? 0 : value))
+  property bool live: true
   property real shown: v
-  Behavior on shown { Anim {} }
+  Behavior on shown { enabled: root.live; Anim {} }
   implicitWidth: Tk.px(200)
   implicitHeight: Tk.px(4)
   Dots { visible: Tk.matrix; anchors.centerIn: parent; width: parent.width; height: Math.max(parent.height, Tk.px(6)); pitch: Tk.px(6); value: root.shown; fg: root.fgColour; bg: root.bgColour }

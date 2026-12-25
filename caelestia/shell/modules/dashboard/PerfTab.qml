@@ -91,7 +91,7 @@ Item {
 
     CircularProgress {
       id: tempProg
-      Behavior on clampedVal { Anim {} }
+      eased: true; live: root.active
       anchors.left: parent.left; anchors.top: parent.top
       anchors.margins: Tk.padding.large
       fgColour: hero.accent
@@ -126,7 +126,7 @@ Item {
         }
         MText { text: Math.round(hero.temperature) + "°C"; font.pointSize: Tk.body.medium }
       }
-      MProgress { implicitWidth: Tk.px(200); implicitHeight: Tk.padding.small; value: hero.temperature / 100; fgColour: hero.accent }
+      MProgress { live: root.active; implicitWidth: Tk.px(200); implicitHeight: Tk.padding.small; value: hero.temperature / 100; fgColour: hero.accent }
     }
     MShape {
       id: usageShape
@@ -161,7 +161,7 @@ Item {
         Layout.alignment: Qt.AlignHCenter
         spacing: Tk.spacing.large
         CircularProgress {
-          Behavior on clampedVal { Anim {} }
+          eased: true; live: root.active
           fgColour: storage.accent
           value: storage.perc
           startAngle: -225; sweepAngle: 270
@@ -217,6 +217,7 @@ Item {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Sparkline {
+          live: root.active
           anchors.fill: parent
           line1: Sys.upHistory
           line2: Sys.downHistory
@@ -267,7 +268,7 @@ Item {
         MText { text: Tr.t("Memory"); font.pointSize: Tk.title.medium; weight: Font.Medium }
       }
       CircularProgress {
-        Behavior on clampedVal { Anim {} }
+        eased: true; live: root.active
         Layout.topMargin: Tk.spacing.large
         Layout.alignment: Qt.AlignHCenter
         implicitSize: mCol.implicitHeight + thickness + Tk.padding.largeIncreased * 2

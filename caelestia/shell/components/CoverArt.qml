@@ -15,7 +15,7 @@ Item {
   property color fallbackColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
   Behavior on fallbackColour { CAnim {} }
 
-  layer.enabled: true
+  layer.enabled: false
   layer.effect: MultiEffect { shadowEnabled: true; blurMax: 1; shadowColor: Colours.m3outline; shadowOpacity: 0.3 }
 
   MShape {
@@ -25,12 +25,16 @@ Item {
     shape: root.shapeName
     color: Qt.alpha(root.fallbackColour, 1)
     opacity: root.fallbackColour.a
-    RotationAnimation on rotation {
-      running: true
-      paused: !root.playing
-      from: 360; to: 0
-      duration: 23500
-      loops: Animation.Infinite
+    // Поворачиваем, когда край сдвинулся хотя бы на полпикселя экрана: маленькой обложке хватает пары кадров в секунду
+    property real owed: 0
+    Ticker {
+      running: root.playing && root.visible
+      onTick: dt => {
+        shape.owed += dt * 360 / 23.5
+        if (shape.owed * Math.PI / 180 * root.width / 2 * Screen.devicePixelRatio < 0.5) return
+        shape.rotation = (shape.rotation - shape.owed + 360) % 360
+        shape.owed = 0
+      }
     }
   }
   MIcon {
@@ -56,7 +60,8 @@ Item {
   }
   Item {
     anchors.fill: parent
-    layer.enabled: true
+    visible: root.source !== ""
+    layer.enabled: visible
     layer.effect: ShaderMaskEffect { maskItem: shape }
     Image {
       id: img

@@ -65,10 +65,9 @@ Item {
         Component.onCompleted: { x = bg.rand(0, root.width - implicitSize); y = bg.rand(0, root.height - implicitSize) }
       }
     }
-    FrameAnimation {
+    Ticker {
       running: root.active && root.playing && bg.width > 0
-      onTriggered: {
-        const dt = frameTime
+      onTick: dt => {
         for (let i = 0; i < drift.count; i++) {
           const s = drift.itemAt(i)
           if (!s) continue
@@ -128,7 +127,7 @@ Item {
         anchors.centerIn: parent
         width: root.coverSize; height: root.coverSize
         shapeName: "cookie9"
-        playing: root.playing
+        playing: root.playing && root.active
         source: root.player && root.player.trackArtUrl ? root.player.trackArtUrl : ""
       }
     }
@@ -201,7 +200,7 @@ Item {
               Layout.fillWidth: true
               implicitHeight: Tk.px(12)
               wavy: true
-              animateWave: root.playing
+              animateWave: root.playing && root.active
               waveFrequency: 5
               value: root.player && !details.unknownLen ? root.player.position / details.len : 0
               interactive: root.player ? root.player.canSeek && !details.unknownLen : false

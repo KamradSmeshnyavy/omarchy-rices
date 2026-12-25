@@ -17,11 +17,9 @@ Item {
 
   implicitHeight: lineWidth + amplitude * 2
 
-  NumberAnimation on phase {
+  Ticker {
     running: root.running && root.visible && root.width > 0
-    from: 0; to: 1
-    duration: root.period
-    loops: Animation.Infinite
+    onTick: dt => root.phase = (root.phase + dt * 1000 / root.period) % 1
   }
 
   readonly property var points: {

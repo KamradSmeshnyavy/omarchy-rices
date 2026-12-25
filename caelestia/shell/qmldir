@@ -8,6 +8,8 @@ OsdSlant 1.0 modules/osd/OsdSlant.qml
 ClockFace 1.0 components/ClockFace.qml
 BatteryFace 1.0 components/BatteryFace.qml
 FacePicker 1.0 modules/settings/cards/FacePicker.qml
+singleton Ticks 1.0 services/Ticks.qml
+Ticker 1.0 components/Ticker.qml
 ToolDeck 1.0 modules/utilities/ToolDeck.qml
 WebcamCard 1.0 modules/utilities/WebcamCard.qml
 singleton MirrorService 1.0 services/MirrorService.qml

@@ -471,7 +471,9 @@ QtObject {
   // The lrclib record the lyrics came from: { title, artist, album }.
   property var lyricsMatch: null
   property string _lyricsKey: ""
-  readonly property string lyricsKey: player && Config.o.dashboard.lyrics ? (player.trackArtist + "\u0001" + player.trackTitle) : ""
+  // caelestia: песня — это когда известен исполнитель, а длится она не дольше 15 минут
+  readonly property bool isSong: !!player && !!player.trackArtist && player.length <= 900
+  readonly property string lyricsKey: isSong && Config.o.dashboard.lyrics ? (player.trackArtist + "\u0001" + player.trackTitle) : ""
   onLyricsKeyChanged: lyricsDebounce.restart()
   property Timer lyricsDebounce: Timer {
     interval: 400

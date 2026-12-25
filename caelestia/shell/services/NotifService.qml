@@ -438,7 +438,7 @@ QtObject {
   }
 
   property Process probe: Process {
-    command: ["python3", root.notifsScript]
+    command: ["/usr/bin/python3", "-I", root.notifsScript]
     stdout: StdioCollector {
       onStreamFinished: {
         root.loading = false
@@ -492,7 +492,7 @@ QtObject {
   property Process popupWatcher: Process {
     running: root.popupsEnabled
     onRunningChanged: if (!running) root.popups = []
-    command: ["python3", root.notifsScript, "watch"]
+    command: ["/usr/bin/python3", "-I", root.notifsScript, "watch"]
     stdout: SplitParser {
       onRead: line => {
         try {
