@@ -327,6 +327,7 @@ Item {
 
     // Clear-all button
     Loader {
+      visible: dock.height > Tk.px(110)   // caelestia: в узкой полоске кнопка вылезала за край
       anchors.right: parent.right
       anchors.bottom: parent.bottom
       anchors.margins: Tk.padding.medium

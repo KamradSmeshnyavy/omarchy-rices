@@ -352,6 +352,7 @@ QtObject {
       }
       property JsonObject sidebar: JsonObject {
         property bool enabled: true
+        property bool tiles: true   // инструменты под уведомлениями — плитками
         property int width: 430
       }
       property JsonObject lock: JsonObject {

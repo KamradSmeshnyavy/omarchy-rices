@@ -80,7 +80,7 @@ GlassCard {
     if (host) host.toggle("settings", page)
   }
   Timer { id: dictate; interval: 350; onTriggered: DictationService.toggle() }
-  Connections { target: root.scope; function onUtilitiesChanged() { if (root.scope.utilities) DictationService.refresh() } }
+  Component.onCompleted: DictationService.refresh()
   readonly property var settingsPages: ({ wifi: "network", bluetooth: "bluetooth" })
 
 

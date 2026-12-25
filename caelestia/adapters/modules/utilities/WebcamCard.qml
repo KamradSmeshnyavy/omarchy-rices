@@ -3,21 +3,16 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 import "../.."
 
-// caelestia: зеркало — посмотреть на себя перед звонком. Панель закрылась — камера выключилась.
+// caelestia: зеркало — посмотреть на себя перед звонком. Панель закрылась — камера выключилась (следит ToolDeck).
 GlassCard {
   id: root
   property var scope
-  readonly property bool open: MirrorService.on && !!scope && scope.utilities
+  readonly property bool open: MirrorService.on && !!scope && (scope.utilities || scope.sidebar)
   implicitHeight: layout.implicitHeight + Tk.padding.extraLargeIncreased
   radius: Tk.rounding.large
   fill: Colours.m3surfaceContainer
   Behavior on implicitHeight { Anim {} }
   clip: true
-
-  Connections {
-    target: root.scope
-    function onUtilitiesChanged() { if (!root.scope.utilities) MirrorService.on = false; else MirrorService.refresh() }
-  }
 
   ColumnLayout {
     id: layout

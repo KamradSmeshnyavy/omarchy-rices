@@ -23,6 +23,12 @@ Item {
   // A bottom bar puts this drawer above the sidebar, against the top frame.
   readonly property bool flip: !!scope && scope.flipV
   readonly property var navRoots: [root]
+  // caelestia: под уведомлениями — плитки. Раз сложившись, карточки не раскладываются, пока панель не уедет: при закрытии
+  // указатель над ней держит scope.utilities, и она на миг превращалась бы в полную
+  property bool compact: false
+  function syncCompact() { if (scope && scope.sidebar) compact = Config.o.sidebar.tiles }
+  Component.onCompleted: syncCompact()
+  Connections { target: root.scope; function onSidebarChanged() { root.syncCompact() } }
 
   implicitHeight: col.implicitHeight + Tk.padding.large + edgePad
 
@@ -47,29 +53,12 @@ Item {
     width: root.width - Tk.padding.large - root.edgePad
     spacing: Tk.spacing.medium
 
-    IdleInhibitCard { Layout.fillWidth: true }
-    DisplaysCard { Layout.fillWidth: true }
-    RecordCard {
-      // с зеркалом панель не влезала бы по высоте; идущую запись не прячем — её надо чем-то остановить
-      visible: !MirrorService.on || RecordService.running
+    ToolDeck {
       Layout.fillWidth: true
       z: 1
       host: root.host
       scope: root.scope
-    }
-    ScanCard {
-      visible: Config.o.utilities.cards.scan
-      Layout.fillWidth: true
-      scope: root.scope
-    }
-    WebcamCard {
-      visible: Config.o.utilities.cards.mirror && MirrorService.present
-      Layout.fillWidth: true
-      scope: root.scope
-    }
-    ShelfCard {
-      visible: Config.o.utilities.cards.shelf
-      Layout.fillWidth: true
+      compact: root.compact
     }
     QuickToggles {
       Layout.fillWidth: true

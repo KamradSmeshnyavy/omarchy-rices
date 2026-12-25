@@ -683,6 +683,7 @@ var subpages = {
     rows: [
       { type: "section", text: "General" },
       { type: "toggle", key: "sidebar.enabled", label: "Enabled", subtext: "Enable notification sidebar drawer" },
+      { type: "toggle", key: "sidebar.tiles", label: "Tools as tiles", subtext: "A row of tiles under the notifications; a card opens by a click. Off: all the cards at once" },
       { type: "slider", key: "sidebar.width", label: "Sidebar width (at 100% scale)", icon: "dock_to_right", from: 320, to: 600, step: 10, unit: "px" }
     ]
   },

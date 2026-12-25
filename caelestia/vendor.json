@@ -861,7 +861,7 @@
    "file": "qmldir",
    "why": "вариант Notch (остров и док): новый тип",
    "find": "^ControlDrawer 1\\.0 ",
-   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nClockFace 1.0 components/ClockFace.qml\nBatteryFace 1.0 components/BatteryFace.qml\nFacePicker 1.0 modules/settings/cards/FacePicker.qml\nWebcamCard 1.0 modules/utilities/WebcamCard.qml\nsingleton MirrorService 1.0 services/MirrorService.qml\nsingleton DictationService 1.0 services/DictationService.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
+   "with": "Slices 1.0 modules/launcher/Slices.qml\nOsdSlant 1.0 modules/osd/OsdSlant.qml\nClockFace 1.0 components/ClockFace.qml\nBatteryFace 1.0 components/BatteryFace.qml\nFacePicker 1.0 modules/settings/cards/FacePicker.qml\nToolDeck 1.0 modules/utilities/ToolDeck.qml\nWebcamCard 1.0 modules/utilities/WebcamCard.qml\nsingleton MirrorService 1.0 services/MirrorService.qml\nsingleton DictationService 1.0 services/DictationService.qml\nSlab 1.0 components/Slab.qml\nDock 1.0 modules/dock/Dock.qml\nDots 1.0 components/Dots.qml\nIsland 1.0 modules/island/Island.qml\nControlDrawer 1.0 "
   },
   {
    "file": "core/Tk.qml",
@@ -1560,12 +1560,6 @@
    "why": "поиск файлов и шпаргалка клавиш",
    "find": "(\\ \\ \\ \\ function\\ clipboard\\(\\):\\ void\\ \\{\\ root\\.toggle\\(\"launcher\",\\ \"clipboard\"\\)\\ \\}\\\n)",
    "with": "@1    // caelestia\n    function files(): void { root.toggle(\"launcher\", \"files\") }\n    function keys(): void { root.toggle(\"launcher\", \"keys\") }\n    function shelfAdd(path: string): void { ShelfService.add([path]) }\n    function mirror(): void {\n      const open = root.scopes.some(s => s.utilities), was = MirrorService.on\n      if (!open || was) root.toggle(\"utilities\")\n      MirrorService.on = !(open && was)\n    }\n    function dictation(): void { DictationService.toggle() }\n"
-  },
-  {
-   "file": "modules/utilities/Utilities.qml",
-   "why": "полка для файлов и считывание с экрана",
-   "find": "(\\ \\ \\ \\ QuickToggles\\ \\{\\\n)",
-   "with": "    ScanCard {\n      visible: Config.o.utilities.cards.scan\n      Layout.fillWidth: true\n      scope: root.scope\n    }\n    WebcamCard {\n      visible: Config.o.utilities.cards.mirror && MirrorService.present\n      Layout.fillWidth: true\n      scope: root.scope\n    }\n    ShelfCard {\n      visible: Config.o.utilities.cards.shelf\n      Layout.fillWidth: true\n    }\n@1"
   },
   {
    "file": "modules/utilities/Utilities.qml",
@@ -3091,7 +3085,7 @@
    "file": "modules/utilities/QuickToggles.qml",
    "why": "диктовка: кнопка, значок в баре, остров",
    "find": "  readonly property var settingsPages:",
-   "with": "  Timer { id: dictate; interval: 350; onTriggered: DictationService.toggle() }\n  Connections { target: root.scope; function onUtilitiesChanged() { if (root.scope.utilities) DictationService.refresh() } }\n  readonly property var settingsPages:"
+   "with": "  Timer { id: dictate; interval: 350; onTriggered: DictationService.toggle() }\n  Component.onCompleted: DictationService.refresh()\n  readonly property var settingsPages:"
   },
   {
    "file": "services/PluginService.qml",
@@ -3107,9 +3101,39 @@
   },
   {
    "file": "modules/utilities/Utilities.qml",
-   "why": "зеркало: веб-камера в нижней панели",
-   "find": "    RecordCard \\{\\n",
-   "with": "    RecordCard {\n      // с зеркалом панель не влезала бы по высоте; идущую запись не прячем — её надо чем-то остановить\n      visible: !MirrorService.on || RecordService.running\n"
+   "why": "инструменты плитками под уведомлениями (utilities/ToolDeck.qml)",
+   "find": "    IdleInhibitCard \\{[\\s\\S]*?(?=    QuickToggles \\{)",
+   "with": "    ToolDeck {\n      Layout.fillWidth: true\n      z: 1\n      host: root.host\n      scope: root.scope\n      compact: root.compact\n    }\n"
+  },
+  {
+   "file": "modules/utilities/Utilities.qml",
+   "why": "инструменты плитками под уведомлениями (utilities/ToolDeck.qml)",
+   "find": "  readonly property var navRoots: \\[root\\]\\n",
+   "with": "  readonly property var navRoots: [root]\n  // caelestia: под уведомлениями — плитки. Раз сложившись, карточки не раскладываются, пока панель не уедет: при закрытии\n  // указатель над ней держит scope.utilities, и она на миг превращалась бы в полную\n  property bool compact: false\n  function syncCompact() { if (scope && scope.sidebar) compact = Config.o.sidebar.tiles }\n  Component.onCompleted: syncCompact()\n  Connections { target: root.scope; function onSidebarChanged() { root.syncCompact() } }\n"
+  },
+  {
+   "file": "core/Config.qml",
+   "why": "инструменты плитками под уведомлениями (utilities/ToolDeck.qml)",
+   "find": "(      property JsonObject sidebar: JsonObject \\{\\n        property bool enabled: true\\n)",
+   "with": "@1        property bool tiles: true   // инструменты под уведомлениями — плитками\n"
+  },
+  {
+   "file": "core/Defaults.js",
+   "why": "инструменты плитками под уведомлениями (utilities/ToolDeck.qml)",
+   "find": "  sidebar: \\{ enabled: true,",
+   "with": "  sidebar: { enabled: true, tiles: true,"
+  },
+  {
+   "file": "modules/settings/SettingsModel.js",
+   "why": "инструменты плитками под уведомлениями (utilities/ToolDeck.qml)",
+   "find": "(      \\{ type: \"toggle\", key: \"sidebar\\.enabled\"[^\\n]*\\n)",
+   "with": "@1      { type: \"toggle\", key: \"sidebar.tiles\", label: \"Tools as tiles\", subtext: \"A row of tiles under the notifications; a card opens by a click. Off: all the cards at once\" },\n"
+  },
+  {
+   "file": "modules/sidebar/Sidebar.qml",
+   "why": "инструменты плитками под уведомлениями (utilities/ToolDeck.qml)",
+   "find": "(    // Clear-all button\\n    Loader \\{\\n)",
+   "with": "@1      visible: dock.height > Tk.px(110)   // caelestia: в узкой полоске кнопка вылезала за край\n"
   }
  ],
  "i18n": {
